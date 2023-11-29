@@ -98,7 +98,7 @@ App::setLocale('id');
     <div class="container">
         <div class="row d-flex justify-content-center mb-5">
             <div class="col-4">
-                <h3>Upcoming Program</h3>
+                <h3>Program Terbaru Kami</h3>
             </div>
         </div>
         <div class="row mb-5">
@@ -118,7 +118,7 @@ App::setLocale('id');
                                     <small class="text-body-secondary"><i class="far fa-clock"></i> {{$program->updated_at->diffForHumans()}}</small>
                                 </p>
                                 <div class="d-flex justify-content-end">
-                                    <a href="{{route('program.slug',$program->slug)}}" class="btn btn-sm btn-primary">Lihat detail</a>
+                                    <a href="{{route('program.slug',$program->slug)}}" class="btn text-white btn-warning" style="--bs-btn-bg:var(--bs-orange); --bs-btn-border-color:(--bs-orange)">Lihat detail</a>
                                 </div>
                             </div>
                         </div>
@@ -138,15 +138,15 @@ App::setLocale('id');
                         <ul class="list-group">
                             <li class="list-group-item d-flex justify-content-between align-items-center">
                                 Pendidikan
-                                <span class="badge bg-primary rounded-pill">14</span>
+                                <span class="badge bg-danger rounded-pill">14</span>
                             </li>
                             <li class="list-group-item d-flex justify-content-between align-items-center">
                                 Sertifikasi
-                                <span class="badge bg-primary rounded-pill">2</span>
+                                <span class="badge bg-danger rounded-pill">2</span>
                             </li>
                             <li class="list-group-item d-flex justify-content-between align-items-center">
                                 Diklat
-                                <span class="badge bg-primary rounded-pill">1</span>
+                                <span class="badge bg-danger rounded-pill">1</span>
                             </li>
                         </ul>
 
@@ -158,7 +158,7 @@ App::setLocale('id');
                         <h5 class="card-title">Pelatihan & Sertifikasi</h5>
                         <h6 class="card-subtitle mb-2 text-body-secondary">Basic Digital Marketing</h6>
                         <p class="card-text">Kegiatan pemasaran produk menggunakan media digital atau internet dengan tujuan untuk menarik konsumen secara cepat.</p>
-                        <a href="#" class="btn btn-sm btn-outline-secondary">Daftar</a>
+                        <a href="#" class="btn btn-outline-secondary">Daftar</a>
                     </div>
                 </div>
             </div>
