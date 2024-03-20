@@ -13,14 +13,14 @@ return new class extends Migration
     {
         Schema::create('schemas', function (Blueprint $table) {
             $table->id();
-            $table->unsignedBigInteger('course_id');
-            $table->string('title');
-            $table->string('content');
+            $table->unsignedBigInteger('user_id');
+            $table->string('jenis');
             $table->string('nomor');
-            $table->integer('jp');
+            $table->string('judul');
+            $table->string('tujuan');
+            $table->enum('status',['active','inactive'])->default('inactive');
             $table->timestamps();
 
-            $table->foreign('course_id')->references('id')->on('courses');
         });
     }
 

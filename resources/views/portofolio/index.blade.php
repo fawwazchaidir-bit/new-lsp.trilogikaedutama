@@ -40,45 +40,6 @@
         </div>
     </div>
 
-
-
-{{-- <div class="card">
-    <div class="card-header">
-        <h4 class="card-title">Portofolio</h4>
-       
-        <a href="{{route('portofolio.create')}}" class="btn btn-success mt-2">Tambah</a>
-    </div>
-    <div class="card-content">
-        <!-- table head dark -->
-        <div class="table-responsive">
-            <table class="table mb-0">
-                <thead class="thead-dark">
-                    <tr>
-                        <th>TITLE</th>
-                        <th>CREATED AT</th>
-                        <th>IMAGE</th>
-                        <th>ACTION</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    @foreach ($portofolios as $portofolio)
-                    <tr>
-                        <td class="text-bold-500">{{$portofolio->title}}</td>
-                        <td>{{$portofolio->created_at}}</td>
-                        <td class="text-bold-500"><img class="rounded" src="{{asset('image/portofolio/'.$portofolio->image)}}" alt="" width="100px"></td>
-                        <td>
-                            <a href="{{route('portofolio.edit',$portofolio->id)}}" class="btn icon btn-success"><i class="bi bi-pencil"></i></a>
-                            <a href="" class="btn icon btn-danger" onclick="deletePost('{{$portofolio->id}}')"><i class="bi bi-trash"></i></a>
-                        </td>
-                    </tr>
-                    @endforeach
-
-                </tbody>
-            </table>
-        </div>
-    </div>
-</div> --}}
-
 @endsection
 @section('script')
 <script src="https://cdn.datatables.net/1.10.16/js/jquery.dataTables.min.js"></script>

@@ -9,10 +9,16 @@ class Schema extends Model
 {
     use HasFactory;
 
-    protected $fillable = ['title', 'nomor', 'content', 'jp'];
+    protected $fillable = [
+        'jenis',
+        'nomor',
+        'judul',
+        'tujuan',
+        'status',
+    ];
 
-    public function course()
+ public function unitKompetensis()
     {
-        return $this->belongsTo(Course::class);
+        return $this->hasMany(UnitKompetensi::class);
     }
 }

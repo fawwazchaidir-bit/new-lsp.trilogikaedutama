@@ -12,7 +12,8 @@ class SchemaController extends Controller
      */
     public function index()
     {
-        //
+        $schemas = Schema::orderBy('created_at','desc')->get();
+        return view('schema.index',['schemas' => $schemas->toJson()]);
     }
 
     /**
