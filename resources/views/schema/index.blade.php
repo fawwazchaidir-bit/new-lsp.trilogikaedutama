@@ -25,8 +25,8 @@
                         <tr>
                             <th>No</th>
                             <th>Judul</th>
-                            <th>Nomor</th>
-                            <th>Jenis</th>
+                            <th>Kode</th>
+                            <th>Jenis Standar</th>
                             <th>Aksi</th>
                         </tr>
                     </thead>
@@ -89,8 +89,9 @@
 <div class="me-1 mb-1 d-inline-block">
     <!-- Button trigger for large size modal -->
         <!--large size Modal -->
-    <form action="#" method="post" id="">
+    <form action="" method="post" id="formEdit">
         @csrf
+        @method('PUT')
         <div class="modal fade text-left" id="modal-edit" tabindex="-1" role="dialog"
             aria-labelledby="myModalLabel17" aria-hidden="true">
             <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable modal-lg"
@@ -140,6 +141,36 @@
 <script src="{{asset('mazer')}}/assets/extensions/datatables.net-bs5/js/dataTables.bootstrap5.min.js"></script>
 {{-- <script src="{{asset('mazer')}}/assets/static/js/pages/datatables.js"></script> --}}
 <script>
+$(document).ready(function() {
+    $('body').on('click', '.updateStatusBtn', function () {
+        event.preventDefault(); // Mencegah tindakan default dari link
+        var id = $(this).data('id'); 
+        // Kirim permintaan AJAX untuk memperbarui status
+        $.ajax({
+            // url: '{{ route("schema.status",":id") }}'.replace(':id', id),
+            url: '/admin/schema-status/' + id,
+            type: 'POST',
+            headers: {
+                'X-CSRF-TOKEN': '{{ csrf_token() }}',
+            },
+            data: {
+                // Kirim data apa pun yang Anda butuhkan untuk menentukan status
+                _method: 'PATCH', // Menggunakan metode PUT
+            },
+            success: function(response) {
+                // Toggle kelas-kelas untuk tombol
+                $(this).toggleClass('btn-primary btn-secondary');
+                // Toggle ikon tombol
+                $(this).find('i').toggleClass('bi-eye bi-eye-slash');
+                // Tampilkan pesan sukses atau perbarui tampilan jika perlu
+                // console.log(response);
+            }.bind(this), // Mengikat konteks klik tombol
+            error: function(xhr, status, error) {
+                console.error('There has been a problem with your AJAX request:', error);
+            }
+        });
+    });
+});
 
         $(document).ready(function () {
            $('#tbl_list').DataTable({
@@ -173,6 +204,7 @@ $.ajax({
     success:function(response){
 
         //fill data to form
+        $('#formEdit').attr('action', `/admin/schema/${response.data.id}`)
         $('#judul').val(response.data.judul);
         $('#nomor').val(response.data.nomor);
         $('#jenis option').each(function() {
@@ -205,11 +237,11 @@ $.ajax({
         }
     });
 
-    function deletePost(postId) {
+    function deleteSchema(id) {
         var data = {};
-        if (confirm('Apakah Anda yakin ingin menghapus posting ini?')) {
+        if (confirm('Apakah Anda yakin ingin menghapus skema ini?')) {
             // Menggunakan Fetch API untuk mengirim permintaan DELETE
-            fetch('/admin/article/' + postId, {
+            fetch('/admin/schema/' + id, {
                     method: 'DELETE',
                     headers: {
                         'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').getAttribute('content'),
