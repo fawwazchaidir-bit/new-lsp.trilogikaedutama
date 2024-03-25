@@ -24,9 +24,9 @@
                     <thead>
                         <tr>
                             <th>No</th>
+                            <th>Kode</th>
                             <th>Judul</th>
-                            <th>Nomor</th>
-                            <th>Jenis</th>
+                            <th>Jenis Standar</th>
                             <th>Aksi</th>
                         </tr>
                     </thead>
@@ -39,7 +39,7 @@
                             <td class="text-bold-500">{{ $unit->jenis_standar }}</td>
                             <td>
                                 
-                                <a href="#" class="btn icon btn-success"><i class="bi bi-pencil"></i></a>
+                                <a href="javascript:void(0)" class="btn icon btn-success" id="btn-edit-unit" data-id="{{ $unit->id }}"><i class="bi bi-pencil"></i></a>
                                 <a href="#" class="btn icon btn-danger" onclick="deleteUnit('{{ $unit->id }}')"><i class="bi bi-trash"></a>
                             </td>
                         </tr>
@@ -120,16 +120,18 @@
                         </button>
                     </div>
                     <div class="modal-body">
+                        <label for="">Skema</label>
+                        <input type="text" class="form-control" value="{{ $schema->judul }}" disabled>
+                        <input type="text" name="schema_id" id="" value="{{ $schema->id }}" hidden>
+                        <label for="">Kode</label>
+                        <input type="text" name="kode" class="form-control" id="kode">
                         <label for="">Judul</label>
-                       
                         <input type="text" name="judul" class="form-control" id="judul">
-                        <label for="">Nomor</label>
-                        <input type="text" name="nomor" class="form-control" id="nomor">
                         <label for="">Jenis</label>
-                        <select name="jenis" id="jenis" class="form-control ">
-                            <option value="kkni">KKNI</option>
-                            <option value="klaster">Klaster</option>
-                            <option value="okupasi">Okupasi</option>
+                        <select name="jenis_standar" id="jenis_standar" class="form-control ">
+                            <option value="Standar Khusus">Standar Khusus</option>
+                            <option value="Standar Internasional">Standar Internasional</option>
+                            <option value="SKKNI">SKKNI</option>
                         </select>
                     </div>
                     <div class="modal-footer">
@@ -178,23 +180,23 @@
         //  });
   
 
-$('body').on('click', '#btn-edit-post', function () {
+$('body').on('click', '#btn-edit-unit', function () {
 
 let id = $(this).data('id');
 
 //fetch detail post with ajax
 $.ajax({
-    url: `/admin/schema/${id}/edit`,
+    url: `/admin/unit-kompetensi/${id}/edit`,
     type: "GET",
     cache: false,
     success:function(response){
 
         //fill data to form
         $('#judul').val(response.data.judul);
-        $('#nomor').val(response.data.nomor);
-        $('#jenis option').each(function() {
+        $('#kode').val(response.data.kode);
+        $('#jenis_standar option').each(function() {
                 // Jika nilai opsi cocok dengan nilai yang diterima dari respons JSON
-                if ($(this).val() == response.data.jenis) {
+                if ($(this).val() == response.data.jenis_standar) {
                     // Atur opsi tersebut sebagai yang dipilih
                     $(this).prop('selected', true);
                 } else {
