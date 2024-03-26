@@ -140,6 +140,7 @@
                         <div class="col-md-6">
                             <label for="">Kabupaten</label>
                             <select class="form-control" id="regencies" name="kabupaten">
+                               
                             </select>
                         </div>
                     </div>
