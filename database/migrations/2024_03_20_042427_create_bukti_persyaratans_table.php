@@ -14,12 +14,9 @@ return new class extends Migration
         Schema::create('bukti_persyaratans', function (Blueprint $table) {
             $table->id();
             $table->unsignedBigInteger('user_id');
-            $table->string('ijazah')->nullable();
-            $table->string('sk_kerja')->nullable();
-            $table->string('ktp')->nullable();
-            $table->string('pas_foto')->nullable();
-            $table->string('cv')->nullable();
-            $table->enum('status',['lengkap','belum'])->default('belum');
+            $table->string('type');
+            $table->string('path');
+            $table->string('status')->default('pending');
             $table->timestamps();
 
             $table->foreign('user_id')->references('id')->on('users')->onDelete('cascade');
