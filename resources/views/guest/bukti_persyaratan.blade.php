@@ -48,7 +48,8 @@
                                 {{-- @error($input->type)
                                     <small class="text-danger">{{ $message }}</small>
                                 @enderror --}}
-                                <input class="form-control" type="file" id="" name="cv">
+                                <input type="hidden" name="type[]" value="{{ $input->type }}">
+                                <input class="form-control" type="file" id="" name="file[]">
                             </div>
                         </div>
                             
