@@ -20,7 +20,7 @@ return new class extends Migration
             $table->string('status')->nullable()->default('active');
             $table->date('start_date')->nullable();
             $table->date('end_date')->nullable();
-            $table->string('harga')->nullable();
+            $table->decimal('harga', 14, 2)->nullable();
             $table->timestamps();
         });
     }

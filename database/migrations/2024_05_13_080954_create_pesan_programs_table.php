@@ -20,11 +20,11 @@ return new class extends Migration
             $table->string('alamat');
             $table->string('no_hp');
             $table->string('program');
-            $table->string('sekolah');
+            $table->string('nama_sekolah');
             $table->string('pendidikan');
-            $table->string('harga');
-            $table->string('discount');
-            $table->string('status');
+            $table->decimal('harga', 14, 2);
+            $table->integer('discount')->default(0);
+            $table->string('status')->default('pending');
             $table->timestamps();
         });
     }

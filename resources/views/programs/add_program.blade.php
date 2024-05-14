@@ -37,7 +37,13 @@
                             <input type="date" name="end_date" class="form-control">
                         </div>
                     </div>
-                    <div class="col-12">
+                    <div class="col-6">
+                        <div class="form-group">
+                            <label for="basicInput">harga</label>
+                            <input type="text" name="harga" class="form-control">
+                        </div>
+                    </div>
+                    <div class="col-6">
                         <div class="form-group">
                             <label for="basicInput">Image</label>
                             <input type="file" name="image" class="form-control">

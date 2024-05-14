@@ -1,6 +1,8 @@
 <?php
 
 namespace App\Http\Controllers;
+use App\Models\PesanProgram;
+use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
 use App\Models\Card;
 use App\Models\Program;
@@ -46,6 +48,28 @@ class PageController extends Controller
 
     public function visiMisi(){
         return view('visi_misi');
+    }
+
+    public function pesanProgram($slug){
+        $program = Program::where('slug', $slug)->firstOrFail();
+        return view('pesan_program', compact('program'));
+    }
+
+    public function pesanProgramStore(Request $request){
+        $validate = $request->validate([
+            'nama' => 'required',
+            'email' => 'required',
+            'no_hp' => 'required',
+            'pendidikan' => 'required',
+            'nama_sekolah' => 'required',
+            'harga' => 'required',
+            'tempat_lahir' => 'required',
+            'tgl_lahir' => 'required',
+            'program' => 'required',
+            'alamat' => 'required',
+        ]);
+        PesanProgram::create($validate);
+        return redirect('/')->with('success', 'pendaftaran program '.$request->program.' berhasil dikirim');
     }
 
     public function programSlug($slug)

@@ -87,7 +87,7 @@
                             {!!$program->content!!}
                         </p>
                         <div class="d-flex justify-content-center">
-                            <a href="#" class="btn btn-primary"> Daftar Sekarang </a>
+                            <a href="{{ route('pesan.program', $program->slug) }}" class="btn btn-primary"> Daftar Sekarang </a>
                         </div>
                     </div>
                 </div>
