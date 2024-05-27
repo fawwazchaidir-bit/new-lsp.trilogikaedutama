@@ -53,7 +53,8 @@
                 </div>
                 <hr>
                 <div class="modal-body container">
-                    <form id="form">
+                    <form id="form" action="{{ route('partner.store')}}" method="POST">
+                        @csrf
                         <div class="row">
                             <div class="col-md-12">
                                 <div class="form-group">
@@ -96,10 +97,10 @@
     <script src="{{asset('mazer')}}/assets/static/js/pages/datatables.js"></script>
     <script>
         $(document).ready(function () {
-            let title = $('#title')
-            let slug = $('#slug')
-            let modal = $('#modal')
-            let form = $('#form')
+            //let title = $('#title')
+            //let slug = $('#slug')
+            //let modal = $('#modal')
+            //let form = $('#form')
 
             $('#tbl_list').DataTable({
                 processing: true,

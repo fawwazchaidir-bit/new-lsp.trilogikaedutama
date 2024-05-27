@@ -20,10 +20,11 @@ class PartnerController extends Controller
     public function index()
     {
         //
-        // $partners = partner::orderBy('created_at','desc')->get();
+        // $partners = Partner::orderBy('created_at','desc')->get();
+        // dd($partners);
         // return view('partner.index', compact('partners'));
         if (request()->ajax()) {
-            $partners = partner::orderBy('created_at','desc');
+            $partners = Partner::orderBy('created_at','desc');
             return datatables()->of($partners)
                 ->addColumn('DT_RowIndex', function ($row) {
                     // Menghitung nomor urut secara manual
@@ -67,55 +68,29 @@ class PartnerController extends Controller
      */
     public function store(Request $request)
     {
-        try {
-
-            DB::beginTransaction();
-
-            $validator = Validator::make($request->all(),[
-                'title' => 'required',
-                'description' => 'required',
-                'slug' => 'required',
-                'logo' => 'required|image|mimes:jpeg,png,jpg|max:2048',
-            ]);
-
-            if($validator->fails()){
-                return response()->json([
-                    'status' => 400,
-                    'message' => 'Validation Errors!',
-                    'errors' => $validator->errors()
-                ], Response::HTTP_BAD_REQUEST);
-            }
-
-            $path = public_path('/image/partner/');
-            $logo = $request->file('logo');
-            $fileName = date('YmdHis') . '_' . $logo->getClientOriginalName();
-
-            if (!File::exists($path)) {
-                File::makeDirectory($path, $mode = 0777, true, true);
-            }
-
-            $logo->move($path, $fileName);
-
-            $partner = Partner::create([
-                'title' => $request->title,
-                'description' => $request->description,
-                'slug' => Str::slug($request->slug, '-'),
-                'logo' => asset('image/partner/' . $fileName),
-            ]);
-
-            DB::commit();
-
-            return response()->json([
-                'status' => 200,
-                'message' => 'Partner has been created!'
-            ], 200);
-        } catch (\Exception $ex) {
-            DB::rollBack();
-            return response()->json([
-                'status' => 500,
-                'message' => $ex->getMessage()
-            ], 500);
+        $date = str_replace([' ', '-', ':'], '', date('Y-m-d', time()));
+        $validatedData = $request->validate([
+            'title' => 'required',
+            'logo' => 'required|image|mimes:jpeg,png,jpg,gif|max:2048',
+            'description' => 'required',
+        ]);
+        dd($request->all());
+        if ($request->hasFile('logo')) {
+            $file = $request->file('logo');
+            $fileName = $date . '_' . $file->getClientOriginalName();
+            $filePath = public_path() . '/logo/partner';
+            $file->move($filePath, $fileName);
         }
+
+        Partner::create([
+            'title' => $validatedData['title'],
+            'logo' => $fileName,
+            'description' => $validatedData['descriptiont'],
+            'created_at'=> $request['created_at'],
+        ]);
+
+        return redirect()->route('partner.index')->with('success', 'Partner berhasil ditambahkan');
+  
     }
 
     /**
