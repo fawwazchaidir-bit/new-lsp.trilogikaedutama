@@ -38,6 +38,7 @@ class ProgramController extends Controller
 
         $validatedData = $request->validate([
             'title' => 'required',
+            'harga' => 'required',
             'content' => 'required',
             'start_date'=>'required',
             'image' => 'required|image|mimes:jpeg,png,jpg,gif|max:2048',
@@ -56,6 +57,7 @@ class ProgramController extends Controller
 
         Program::create([
             'title' => $validatedData['title'],
+            'harga' => $validatedData['harga'],
             'content' => $validatedData['content'],
             'start_date'=>$validatedData['start_date'],
             'end_date'=>$request['end_date'],
@@ -93,6 +95,7 @@ class ProgramController extends Controller
         $date = str_replace([' ', '-', ':'], '', date('Y-m-d', time()));
         $validatedData = $request->validate([
             'title' => 'required',
+            'harga' => 'required',
             'content' => 'required',
             'start_date'=>'required',
             'image' => 'image|mimes:jpeg,png,jpg,gif|max:2048',

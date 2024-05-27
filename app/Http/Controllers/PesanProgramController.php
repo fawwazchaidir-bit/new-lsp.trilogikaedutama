@@ -7,12 +7,24 @@ use Illuminate\Http\Request;
 
 class PesanProgramController extends Controller
 {
+    private $index= 0;
     /**
      * Display a listing of the resource.
      */
     public function index()
     {
-        //
+      
+        if (request()->ajax()) {
+              $index = 0;
+            $data = PesanProgram::orderBy('created_at','desc');
+            return datatables()->of($data)
+            ->addColumn('DT_RowIndex', function ($row) {
+                // Menghitung nomor urut secara manual
+                return ++$this->index;
+            })
+            ->make(true);
+        }
+        return view('pesan_program.index');
     }
 
     /**

@@ -8,4 +8,11 @@ use Illuminate\Database\Eloquent\Model;
 class PesanProgram extends Model
 {
     use HasFactory;
+
+    protected $guarded = ['id'];
+
+    public function program()
+    {
+        return $this->belongsTo(Program::class);
+    }
 }

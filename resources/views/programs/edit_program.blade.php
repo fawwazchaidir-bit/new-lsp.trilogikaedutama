@@ -25,23 +25,33 @@
                             <input type="text" value="{{$program->title}}" name="title" class="form-control">
                         </div>
                     </div>
-                    <div class="col-6">
+                    <div class="col-4">
                         <div class="form-group">
                             <label for="basicInput">Image</label>
-                            <img src="{{asset('/image/program/'.$program->image)}}" class="img-thumbnail" width="100px" alt="">
                             <input type="file" name="image" class="form-control">
                         </div>
                     </div>
-                    <div class="col-6">
+                    <div class="col-2">
+                        <div class="form-group">
+                            <img src="{{asset('/image/program/'.$program->image)}}" class="img-thumbnail" width="100px" alt="">
+                        </div>
+                    </div>
+                    <div class="col-4">
                         <div class="form-group">
                             <label for="basicInput">Mulai</label>
                             <input type="date" value="{{$program->start_date}}" name="start_date" class="form-control">
                         </div>
                     </div>
-                    <div class="col-6">
+                    <div class="col-4">
                         <div class="form-group">
                             <label for="basicInput">Selesai</label>
                             <input type="date" value="{{$program->end_date}}" name="end_date" class="form-control">
+                        </div>
+                    </div>
+                    <div class="col-4">
+                        <div class="form-group">
+                            <label for="basicInput">Harga</label>
+                            <input type="text" value="{{$program->harga}}" name="harga" class="form-control">
                         </div>
                     </div>
                     <div class="col-12">
