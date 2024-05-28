@@ -37,12 +37,9 @@ Route::get('/programs', [PageController::class, 'programs'])->name('page.program
 Route::get('/articles', [PageController::class, 'articles'])->name('page.articles');
 Route::get('/visi-misi',[PageController::class,'visiMisi'])->name('page.visi-misi');
 Route::get('/history',[PageController::class,'history'])->name('page.history');
-<<<<<<< HEAD
 route::get('/partner',[PageController::class, 'partner'])->name('page.partner');
-=======
 Route::get('/pesan-program/{slug}', [PageController::class, 'pesanProgram'])->name('pesan.program');
 Route::post('/pesan-program', [PageController::class, 'pesanProgramStore'])->name('pesan.program.store');
->>>>>>> 211e4f49f1018c13e976b8768a34804101c3ac43
 
 // Route::get('/mengapa-perlu-sertifikasi', function () {
 //     return view('show_mengapa');
