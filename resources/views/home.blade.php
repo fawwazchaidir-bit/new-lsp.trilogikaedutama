@@ -33,7 +33,7 @@
         font-weight: 600;
         display: flex;
         margin-bottom: 15px;
-    }
+    }+
 
     section.contact-us {
         background-image: none;
@@ -209,40 +209,39 @@
         <div class="row mt-5">
             <div class="col-lg-12">
                 <div class="section-heading">
+                    
                 </div>
             </div>
-            <div class="col-lg-5 text-white mb-3">
-                <h1>Up Coming Program</h1>
-                <p class="text-white mb-2">Program ini didesain untuk meningkatkan kualitas SDM di Indonesia melalui program pendidikan yang berkualitas. Kami berkomitmen untuk membuka pintu akses pendidikan yang lebih luas untuk masyarakat</p>
-                <a href="{{route('page.programs')}}" class="btn btn-lg btn-danger rounded-pill" style="background-color: #a12c2f; border: none;">
-                    <p class="mx-4 text-white" style="font-size: 15px;">SELENGKAPNYA</p>
-                </a>
+            <div class="col-lg-12">
+                <h1 class="text-white">Up Coming Program</h1>
+                    <p class="text-white mb-2">Program ini didesain untuk meningkatkan kualitas SDM di Indonesia melalui program pendidikan yang berkualitas. Kami berkomitmen untuk membuka pintu akses pendidikan yang lebih luas untuk masyarakat</p>
+                    
             </div>
-            <div class="col-lg-7">
-                <div class="owl-program-item owl-carousel mb-5">
+            <div class="col-lg-12 text-white mb-3">
+                <div class="row g-2">
                     @foreach ($programs as $program )
-                    <div class="card mb-3">
-                        <div class="row g-0">
-                            <div class="col-md-5">
-                                <h2 class="badge text-dark bg-white" style="position: absolute;">
-                                    {{Carbon\Carbon::parse($program->start_date)->locale('id')->isoFormat('DD MMM YYYY')}}
-                                </h2>
-                                </p>
-                                <img src="{{asset('image/program/'.$program->image)}}" class="img-fluid rounded-start" alt="..." style="max-height: 200px">
-                            </div>
-                            <div class="col-md-7">
-                                <div class="card-body">
-                                    <a href="{{ route('program.slug',$program->slug) }}">
-                                        <h5 class="card-title">{{$program->title}}</h5>
-                                    </a>
-                                    <p class="card-text">{!! strip_tags(Str::words($program->content, 12, ' ...')) !!}</p>
+                    <div class="col-md-4">
+                        <div class="tiles">
+                            <a href="{{ route('program.slug',$program->slug) }}" class="thumbnail tile">
+                                <img src="{{asset('image/program/'.$program->image)}}" style="height: 40vh; object-fit: cover;">
+                                <div class="details">
+                                    <span class="title">{{$program->title}}</span>
+                                    <span class="info">{!! strip_tags(Str::words($program->content,'10','...')) !!}</span>
                                 </div>
-                            </div>
+                            </a>
                         </div>
                     </div>
-                
-                @endforeach
+                    @endforeach
+                </div>
             </div>
+            <div class="d-flex justify-content-center">
+                
+                    <a href="{{route('page.programs')}}" class="btn btn-lg btn-danger" style="background-color: #a12c2f; border: none;">
+                        Selengkapnya <i class="fas fa-arrow-circle-right"></i>
+                    </a>
+               
+            </div>
+            
             <div class="d-flex justify-content-center">
 
             </div>
@@ -274,9 +273,9 @@
             </div>
             @endforeach
         </div>
-        <div class="d-flex justify-content-center mt-3">
-            <a href="{{route('page.show_portofolio')}}" class="btn btn-lg btn-danger rounded-pill" style="background-color: #a12c2f; border: none;">
-                <p class="mx-4 text-white" style="font-size: 15px;">SELENGKAPNYA</p>
+        <div class="d-flex justify-content-center">
+            <a href="{{route('page.show_portofolio')}}" class="btn btn-lg btn-danger" style="background-color: #a12c2f; border: none;">
+                Selengkapnya <i class="fas fa-arrow-circle-right"></i>
             </a>
         </div>
     </div>
@@ -338,8 +337,8 @@
                     @endforeach
                 </div>
                 <div class="d-flex justify-content-center">
-                    <a href="{{route('page.articles')}}" class="btn btn-lg btn-danger rounded-pill" style="background-color: #a12c2f; border: none;">
-                        <p class="mx-4 text-white" style="font-size: 15px;">SELENGKAPNYA</p>
+                    <a href="{{route('page.articles')}}" class="btn btn-lg btn-danger" style="background-color: #a12c2f; border: none;">
+                        Selengkpanya <i class="fas fa-arrow-circle-right"></i>
                     </a>
                 </div>
             </div>
