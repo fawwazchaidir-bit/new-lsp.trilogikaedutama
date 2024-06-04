@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Article;
+use App\Models\Tag;
 use Illuminate\Http\Request;
 use Yajra\DataTables\Facades\DataTables;
 use Illuminate\Support\HtmlString;
@@ -50,6 +51,8 @@ class ArticleController extends Controller
      */
     public function store(Request $request)
     {
+        
+
         $date = str_replace([' ', '-', ':'], '', date('Y-m-d', time()));
 
         $validatedData = $request->validate([
@@ -68,12 +71,31 @@ class ArticleController extends Controller
             $file->move($filePath, $fileName);
         }
 
-        Article::create([
+        $article = Article::create([
             'title' => $validatedData['title'],
             'content' => $validatedData['content'],
             'image' => $fileName,
         ]);
 
+        if ($request->tags) {
+            
+            $tags = explode(',', $request->tags);
+            // dd($tags);
+            // $tags = $request->tags;
+            // dd(Tag::where('name', $tags[0])->exists());
+            foreach ($tags as $tag) {
+                if (Tag::where('name', $tag)->exists()) {
+                    $tag =  Tag::where('name', $tag)->first();
+                    $article->tags()->attach($tag->id);
+                }else{
+                    $tag =  Tag::create([
+                        'name' => $tag
+                    ]);
+                    $article->tags()->attach($tag->id);
+                }
+            }
+        }
+       
         return redirect()->route('article.index')->with('success', 'Program berhasil ditambahkan');
     }
 
