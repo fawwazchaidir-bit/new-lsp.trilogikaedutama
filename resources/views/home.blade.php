@@ -223,7 +223,7 @@
                     <div class="col-md-4">
                         <div class="tiles">
                             <a href="{{ route('program.slug',$program->slug) }}" class="thumbnail tile">
-                                <img src="{{asset('image/program/'.$program->image)}}" style="height: 40vh; object-fit: cover;">
+                                <img src="{{asset('image/program/'.$program->image)}}" class="img-fluid">
                                 <div class="details">
                                     <span class="title">{{$program->title}}</span>
                                     <span class="info">{!! strip_tags(Str::words($program->content,'10','...')) !!}</span>
