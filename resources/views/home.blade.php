@@ -209,13 +209,13 @@
         <div class="row mt-5">
             <div class="col-lg-12">
                 <div class="section-heading">
-                    
+
                 </div>
             </div>
             <div class="col-lg-12">
                 <h1 class="text-white">Up Coming Program</h1>
                     <p class="text-white mb-2">Program ini didesain untuk meningkatkan kualitas SDM di Indonesia melalui program pendidikan yang berkualitas. Kami berkomitmen untuk membuka pintu akses pendidikan yang lebih luas untuk masyarakat</p>
-                    
+
             </div>
             <div class="col-lg-12 text-white mb-3">
                 <div class="row g-2">
@@ -235,13 +235,13 @@
                 </div>
             </div>
             <div class="d-flex justify-content-center">
-                
+
                     <a href="{{route('page.programs')}}" class="btn btn-lg btn-danger" style="background-color: #a12c2f; border: none;">
                         Selengkapnya <i class="fas fa-arrow-circle-right"></i>
                     </a>
-               
+
             </div>
-            
+
             <div class="d-flex justify-content-center">
 
             </div>
