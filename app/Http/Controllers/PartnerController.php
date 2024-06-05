@@ -67,31 +67,40 @@ class PartnerController extends Controller
      * Store a newly created resource in storage.
      */
     public function store(Request $request)
-    {
-        $date = str_replace([' ', '-', ':'], '', date('Y-m-d', time()));
-        $validatedData = $request->validate([
-            'title' => 'required',
-            'logo' => 'required|image|mimes:jpeg,png,jpg,gif|max:2048',
-            'description' => 'required',
-        ]);
-        dd($request->all());
-        if ($request->hasFile('logo')) {
-            $file = $request->file('logo');
-            $fileName = $date . '_' . $file->getClientOriginalName();
-            $filePath = public_path() . '/logo/partner';
-            $file->move($filePath, $fileName);
+{
+    $date = str_replace([' ', '-', ':'], '', date('Y-m-d', time()));
+
+    $validatedData = $request->validate([
+        'title' => 'required',
+        'logo' => 'required|image|mimes:jpeg,png,jpg,gif|max:2048',
+        'description' => 'required',
+    ]);
+
+    // Debug request data
+    // dd($request->all());
+
+    if ($request->hasFile('logo')) {
+        $file = $request->file('logo');
+        $fileName = $date . '_' . $file->getClientOriginalName();
+        $filePath = public_path('logo/partner');
+
+        // Make sure directory exists
+        if (!file_exists($filePath)) {
+            mkdir($filePath, 0777, true);
         }
 
-        Partner::create([
-            'title' => $validatedData['title'],
-            'logo' => $fileName,
-            'description' => $validatedData['descriptiont'],
-            'created_at'=> $request['created_at'],
-        ]);
-
-        return redirect()->route('partner.index')->with('success', 'Partner berhasil ditambahkan');
-  
+        $file->move($filePath, $fileName);
     }
+
+    Partner::create([
+        'title' => $validatedData['title'],
+        'logo' => $fileName,
+        'description' => $validatedData['description'], // Fixed typo
+        'created_at' => now(), // Correct way to set current time
+    ]);
+
+    return redirect()->route('partner.index')->with('success', 'Partner berhasil ditambahkan');
+}
 
     /**
      * Display the specified resource.
