@@ -51,7 +51,7 @@ class ArticleController extends Controller
      */
     public function store(Request $request)
     {
-        
+     
 
         $date = str_replace([' ', '-', ':'], '', date('Y-m-d', time()));
 
@@ -67,7 +67,7 @@ class ArticleController extends Controller
         if ($request->hasFile('image')) {
             $file = $request->file('image');
             $fileName = $date . '_' . $file->getClientOriginalName();
-            $filePath = public_path() . '/image/article/';
+            $filePath = public_path() . '/image/article/'; 
             $file->move($filePath, $fileName);
         }
 
@@ -77,17 +77,17 @@ class ArticleController extends Controller
             'image' => $fileName,
         ]);
 
-        if ($request->tags) {
+        // tag article
+        if ($request->tags) { 
             
-            $tags = explode(',', $request->tags);
-            // dd($tags);
-            // $tags = $request->tags;
-            // dd(Tag::where('name', $tags[0])->exists());
-            foreach ($tags as $tag) {
-                if (Tag::where('name', $tag)->exists()) {
-                    $tag =  Tag::where('name', $tag)->first();
-                    $article->tags()->attach($tag->id);
-                }else{
+            $tags = explode(',', $request->tags); //mengubah string menjadi array
+            $tags = collect($tags)->unique()->values()->all(); //menghindari nama tag yang sama
+           
+            foreach ($tags as $tag) { 
+                if (Tag::where('name', $tag)->exists()) { 
+                    $tag =  Tag::where('name', $tag)->first(); 
+                    $article->tags()->attach($tag->id); 
+                }else{ 
                     $tag =  Tag::create([
                         'name' => $tag
                     ]);
@@ -113,7 +113,10 @@ class ArticleController extends Controller
     public function edit(article $article)
     {
         //
-        return view('article.edit_article', compact('article'));
+        $tags = $article->tags->pluck('name')->toArray();
+        $tags = implode(',', $tags);
+        // dd($tags);
+        return view('article.edit_article', compact(['article', 'tags']));
     }
 
     /**
@@ -121,7 +124,18 @@ class ArticleController extends Controller
      */
     public function update(Request $request, article $article)
     {
-        //
+        if($request->tags){
+            $tags = explode(',', $request->tags); //mengubah string menjadi array
+            $tags = collect($tags)->unique()->values()->all(); //menghindari nama tag yang sama
+            
+            foreach ($tags as $tag) {
+                $tag = Tag::firstOrCreate(['name' => $tag]);
+                $tagId[]=$tag->id;
+        }
+        // dd($tagId);
+        $article->tags()->sync($tagId);
+        }
+
         $date = str_replace([' ', '-', ':'], '', date('Y-m-d', time()));
         $validatedData = $request->validate([
             'title' => 'required',

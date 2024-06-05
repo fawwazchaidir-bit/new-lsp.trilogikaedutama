@@ -107,7 +107,7 @@ App::setLocale('id');
                 <div class="card mb-3 border border-0">
                     <div class="row g-0">
                         <div class="col-md-4">
-                            <img src="{{asset('image/article/'.$article->image)}}" class="img-fluid h-100 object-fit-cover" alt="...">
+                            <img src="{{asset('image/article/'.$article->image)}}" class="img-fluid object-fit-contain" style="height: 200px">
                         </div>
                         <div class="col-md-8">
                             <div class="card-body">
@@ -118,7 +118,7 @@ App::setLocale('id');
                                     <small class="text-body-secondary"><i class="far fa-clock"></i> {{$article->updated_at->diffForHumans()}}</small>
                                 </p>
                                 <div class="d-flex justify-content-end">
-                                    <a href="{{route('article.slug',$article->slug)}}" class="btn text-white btn-warning" style="--bs-btn-bg:var(--bs-orange); --bs-btn-border-color:(--bs-orange)">Lihat detail</a>
+                                    <a href="{{route('article.slug',$article->slug)}}" class="btn text-white btn-danger" style="--bs-btn-bg:var(--bs-orange); --bs-btn-border-color:(--bs-orange)">Lihat detail</a>
                                 </div>
                             </div>
                         </div>
