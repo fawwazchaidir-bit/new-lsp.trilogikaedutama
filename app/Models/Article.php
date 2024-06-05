@@ -12,6 +12,10 @@ class Article extends Model
 
     protected $fillable = ['title', 'content', 'image', 'slug', 'created_at'];
 
+public function tags(){
+    return $this->belongsToMany(Tag::class);
+}
+
     public function sluggable(): array
     {
         return [

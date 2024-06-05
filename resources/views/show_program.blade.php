@@ -86,9 +86,9 @@
                         <p class="description mb-5">
                             {!!$program->content!!}
                         </p>
-                        <div class="d-flex justify-content-center">
+                        {{-- <div class="d-flex justify-content-center">
                             <a href="{{ route('pesan.program', $program->slug) }}" class="btn btn-primary"> Daftar Sekarang </a>
-                        </div>
+                        </div> --}}
                     </div>
                 </div>
             </div>

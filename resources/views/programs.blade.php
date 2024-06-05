@@ -98,28 +98,26 @@ App::setLocale('id');
     <div class="container">
         <div class="row d-flex justify-content-center mb-5">
             <div class="col-4">
-                <h3>Program Terbaru Kami</h3>
+                <h3>Up Comming Program</h3>
             </div>
         </div>
         <div class="row mb-5">
             <div class="col-lg-9 ">
                 @foreach ($programs as $program)
-                <div class="card mb-3 border border-0">
+                <div class="card mb-3 border">
                     <div class="row g-0">
                         <div class="col-md-4">
-                            <img src="{{asset('image/program/'.$program->image)}}" class="img-fluid h-100 object-fit-cover" alt="...">
+                            <img src="{{asset('image/program/'.$program->image)}}" class="img-fluid object-fit-cover" style="height: 200px;" alt="...">
                         </div>
                         <div class="col-md-8">
                             <div class="card-body">
-                                <h5 class="card-title">{{$program->title}} <span class="badge bg-primary fw-medium">{{$program->status}}</span></h5>
+                                {{-- <h5 class="card-title">{{$program->title}} <span class="badge bg-primary fw-medium">{{$program->status}}</span></h5> --}}
                                 <p class="card-text">{!!Str::words(strip_tags($program->content),20,' ...')!!}</p>
                                 <p class="card-text">
                                     <small class="text-body-secondary me-2"><i class="far fa-calendar-alt"></i> {{Carbon\Carbon::parse($program->created_at)->locale('id')->isoFormat('DD MMMM YYYY')}}</small>
                                     <small class="text-body-secondary"><i class="far fa-clock"></i> {{$program->updated_at->diffForHumans()}}</small>
+                                    <a href="{{route('program.slug',$program->slug)}}" class="btn text-white btn-danger float-end" style="--bs-btn-bg:var(--bs-orange); --bs-btn-border-color:(--bs-orange)">Lihat detail</a>
                                 </p>
-                                <div class="d-flex justify-content-end">
-                                    <a href="{{route('program.slug',$program->slug)}}" class="btn text-white btn-warning" style="--bs-btn-bg:var(--bs-orange); --bs-btn-border-color:(--bs-orange)">Lihat detail</a>
-                                </div>
                             </div>
                         </div>
                     </div>
@@ -153,12 +151,12 @@ App::setLocale('id');
                     </div>
                 </div>
                 <div class="card border-0 mb-3">
-                    <img src="{{asset('image/ekonomi.jpg')}}" class="img-fluid" alt="...">
+                    <img src="{{asset('image/program/'.$ads->image)}}" class="img-fluid" alt="...">
                     <div class="card-body">
-                        <h5 class="card-title">Pelatihan & Sertifikasi</h5>
-                        <h6 class="card-subtitle mb-2 text-body-secondary">Basic Digital Marketing</h6>
-                        <p class="card-text">Kegiatan pemasaran produk menggunakan media digital atau internet dengan tujuan untuk menarik konsumen secara cepat.</p>
-                        <a href="#" class="btn btn-outline-secondary">Daftar</a>
+                        <h5 class="card-title">{{ $ads->title }}</h5>
+                        {{-- <h6 class="card-subtitle mb-2 text-body-secondary">Basic Digital Marketing</h6> --}}
+                        <p class="card-text">{!! strip_tags(Str::words($ads->content,'10','...')) !!}</p>
+                        {{-- <a href="#" class="btn btn-outline-secondary">Daftar</a> --}}
                     </div>
                 </div>
             </div>
