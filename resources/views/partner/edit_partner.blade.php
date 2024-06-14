@@ -1,110 +1,49 @@
 @extends('layouts.admin.main')
-@section('style')
-<link rel="stylesheet" href="{{asset('mazer')}}/assets/css/pages/summernote.css">
-<link rel="stylesheet" href="{{asset('mazer')}}/assets/extensions/summernote/summernote-lite.css">
-<!-- <link href="https://cdn.quilljs.com/1.3.6/quill.snow.css" rel="stylesheet"> -->
-<style>
-    body.theme-dark p {
-        margin-bottom: 0rem;
-        margin-top: 0;
-    }
-</style>
-@endsection
+
 @section('content')
-<section class="section">
-    <div class="card">
-        <div class="card-header">
-            <h4 class="card-title">Partner Edit</h4>
-        </div>
-        <div class="card-body">
-            <form id="form" action="{{route('partner.update',$partner->id)}}" method="post" enctype="multipart/form-data">
-                @csrf
-                @method('PUT')
-                <div class="row">
-                    <div class="col-md-6 col-sm-12">
-                        <div class="form-group">
-                            <label for="basicInput">Title</label>
-                            <input type="text" value="{{$partner->title}}" name="title" class="form-control">
-                        </div>
-                    </div>
-                    <div class="col-md-3 col-sm-6">
-                        <div class="form-group">
-                            <label for="basicInput">Image</label>
-                            <img src="{{asset('/image/partner/'.$partner->image)}}" class="img-thumbnail" width="100px" alt="">
-                            <input type="file" name="image" class="form-control">
-                        </div>
-                    </div>
-                    <div class="col-md-3 col-sm-6">
-                        <div class="form-group">
-                            <label for="basicInput">Image</label>
-                            <input type="datetime-local" name="created_at" value="{{ $partner->created_at }}" class="form-control">
-                        </div>
-                    </div>
-                    <div class="col-12">
-                        <div class="col-12">
-                            <div class="form-group">
-                                <label for="basicInput">Content</label>
-                                <textarea name="content" id="summernote">{!!$partner->content!!}</textarea>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                <div class="row">
-                    <div class="d-flex justify-content-end">
-                        <button class="btn btn-primary" id="submit-button" type="submit">Simpan</button>
-                    </div>
-                </div>
-            </form>
-        </div>
+<form action="{{ route('partner.update', $partner->id) }}" method="POST" enctype="multipart/form-data">
+    @csrf
+    @method('PATCH')
+    @if ($errors->any())
+    <div class="alert alert-danger">
+        <ul>
+            @foreach ($errors->all() as $error)
+            <li>{{ $error }}</li>
+            @endforeach
+        </ul>
     </div>
-</section>
-@endsection
-@section('script')
-<script src="{{asset('mazer')}}/assets/extensions/summernote/summernote-lite.min.js"></script>
-<script src="{{asset('mazer')}}/assets/js/pages/summernote.js"></script>
-<script>
-    $(document).ready(function() {
-        $('#summernote').summernote({
-            tabsize: 2,
-            height: 200
-        });
-    });
-</script>
-<!-- <script src="https://cdn.quilljs.com/1.3.6/quill.js"></script> -->
-<!-- <script>
-    var toolbarOptions = [
-        ['bold', 'italic', 'underline', 'strike'], // toggled buttons
-        ['blockquote'],
-        [{
-            'list': 'ordered'
-        }, {
-            'list': 'bullet'
-        }],
-
-        [{
-            'header': [1, 2, 3, 4, 5, 6, false]
-        }],
-
-        [{
-            'align': []
-        }],
-
-    ];
-    var quill = new Quill('#editor', {
-        theme: 'snow',
-        modules: {
-            toolbar: toolbarOptions
-        }
-    });
-
-    // Tambahkan event listener ke form untuk mengisi nilai input teks saat formulir dikirim
-    document.querySelector('#form').addEventListener('submit', function() {
-        // Dapatkan isi dari editor Quill.js
-        var quillContent = document.querySelector('#editor .ql-editor').innerHTML;
-
-        // Set nilai input teks dengan konten dari Quill.js
-        document.querySelector('#quill-content').value = quillContent;
-    });
-</script> -->
-
-@endsection
+    @endif
+    <div class="mb-3">
+      <label for="title" class="form-label">Title</label>
+      <input type="text" class="form-control" name="title" id="title" value="{{ $partner->title}}">
+    </div>
+    <div class="mb-3">
+        <label for="image" class="form-label">Image</label>
+        <input class="form-control" name="image" type="file" id="image" value="{{ $partner->image}}">
+        @error('title')
+        <div class="alert alert-danger mt-2">
+          {{ $message }}
+        </div>
+        @enderror
+      </div>
+      <div class="mb-3">
+        <label for="slug" class="form-label">Slug</label>
+        <input class="form-control" name="slug" type="text" id="slug" value="{{ $partner->slug }}">
+        @error('title')
+        <div class="alert alert-danger mt-2">
+          {{ $message }}
+        </div>
+        @enderror
+      </div>
+    <div class="mb-3">
+        <label for="content" class="form-label">Content</label>
+        <input class="form-control" name="content" type="text" id="content" value="{{ $partner->content }}">
+        @error('title')
+        <div class="alert alert-danger mt-2">
+          {{ $message }}
+        </div>
+        @enderror
+      </div>
+    <button type="submit" class="btn btn-primary">Submit</button>
+  </form>
+  @endsection

@@ -3,11 +3,12 @@
 <style>
     .container-1 {
         background-color: var(--bs-gray-900);
+        margin-top: 50px
     }
-    h2 {
+    /* h2 {
         text-align: center;
         padding: 20px;
-    }
+    } */
     .slick-slide {
         margin: 0 20px;
     }
@@ -364,19 +365,21 @@
             </div>
         </div>
     </div>
+    <div class="container-1"><br>
+        <h2 class="text-center font-weight-bold text-white">Our Partners</h2><br><br>
+    <section class="customer-logos slider">
+            <div class="slide"><img src="{{ asset('image/partner/dinsos-sleman1.png') }}" alt="Dinsos-sleman logo"></div>
+            <div class="slide"><img src="{{ asset('image/partner/disnaker-sleman-1.png') }}" alt="Disnaker-sleman logo"></div>
+            <div class="slide"><img src="{{ asset('image/partner/pt-lsp.png') }}" alt="Pt-lsp logo"></div>
+            <div class="slide"><img src="{{ asset('image/partner/lampung.png') }}" alt="lampung logo"></div>
+            <div class="slide"><img src="{{ asset('image/partner/pnl.png') }}" alt="Pnl logo"></div>
+            <div class="slide"><img src="{{ asset('image/partner/unu.png') }}" alt="Unu logo"></div>
+            <div class="slide"><img src="{{ asset('image/partner/upn.png') }}" alt="Upn logo"></div>
+    </section>
+    </div>
+    <hr>
 </section>
-<div class="container-1">
-    <h2 class="text-center font-weight-bold text-white">Our Partners</h2><br>
-<section class="customer-logos slider">
-        <div class="slide"><img src="{{ asset('image/partner/dinsos-sleman1.png') }}" alt="Dinsos-sleman logo"></div>
-        <div class="slide"><img src="{{ asset('image/partner/disnaker-sleman-1.png') }}" alt="Disnaker-sleman logo"></div>
-        <div class="slide"><img src="{{ asset('image/partner/pt-lsp.png') }}" alt="Pt-lsp logo"></div>
-        <div class="slide"><img src="{{ asset('image/partner/lampung.png') }}" alt="lampung logo"></div>
-        <div class="slide"><img src="{{ asset('image/partner/pnl.png') }}" alt="Pnl logo"></div>
-        <div class="slide"><img src="{{ asset('image/partner/unu.png') }}" alt="Unu logo"></div>
-        <div class="slide"><img src="{{ asset('image/partner/upn.png') }}" alt="Upn logo"></div>
-</section>
-</div>
+
 
 @endsection
 @section('script')
