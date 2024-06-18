@@ -9,7 +9,7 @@
 
         footer .contact-item {
             display: flex;
-            align-items: center;
+            align-items: top;
             margin-bottom: 10px; /* Optional: Adds space between contact items */
         }
 
@@ -44,7 +44,7 @@
 <!-- Your page content -->
 
 <!-- Footer -->
-<footer class="text-center text-lg-start text-muted" style="background-color: #23242a;">
+<footer class="text-lg-start text-muted" style="background-color: #23242a;">
     <!-- Section: Social media -->
     <section class="d-flex justify-content-center p-4">
     </section>
@@ -52,7 +52,7 @@
 
     <!-- Section: Links  -->
     <section class="">
-        <div class="container text-center text-md-center mt-5">
+        <div class="container mt-5">
             <!-- Grid row -->
             <div class="row mt-3 justify-content-center">
                 <!-- Grid column -->
@@ -72,8 +72,8 @@
                 <div class="col-6 col-md-4 col-lg-3 col-xl-3 mb-md-0 mb-4">
                     <!-- Links -->
                     <h6 class="text-uppercase fw-bold mb-4 text-white">Contact</h6>
-                    <p class="contact-item text-left"><i class="fas fa-home text-white"></i><span class="text-white">Jl. Nogosaren Kidul, Nogosaren, Nogotirto, Gamping, Sleman, DI Yogyakarta 55592</span></p>
-                    <p class="contact-item"><i class="fas fa-envelope text-white"></i><a href="mailto:trilogikaedutamayk@gmail.com" class="text-white">trilogikaedutamayk@gmail.com</a></p>
+                    <p class="contact-item"><i class="fas fa-home text-white"></i><span class="text-white">Jl. Nogosaren Kidul, Nogosaren, Nogotirto, Gamping, Sleman, DI Yogyakarta 55592</span></p>
+                    <p class="contact-item text-break"><i class="fas fa-envelope text-white"></i><a href="mailto:trilogikaedutamayk@gmail.com" class="text-white">trilogikaedutamayk@gmail.com</a></p>
                     <p class="contact-item"><i class="fas fa-phone-alt text-white"></i><span class="text-white"> 0857-0124-6319</span></p>
                 </div>
                 <!-- Grid column -->
