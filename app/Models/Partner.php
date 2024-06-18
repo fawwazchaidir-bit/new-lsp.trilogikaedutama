@@ -2,22 +2,23 @@
 
 namespace App\Models;
 
-use Cviebrock\EloquentSluggable\Sluggable;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
 class Partner extends Model
 {
-    use HasFactory, Sluggable;
+    use HasFactory;
 
-    protected $fillable = ['title', 'slug', 'logo', 'description', 'created_at'];
+    /**
+     * fillablew
+     *
+     * @var array
+     */
 
-    public function sluggable(): array
-    {
-        return [
-            'slug' => [
-                'source' => 'title',
-            ],
-        ];
-    }
+     protected $fillable = [
+        'title',
+        'image',
+        'slug',
+        'content',
+     ];
 }

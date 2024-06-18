@@ -17,12 +17,10 @@
             margin-right: 10px; /* Adds space between icon and text */
         }
 
-        footer .text-center {
-            text-align: left !important;
-        }
-
-        footer .text-md-center {
-            text-align: left !important;
+        footer .text-center,
+        footer .text-md-center,
+        .container.text-center {
+            text-align: center !important;
         }
 
         footer p {
@@ -30,17 +28,15 @@
             overflow-wrap: break-word;
         }
 
-        .container.text-center {
+        .fa-facebook-f,
+        .fa-instagram {
+            padding: 2px;
+        }
+
+        /* New class for left-aligned text */
+        .text-left {
             text-align: left !important;
         }
-        .fa-facebook-f{
-           padding: 2px
-        }
-
-        .fa-instagram{
-            padding: 2px
-        }
-
     </style>
 </head>
 <body>
@@ -76,7 +72,7 @@
                 <div class="col-6 col-md-4 col-lg-3 col-xl-3 mb-md-0 mb-4">
                     <!-- Links -->
                     <h6 class="text-uppercase fw-bold mb-4 text-white">Contact</h6>
-                    <p class="contact-item"><i class="fas fa-home text-white"></i><span class="text-white">Jl. Nogosaren Kidul, Nogosaren, Nogotirto, Gamping, Sleman, DI Yogyakarta 55592</span></p>
+                    <p class="contact-item text-left"><i class="fas fa-home text-white"></i><span class="text-white">Jl. Nogosaren Kidul, Nogosaren, Nogotirto, Gamping, Sleman, DI Yogyakarta 55592</span></p>
                     <p class="contact-item"><i class="fas fa-envelope text-white"></i><a href="mailto:trilogikaedutamayk@gmail.com" class="text-white">trilogikaedutamayk@gmail.com</a></p>
                     <p class="contact-item"><i class="fas fa-phone-alt text-white"></i><span class="text-white"> 0857-0124-6319</span></p>
                 </div>

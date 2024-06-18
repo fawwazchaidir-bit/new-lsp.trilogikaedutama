@@ -1,83 +1,48 @@
 @extends('layouts.admin.main')
-@section('style')
 
-<!-- include summernote css/js -->
-<link rel="stylesheet" href="{{asset('mazer')}}/assets/css/pages/summernote.css">
-<link rel="stylesheet" href="{{asset('mazer')}}/assets/extensions/summernote/summernote-lite.css">
-
-<style>
-    body.theme-dark p {
-        margin-bottom: 0rem;
-        margin-top: 0;
-    }
-
-    body.theme-dark .dataTable-table,
-    body.theme-dark .table {
-        --bs-table-color: #1b1b1b;
-    }
-
-    .note-editor .note-editing-area .note-editable table td,
-    .note-editor .note-editing-area .note-editable table th {
-        border: 1px solid #3f3f3f;
-    }
-</style>
-@endsection
 @section('content')
-<section class="section">
-    <div class="card">
-        <div class="card-header">
-            <h4 class="card-title">New Partner</h4>
-        </div>
-        <div class="card-body">
-            <form id="form" action="{{route('partner.store')}}" method="post" enctype="multipart/form-data">
-                @csrf
-                <div class="row">
-                    <div class="col-md-6 col-sm-12">
-                        <div class="form-group">
-                            <label for="basicInput">Title</label>
-                            <input type="text" name="title" class="form-control">
-                        </div>
-                    </div>
-                    <div class="col-md-3 col-sm-6 ">
-                        <div class="form-group">
-                            <label for="basicInput">Image</label>
-                            <input type="file" name="image" class="form-control">
-                        </div>
-                    </div>
-                    <div class="col-md-3 col-sm-6">
-                        <div class="form-group">
-                            <label for="basicInput">Tanggal</label>
-                            <input type="datetime-local" name="created_at" class="form-control">
-                        </div>
-                    </div>
-                    <div class="col-12">
-                        <div class="form-group">
-                            <label for="basicInput">Content</label>
-                            <textarea name="content" id="summernote"></textarea>
-                        </div>
-                    </div>
-                </div>
-                <div class="row">
-                    <div class="d-flex justify-content-end">
-                        <button class="btn btn-primary" id="submit-button" type="submit">Simpan</button>
-                    </div>
-                </div>
-            </form>
-        </div>
+<form action="{{ route('partner.store') }}" method="POST" enctype="multipart/form-data">
+    @csrf
+    @if ($errors->any())
+    <div class="alert alert-danger">
+        <ul>
+            @foreach ($errors->all() as $error)
+            <li>{{ $error }}</li>
+            @endforeach
+        </ul>
     </div>
-</section>
-@endsection
-@section('script')
-
-<script src="{{asset('mazer')}}/assets/extensions/summernote/summernote-lite.min.js"></script>
-<script src="{{asset('mazer')}}/assets/js/pages/summernote.js"></script>
-<script>
-    $(document).ready(function() {
-        $('#summernote').summernote({
-            tabsize: 2,
-            height: 200
-        });
-    });
-</script>
-
+    @endif
+    <div class="mb-3">
+        <label for="title" class="form-label">Title</label>
+        <input type="text" class="form-control" name="title" id="title">
+    </div>
+    <div class="mb-3">
+        <label for="image" class="form-label">Image</label>
+        <input class="form-control" name="image" type="file" id="image">
+        @error('image')
+        <div class="alert alert-danger mt-2">
+            {{ $message }}
+        </div>
+        @enderror
+    </div>
+    <div class="mb-3">
+        <label for="slug" class="form-label">Slug</label>
+        <input class="form-control" name="slug" type="text" id="slug">
+        @error('slug')
+        <div class="alert alert-danger mt-2">
+            {{ $message }}
+        </div>
+        @enderror
+    </div>
+    <div class="mb-3">
+        <label for="content" class="form-label">Content</label>
+        <input class="form-control" name="content" type="text" id="content">
+        @error('content')
+        <div class="alert alert-danger mt-2">
+            {{ $message }}
+        </div>
+        @enderror
+    </div>
+    <button type="submit" class="btn btn-primary">Submit</button>
+</form>
 @endsection
