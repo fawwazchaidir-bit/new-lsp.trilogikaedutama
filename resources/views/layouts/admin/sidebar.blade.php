@@ -43,7 +43,7 @@
                 </li> --}}
                 @role('admin')
                 <li class="sidebar-item  ">
-                    <a href="{{ route('pesan.program.index') }}" class="sidebar-link">
+                    <a href="{{ route('pesan-program.index') }}" class="sidebar-link">
                         <i class="bi bi-life-preserver"></i>
                         <span>Pendaftaran Langsung</span>
                     </a>
@@ -88,7 +88,7 @@
                         </li>
                     </ul>
                 </li>
-                
+
                 @endrole
                 <li class="sidebar-item  ">
                     <form action="{{route('logout')}}" method="post">

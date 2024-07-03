@@ -34,8 +34,8 @@ Route::get('/contact', [PageController::class, 'contact'])->name('page.contact')
 Route::get('/show_portofolio', [PageController::class, 'show_portofolio'])->name('page.show_portofolio');
 Route::get('/programs', [PageController::class, 'programs'])->name('page.programs');
 Route::get('/articles', [PageController::class, 'articles'])->name('page.articles');
-Route::get('/visi-misi',[PageController::class,'visiMisi'])->name('page.visi-misi');
-Route::get('/history',[PageController::class,'history'])->name('page.history');
+Route::get('/visi-misi', [PageController::class, 'visiMisi'])->name('page.visi-misi');
+Route::get('/history', [PageController::class, 'history'])->name('page.history');
 Route::get('/pesan-program/{slug}', [PageController::class, 'pesanProgram'])->name('pesan.program');
 Route::post('/pesan-program', [PageController::class, 'pesanProgramStore'])->name('pesan.program.store');
 
@@ -44,8 +44,8 @@ Route::post('/pesan-program', [PageController::class, 'pesanProgramStore'])->nam
 // })->name('page.why-certification');
 
 // socialite auth
-Route::get('auth/{provider}',[SocialiteController::class,'redirectToProvider']);
-Route::get('auth/{provider}/callback',[SocialiteController::class,'handleProvideCallback']);
+Route::get('auth/{provider}', [SocialiteController::class, 'redirectToProvider']);
+Route::get('auth/{provider}/callback', [SocialiteController::class, 'handleProvideCallback']);
 
 Route::get('/dashboard', function () {
     return view('dashboard2');
@@ -56,28 +56,28 @@ Route::middleware('auth')->group(function () {
     Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
 
-    Route::get('/from-app',[GuestController::class,'formApp'])->name('form.app');
-    Route::post('/form-app',[GuestController::class,'formAppStore'])->name('form.app.store');
-    Route::patch('/form-app/{userData}',[GuestController::class,'formAppUpdate'])->name('form.app.update');
+    Route::get('/from-app', [GuestController::class, 'formApp'])->name('form.app');
+    Route::post('/form-app', [GuestController::class, 'formAppStore'])->name('form.app.store');
+    Route::patch('/form-app/{userData}', [GuestController::class, 'formAppUpdate'])->name('form.app.update');
 
-    Route::get('/bukti-persyaratan',[GuestController::class,'buktiPersyaratan'])->name('bukti.persyaratan');
-    Route::post('/bukti-persyaratan',[GuestController::class,'buktiPersyaratanStore'])->name('bukti.persyaratan.store');
-    Route::patch('/bukti-persyaratan',[GuestController::class,'buktiPersyaratanUpdate'])->name('bukti.persyaratan.update');
+    Route::get('/bukti-persyaratan', [GuestController::class, 'buktiPersyaratan'])->name('bukti.persyaratan');
+    Route::post('/bukti-persyaratan', [GuestController::class, 'buktiPersyaratanStore'])->name('bukti.persyaratan.store');
+    Route::patch('/bukti-persyaratan', [GuestController::class, 'buktiPersyaratanUpdate'])->name('bukti.persyaratan.update');
 
     // Route::get('/berkas',[GuestController::class,'berkas'])->name('berkas');
     // Route::post('/berkas',[GuestController::class,'berkasStore'])->name('berkas.store');
     // Route::patch('/berkas/{buktiPersyaratan}',[GuestController::class,'berkasUpdate'])->name('berkas.update');
 
-    Route::get('/daftar-sertifikasi',[GuestController::class,'allSertifikasi'])->name('all.sertifikasi');
-    Route::get('/show-sertifikasi/{id}',[GuestController::class,'showSertifikasi'])->name('show.sertifikasi');
-    Route::post('/daftar-sertifikasi',[GuestController::class,'daftarSertifikasi'])->name('daftar.sertifikasi');
+    Route::get('/daftar-sertifikasi', [GuestController::class, 'allSertifikasi'])->name('all.sertifikasi');
+    Route::get('/show-sertifikasi/{id}', [GuestController::class, 'showSertifikasi'])->name('show.sertifikasi');
+    Route::post('/daftar-sertifikasi', [GuestController::class, 'daftarSertifikasi'])->name('daftar.sertifikasi');
 
-    Route::post('/regence',[IndoRegionController::class,'getRegencies'])->name('get_regencies');
-    Route::post('/district',[IndoRegionController::class,'getDistricts'])->name('get_districts');
-    Route::post('/village',[IndoRegionController::class,'getVillages'])->name('get_villages');
+    Route::post('/regence', [IndoRegionController::class, 'getRegencies'])->name('get_regencies');
+    Route::post('/district', [IndoRegionController::class, 'getDistricts'])->name('get_districts');
+    Route::post('/village', [IndoRegionController::class, 'getVillages'])->name('get_villages');
 
-    Route::get('/test/form',[GuestController::class,'testForm'])->name('test.form');
-    Route::post('/test/form',[GuestController::class,'testFormStore'])->name('test.form.store');
+    Route::get('/test/form', [GuestController::class, 'testForm'])->name('test.form');
+    Route::post('/test/form', [GuestController::class, 'testFormStore'])->name('test.form.store');
 });
 
 Route::middleware(['auth', 'role:admin'])->group(function () {
@@ -85,27 +85,25 @@ Route::middleware(['auth', 'role:admin'])->group(function () {
     Route::resource('/admin/program', ProgramController::class);
     Route::resource('/admin/article', ArticleController::class);
     Route::resource('/admin/course', CourseController::class);
-    Route::patch('/admin/course-status/{course}',[CourseController::class,'status'])->name('course.status');
+    Route::patch('/admin/course-status/{course}', [CourseController::class, 'status'])->name('course.status');
     Route::resource('/admin/portofolio', PortofolioController::class);
+    Route::resource('/admin/pesan-program', PesanProgramController::class);
     // SCHEMA
-    Route::patch('/admin/schema-status/{schema}',[SchemaController::class,'status'])->name('schema.status');
-    Route::get('/admin/schema/get-schema',[SchemaController::class,'getSchema'])->name('getSchema');
+    Route::patch('/admin/schema-status/{schema}', [SchemaController::class, 'status'])->name('schema.status');
+    Route::get('/admin/schema/get-schema', [SchemaController::class, 'getSchema'])->name('getSchema');
     Route::resource('/admin/schema', SchemaController::class);
     // END SCHEMA
 
     Route::resource('/admin/data-sertifikasi', DataSertifikasiController::class);
-    Route::patch('/admin/update_status_sertifikasi',[DataSertifikasiController::class,'updateStatus'])->name('update_status_sertifikasi');
-    Route::get('/admin/getDataSertifikasi',[DataSertifikasiController::class,'getDataSertifikasi'])->name('getdataSertifikasi');
-    Route::get('/admin/downloadPdf/{id}',[DataSertifikasiController::class,'downloadPdf'])->name('sertifikasi.pdf');
+    Route::patch('/admin/update_status_sertifikasi', [DataSertifikasiController::class, 'updateStatus'])->name('update_status_sertifikasi');
+    Route::get('/admin/getDataSertifikasi', [DataSertifikasiController::class, 'getDataSertifikasi'])->name('getdataSertifikasi');
+    Route::get('/admin/downloadPdf/{id}', [DataSertifikasiController::class, 'downloadPdf'])->name('sertifikasi.pdf');
 
-    Route::get('/admin/unit-kompetensi/{schemaId}',[UnitKompetensiController::class,'index'])->name('unit-kompetensi.index');
-    Route::resource('/admin/unit-kompetensi',UnitKompetensiController::class)->except('index');
+    Route::get('/admin/unit-kompetensi/{schemaId}', [UnitKompetensiController::class, 'index'])->name('unit-kompetensi.index');
+    Route::resource('/admin/unit-kompetensi', UnitKompetensiController::class)->except('index');
 
-    Route::get('/admin/get-user',[UserController::class,'getUsers'])->name('getUsers');
+    Route::get('/admin/get-user', [UserController::class, 'getUsers'])->name('getUsers');
     Route::resource('/admin/user', UserController::class);
-
-    Route::get('/admin/pesan-program',[PesanProgramController::class,'index'])->name('pesan.program.index');
-
 });
 
 Route::get('/program/{slug}', [PageController::class, 'programSlug'])->name('program.slug');
