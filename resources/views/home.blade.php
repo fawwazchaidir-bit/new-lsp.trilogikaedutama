@@ -1,23 +1,69 @@
 @extends('layouts.main')
 @section('style')
 <style>
+    .container-1 {
+        background-color: var(--bs-gray-900);
+        margin-top: 50px
+    }
+    /* h2 {
+        text-align: center;
+        padding: 20px;
+    } */
+    .slick-slide {
+        margin: 0 20px;
+    }
+    .slick-slide img {
+        width: 100%;
+        height: auto;
+        object-fit: contain;
+        max-height: 100px; /* Set the desired maximum height */
+    }
+    .slick-slider {
+        position: relative;
+        display: block;
+        box-sizing: border-box;
+    }
+    .slick-list {
+        position: relative;
+        display: block;
+        overflow: hidden;
+        margin: 0;
+        padding: 0;
+    }
+    .slick-track {
+        position: relative;
+        top: 0;
+        left: 0;
+        display: block;
+    }
+    .slick-slide {
+        display: none;
+        float: left;
+        height: 100%;
+        min-height: 1px;
+    }
+    .slick-slide img {
+        display: block;
+    }
+    .slick-initialized .slick-slide {
+        display: block;
+    }
+    .copy {
+        padding-top: 250px;
+    }
     section.our-facts {
         background-color: var(--bs-gray-900);
     }
-
     section.our-article {
         background-color: var(--bs-gray-900);
     }
-
     footer {
-        /* background-image: url("{{asset('front/assets')}}/images/meetings-bg.jpg"); */
         background-color: #a12c2f;
         background-position: center center;
         background-attachment: fixed;
         background-repeat: no-repeat;
         background-size: cover;
     }
-
     section.apply-now {
         background-image: url("{{asset('front/assets/images/upn-bg.jpg')}}");
         background-position: center center;
@@ -26,7 +72,6 @@
         background-size: cover;
         padding: 40px 0px;
     }
-
     .meeting-item .down-content h4 {
         font-size: 18px;
         color: #1f272b;
@@ -34,33 +79,20 @@
         display: flex;
         margin-bottom: 15px;
     }
-
     section.contact-us {
-        background-image: none;
         background-color: var(--bs-gray-900);
         padding: 10px 0px 0px 0px;
     }
-
     section.our-courses {
-        background-image: none;
         background-color: var(--bs-gray-900);
     }
-
     section.upcoming-meetings {
-        background-image: none;
         background-color: var(--bs-gray-900);
     }
-
     .tiles {
-        /* width: 1040px; */
         font-size: 0;
         text-align: center;
-        /* position: absolute; */
-        top: 50%;
-        /* left: 50%; */
-        /* transform: translate(-50%, -50%); */
     }
-
     .tiles .tile {
         display: inline-block;
         margin: 10px;
@@ -71,7 +103,6 @@
         border-radius: 3px;
         box-shadow: 0 0 20px 0 rgba(0, 0, 0, 0.05);
     }
-
     .tiles .tile:before {
         content: "";
         background: linear-gradient(to bottom, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 0.8) 100%);
@@ -85,14 +116,12 @@
         transition-property: top, opacity;
         transition-duration: 0.3s;
     }
-
     .tiles .tile img {
         display: block;
         max-width: 100%;
         backface-visibility: hidden;
         -webkit-backface-visibility: hidden;
     }
-
     .tiles .tile .details {
         font-size: 16px;
         padding: 20px;
@@ -102,7 +131,6 @@
         left: 0;
         z-index: 3;
     }
-
     .tiles .tile .details span {
         display: block;
         opacity: 0;
@@ -112,13 +140,11 @@
         transition-duration: 0.3s;
         transition-delay: 0s;
     }
-
     .tiles .tile .details .title {
         line-height: 1;
         font-weight: 600;
         font-size: 18px;
     }
-
     .tiles .tile .details .info {
         line-height: 1.2;
         margin-top: 5px;
@@ -126,29 +152,24 @@
         font-weight: 300;
         color: #dee2e6;
     }
-
     .tiles .tile:focus:before,
     .tiles .tile:focus span,
     .tiles .tile:hover:before,
     .tiles .tile:hover span {
         opacity: 1;
     }
-
     .tiles .tile:focus:before,
     .tiles .tile:hover:before {
         top: 50%;
     }
-
     .tiles .tile:focus span,
     .tiles .tile:hover span {
         top: 0;
     }
-
     .tiles .tile:focus .title,
     .tiles .tile:hover .title {
         transition-delay: 0.15s;
     }
-
     .tiles .tile:focus .info,
     .tiles .tile:hover .info {
         transition-delay: 0.25s;
@@ -209,40 +230,39 @@
         <div class="row mt-5">
             <div class="col-lg-12">
                 <div class="section-heading">
+
                 </div>
             </div>
-            <div class="col-lg-5 text-white mb-3">
-                <h1>Up Coming Program</h1>
-                <p class="text-white mb-2">Program ini didesain untuk meningkatkan kualitas SDM di Indonesia melalui program pendidikan yang berkualitas. Kami berkomitmen untuk membuka pintu akses pendidikan yang lebih luas untuk masyarakat</p>
-                <a href="{{route('page.programs')}}" class="btn btn-lg btn-danger rounded-pill" style="background-color: #a12c2f; border: none;">
-                    <p class="mx-4 text-white" style="font-size: 15px;">SELENGKAPNYA</p>
-                </a>
+            <div class="col-lg-12">
+                <h1 class="text-white">Up Coming Program</h1>
+                    <p class="text-white mb-2">Program ini didesain untuk meningkatkan kualitas SDM di Indonesia melalui program pendidikan yang berkualitas. Kami berkomitmen untuk membuka pintu akses pendidikan yang lebih luas untuk masyarakat</p>
+
             </div>
-            <div class="col-lg-7">
-                <div class="owl-program-item owl-carousel mb-5">
+            <div class="col-lg-12 text-white mb-3">
+                <div class="row g-2">
                     @foreach ($programs as $program )
-                    <div class="card mb-3">
-                        <div class="row g-0">
-                            <div class="col-md-5">
-                                <h2 class="badge text-dark bg-white" style="position: absolute;">
-                                    {{Carbon\Carbon::parse($program->start_date)->locale('id')->isoFormat('DD MMM YYYY')}}
-                                </h2>
-                                </p>
-                                <img src="{{asset('image/program/'.$program->image)}}" class="img-fluid rounded-start" alt="..." style="max-height: 200px">
-                            </div>
-                            <div class="col-md-7">
-                                <div class="card-body">
-                                    <a href="{{ route('program.slug',$program->slug) }}">
-                                        <h5 class="card-title">{{$program->title}}</h5>
-                                    </a>
-                                    <p class="card-text">{!! strip_tags(Str::words($program->content, 12, ' ...')) !!}</p>
+                    <div class="col-md-4">
+                        <div class="tiles">
+                            <a href="{{ route('program.slug',$program->slug) }}" class="thumbnail tile">
+                                <img src="{{asset('image/program/'.$program->image)}}" class="img-fluid">
+                                <div class="details">
+                                    <span class="title">{{$program->title}}</span>
+                                    <span class="info">{!! strip_tags(Str::words($program->content,'10','...')) !!}</span>
                                 </div>
-                            </div>
+                            </a>
                         </div>
                     </div>
-                
-                @endforeach
+                    @endforeach
+                </div>
             </div>
+            <div class="d-flex justify-content-center">
+
+                    <a href="{{route('page.programs')}}" class="btn btn-lg btn-danger" style="background-color: #a12c2f; border: none;">
+                        Selengkapnya <i class="fas fa-arrow-circle-right"></i>
+                    </a>
+
+            </div>
+
             <div class="d-flex justify-content-center">
 
             </div>
@@ -274,15 +294,15 @@
             </div>
             @endforeach
         </div>
-        <div class="d-flex justify-content-center mt-3">
-            <a href="{{route('page.show_portofolio')}}" class="btn btn-lg btn-danger rounded-pill" style="background-color: #a12c2f; border: none;">
-                <p class="mx-4 text-white" style="font-size: 15px;">SELENGKAPNYA</p>
+        <div class="d-flex justify-content-center">
+            <a href="{{route('page.show_portofolio')}}" class="btn btn-lg btn-danger" style="background-color: #a12c2f; border: none;">
+                Selengkapnya <i class="fas fa-arrow-circle-right"></i>
             </a>
         </div>
     </div>
 </section>
 
-<section class="our-courses" id="courses">
+{{-- <section class="our-courses" id="courses">
     <div class="container">
         <div class="row">
             <div class="col-lg-12">
@@ -310,7 +330,7 @@
             </div>
         </div>
     </div>
-</section>
+</section> --}}
 
 <section class="our-article" id="article">
     <div class="container">
@@ -338,18 +358,53 @@
                     @endforeach
                 </div>
                 <div class="d-flex justify-content-center">
-                    <a href="{{route('page.articles')}}" class="btn btn-lg btn-danger rounded-pill" style="background-color: #a12c2f; border: none;">
-                        <p class="mx-4 text-white" style="font-size: 15px;">SELENGKAPNYA</p>
+                    <a href="{{route('page.articles')}}" class="btn btn-lg btn-danger" style="background-color: #a12c2f; border: none;">
+                        Selengkapnya <i class="fas fa-arrow-circle-right"></i>
                     </a>
                 </div>
             </div>
         </div>
     </div>
+    <div class="container-1"><br>
+        <h2 class="text-center font-weight-bold text-white">Our Partners</h2><br><br>
+    <section class="customer-logos slider">
+            <div class="slide"><img src="{{ asset('image/partner/dinsos-sleman1.png') }}" alt="Dinsos-sleman logo"></div>
+            <div class="slide"><img src="{{ asset('image/partner/disnaker-sleman-1.png') }}" alt="Disnaker-sleman logo"></div>
+            <div class="slide"><img src="{{ asset('image/partner/pt-lsp.png') }}" alt="Pt-lsp logo"></div>
+            <div class="slide"><img src="{{ asset('image/partner/lampung.png') }}" alt="lampung logo"></div>
+            <div class="slide"><img src="{{ asset('image/partner/pnl.png') }}" alt="Pnl logo"></div>
+            <div class="slide"><img src="{{ asset('image/partner/unu.png') }}" alt="Unu logo"></div>
+            <div class="slide"><img src="{{ asset('image/partner/upn.png') }}" alt="Upn logo"></div>
+    </section>
+    </div>
+    <hr>
 </section>
+
 
 @endsection
 @section('script')
 <script>
-
+$(document).ready(function(){
+        $('.customer-logos').slick({
+            slidesToShow: 6,
+            slidesToScroll: 1,
+            autoplay: true,
+            autoplaySpeed: 1500,
+            arrows: false,
+            dots: false,
+            pauseOnHover:false,
+            responsive: [{
+                breakpoint: 768,
+                setting: {
+                    slidesToShow:4
+                }
+            }, {
+                breakpoint: 520,
+                setting: {
+                    slidesToShow: 3
+                }
+            }]
+        });
+    });
 </script>
 @endsection

@@ -8,6 +8,7 @@ use App\Http\Controllers\DataSertifikasiController;
 use App\Http\Controllers\GuestController;
 use App\Http\Controllers\IndoRegionController;
 use App\Http\Controllers\PageController;
+use App\Http\Controllers\PartnerController;
 use App\Http\Controllers\PesanProgramController;
 use App\Http\Controllers\PortofolioController;
 use App\Http\Controllers\ProfileController;
@@ -16,6 +17,7 @@ use App\Http\Controllers\ProgramController;
 use App\Http\Controllers\SchemaController;
 use App\Http\Controllers\UnitKompetensiController;
 use App\Http\Controllers\UserController;
+use App\Models\Partner;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -104,10 +106,16 @@ Route::middleware(['auth', 'role:admin'])->group(function () {
 
     Route::get('/admin/get-user', [UserController::class, 'getUsers'])->name('getUsers');
     Route::resource('/admin/user', UserController::class);
+
+    Route::get('/admin/pesan-program', [PesanProgramController::class, 'index'])->name('pesan.program.index');
+
+    Route::resource('admin/partner', PartnerController::class);
 });
 
 Route::get('/program/{slug}', [PageController::class, 'programSlug'])->name('program.slug');
 Route::get('/article/{slug}', [PageController::class, 'articleSlug'])->name('article.slug');
 Route::get('/course/{slug}', [PageController::class, 'courseSlug'])->name('course.slug');
+Route::get('/data/create', 'DataController@create')->name('data.create');
+
 
 require __DIR__ . '/auth.php';

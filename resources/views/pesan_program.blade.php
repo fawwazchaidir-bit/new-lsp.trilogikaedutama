@@ -273,7 +273,7 @@ section.contact-us #contact textarea {
                     </fieldset>
                   </div>
 
-                  
+
                   <div class="col-lg-6">
                     <fieldset>
                     <label for="" class="text-muted ps-3">Nama Sekolah / Universitas*</label>
@@ -286,7 +286,7 @@ section.contact-us #contact textarea {
                     <input class="bg-danger text-white" type="text" name="program" value="{{ $program->title }}" readonly>
                     </fieldset>
                   </div>
-                 
+
                   <div class="col-lg-6">
                     <fieldset>
                     <label for="" class="text-muted ps-3">Harga</label>
@@ -295,8 +295,8 @@ section.contact-us #contact textarea {
                     </fieldset>
                   </div>
                   <hr>
-                  
-                 
+
+
                   <div class="col-lg-12">
                     <fieldset>
                       <button type="submit" id="form-submit" class="button">DAFTAR</button>

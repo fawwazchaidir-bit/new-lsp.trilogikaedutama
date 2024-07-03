@@ -143,7 +143,7 @@
 $(document).ready(function() {
     $('body').on('click', '.updateStatusBtn', function () {
         event.preventDefault(); // Mencegah tindakan default dari link
-        var id = $(this).data('id'); 
+        var id = $(this).data('id');
         // Kirim permintaan AJAX untuk memperbarui status
         $.ajax({
             // url: '{{ route("schema.status",":id") }}'.replace(':id', id),
@@ -179,7 +179,7 @@ $(document).ready(function () {
                     url: "{{ route('getUsers') }}",
                     type: 'GET',
                 },
-                order: [[ 0, "desc" ]], 
+                order: [[ 0, "desc" ]],
                 columns: [
                     { data: "DT_RowIndex"},
                     { data: 'name' },
@@ -188,7 +188,7 @@ $(document).ready(function () {
                 ]
             });
 });
-  
+
 
 $('body').on('click', '#btn-edit-post', function () {
 

@@ -17,7 +17,7 @@ class PageController extends Controller
     public function home()
     {
         $cards = Card::all();
-        $programs = Program::orderBy('created_at', 'desc')->take(3)->get();
+        $programs = Program::orderBy('created_at', 'desc')->take(6)->get();
         $articles = Article::orderBy('created_at', 'desc')->take(6)->get();
         $portofolios = Portofolio::orderBy('created_at', 'desc')->take(3)->get();
         $courses = Course::orderBy('created_at','desc')->where('status','active')->take(6)->get();
@@ -37,8 +37,10 @@ class PageController extends Controller
     }
     public function programs()
     {
-        $programs = Program::paginate(6);
-        return view('programs', compact('programs'));
+        $programs = Program::orderByDesc('created_at')->paginate(6);
+        $ads = Program::inRandomOrder()->first();
+        // dd($programs);
+        return view('programs', compact(['programs', 'ads']));
     }
     public function articles()
     {

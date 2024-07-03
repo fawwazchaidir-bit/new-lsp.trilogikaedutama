@@ -84,16 +84,37 @@ App::setLocale('id');
 <section class="bg-white" style="margin-top: -350px;">
     <div class="container">
         <div class="row">
-            <div class="col-lg-12  mb-5">
+            <div class="col-lg-12 mb-5">
                 <div class="meeting-single-item">
-                    @if (!$article->image)
-                    <img src="{{asset('image/img_default.jpg')}}" style="height: 400px; object-fit: cover;" alt="">
-                    @else
-                    <img class="img-fluid object-fit-cover" src="{{asset('image/article/'.$article->image)}}" style="height:400px;" alt="">
-                    @endif
-                    <div class="text-center">
-                        <h4 class="fs-2 mt-4">{{$article->title}}</h4>
-                        <p class="text-secondary">By: Admin | {{Carbon\Carbon::parse($article->created_at)->locale('id')->isoFormat('DD MMMM YYYY')}}</p>
+                    <div class="row">
+                        <div class="col-md-4">
+                            @if (!$article->image)
+                            <img src="{{asset('image/img_default.jpg')}}" class="img-fluid" alt="">
+                            @else
+                            <img class="" src="{{asset('image/article/'.$article->image)}}" style="height: 400px; object-fit: contain;"  alt="">
+                            @endif
+                        </div>
+                        <div class="col-md-5 position-relative">
+                            <div class="position-absolute top-50 start-0 translate-middle-y d-none d-md-block">
+                                <h4 class="fs-2">{{$article->title}}</h4>
+                                <p class="text-secondary ms-2 my-3">By: Admin | {{Carbon\Carbon::parse($article->created_at)->locale('id')->isoFormat('DD MMMM YYYY')}}</p>
+                            </div>
+                            <div class="d-block d-md-none">
+                                <h4 class="fs-2">{{$article->title}}</h4>
+                                <p class="text-secondary ms-2 my-3">By: Admin | {{Carbon\Carbon::parse($article->created_at)->locale('id')->isoFormat('DD MMMM YYYY')}}</p>
+                            </div>
+                        </div>
+                        <div class="col-md-3 mt-5">
+                            {{-- <div class="card" style="height: 40vh;">
+                                <div class="card-body">
+                                  <h5 class="card-title">Card title</h5>
+                                  <h6 class="card-subtitle mb-2 text-body-secondary">Card subtitle</h6>
+                                  <p class="card-text">Some quick example text to build on the card title and make up the bulk of the card's content.</p>
+                                  <a href="#" class="card-link">Card link</a>
+                                  <a href="#" class="card-link">Another link</a>
+                                </div>
+                              </div> --}}
+                        </div>
                     </div>
 
                     <div class="col-lg-4 mt-5 mb-2 ms-4 float-md-end" id="recent-article">
@@ -123,6 +144,13 @@ App::setLocale('id');
                     </div>
                     <p class="description mb-5">
                         {!!$article->content!!}
+                    </p>
+                    <h5 class="my-3">Tags:</h5>
+                    <p>
+                        
+                        @foreach ($article->tags as $tag)
+                        <a class="btn btn-outline-secondary" href="#">{{$tag->name}}</a>
+                        @endforeach
                     </p>
                     <div class="row mt-5 border-top">
                         <div class="col-12">
