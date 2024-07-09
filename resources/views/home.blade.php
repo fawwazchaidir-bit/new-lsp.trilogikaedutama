@@ -439,7 +439,7 @@
                 <div class="card-list">
                     @foreach($articles as $article)
                     <a href="{{ route('article.slug', $article->slug) }}" class="card-item">
-                        <img src="{{ $article->image_url }}" alt="Gambar {{ $loop->iteration }}" style="height: 240px; object-fit: cover;">
+                        <img src="{{asset('image/article/'.$article->image)}}" alt="Gambar {{ $loop->iteration }}" style="height: 240px; object-fit: cover;">
                         <span class="article-category">{{ $article->category }}</span>
                         <h3>{{ \Illuminate\Support\Str::words($article->title, 6) }}</h3>
                         <p>{!! \Illuminate\Support\Str::words(strip_tags($article->content), 10, ' ...') !!}</p>

@@ -84,18 +84,19 @@ App::setLocale('id');
 <section class="bg-white" style="margin-top: -350px;">
     <div class="container">
         <div class="row">
-            <div class="col-lg-12  mb-5">
-                <div class="meeting-single-item">
-                    @if (!$program->image)
-                    <img src="{{asset('image/img_default.jpg')}}" style="height: 400px; object-fit: cover;" alt="">
-                    @else
-                    <img src="{{asset('image/program/'.$program->image)}}" style="height:400px; object-fit: cover;" alt="">
-                    @endif
-                    <div class="text-center">
-                        <h4 class="fs-2" style="margin-top:90px;">{{$program->title}}</h4>
-                        <p class="text-secondary">By: Admin | {{Carbon\Carbon::parse($program->update_at)->locale('id')->isoFormat('DD MMMM YYYY')}}</p>
-                </div>
-
+            <div class="col-lg-12 mb-5 ">
+                        <div class="meeting-single-item">
+                            @if (!$program->image)
+                            <img src="{{asset('image/img_default.jpg')}}" style="height: 400px; object-fit: cover;" alt="">
+                            @else
+                            <div class="d-flex justify-content-center">
+                                <img src="{{asset('image/program/'.$program->image)}}" class="img-fluid" style="width: 70vh" alt="">
+                            </div>
+                            @endif
+                            <div class="text-center">
+                                <h4 class="fs-2" style="margin-top:90px;">{{$program->title}}</h4>
+                                <p class="text-secondary">By: Admin | {{Carbon\Carbon::parse($program->update_at)->locale('id')->isoFormat('DD MMMM YYYY')}}</p>
+                        </div>
                     <div class="col-lg-4 mt-5 mb-2 ms-4 float-md-end" id="recent-article">
                         <h4 class="d-flex justify-content-center mb-3">Program Lainya</h4>
                         <hr>
