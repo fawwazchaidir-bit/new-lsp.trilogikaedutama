@@ -117,4 +117,5 @@ Route::get('/course/{slug}', [PageController::class, 'courseSlug'])->name('cours
 Route::get('/data/create', 'DataController@create')->name('data.create');
 
 
+
 require __DIR__ . '/auth.php';

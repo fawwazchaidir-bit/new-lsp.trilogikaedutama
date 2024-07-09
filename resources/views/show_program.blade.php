@@ -71,7 +71,7 @@ App::setLocale('id');
 @endsection
 
 @section('content')
-<section class="heading-page header-text" id="top">
+<section class="heading-page header-text mb-30" id="top">
     <div class="container">
         <div class="row">
             <div class="col-lg-12">

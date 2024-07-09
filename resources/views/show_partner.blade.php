@@ -14,7 +14,7 @@
     background-image: none;
     background-color:  var(--bs-gray-900);
     padding-top: 140px;
-    padding-bottom: 0px 
+    padding-bottom: 0px
     }
     section.heading-page {
       background-color: var(--bs-gray-900);
