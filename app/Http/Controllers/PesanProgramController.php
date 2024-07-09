@@ -4,25 +4,34 @@ namespace App\Http\Controllers;
 
 use App\Models\PesanProgram;
 use Illuminate\Http\Request;
+use Illuminate\Support\HtmlString;
 
 class PesanProgramController extends Controller
 {
-    private $index= 0;
+    private $index = 0;
     /**
      * Display a listing of the resource.
      */
     public function index()
     {
-      
+
         if (request()->ajax()) {
-              $index = 0;
-            $data = PesanProgram::orderBy('created_at','desc');
+            $index = 0;
+            $data = PesanProgram::orderBy('created_at', 'desc');
             return datatables()->of($data)
-            ->addColumn('DT_RowIndex', function ($row) {
-                // Menghitung nomor urut secara manual
-                return ++$this->index;
-            })
-            ->make(true);
+                ->addColumn('DT_RowIndex', function ($row) {
+                    // Menghitung nomor urut secara manual
+                    return ++$this->index;
+                })
+                ->addColumn('action', function ($row) {
+                    $button = '<a href="' . route('article.edit', $row->id) . '" class="btn icon btn-success"><i class="bi bi-pencil"></i></a>
+                <a href="" class="btn icon btn-danger" onclick="deletePost(' . $row->id . ')"><i class="bi bi-trash"></i></a>
+                <a href="#" class="btn icon btn-primary updateStatusBtn "  data-id=' . $row->id . ' id="btn-edit"><i class="bi bi-eye"></i></a>
+                <a href="#" class="btn icon btn-secondary updateStatusBtn "  data-id=' . $row->id . ' id="btn-konfirmasi"><i class="bi bi-check"></i></a>
+                ';
+                    return new HtmlString($button);
+                })
+                ->make(true);
         }
         return view('pesan_program.index');
     }
@@ -48,7 +57,11 @@ class PesanProgramController extends Controller
      */
     public function show(PesanProgram $pesanProgram)
     {
-        //
+        return response()->json([
+            'data' => $pesanProgram,
+            'success' => true,
+            'message' => 'Success',
+        ]);
     }
 
     /**
@@ -56,7 +69,11 @@ class PesanProgramController extends Controller
      */
     public function edit(PesanProgram $pesanProgram)
     {
-        //
+        return response()->json([
+            'data' => $pesanProgram,
+            'success' => true,
+            'message' => 'Success',
+        ]);
     }
 
     /**
