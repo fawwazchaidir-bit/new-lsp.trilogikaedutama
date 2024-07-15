@@ -2,7 +2,7 @@
 <html lang="en">
 
 <head>
-
+    <meta name="google-site-verification" content="dBf2GU4DFFvkqxKGxdps24oS4CCkMPxS03BaZRObcgs" />
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
     <meta name="description" content="">

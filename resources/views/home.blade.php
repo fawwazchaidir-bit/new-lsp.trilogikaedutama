@@ -1,9 +1,108 @@
 @extends('layouts.main')
 @section('style')
 <style>
-    .container-1 {
-        background-color: var(--bs-gray-900);
-        margin-top: 50px
+    .card-list {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+        max-width: 1250px;
+        margin: 150px auto;
+        padding: 20px;
+        gap: 20px;
+    }
+
+    .card-list .card-item {
+        background: #fff;
+        padding: 26px;
+        border-radius: 8px;
+        box-shadow: 0px 5px 10px rgba(0, 0, 0, 0.04);
+        list-style: none;
+        cursor: pointer;
+        text-decoration: none;
+        border: 2px solid transparent;
+        transition: border 0.5s ease;
+    }
+
+    .card-list .card-item:hover {
+        border: 2px solid #000;
+    }
+
+    .card-list .card-item img {
+        width: 100%;
+        aspect-ratio: 16/9;
+        border-radius: 8px;
+        object-fit: cover;
+    }
+
+    .card-list span {
+        display: inline-block;
+        background: #F7DFF5;
+        margin-top: 32px;
+        padding: 8px 15px;
+        font-size: 0.75rem;
+        border-radius: 50px;
+        font-weight: 600;
+    }
+
+    .card-list .developer {
+        background-color: #F7DFF5;
+        color: #B22485;
+    }
+
+    .card-list .designer {
+        background-color: #d1e8ff;
+        color: #2968a8;
+    }
+
+    .card-list .editor {
+        background-color: #d6f8d6;
+        color: #205c20;
+    }
+
+    .card-item h3 {
+        color: #000;
+        font-size: 1.438rem;
+        margin-top: 28px;
+        font-weight: 600;
+    }
+
+    .card-item .arrow {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transform: rotate(-35deg);
+        height: 40px;
+        width: 40px;
+        color: #000;
+        border: 1px solid #000;
+        border-radius: 50%;
+        margin-top: 40px;
+        transition: 0.2s ease;
+    }
+
+    .card-list .card-item:hover .arrow {
+        background: #000;
+        color: #fff;
+    }
+
+    @media (max-width: 1200px) {
+        .card-list .card-item {
+            padding: 15px;
+        }
+    }
+
+    @media screen and (max-width: 980px) {
+        .card-list {
+            margin: 0 auto;
+        }
+    }
+
+
+
+
+
+
+    .customer-logos {
+        padding: 20px
     }
 
     /* h2 {
@@ -221,8 +320,10 @@
                     <div class="caption">
                         <h6>Selamat Datang di</h6>
                         <h2>Trilogika Edutama</h2>
-                        <p>Adalah lembaga training, riset dan konsultan.
-                            Sebagai lembaga prefesional yang bergerak melakukan training untuk masyarakat, Swasta maupun Pemerintahan</p>
+                        <p>Lembaga training riset dan konsultan sumber daya manusia.
+                            sebagai Lembaga professional yang bergerak melakukan training dan sertifikasi untuk
+                            mewujudkan Indonesia emas 2045
+                        </p>
                         <div class="main-button-red">
                             <!-- <div class="scroll-to-section"><a href="#contact">Join Us Now!</a></div> -->
                         </div>
@@ -363,41 +464,43 @@
 </div>
 </section> --}}
 
+
+
+
+
+
 <section class="our-article" id="article">
     <div class="container">
         <div class="row">
             <div class="col-lg-12">
-                <div class="section-heading">
+                <div class="section-heading text-center">
                     <h2>Artikel Terbaru</h2>
                 </div>
             </div>
             <div class="col-lg-12">
-                <div class="owl-article-item owl-carousel mb-5">
-                    @foreach ($articles as $article )
-                    <div class="item">
-                        <div class="card" style="height: 450px;">
-                            <a href="{{route('article.slug',$article->slug)}}">
-                                <img src="{{asset('image/article/'.$article->image)}}" class="card-img-top" alt="Gambar 1" style="height: 240px; object-fit: cover;">
-                            </a>
-                            <div class="card-body">
-                                <small class="mb-1 text-body-secondary"><i class="fas fa-user"></i> By Admin | <i class="fas fa-calendar-alt"></i> {{Carbon\Carbon::parse($article->created_at)->locale('id')->isoFormat('DD MMMM YYYY')}}</small>
-                                <h4 class="card-title">{{ Str::words($article->title,6)}}</h4>
-                                <p class="card-text">{!! Str::words(strip_tags($article->content), 10, ' ...') !!}</p>
-                            </div>
+                <div class="card-list">
+                    @foreach($articles as $article)
+                    <a href="{{ route('article.slug', $article->slug) }}" class="card-item">
+                        <img src="{{asset('image/article/'.$article->image)}}" alt="Gambar {{ $loop->iteration }}" style="height: 240px; object-fit: cover;">
+                        <span class="article-category">{{ $article->category }}</span>
+                        <h3>{{ \Illuminate\Support\Str::words($article->title, 6) }}</h3>
+                        <p>{!! \Illuminate\Support\Str::words(strip_tags($article->content), 10, ' ...') !!}</p>
+                        <div class="arrow">
+                            <i class="fas fa-arrow-right card-icon"></i>
                         </div>
-                    </div>
+                    </a>
                     @endforeach
                 </div>
                 <div class="d-flex justify-content-center">
-                    <a href="{{route('page.articles')}}" class="btn btn-lg btn-danger" style="background-color: #a12c2f; border: none;">
+                    <a href="{{ route('page.articles') }}" class="btn btn-lg btn-danger" style="background-color: #a12c2f; border: none;">
                         Selengkapnya <i class="fas fa-arrow-circle-right"></i>
                     </a>
                 </div>
             </div>
         </div>
     </div>
-    <div class="container-1 bg-dark pb-5"><br>
-        <h2 class="text-center font-weight-bold">Our Partners</h2><br><br>
+    <div class="container-1 "><br><br><br>
+        <h2 class="text-center font-weight-bold text-white">Our Partners</h2><br><br>
         <section class="customer-logos slider ">
             <div class="slide"><img src="{{ asset('image/partner/dinsos-sleman1.png') }}" alt="Dinsos-sleman logo"></div>
             <div class="slide"><img src="{{ asset('image/partner/disnaker-sleman-1.png') }}" alt="Disnaker-sleman logo"></div>
