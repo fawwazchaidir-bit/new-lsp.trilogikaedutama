@@ -38,7 +38,7 @@
                         <td class="text-bold-500"><img class="rounded" src="{{asset('image/course/'.$course->image)}}" alt="" width="100px"></td>
                         <td>
                             @if ($course->status == 'active')
-                            <a href="#" class="btn icon btn-primary updateStatusBtn "  data-id={{ $course->id }}><i class="bi bi-eye"></i></a>
+                            <a href="#" class="btn icon btn-primary updateStatusBtn " data-id={{ $course->id }}><i class="bi bi-eye"></i></a>
                             @else
                             <a href="#" class="btn icon btn-secondary updateStatusBtn" data-id={{ $course->id }}><i class="bi bi-eye-slash"></i></a>
                             @endif
@@ -54,41 +54,38 @@
     </div>
 </div>
 
-
-
 @endsection
 @section('script')
 <script>
-    
-$(document).ready(function() {
-    $('.updateStatusBtn').click(function(event) {
-        event.preventDefault(); // Mencegah tindakan default dari link
-        var id = $(this).data('id'); 
-        // Kirim permintaan AJAX untuk memperbarui status
-        $.ajax({
-            url: '{{ route("course.status",":id") }}'.replace(':id', id),
-            type: 'POST',
-            headers: {
-                'X-CSRF-TOKEN': '{{ csrf_token() }}',
-            },
-            data: {
-                // Kirim data apa pun yang Anda butuhkan untuk menentukan status
-                _method: 'PATCH', // Menggunakan metode PUT
-            },
-            success: function(response) {
-                // Toggle kelas-kelas untuk tombol
-                $(this).toggleClass('btn-primary btn-secondary');
-                // Toggle ikon tombol
-                $(this).find('i').toggleClass('bi-eye bi-eye-slash');
-                // Tampilkan pesan sukses atau perbarui tampilan jika perlu
-                // console.log(response);
-            }.bind(this), // Mengikat konteks klik tombol
-            error: function(xhr, status, error) {
-                console.error('There has been a problem with your AJAX request:', error);
-            }
+    $(document).ready(function() {
+        $('.updateStatusBtn').click(function(event) {
+            event.preventDefault(); // Mencegah tindakan default dari link
+            var id = $(this).data('id');
+            // Kirim permintaan AJAX untuk memperbarui status
+            $.ajax({
+                url: '{{ route("course.status",":id") }}'.replace(':id', id),
+                type: 'POST',
+                headers: {
+                    'X-CSRF-TOKEN': '{{ csrf_token() }}',
+                },
+                data: {
+                    // Kirim data apa pun yang Anda butuhkan untuk menentukan status
+                    _method: 'PATCH', // Menggunakan metode PUT
+                },
+                success: function(response) {
+                    // Toggle kelas-kelas untuk tombol
+                    $(this).toggleClass('btn-primary btn-secondary');
+                    // Toggle ikon tombol
+                    $(this).find('i').toggleClass('bi-eye bi-eye-slash');
+                    // Tampilkan pesan sukses atau perbarui tampilan jika perlu
+                    // console.log(response);
+                }.bind(this), // Mengikat konteks klik tombol
+                error: function(xhr, status, error) {
+                    console.error('There has been a problem with your AJAX request:', error);
+                }
+            });
         });
     });
-});
 
     document.addEventListener('DOMContentLoaded', function() {
         if ("{{session('success')}}") {
