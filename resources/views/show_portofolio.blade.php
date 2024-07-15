@@ -1,33 +1,46 @@
 @extends('layouts.main')
+@php
+setlocale(LC_TIME, 'id_ID');
+App::setLocale('id');
+@endphp
 @section('style')
 <style>
-
     footer {
-        background-image: none;
-        background-color: var(--bs-gray-900);
+        background-image: url("{{asset('front/assets')}}/images/meetings-bg.jpg");
         background-position: center center;
         background-attachment: fixed;
         background-repeat: no-repeat;
         background-size: cover;
     }
-    section.meetings-page {
-    background-image: none;
-    background-color:  var(--bs-gray-900);
-    padding-top: 140px;
-    padding-bottom: 0px 
-    }
+
     section.heading-page {
-      background-color: var(--bs-gray-900);
-      background-image: none;
-        padding-top: 230px;
+        background-image: none;
+        background-position: center center;
+        background-repeat: no-repeat;
+        background-size: cover;
+        padding-top: 300px;
         padding-bottom: 110px;
         text-align: center;
+        filter: grayscale(70%) brightness(50%);
     }
+
+    .header-area {
+        background-color: var(--bs-gray-dark);
+        position: absolute;
+        top: 40px;
+        left: 0;
+        right: 0;
+        z-index: 100;
+        -webkit-transition: all .5s ease 0s;
+        -moz-transition: all .5s ease 0s;
+        -o-transition: all .5s ease 0s;
+        transition: all .5s ease 0s;
+    }
+
     section.contact-us {
-    background-image: none;
-    background-color: var(--bs-gray-900);
-    padding: 140px 0px 0px 0px;
+        background-image: none;
     }
+
     .meeting-single-item .down-content p.description {
         margin-top: 0px;
         padding-top: 0px;
@@ -48,142 +61,166 @@
         list-style: none;
     }
 
-    .tiles {
-        /* width: 1040px; */
-        font-size: 0;
-        text-align: center;
-        /* position: absolute; */
-        top: 50%;
-        /* left: 50%; */
-        /* transform: translate(-50%, -50%); */
-    }
-
-    .tiles .tile {
-        display: inline-block;
-        margin: 10px;
-        text-align: left;
-        opacity: 0.99;
-        overflow: hidden;
-        position: relative;
-        border-radius: 3px;
-        box-shadow: 0 0 20px 0 rgba(0, 0, 0, 0.05);
-    }
-
-    .tiles .tile:before {
-        content: "";
-        background: linear-gradient(to bottom, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 0.8) 100%);
-        width: 100%;
-        height: 50%;
-        opacity: 0;
-        position: absolute;
-        top: 100%;
-        left: 0;
-        z-index: 2;
-        transition-property: top, opacity;
-        transition-duration: 0.3s;
-    }
-
-    .tiles .tile img {
-        display: block;
-        max-width: 100%;
-        backface-visibility: hidden;
-        -webkit-backface-visibility: hidden;
-    }
-
-    .tiles .tile .details {
-        font-size: 16px;
-        padding: 20px;
-        color: #fff;
-        position: absolute;
-        bottom: 0;
-        left: 0;
-        z-index: 3;
-    }
-
-    .tiles .tile .details span {
-        display: block;
-        opacity: 0;
-        position: relative;
-        top: 100px;
-        transition-property: top, opacity;
-        transition-duration: 0.3s;
-        transition-delay: 0s;
-    }
-
-    .tiles .tile .details .title {
-        line-height: 1;
-        font-weight: 600;
-        font-size: 18px;
-    }
-
-    .tiles .tile .details .info {
-        line-height: 1.2;
-        margin-top: 5px;
-        font-size: 12px;
-        font-weight: 300;
-        color: #dee2e6;
-    }
-
-    .tiles .tile:focus:before,
-    .tiles .tile:focus span,
-    .tiles .tile:hover:before,
-    .tiles .tile:hover span {
-        opacity: 1;
-    }
-
-    .tiles .tile:focus:before,
-    .tiles .tile:hover:before {
-        top: 50%;
-    }
-
-    .tiles .tile:focus span,
-    .tiles .tile:hover span {
-        top: 0;
-    }
-
-    .tiles .tile:focus .title,
-    .tiles .tile:hover .title {
-        transition-delay: 0.15s;
-    }
-
-    .tiles .tile:focus .info,
-    .tiles .tile:hover .info {
-        transition-delay: 0.25s;
+    /* recent article<1000px */
+    @media (max-width: 1000px) {
+        #recent-article {
+            display: none;
+        }
     }
 </style>
 @endsection
+
 @section('content')
-{{-- <section class="heading-page header-text" id="top">
-    <div class="container">
-        <div class="row">
-            <div class="col-lg-12">
-                <h6>&nbsp;</h6>
-                <h2>&nbsp;</h2>
-            </div>
-        </div>
-    </div>
-</section> --}}
 <section class="heading-page header-text" id="top">
     <div class="container">
         <div class="row">
-          <h1 class="text-white mb-5">Portofolio Trilogika Edutama</h1>
-                      @foreach ($portofolios as $porto)
-                      <div class="col-md-4">
-                          <div class="tiles">
-                              <a href="#" class="thumbnail tile">
-                                  <img src="{{asset('image/portofolio/'.$porto->image)}}" style="height: 40vh; object-fit: cover;">
-                                  <div class="details">
-                                      <span class="title">{{$porto->title}}</span>
-                                      <span class="info">{!! strip_tags(Str::words($porto->content,'10','...')) !!}</span>
-                                  </div>
-                              </a>
-                          </div>
-                      </div>
-                      @endforeach
-                <div class="pagination justify-content-center">
-                  {{ $portofolios->links() }}
-                </div>
+            <div class="col-lg-12">
+                <h6 class="pt-5"></h6>
+                <h2 class="pt-5"></h2>
+            </div>
         </div>
     </div>
 </section>
-    @endsection
+<section class="bg-white" style="margin-top: -350px;">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-12 mb-5">
+                <div class="meeting-single-item">
+                    <div class="row">
+                        <div class="col-md-4">
+                            @if (!$portofolio->image)
+                            <img src="{{asset('image/img_default.jpg')}}" class="img-fluid" alt="">
+                            @else
+                            <img class="" src="{{asset('image/portofolio/'.$portofolio->image)}}" style="height: 400px; object-fit: contain;" alt="">
+                            @endif
+                        </div>
+                        <div class="col-md-5 position-relative">
+                            <div class="position-absolute top-50 start-0 translate-middle-y d-none d-md-block">
+                                <h4 class="fs-2">{{$portofolio->title}}</h4>
+                                <p class="text-secondary ms-2 my-3">By: Admin | {{Carbon\Carbon::parse($portofolio->created_at)->locale('id')->isoFormat('DD MMMM YYYY')}}</p>
+                            </div>
+                            <div class="d-block d-md-none">
+                                <h4 class="fs-2">{{$portofolio->title}}</h4>
+                                <p class="text-secondary ms-2 my-3">By: Admin | {{Carbon\Carbon::parse($portofolio->created_at)->locale('id')->isoFormat('DD MMMM YYYY')}}</p>
+                            </div>
+                        </div>
+                        <div class="col-md-3 mt-5">
+                            {{-- <div class="card" style="height: 40vh;">
+                                <div class="card-body">
+                                  <h5 class="card-title">Card title</h5>
+                                  <h6 class="card-subtitle mb-2 text-body-secondary">Card subtitle</h6>
+                                  <p class="card-text">Some quick example text to build on the card title and make up the bulk of the card's content.</p>
+                                  <a href="#" class="card-link">Card link</a>
+                                  <a href="#" class="card-link">Another link</a>
+                                </div>
+                              </div> --}}
+                        </div>
+                    </div>
+
+                    <div class="col-lg-4 mt-5 mb-2 ms-4 float-md-end" id="recent-article">
+                        <h4 class="d-flex justify-content-center mb-3">Artikel Terkait</h4>
+                        <hr>
+                        {{--
+                        @foreach ($related as $relate)
+
+                        <div class="card mt-2" style="border: none;">
+                            <div class="row g-0">
+                                <div class="col-md-4">
+                                    <img src="{{asset('image/portofolio/'.$relate->image)}}" class="img-fluid " alt="...">
+                    </div>
+                    <div class="col-md-8">
+                        <div class="card-body">
+                            <a class="text-dark" href="{{route('article.slug',$relate->slug)}}">
+                                <h6 class="card-title">{{$relate->title}}</h6>
+                            </a>
+                            <p class="card-text"></p>
+                            <p class="card-text"><small class="text-body-secondary">
+                                    <i class="far fa-clock"></i> {{$relate->created_at->diffForHumans()}}</small></p>
+                        </div>
+                    </div>
+                </div>
+                <hr>
+            </div>
+            @endforeach
+            --}}
+        </div>
+        <p class="description mb-5">
+            {!!$portofolio->content!!}
+        </p>
+        <h5 class="my-3">Tags:</h5>
+        <p>
+            {{--
+            @foreach ($portofolio->tags as $tag)
+            <a class="btn btn-outline-secondary" href="#">{{$tag->name}}</a>
+            @endforeach
+            --}}
+        </p>
+        <div class="row mt-5 border-top">
+            <div class="col-12">
+                <span class="fw-bold text-secondary small mb-1">Share</span>
+                <div class="d-flex flex-row mt-3">
+                    <div class="me-3">
+                        <a class="text-primary" href="#" data-sharer="facebook" data-hashtag="trilogikaedutama" data-url="https://trilogikaedutama.id/portofolio/{{$portofolio->slug}}">
+                            <i class="fab fa-facebook-f" style="font-size: xx-large;"></i>
+                        </a>
+                    </div>
+                    <div class="me-3">
+                        <a class="text-primary" href="#" data-sharer="twitter" data-title="{{$portofolio->title}}" data-hashtags="trilogikaedutama" data-url="https://trilogikaedutama.id/portofolio/{{$portofolio->slug}}">
+                            <i class="fab fa-twitter" style="font-size: xx-large;"></i>
+                        </a>
+                    </div>
+                    <div class="me-3">
+                        <a class="text-success" href="#" data-sharer="whatsapp" data-title="{{$portofolio->title}}" data-url="https://trilogikaedutama.id/portofolio/{{$portofolio->slug}}">
+                            <i class="fab fa-whatsapp-square" style="font-size: xx-large;"></i>
+                        </a>
+                    </div>
+                    <div class="me-3">
+                        <a class="text-primary" href="#" data-sharer="linkedin" data-url="https://trilogikaedutama.id/portofolio/{{$portofolio->slug}}">
+                            <i class="fab fa-linkedin" style="font-size: xx-large;"></i>
+                        </a>
+                    </div>
+                    <div class="me-3">
+                        <a class="text-primary" href="#" data-sharer="telegram" data-title="{{$portofolio->title}}" data-url="https://trilogikaedutama.id/portofolio/{{$portofolio->slug}}">
+                            <i class="fab fa-telegram" style="font-size: xx-large;"></i>
+                        </a>
+                    </div>
+                    <div class="me-3">
+                        <i class="fas fa-link" style="cursor: pointer; font-size: xx-large;" onclick="copyURL(this)" data-bs-container="body" data-bs-toggle="popover" data-bs-placement="top" data-bs-content="Copied"></i>
+                    </div>
+
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+    </div>
+    </div>
+    </div>
+</section>
+@endsection
+@section('script')
+
+<script src="https://cdn.jsdelivr.net/npm/sharer.js@latest/sharer.min.js"></script>
+<script>
+    // popover
+    const popoverTriggerList = document.querySelectorAll('[data-bs-toggle="popover"]')
+    const popoverList = [...popoverTriggerList].map(popoverTriggerEl => new bootstrap.Popover(popoverTriggerEl))
+    $(document).ready(function() {
+        $('[data-toggle="popover"]').popover();
+    });
+
+    function copyURL(icon) {
+        var currentURL = window.location.href;
+
+        var tempInput = document.createElement("input");
+        tempInput.value = currentURL;
+        document.body.appendChild(tempInput);
+        tempInput.select();
+        document.execCommand("copy");
+        document.body.removeChild(tempInput);
+
+        console.log("URL copied: " + currentURL)
+        icon.classList.add('text-secondary');
+    }
+</script>
+@endsection

@@ -415,7 +415,7 @@
             @foreach ($portofolios as $porto)
             <div class="col-md-4">
                 <div class="tiles">
-                    <a href="#" class="thumbnail tile">
+                    <a href="{{route('portofolio.slug',$porto->slug)}}" class="thumbnail tile">
                         <img src="{{asset('image/portofolio/'.$porto->image)}}" style="height: 40vh; object-fit: cover;">
                         <div class="details">
                             <span class="title">{{$porto->title}}</span>
@@ -427,7 +427,7 @@
             @endforeach
         </div>
         <div class="d-flex justify-content-center">
-            <a href="{{route('page.show_portofolio')}}" class="btn btn-lg btn-danger" style="background-color: #a12c2f; border: none;">
+            <a href="{{route('page.list.portofolio')}}" class="btn btn-lg btn-danger" style="background-color: #a12c2f; border: none;">
                 Selengkapnya <i class="fas fa-arrow-circle-right"></i>
             </a>
         </div>

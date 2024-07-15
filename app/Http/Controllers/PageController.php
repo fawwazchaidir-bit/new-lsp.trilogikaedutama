@@ -1,6 +1,7 @@
 <?php
 
 namespace App\Http\Controllers;
+
 use App\Models\PesanProgram;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
@@ -10,19 +11,26 @@ use App\Models\Article;
 use App\Models\Course;
 use App\Models\Portofolio;
 use Illuminate\Support\Facades\File;
+use Illuminate\Support\Facades\View;
 
 class PageController extends Controller
 {
     //
+    protected $courses;
+    public function __construct()
+    {
+        $this->courses = Course::orderBy('created_at', 'desc')->where('status', 'active')->take(6)->get();
+        View::share('courses', $this->courses);
+    }
     public function home()
     {
         $cards = Card::all();
         $programs = Program::orderBy('created_at', 'desc')->take(6)->get();
         $articles = Article::orderBy('created_at', 'desc')->take(6)->get();
         $portofolios = Portofolio::orderBy('created_at', 'desc')->take(3)->get();
-        $courses = Course::orderBy('created_at','desc')->where('status','active')->take(6)->get();
+
         // dd($article);
-        return view('home', compact(['cards', 'programs', 'articles', 'courses', 'portofolios']));
+        return view('home', compact(['cards', 'programs', 'articles', 'portofolios']));
     }
 
     public function contact()
@@ -30,10 +38,15 @@ class PageController extends Controller
         return view('contact_us');
     }
 
-    public function show_portofolio()
+    public function list_portofolio()
     {
-        $portofolios = Portofolio::orderBy('created_at','desc')->paginate(12);
-        return view('show_portofolio',compact('portofolios'));
+        $portofolios = Portofolio::orderBy('created_at', 'desc')->paginate(12);
+        return view('list_portofolio', compact('portofolios'));
+    }
+    public function show_portofolio($id)
+    {
+        $portofolio = Portofolio::find($id);
+        return view('show_portofolio', compact('portofolio'));
     }
     public function programs()
     {
@@ -44,20 +57,23 @@ class PageController extends Controller
     }
     public function articles()
     {
-        $articles = Article::orderBy('created_at','desc')->paginate(6);
+        $articles = Article::orderBy('created_at', 'desc')->paginate(6);
         return view('articles', compact('articles'));
     }
 
-    public function visiMisi(){
+    public function visiMisi()
+    {
         return view('visi_misi');
     }
 
-    public function pesanProgram($slug){
+    public function pesanProgram($slug)
+    {
         $program = Program::where('slug', $slug)->firstOrFail();
         return view('pesan_program', compact('program'));
     }
 
-    public function pesanProgramStore(Request $request){
+    public function pesanProgramStore(Request $request)
+    {
         $validate = $request->validate([
             'nama' => 'required',
             'email' => 'required',
@@ -71,7 +87,7 @@ class PageController extends Controller
             'alamat' => 'required',
         ]);
         PesanProgram::create($validate);
-        return redirect('/')->with('success', 'pendaftaran program '.$request->program.' berhasil dikirim');
+        return redirect('/')->with('success', 'pendaftaran program ' . $request->program . ' berhasil dikirim');
     }
 
     public function programSlug($slug)
@@ -110,9 +126,17 @@ class PageController extends Controller
         }
         return view('show_course', compact('course'));
     }
-
-    public function history(){
-        return view('history');
+    public function portofolioSlug($slug)
+    {
+        $portofolio = Portofolio::where('slug', $slug)->first();
+        if (!$portofolio) {
+            abort(404);
+        }
+        return view('show_portofolio', compact('portofolio'));
     }
 
+    public function history()
+    {
+        return view('history');
+    }
 }

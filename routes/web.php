@@ -33,7 +33,8 @@ use Illuminate\Support\Facades\Route;
 
 Route::get('/', [PageController::class, 'home'])->name('page.home');
 Route::get('/contact', [PageController::class, 'contact'])->name('page.contact');
-Route::get('/show_portofolio', [PageController::class, 'show_portofolio'])->name('page.show_portofolio');
+Route::get('/list_portofolio', [PageController::class, 'list_portofolio'])->name('page.list.portofolio');
+// Route::get('/portofolio/{id}', [PageController::class, 'show_portofolio'])->name('page.show.portofolio');
 Route::get('/programs', [PageController::class, 'programs'])->name('page.programs');
 Route::get('/articles', [PageController::class, 'articles'])->name('page.articles');
 Route::get('/visi-misi', [PageController::class, 'visiMisi'])->name('page.visi-misi');
@@ -115,6 +116,7 @@ Route::middleware(['auth', 'role:admin'])->group(function () {
 Route::get('/program/{slug}', [PageController::class, 'programSlug'])->name('program.slug');
 Route::get('/article/{slug}', [PageController::class, 'articleSlug'])->name('article.slug');
 Route::get('/course/{slug}', [PageController::class, 'courseSlug'])->name('course.slug');
+Route::get('/portofolio/{slug}', [PageController::class, 'portofolioSlug'])->name('portofolio.slug');
 Route::get('/data/create', 'DataController@create')->name('data.create');
 
 
