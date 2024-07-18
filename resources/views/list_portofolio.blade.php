@@ -1,7 +1,6 @@
 @extends('layouts.main')
 @section('style')
 <style>
-
     footer {
         background-image: none;
         background-color: var(--bs-gray-900);
@@ -10,24 +9,28 @@
         background-repeat: no-repeat;
         background-size: cover;
     }
+
     section.meetings-page {
-    background-image: none;
-    background-color:  var(--bs-gray-900);
-    padding-top: 140px;
-    padding-bottom: 0px 
+        background-image: none;
+        background-color: var(--bs-gray-900);
+        padding-top: 140px;
+        padding-bottom: 0px
     }
+
     section.heading-page {
-      background-color: var(--bs-gray-900);
-      background-image: none;
+        background-color: var(--bs-gray-900);
+        background-image: none;
         padding-top: 230px;
         padding-bottom: 110px;
         text-align: center;
     }
+
     section.contact-us {
-    background-image: none;
-    background-color: var(--bs-gray-900);
-    padding: 140px 0px 0px 0px;
+        background-image: none;
+        background-color: var(--bs-gray-900);
+        padding: 140px 0px 0px 0px;
     }
+
     .meeting-single-item .down-content p.description {
         margin-top: 0px;
         padding-top: 0px;
@@ -166,24 +169,24 @@
 <section class="heading-page header-text" id="top">
     <div class="container">
         <div class="row">
-          <h1 class="text-white mb-5">Portofolio Trilogika Edutama</h1>
-                      @foreach ($portofolios as $porto)
-                      <div class="col-md-4">
-                          <div class="tiles">
-                              <a href="#" class="thumbnail tile">
-                                  <img src="{{asset('image/portofolio/'.$porto->image)}}" style="height: 40vh; object-fit: cover;">
-                                  <div class="details">
-                                      <span class="title">{{$porto->title}}</span>
-                                      <span class="info">{!! strip_tags(Str::words($porto->content,'10','...')) !!}</span>
-                                  </div>
-                              </a>
-                          </div>
-                      </div>
-                      @endforeach
-                <div class="pagination justify-content-center">
-                  {{ $portofolios->links() }}
+            <h1 class="text-white mb-5">Portofolio Trilogika Edutama</h1>
+            @foreach ($portofolios as $porto)
+            <div class="col-md-4">
+                <div class="tiles">
+                    <a href="{{route('portofolio.slug',$porto->slug)}}" class="thumbnail tile">
+                        <img src="{{asset('image/portofolio/'.$porto->image)}}" style="height: 40vh; object-fit: cover;">
+                        <div class="details">
+                            <span class="title">{{$porto->title}}</span>
+                            <span class="info">{!! strip_tags(Str::words($porto->content,'10','...')) !!}</span>
+                        </div>
+                    </a>
                 </div>
+            </div>
+            @endforeach
+            <div class="pagination justify-content-center">
+                {{ $portofolios->links() }}
+            </div>
         </div>
     </div>
 </section>
-    @endsection
+@endsection
