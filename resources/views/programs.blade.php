@@ -107,7 +107,7 @@ App::setLocale('id');
                 <div class="card mb-3 border">
                     <div class="row g-0">
                         <div class="col-md-4">
-                            <img src="{{asset('image/program/'.$program->image)}}" class="img-fluid object-fit-cover" style="height: 200px;" alt="...">
+                            <img src="{{asset('image/program/'.$program->image)}}" class="img-fluid object-fit-cover" style="height: 280px;" alt="...">
                         </div>
                         <div class="col-md-8">
                             <div class="card-body">

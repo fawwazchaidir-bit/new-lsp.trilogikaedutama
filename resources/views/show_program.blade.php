@@ -67,6 +67,13 @@ App::setLocale('id');
             display: none;
         }
     }
+
+    /* Style for consistent image sizes */
+    .consistent-image {
+        width: 100%; /* Ensures the image takes the full width of its container */
+        height: 300px; /* Sets a fixed height */
+        object-fit: cover; /* Ensures the image covers the container while maintaining aspect ratio */
+    }
 </style>
 @endsection
 
@@ -84,87 +91,49 @@ App::setLocale('id');
 <section class="bg-white" style="margin-top: -350px;">
     <div class="container">
         <div class="row">
-            <div class="col-lg-12 mb-5 ">
-                        <div class="meeting-single-item">
-                            @if (!$program->image)
-                            <img src="{{asset('image/img_default.jpg')}}" style="height: 400px; object-fit: cover;" alt="">
-                            @else
-                            <div class="d-flex justify-content-center">
-                                <img src="{{asset('image/program/'.$program->image)}}" class="img-fluid" style="width: 70vh" alt="">
-                            </div>
-                            @endif
-                            <div class="text-center">
-                                <h4 class="fs-2" style="margin-top:90px;">{{$program->title}}</h4>
-                                <p class="text-secondary">By: Admin | {{Carbon\Carbon::parse($program->update_at)->locale('id')->isoFormat('DD MMMM YYYY')}}</p>
-                        </div>
-                    <div class="col-lg-4 mt-5 mb-2 ms-4 float-md-end" id="recent-article">
-                        <h4 class="d-flex justify-content-center mb-3">Program Lainya</h4>
-                        <hr>
-                        {{-- @foreach ($related as $relate) --}}
-
-                        <div class="card mt-2" style="border: none;">
-                            <div class="row g-0">
-                                <div class="col-md-4">
-                                    <img src="{{asset('image/program/'.$program->image)}}" style="height:100px; object-fit: cover;" alt="">
-                                </div>
-                                <div class="col-md-8">
-                                    <div class="card-body">
-                                        {{-- <a class="text-dark" href="{{route('article.slug',$relate->slug)}}"> --}}
-                                            <h6 class="card-title">{{$program->title}}</h6>
-                                        </a>
-                                        <p class="card-text"></p>
-                                        <p class="card-text"><small class="text-body-secondary">
-                                                <i class="far fa-clock"></i> {{$program->created_at->diffForHumans()}}</small></p>
-                                    </div>
-                                </div>
-                            </div>
-                            <hr>
-                        </div>
-                        {{-- @endforeach --}}
-                    </div>
-                    <p class="description mb-5">
-                        {!!$program->content!!}
-                    </p>
-                    {{-- <div class="row mt-5 border-top">
-                        <div class="col-12">
-                            <span class="fw-bold text-secondary small mb-1">Share</span>
-                            <div class="d-flex flex-row mt-3">
-                                <div class="me-3">
-                                    <a class="text-primary" href="#" data-sharer="facebook" data-hashtag="trilogikaedutama" data-url="https://trilogikaedutama.id/article/{{$article->slug}}">
-                                        <i class="fab fa-facebook-f" style="font-size: xx-large;"></i>
-                                    </a>
-                                </div>
-                                <div class="me-3">
-                                    <a class="text-primary" href="#" data-sharer="twitter" data-title="{{$article->title}}" data-hashtags="trilogikaedutama" data-url="https://trilogikaedutama.id/article/{{$article->slug}}">
-                                        <i class="fab fa-twitter" style="font-size: xx-large;"></i>
-                                    </a>
-                                </div>
-                                <div class="me-3">
-                                    <a class="text-success" href="#" data-sharer="whatsapp" data-title="{{$article->title}}" data-url="https://trilogikaedutama.id/article/{{$article->slug}}">
-                                        <i class="fab fa-whatsapp-square" style="font-size: xx-large;"></i>
-                                    </a>
-                                </div>
-                                <div class="me-3">
-                                    <a class="text-primary" href="#" data-sharer="linkedin" data-url="https://trilogikaedutama.id/article/{{$article->slug}}">
-                                        <i class="fab fa-linkedin" style="font-size: xx-large;"></i>
-                                    </a>
-                                </div>
-                                <div class="me-3">
-                                    <a class="text-primary" href="#" data-sharer="telegram" data-title="{{$article->title}}" data-url="https://trilogikaedutama.id/article/{{$article->slug}}">
-                                        <i class="fab fa-telegram" style="font-size: xx-large;"></i>
-                                    </a>
-                                </div>
-                                <div class="me-3">
-                                    <i class="fas fa-link" style="cursor: pointer; font-size: xx-large;" onclick="copyURL(this)" data-bs-container="body" data-bs-toggle="popover" data-bs-placement="top" data-bs-content="Copied"></i>
-                                </div>
-
-                                </a>
-                            </div>
-                        </div>
-                    </div> --}}
+            <div class="col-lg-12 mb-5">
+                <div class="meeting-single-item">
+                    @if (!$program->image)
+                    <img src="{{asset('image/img_default.jpg')}}" class="consistent-image" alt="Default Image">
+                    @else
                     <div class="d-flex justify-content-center">
-                        <a href="{{ route('pesan.program', $program->slug) }}" class="btn btn-primary"> Daftar Sekarang </a>
+                        <img src="{{asset('image/program/'.$program->image)}}" class="img-fluid consistent-image" alt="Program Image">
                     </div>
+                    @endif
+                    <div class="text-center">
+                        <h4 class="fs-2" style="margin-top:90px;">{{$program->title}}</h4>
+                        <p class="text-secondary">By: Admin | {{Carbon\Carbon::parse($program->update_at)->locale('id')->isoFormat('DD MMMM YYYY')}}</p>
+                    </div>
+                </div>
+                <div class="col-lg-4 mt-5 mb-2 ms-4 float-md-end" id="recent-article">
+                    <h4 class="d-flex justify-content-center mb-3">Program Lainya</h4>
+                    <hr>
+                    {{-- @foreach ($related as $relate) --}}
+                    <div class="card mt-2" style="border: none;">
+                        <div class="row g-0">
+                            <div class="col-md-4">
+                                <img src="{{asset('image/program/'.$program->image)}}" class="consistent-image" alt="Related Program Image">
+                            </div>
+                            <div class="col-md-8">
+                                <div class="card-body">
+                                    {{-- <a class="text-dark" href="{{route('article.slug',$relate->slug)}}"> --}}
+                                    <h6 class="card-title">{{$program->title}}</h6>
+                                    </a>
+                                    <p class="card-text"></p>
+                                    <p class="card-text"><small class="text-body-secondary">
+                                            <i class="far fa-clock"></i> {{$program->created_at->diffForHumans()}}</small></p>
+                                </div>
+                            </div>
+                        </div>
+                        <hr>
+                    </div>
+                    {{-- @endforeach --}}
+                </div>
+                <p class="description mb-5">
+                    {!!$program->content!!}
+                </p>
+                <div class="d-flex justify-content-center">
+                    <a href="{{ route('pesan.program', $program->slug) }}" class="btn btn-primary"> Daftar Sekarang </a>
                 </div>
             </div>
         </div>

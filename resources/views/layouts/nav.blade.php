@@ -25,6 +25,15 @@
                 color: black;
                 /* Warna hitam untuk tampilan mobile */
             }
+
+        }
+
+        @media only screen and (max-width: 400px) {
+            .logo-text {
+                font-size: 11px;
+                display: none;
+                /* Warna hitam untuk tampilan mobile */
+            }
         }
     </style>
 </head>
