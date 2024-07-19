@@ -94,10 +94,10 @@ App::setLocale('id');
             <div class="col-lg-12 mb-5">
                 <div class="meeting-single-item">
                     @if (!$program->image)
-                    <img src="{{asset('image/img_default.jpg')}}" class="consistent-image" alt="Default Image">
+                    <img src="{{asset('image/img_default.jpg')}}" class="img-fluid" alt="Default Image">
                     @else
                     <div class="d-flex justify-content-center">
-                        <img src="{{asset('image/program/'.$program->image)}}" class="img-fluid consistent-image" alt="Program Image">
+                        <img src="{{asset('image/program/'.$program->image)}}" class="img-fluid" style="width: 70vh" alt="Program Image">
                     </div>
                     @endif
                     <div class="text-center">
@@ -112,7 +112,7 @@ App::setLocale('id');
                     <div class="card mt-2" style="border: none;">
                         <div class="row g-0">
                             <div class="col-md-4">
-                                <img src="{{asset('image/program/'.$program->image)}}" class="consistent-image" alt="Related Program Image">
+                                <img src="{{asset('image/program/'.$program->image)}}" class="img-fluid" alt="Related Program Image">
                             </div>
                             <div class="col-md-8">
                                 <div class="card-body">
