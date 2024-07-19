@@ -73,7 +73,7 @@
 <script>
     var toolbarOptions = [
         ['bold', 'italic', 'underline', 'strike'], // toggled buttons
-        ['blockquote'],
+        ['blockquote','link'],
         [{
             'list': 'ordered'
         }, {
