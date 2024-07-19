@@ -56,6 +56,12 @@
                     </div>
                     <div class="col-12">
                         <div class="form-group">
+                            <label for="basicInput">Link</label>
+                            <input type="text" value="{{$program->link}}" name="link" class="form-control">
+                        </div>
+                    </div>
+                    <div class="col-12">
+                        <div class="form-group">
                             <label for="basicInput">Content</label>
                             <div id="editor" style="height: 240px;">{!!$program->content!!}
                             </div>
@@ -78,7 +84,7 @@
 <script>
     var toolbarOptions = [
         ['bold', 'italic', 'underline', 'strike'], // toggled buttons
-        ['blockquote','link'],
+        ['blockquote', 'link'],
         [{
             'list': 'ordered'
         }, {

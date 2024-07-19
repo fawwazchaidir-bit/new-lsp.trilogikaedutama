@@ -70,9 +70,12 @@ App::setLocale('id');
 
     /* Style for consistent image sizes */
     .consistent-image {
-        width: 100%; /* Ensures the image takes the full width of its container */
-        height: 300px; /* Sets a fixed height */
-        object-fit: cover; /* Ensures the image covers the container while maintaining aspect ratio */
+        width: 100%;
+        /* Ensures the image takes the full width of its container */
+        height: 300px;
+        /* Sets a fixed height */
+        object-fit: cover;
+        /* Ensures the image covers the container while maintaining aspect ratio */
     }
 </style>
 @endsection
@@ -133,7 +136,7 @@ App::setLocale('id');
                     {!!$program->content!!}
                 </p>
                 <div class="d-flex justify-content-center">
-                    <a href="{{ route('pesan.program', $program->slug) }}" class="btn btn-primary"> Daftar Sekarang </a>
+                    <a href="{{$program->link}}" class="btn btn-primary"> Daftar Sekarang </a>
                 </div>
             </div>
         </div>

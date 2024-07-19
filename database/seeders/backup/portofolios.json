@@ -1,31 +1,281 @@
-
 [
-{"id":"1","title":"Pelatihan & Sertifikasi Kompetensi Bagi Dosen Jurusan Agribisnis Fakultas Pertanian Universitas Lampung","slug":"pelatihan-sertifikasi-kompetensi-bagi-dosen-jurusan-agribisnis-fakultas-pertanian-universitas-lampung","content":"<p>Pelatihan & Sertifikasi Kompetensi Bidang Digital Marketing dan Manajer Pendamping UMKM, Bagi Dosen Jurusan Agribisnis Fakultas Pertanian Universitas Lampung <br><\/p>","image":"20240311_unila.jpg","created_at":"2023-11-22 13:05:00","updated_at":"2024-03-11 06:07:35"},
-{"id":"2","title":"Pelatihan & Sertifikasi Kompetensi UPN “VETERAN” Yogyakarta.","slug":"pelatihan-sertifikasi-kompetensi-upn-veteran-yogyakarta","content":"<p>Pelatihan &amp; Sertifikasi Kompetensi Skema Digital Marketing Prodi Administrasi Bisnis Fakutas Ilmu Sosial dan Ilmu Politik UPN “VETERAN” Yogyakarta.<br><\/p>","image":"20240311_upn (5).jpg","created_at":"2022-11-15 13:14:00","updated_at":"2024-03-11 06:15:44"},
-{"id":"3","title":"Bimbingan Teknis Bagi Penyuluh Pertanian Kabupaten Kulonprogo","slug":"bimbingan-teknis-bagi-penyuluh-pertanian-kabupaten-kulonprogo","content":"<p>Bimbingan Teknis Bagi 83 Penyuluh Pertanian Kabupaten Kulonprogo di Dinas Pertanian dan Pangan Kabupaten Kulon Progo.<br><\/p>","image":"20240311_disperta kulonprogo.JPG","created_at":"2023-12-12 13:30:00","updated_at":"2024-03-11 06:31:48"},
-{"id":"4","title":"Sertifikasi Kompetensi bagi Dosen Politeknik Negeri Lampung","slug":"sertifikasi-kompetensi-bagi-dosen-politeknik-negeri-lampung","content":"<p>Sertifikasi Kompetensi Manajer Pengelola Lembaga Pendamping UMKM bagi Dosen Politeknik Negeri Lampung&nbsp;<br><\/p>","image":"20240311_polinela.jpg","created_at":"2023-12-07 13:40:00","updated_at":"2024-03-11 06:41:46"},
-{"id":"5","title":"Jaring Pengaman Sosial Angkatan 3","slug":"jaring-pengaman-sosial-angkatan-3","content":"<p>Pelatihan dan Sertifikasi Digital Marketing Program Jaring Pengaman Sosial Angkatan 3<br><\/p>","image":"20240311_jps3.JPG","created_at":"2023-12-27 13:50:00","updated_at":"2024-03-11 06:51:43"},
-{"id":"6","title":"Program Kerjasama Pelatihan Kerja","slug":"program-kerjasama-pelatihan-kerja","content":"<p>Program Kerjasama Pelatihan Kerja di Babarsari Sleman Yogyakarta dengan pelatihan digital marketing dan e-commerce<br><\/p>","image":"20240311_kerjasama pelatihan kerja.JPG","created_at":"2024-02-07 13:54:00","updated_at":"2024-03-11 06:55:59"},
-{"id":"7","title":"Jaring Pengaman Sosial Angkatan 1","slug":"jaring-pengaman-sosial-angkatan-1","content":"<p><span style=\"font-size: var(--bs-body-font-size); font-weight: var(--bs-body-font-weight); text-align: var(--bs-body-text-align);\">Jaring Pengaman Sosial Angkatan 1<\/span><br><\/p>","image":"20240312_jps 1.jpg","created_at":"2023-01-21 10:09:00","updated_at":"2024-03-12 03:09:41"},
-{"id":"8","title":"Jaring Pengaman Sosial Angkatan 2","slug":"jaring-pengaman-sosial-angkatan-2","content":"<p>Jaring Pengaman Sosial Angkatan 2<br><\/p>","image":"20240312_jps 2.jpg","created_at":"2023-10-12 10:10:00","updated_at":"2024-03-12 03:11:15"},
-{"id":"9","title":"FGD 2022","slug":"fgd-2022","content":"<p>Focus Group Discussion dalam Pengembangan Kompetensi Sumber Daya Manusia Bidang Pariwisata DIY<br><\/p>","image":"20240312_fgd.JPG","created_at":"2022-10-20 10:12:00","updated_at":"2024-03-12 03:13:17"},
-{"id":"10","title":"FGD 2018","slug":"fgd-2018","content":"<p>Focus Group Discussion Penilaian Desa Bidang Pembangungan dan Pemberdayaan Masyarakat Desa.<br><\/p>","image":"20240312_fgd 2018.JPG","created_at":"2018-09-22 10:14:00","updated_at":"2024-03-12 03:14:36"},
-{"id":"11","title":"Workshop ToT Pelatihan Pelatih di Tempat Kerja DIY","slug":"workshop-tot-pelatihan-pelatih-di-tempat-kerja-diy","content":"<p>Workshop ToT Pelatihan Pelatih di Tempat Kerja DIY<br><\/p>","image":"20240312_workshop pelatihan pelatih di tempat kerja.JPG","created_at":"2019-03-11 10:15:00","updated_at":"2024-03-12 03:16:56"},
-{"id":"12","title":"Pelatihan & Sertifikasi Kompetensi di SMK Negeri 1 Bantul","slug":"pelatihan-sertifikasi-kompetensi-di-smk-negeri-1-bantul","content":"<p>Pelatihan &amp; Sertifikasi Kompetensi Skema Digital Marketing SMK Negeri 1 Bantul<br><\/p>","image":"20240312_sertifikasi kompetensi smk 1 bantul.JPG","created_at":"2022-04-18 10:19:00","updated_at":"2024-03-12 03:19:47"},
-{"id":"13","title":"Bimtek & Sertifikasi guru pendamping magang DIY","slug":"bimtek-sertifikasi-guru-pendamping-magang-diy","content":"<p>Bimtek &amp; Sertifikasi guru pendamping magang DIY<br><\/p>","image":"20240312_bimtek guru pendamping magang diy.JPG","created_at":"2021-06-20 10:20:00","updated_at":"2024-03-12 03:20:50"},
-{"id":"14","title":"Diklat 3 in 1 Berbasis Kompetensi Operator Finishing Furnitur Angkatan 1","slug":"diklat-3-in-1-berbasis-kompetensi-operator-finishing-furnitur-angkatan-1","content":"<p>Diklat 3-In-1 Berbasis Kompetensi Operator Finishing Furnitur Angkatan 1<br><\/p>","image":"20240312_diklat 3 in 1 operator finishing funiture angkatan 1.JPG","created_at":"2021-03-15 10:21:00","updated_at":"2024-03-12 03:22:07"},
-{"id":"15","title":"Pelatihan Upgrading Pelatih di Tempat Kerja (Mentor Pemagangan) Angkatan II","slug":"pelatihan-upgrading-pelatih-di-tempat-kerja-mentor-pemagangan-angkatan-ii","content":"<p>Pelatihan Upgrading Pelatih di Tempat Kerja (Mentor Pemagangan) Angkatan II<br><\/p>","image":"20240312_mentor pemagangan angkatan 2.JPG","created_at":"2019-12-20 10:23:00","updated_at":"2024-03-12 03:23:52"},
-{"id":"16","title":"Pelatihan Jurnalistik Komisi Media Pengurus Wilayah NU DIY dan Universitas Nahdlatul Ulama Yogyakarta","slug":"pelatihan-jurnalistik-komisi-media-pengurus-wilayah-nu-diy-dan-universitas-nahdlatul-ulama-yogyakarta","content":"<p>Pelatihan Jurnalistik Komisi Media Pengurus Wilayah NU DIY dan Universitas Nahdlatul Ulama Yogyakarta.<br><\/p>","image":"20240312_pelatihan jurnalistik unu.JPG","created_at":"2019-09-09 10:26:00","updated_at":"2024-03-12 03:27:06"},
-{"id":"17","title":"Halal Expo 2022","slug":"halal-expo-2022","content":"<p>Halal Expo 2022 Percepatan Inklusi Keuangan&nbsp;<span style=\"font-size: var(--bs-body-font-size); font-weight: var(--bs-body-font-weight); text-align: var(--bs-body-text-align);\">Bagi UMKM Go Export&nbsp;<\/span><span style=\"font-size: var(--bs-body-font-size); font-weight: var(--bs-body-font-weight); text-align: var(--bs-body-text-align);\">(Kementerian Koordinator bidang Perekonomian)<\/span><\/p>","image":"20240312_halal expo.JPG","created_at":"2022-06-09 10:28:00","updated_at":"2024-03-12 03:28:27"},
-{"id":"18","title":"Seminar Internasional Percepatan Inklusi Keuangan Bagi UMKM Go Export","slug":"seminar-internasional-percepatan-inklusi-keuangan-bagi-umkm-go-export","content":"<p>Seminar Internasional Percepatan Inklusi Keuangan Bagi UMKM Go Export<\/p><p>(Kementerian Koordinator bidang Perekonomian)<\/p>","image":"20240312_expo go export.JPG","created_at":"2022-06-09 10:29:00","updated_at":"2024-03-12 03:29:29"},
-{"id":"19","title":"Pelatihan & Sertifikasi Kompetensi Bagi Dosen Jurusan Ekonomi dan Bisnis Politeknik Negeri Lampung","slug":"pelatihan-sertifikasi-kompetensi-bagi-dosen-jurusan-ekonomi-dan-bisnis-politeknik-negeri-lampung","content":"<p>Pelatihan &amp; Sertifikasi Kompetensi Bidang Kewirausahaan Industri Jenjang IV dan Manajemen Strategis Bagi Dosen Jurusan Ekonomi dan Bisnis Politeknik Negeri Lampung.<br><\/p>","image":"20240312_polinela.JPG","created_at":"2022-10-05 10:55:00","updated_at":"2024-03-12 03:56:44"},
-{"id":"20","title":"Outing Dosen Politeknik Negeri Lampung di Cangkringan Merapi","slug":"outing-dosen-politeknik-negeri-lampung-di-cangkringan-merapi","content":"<p>Kegiatan Outing Dosen Politeknik Negeri Lampung di Cangkringan, Merapi.<br><\/p>","image":"20240312_polinela outing.JPG","created_at":"2022-10-05 10:57:00","updated_at":"2024-03-12 03:57:42"},
-{"id":"21","title":"Outing Dosen Universitas Lampung di Cangkringan Merapi","slug":"outing-dosen-universitas-lampung-di-cangkringan-merapi","content":"<p>Kegiatan Outing Dosen Universitas Lampung di Cangkringan, Merapi&nbsp;<br><\/p>","image":"20240312_outing unila.jpg","created_at":"2023-11-22 10:59:00","updated_at":"2024-03-12 04:03:46"},
-{"id":"22","title":"Pelatihan & Sertifikasi Kompetensi Bidang E-Commerce UPN \"Veteran\" Yogyakarta","slug":"pelatihan-sertifikasi-kompetensi-bidang-e-commerce-upn-veteran-yogyakarta","content":"<p>Pelatihan &amp; Sertifikasi Kompetensi Bidang E-Commerce bagi Mahasiswa Jurusan Ilmu Administrasi Bisnis Fakultas Ilmu Fakultas Ilmu Sosial dan Ilmu Politik UPN \"Veteran\" Yogyakarta<br><\/p>","image":"20240312_upn ecommerce.JPG","created_at":"2023-12-08 11:07:00","updated_at":"2024-03-12 04:07:43"},
-{"id":"23","title":"Training of Trainer KKNI Level 3 Angkatan 1 di Balai Diklat Industri Yogyakarta","slug":"training-of-trainer-kkni-level-3-angkatan-1-di-balai-diklat-industri-yogyakarta","content":"<p>Training of Trainer KKNI Level 3 Bidang Pelatihan Sub Bidang Metodologi Pelatihan Angkatan 1 di Balai Diklat Industri Yogyakarta&nbsp;<br><\/p>","image":"20240312_bdi angkatan 1.JPG","created_at":"2023-11-27 11:09:00","updated_at":"2024-03-12 04:09:44"},
-{"id":"24","title":"Training of Trainer KKNI Level 3 Angkatan 2 di Balai Diklat Industri Yogyakarta","slug":"training-of-trainer-kkni-level-3-angkatan-2-di-balai-diklat-industri-yogyakarta","content":"<p>Training of Trainer KKNI Level 3 Bidang Pelatihan Sub Bidang Metodologi Pelatihan Angkatan 2 di Balai Diklat Industri Yogyakarta<br><\/p>","image":"20240312_bdi angkatan 2.JPG","created_at":"2023-12-11 11:10:00","updated_at":"2024-03-12 04:10:51"},
-{"id":"25","title":"Labsos Universitas Nahdlatul Ulama","slug":"labsos-universitas-nahdlatul-ulama","content":"<p>Labsos Universitas Nahdlatul Ulama<br><\/p>","image":"20240312_labsos unu.JPG","created_at":"2023-10-05 11:14:00","updated_at":"2024-03-12 04:16:16"},
-{"id":"26","title":"Sertifikasi Kompetensi untuk siswa MAN 2 Bantul","slug":"sertifikasi-kompetensi-untuk-siswa-man-2-bantul","content":"<p>Sertifikasi Kompetensi Desainer grafis muda untuk siswa MAN 2 Bantul yang dilaksanakan pada tanggal 23 Januari 2024<br><\/p>","image":"20240312_man 2 bantul.JPG","created_at":"2024-01-23 11:18:00","updated_at":"2024-03-12 04:20:05"},
-{"id":"27","title":"Pelatihan & Sertifikasi Kompetensi  Bagi Dosen Program Studi Akuntansi Politeknik Negeri Lampung","slug":"pelatihan-sertifikasi-kompetensi-bagi-dosen-program-studi-akuntansi-politeknik-negeri-lampung","content":"<p>Pelatihan &amp; Sertifikasi Kompetensi Bidang Manajemen Strategis, Bagi Dosen Program Studi Akuntansi Perpajakan Politeknik Negeri Lampung.<br><\/p>","image":"20240312_polinela manajemen stategis.JPG","created_at":"2022-10-03 11:22:00","updated_at":"2024-03-12 04:23:12"},
-{"id":"28","title":"Pelatihan & Sertifikasi bagi dosen Prodi Agribisnis Jurusan Ekonomi dan Bisnis Politeknik Negeri Lampung","slug":"pelatihan-sertifikasi-bagi-dosen-prodi-agribisnis-jurusan-ekonomi-dan-bisnis-politeknik-negeri-lampung","content":"<p>Pelatihan &amp; Sertifikasi Bidang Tenaga Pemasaran Stratejik Kompetensi bagi dosen Prodi Agribisnis Jurusan Ekonomi dan Bisnis Politeknik Negeri Lampung&nbsp; &nbsp;<br><\/p>","image":"20240312_polinela tenaga pemasaran stratejik.JPG","created_at":"2022-10-03 11:24:00","updated_at":"2024-03-12 04:25:03"}
+    {
+        "id": "1",
+        "title": "Pelatihan & Sertifikasi Kompetensi Bagi Dosen Jurusan Agribisnis Fakultas Pertanian Universitas Lampung",
+        "slug": "pelatihan-sertifikasi-kompetensi-bagi-dosen-jurusan-agribisnis-fakultas-pertanian-universitas-lampung",
+        "content": "<p>Pelatihan &amp; Sertifikasi Kompetensi Bidang Digital Marketing dan Manajer Pendamping UMKM, Bagi Dosen Jurusan Agribisnis Fakultas Pertanian Universitas Lampung.<\/p><p><br><\/p><p>Pelatihan dan Sertifikasi Kompetensi skema Pendamping UMKM Lv.6 bagi Dosen Politeknik Negeri Lampung.<br><\/p>",
+        "image": "20240311_unila.jpg",
+        "created_at": "2023-11-22 13:05:00",
+        "updated_at": "2024-07-15 08:58:57"
+    },
+    {
+        "id": "2",
+        "title": "Pelatihan & Sertifikasi Kompetensi UPN “VETERAN” Yogyakarta.",
+        "slug": "pelatihan-sertifikasi-kompetensi-upn-veteran-yogyakarta",
+        "content": "<p>Pelatihan &amp; Sertifikasi Kompetensi Skema Digital Marketing Prodi Administrasi Bisnis Fakutas Ilmu Sosial dan Ilmu Politik UPN “VETERAN” Yogyakarta.<br><\/p>",
+        "image": "20240311_upn (5).jpg",
+        "created_at": "2022-11-15 13:14:00",
+        "updated_at": "2024-03-11 06:15:44"
+    },
+    {
+        "id": "3",
+        "title": "Bimbingan Teknis Bagi Penyuluh Pertanian Kabupaten Kulonprogo",
+        "slug": "bimbingan-teknis-bagi-penyuluh-pertanian-kabupaten-kulonprogo",
+        "content": "<p>Bimbingan Teknis Bagi 83 Penyuluh Pertanian Kabupaten Kulonprogo di Dinas Pertanian dan Pangan Kabupaten Kulon Progo.<br><\/p>",
+        "image": "20240311_disperta kulonprogo.JPG",
+        "created_at": "2023-12-12 13:30:00",
+        "updated_at": "2024-03-11 06:31:48"
+    },
+    {
+        "id": "4",
+        "title": "Sertifikasi Kompetensi bagi Dosen Politeknik Negeri Lampung",
+        "slug": "sertifikasi-kompetensi-bagi-dosen-politeknik-negeri-lampung",
+        "content": "<p>Sertifikasi Kompetensi Manajer Pengelola Lembaga Pendamping UMKM bagi Dosen Politeknik Negeri Lampung&nbsp;<br><\/p>",
+        "image": "20240311_polinela.jpg",
+        "created_at": "2023-12-07 13:40:00",
+        "updated_at": "2024-03-11 06:41:46"
+    },
+    {
+        "id": "5",
+        "title": "Jaring Pengaman Sosial Angkatan 3",
+        "slug": "jaring-pengaman-sosial-angkatan-3",
+        "content": "<p>Pelatihan dan Sertifikasi Digital Marketing Program Jaring Pengaman Sosial Angkatan 3<br><\/p>",
+        "image": "20240311_jps3.JPG",
+        "created_at": "2023-12-27 13:50:00",
+        "updated_at": "2024-03-11 06:51:43"
+    },
+    {
+        "id": "6",
+        "title": "Program Kerjasama Pelatihan Kerja",
+        "slug": "program-kerjasama-pelatihan-kerja",
+        "content": "<p>Trilogika Edutama Yogyakarta bekerjasama dengan Dinas Tenaga Kerja Kabupaten Sleman menyelenggarakan Program Kerjasama Pelatihan Kerja Kejuruan Internet Marketing bagi Masyarakat wilayah Kelurahan Caturtunggal, Kecamatan Depok, Kabupaten Sleman.<\/p><p><br><\/p><p>Pelatihan dibuka langsung oleh Kepala Dinas Tenaga Kerja Kab. Sleman Ibu Sutiasih, SP, MM, yang diikuti oleh 16 warga sekitar Caturtunggal ini dilaksanakan selama 12 hari mulai 25 Januari hingga 7 Februari 2024. Kegiatan ini untuk mewujudkan SDM Unggul Indonesia Maju<\/p><div><br><\/div>",
+        "image": "20240311_kerjasama pelatihan kerja.JPG",
+        "created_at": "2024-02-07 13:54:00",
+        "updated_at": "2024-07-15 08:58:05"
+    },
+    {
+        "id": "7",
+        "title": "Jaring Pengaman Sosial Angkatan 1",
+        "slug": "jaring-pengaman-sosial-angkatan-1",
+        "content": "<p><span style=\"font-size: var(--bs-body-font-size); font-weight: var(--bs-body-font-weight); text-align: var(--bs-body-text-align);\">Jaring Pengaman Sosial Angkatan 1<\/span><br><\/p>",
+        "image": "20240312_jps 1.jpg",
+        "created_at": "2023-01-21 10:09:00",
+        "updated_at": "2024-03-12 03:09:41"
+    },
+    {
+        "id": "8",
+        "title": "Jaring Pengaman Sosial Angkatan 2",
+        "slug": "jaring-pengaman-sosial-angkatan-2",
+        "content": "<p>Jaring Pengaman Sosial Angkatan 2<br><\/p>",
+        "image": "20240312_jps 2.jpg",
+        "created_at": "2023-10-12 10:10:00",
+        "updated_at": "2024-03-12 03:11:15"
+    },
+    {
+        "id": "9",
+        "title": "FGD 2022",
+        "slug": "fgd-2022",
+        "content": "<p>Focus Group Discussion dalam Pengembangan Kompetensi Sumber Daya Manusia Bidang Pariwisata DIY<br><\/p>",
+        "image": "20240312_fgd.JPG",
+        "created_at": "2022-10-20 10:12:00",
+        "updated_at": "2024-03-12 03:13:17"
+    },
+    {
+        "id": "10",
+        "title": "FGD 2018",
+        "slug": "fgd-2018",
+        "content": "<p>Focus Group Discussion Penilaian Desa Bidang Pembangungan dan Pemberdayaan Masyarakat Desa.<br><\/p>",
+        "image": "20240312_fgd 2018.JPG",
+        "created_at": "2018-09-22 10:14:00",
+        "updated_at": "2024-03-12 03:14:36"
+    },
+    {
+        "id": "11",
+        "title": "Workshop ToT Pelatihan Pelatih di Tempat Kerja DIY",
+        "slug": "workshop-tot-pelatihan-pelatih-di-tempat-kerja-diy",
+        "content": "<p>Workshop ToT Pelatihan Pelatih di Tempat Kerja DIY<br><\/p>",
+        "image": "20240312_workshop pelatihan pelatih di tempat kerja.JPG",
+        "created_at": "2019-03-11 10:15:00",
+        "updated_at": "2024-03-12 03:16:56"
+    },
+    {
+        "id": "12",
+        "title": "Pelatihan & Sertifikasi Kompetensi di SMK Negeri 1 Bantul",
+        "slug": "pelatihan-sertifikasi-kompetensi-di-smk-negeri-1-bantul",
+        "content": "<p>Pelatihan &amp; Sertifikasi Kompetensi Skema Digital Marketing SMK Negeri 1 Bantul<br><\/p>",
+        "image": "20240312_sertifikasi kompetensi smk 1 bantul.JPG",
+        "created_at": "2022-04-18 10:19:00",
+        "updated_at": "2024-03-12 03:19:47"
+    },
+    {
+        "id": "13",
+        "title": "Bimtek & Sertifikasi guru pendamping magang DIY",
+        "slug": "bimtek-sertifikasi-guru-pendamping-magang-diy",
+        "content": "<p>Bimtek &amp; Sertifikasi guru pendamping magang DIY<br><\/p>",
+        "image": "20240312_bimtek guru pendamping magang diy.JPG",
+        "created_at": "2021-06-20 10:20:00",
+        "updated_at": "2024-03-12 03:20:50"
+    },
+    {
+        "id": "14",
+        "title": "Diklat 3 in 1 Berbasis Kompetensi Operator Finishing Furnitur Angkatan 1",
+        "slug": "diklat-3-in-1-berbasis-kompetensi-operator-finishing-furnitur-angkatan-1",
+        "content": "<p>Diklat 3-In-1 Berbasis Kompetensi Operator Finishing Furnitur Angkatan 1<br><\/p>",
+        "image": "20240312_diklat 3 in 1 operator finishing funiture angkatan 1.JPG",
+        "created_at": "2021-03-15 10:21:00",
+        "updated_at": "2024-03-12 03:22:07"
+    },
+    {
+        "id": "15",
+        "title": "Pelatihan Upgrading Pelatih di Tempat Kerja (Mentor Pemagangan) Angkatan II",
+        "slug": "pelatihan-upgrading-pelatih-di-tempat-kerja-mentor-pemagangan-angkatan-ii",
+        "content": "<p>Pelatihan Upgrading Pelatih di Tempat Kerja (Mentor Pemagangan) Angkatan II<br><\/p>",
+        "image": "20240312_mentor pemagangan angkatan 2.JPG",
+        "created_at": "2019-12-20 10:23:00",
+        "updated_at": "2024-03-12 03:23:52"
+    },
+    {
+        "id": "16",
+        "title": "Pelatihan Jurnalistik Komisi Media Pengurus Wilayah NU DIY dan Universitas Nahdlatul Ulama Yogyakarta",
+        "slug": "pelatihan-jurnalistik-komisi-media-pengurus-wilayah-nu-diy-dan-universitas-nahdlatul-ulama-yogyakarta",
+        "content": "<p>Pelatihan Jurnalistik Komisi Media Pengurus Wilayah NU DIY dan Universitas Nahdlatul Ulama Yogyakarta.<br><\/p>",
+        "image": "20240312_pelatihan jurnalistik unu.JPG",
+        "created_at": "2019-09-09 10:26:00",
+        "updated_at": "2024-03-12 03:27:06"
+    },
+    {
+        "id": "17",
+        "title": "Halal Expo 2022",
+        "slug": "halal-expo-2022",
+        "content": "<p>Halal Expo 2022 Percepatan Inklusi Keuangan&nbsp;<span style=\"font-size: var(--bs-body-font-size); font-weight: var(--bs-body-font-weight); text-align: var(--bs-body-text-align);\">Bagi UMKM Go Export&nbsp;<\/span><span style=\"font-size: var(--bs-body-font-size); font-weight: var(--bs-body-font-weight); text-align: var(--bs-body-text-align);\">(Kementerian Koordinator bidang Perekonomian)<\/span><\/p>",
+        "image": "20240312_halal expo.JPG",
+        "created_at": "2022-06-09 10:28:00",
+        "updated_at": "2024-03-12 03:28:27"
+    },
+    {
+        "id": "18",
+        "title": "Seminar Internasional Percepatan Inklusi Keuangan Bagi UMKM Go Export",
+        "slug": "seminar-internasional-percepatan-inklusi-keuangan-bagi-umkm-go-export",
+        "content": "<p>Seminar Internasional Percepatan Inklusi Keuangan Bagi UMKM Go Export<\/p><p>(Kementerian Koordinator bidang Perekonomian)<\/p>",
+        "image": "20240312_expo go export.JPG",
+        "created_at": "2022-06-09 10:29:00",
+        "updated_at": "2024-03-12 03:29:29"
+    },
+    {
+        "id": "19",
+        "title": "Pelatihan & Sertifikasi Kompetensi Bagi Dosen Jurusan Ekonomi dan Bisnis Politeknik Negeri Lampung",
+        "slug": "pelatihan-sertifikasi-kompetensi-bagi-dosen-jurusan-ekonomi-dan-bisnis-politeknik-negeri-lampung",
+        "content": "<p>Pelatihan &amp; Sertifikasi Kompetensi Bidang Kewirausahaan Industri Jenjang IV dan Manajemen Strategis Bagi Dosen Jurusan Ekonomi dan Bisnis Politeknik Negeri Lampung.<br><\/p>",
+        "image": "20240312_polinela.JPG",
+        "created_at": "2022-10-05 10:55:00",
+        "updated_at": "2024-03-12 03:56:44"
+    },
+    {
+        "id": "20",
+        "title": "Outing Dosen Politeknik Negeri Lampung di Cangkringan Merapi",
+        "slug": "outing-dosen-politeknik-negeri-lampung-di-cangkringan-merapi",
+        "content": "<p>Kegiatan Outing Dosen Politeknik Negeri Lampung di Cangkringan, Merapi.<br><\/p>",
+        "image": "20240312_polinela outing.JPG",
+        "created_at": "2022-10-05 10:57:00",
+        "updated_at": "2024-03-12 03:57:42"
+    },
+    {
+        "id": "21",
+        "title": "Outing Dosen Universitas Lampung di Cangkringan Merapi",
+        "slug": "outing-dosen-universitas-lampung-di-cangkringan-merapi",
+        "content": "<p>Kegiatan Outing Dosen Universitas Lampung di Cangkringan, Merapi&nbsp;<br><\/p>",
+        "image": "20240312_outing unila.jpg",
+        "created_at": "2023-11-22 10:59:00",
+        "updated_at": "2024-03-12 04:03:46"
+    },
+    {
+        "id": "22",
+        "title": "Pelatihan & Sertifikasi Kompetensi Bidang E-Commerce UPN \"Veteran\" Yogyakarta",
+        "slug": "pelatihan-sertifikasi-kompetensi-bidang-e-commerce-upn-veteran-yogyakarta",
+        "content": "<p>Pelatihan &amp; Sertifikasi Kompetensi Bidang E-Commerce bagi Mahasiswa Jurusan Ilmu Administrasi Bisnis Fakultas Ilmu Fakultas Ilmu Sosial dan Ilmu Politik UPN \"Veteran\" Yogyakarta<br><\/p>",
+        "image": "20240312_upn ecommerce.JPG",
+        "created_at": "2023-12-08 11:07:00",
+        "updated_at": "2024-03-12 04:07:43"
+    },
+    {
+        "id": "23",
+        "title": "Training of Trainer KKNI Level 3 Angkatan 1 di Balai Diklat Industri Yogyakarta",
+        "slug": "training-of-trainer-kkni-level-3-angkatan-1-di-balai-diklat-industri-yogyakarta",
+        "content": "<p>Training of Trainer KKNI Level 3 Bidang Pelatihan Sub Bidang Metodologi Pelatihan Angkatan 1 di Balai Diklat Industri Yogyakarta&nbsp;<br><\/p>",
+        "image": "20240312_bdi angkatan 1.JPG",
+        "created_at": "2023-11-27 11:09:00",
+        "updated_at": "2024-03-12 04:09:44"
+    },
+    {
+        "id": "24",
+        "title": "Training of Trainer KKNI Level 3 Angkatan 2 di Balai Diklat Industri Yogyakarta",
+        "slug": "training-of-trainer-kkni-level-3-angkatan-2-di-balai-diklat-industri-yogyakarta",
+        "content": "<p>Training of Trainer (ToT) adalah sebuah metode guna meningkatkan kemampuan mengajar bagi para Pengajar. Pada kesempatan ini, Trilogika Edutama bekerjasama dengan Kementerian Perindustrian melalui Balai Besar Standarisasi dan Jasa Industri Kulit, Karet, dan Plastik &amp; Balai Diklat Industri menyelenggarakan pelatihan ToT KKNI Lv. 3 Bidang Pelatihan Sub. Bidang Metodologi Pelatihan Jabatan Instruktur Junior bagi Anggota Asosiasi dibawah BBSJIKKP dan BDI Yogyakarta.<br><\/p>",
+        "image": "20240312_bdi angkatan 2.JPG",
+        "created_at": "2023-12-11 11:10:00",
+        "updated_at": "2024-07-15 08:57:22"
+    },
+    {
+        "id": "25",
+        "title": "Labsos Universitas Nahdlatul Ulama",
+        "slug": "labsos-universitas-nahdlatul-ulama",
+        "content": "<p>Labsos Universitas Nahdlatul Ulama<br><\/p>",
+        "image": "20240312_labsos unu.JPG",
+        "created_at": "2023-10-05 11:14:00",
+        "updated_at": "2024-03-12 04:16:16"
+    },
+    {
+        "id": "26",
+        "title": "Sertifikasi Kompetensi untuk siswa MAN 2 Bantul",
+        "slug": "sertifikasi-kompetensi-untuk-siswa-man-2-bantul",
+        "content": "<p>Sertifikasi Kompetensi Desainer grafis muda untuk siswa MAN 2 Bantul yang dilaksanakan pada tanggal 23 Januari 2024<br><\/p>",
+        "image": "20240312_man 2 bantul.JPG",
+        "created_at": "2024-01-23 11:18:00",
+        "updated_at": "2024-03-12 04:20:05"
+    },
+    {
+        "id": "27",
+        "title": "Pelatihan & Sertifikasi Kompetensi  Bagi Dosen Program Studi Akuntansi Politeknik Negeri Lampung",
+        "slug": "pelatihan-sertifikasi-kompetensi-bagi-dosen-program-studi-akuntansi-politeknik-negeri-lampung",
+        "content": "<p>Pelatihan &amp; Sertifikasi Kompetensi Bidang Manajemen Strategis, Bagi Dosen Program Studi Akuntansi Perpajakan Politeknik Negeri Lampung.<br><\/p>",
+        "image": "20240312_polinela manajemen stategis.JPG",
+        "created_at": "2022-10-03 11:22:00",
+        "updated_at": "2024-03-12 04:23:12"
+    },
+    {
+        "id": "28",
+        "title": "Pelatihan & Sertifikasi bagi dosen Prodi Agribisnis Jurusan Ekonomi dan Bisnis Politeknik Negeri Lampung",
+        "slug": "pelatihan-sertifikasi-bagi-dosen-prodi-agribisnis-jurusan-ekonomi-dan-bisnis-politeknik-negeri-lampung",
+        "content": "<p>Pelatihan &amp; Sertifikasi Bidang Tenaga Pemasaran Stratejik Kompetensi bagi dosen Prodi Agribisnis Jurusan Ekonomi dan Bisnis Politeknik Negeri Lampung&nbsp; &nbsp;<br><\/p>",
+        "image": "20240312_polinela tenaga pemasaran stratejik.JPG",
+        "created_at": "2022-10-03 11:24:00",
+        "updated_at": "2024-03-12 04:25:03"
+    },
+    {
+        "id": "29",
+        "title": "JPS 4 Pelatihan Batik dan Ecoprint",
+        "slug": "jps-4-pelatihan-batik-dan-ecoprint",
+        "content": "<div>LPK Trilogika Edutama menggelar Pelatihan Batik &amp; Ecoprint dalam program Jaring Pengaman Sosial (JPS) Angkatan 4 bersama masyarakat Desa Madurejo, Kecamatan Prambanan, Sleman pada tanggal 21 Mei 2024 hingga 06 Juni 2024.<\/div><div><br><\/div><div> Kegiatan Program Jaring Pengaman Sosial (JPS) dilaksanakan di Warung Soto Inung Maknyus yang merupakan milik alumni JPS LPK Trilogika Edutama. Adapun Instruktur yang akan memberikan materi adalah sebagai berikut: Herdina Rizky Damayanti, S.T., M.Sn. dan Awit Radiani, S.Pd., M.Pd. Peserta terdiri dari 7 orang Pelatihan ini dilakukan sebanyak 15 hari. Penyampaian materi pada pelatihan dilakukan dengan cara klasikal dan praktik. Setiap peserta pelatihan diberikan kesempatan menyerap ilmu secara maksimal dan kesempatan bertanya kepada instruktur. Setiap pertemuan, peserta pelatihan juga didampingi oleh pendamping pelatihan.&nbsp;<\/div><div><br><\/div><div>Pengembangan project batik ecoprint yang didukungan penuh dari Dinas Tenaga Kerja &amp; Dinas Sosial Kab. Sleman dengan LPK Trilogika Edutama. Maksud dari kegiatan ini adalah untuk meningkatkan keterampilan, kemampuan, keahlian serta pengetahuan mengembangkan dunia wirausaha dalam menciptakan inovasi produk batik &amp; ecoprint yang ramah lingkungan.<\/div><div>LPK Trilogika Edutama melihat bahwa program JPS ini merupakan sebuah kesempatan yang baik untuk turut serta dalam meningkatkan kualitas sumber daya manusia khususnya di Kabupaten Sleman melalui Pelatihan Batik dan Ecoprint. Sehingga harapannya melalui pelatihan ini setiap lulusan memiliki keterampilan sebagai nilai tambah untuk mendukung skill yang didapat dari sekolah dan jurusan masing-masing.<\/div><div><br><\/div><div>Melalui Program Jaring Pengaman Sosial (JPS) ini peserta pelatihan mampu membuat atau memproduksi batik sendiri berupa batik tulis dan cap dan mampu membuat ecoprint dari bahan-bahan alam yang ada di lingkungan sekitar rumah. Hal ini dibuktikan dengan hasil penilaian yang sangat baik.<\/div><div><br><\/div>",
+        "image": "20240628_jps4-batik-ecoprint.jpg",
+        "created_at": "2024-06-06 10:20:00",
+        "updated_at": "2024-07-15 08:56:49"
+    },
+    {
+        "id": "30",
+        "title": "Workshop Poltekkes Kemenkes Tasikmalaya",
+        "slug": "workshop-poltekkes-kemenkes-tasikmalaya",
+        "content": "<p>Poltekkes Kemenkes Tasikmalaya menggelar Workshop Penilaian Mandiri Maturity Rating BLU pada hari Rabu-Sabtu (19-22\/06\/24) di Hotel Malyabhara Yogyakarta. Kegiatan dibuka oleh Direktur Poltekkes Tasikmalaya, Dr. Dini Mariani, S.Kep, Ners, M.Kep. Narasumber dari PPK BLU Direktorat Pembinaan Pengelolaan Keuangan Badan Layanan Umum (Dit. PPK BLU) Kementerian Keuangan RI yaitu Neranita Kusuma Dewi &amp; Madya Septienesia.&nbsp;<\/p><p><br><\/p><p>Workshop ini diikuti oleh perwakilan Poltekkes dari Tasikmalaya, Bandung, Tanjungkarang, Denpasar, Kupang dan Riau. Maturity Rating BLU adalah salah satu tools assessment baru yang diterapkan untuk penilaian kinerja layanan BLU. Peserta workshop diberikan pemahaman mendalam mengenai konsep dasar penilaian mandiri Maturity Rating BLU.&nbsp;<\/p><p><br><\/p><p>Selain itu, workshop ini juga mencakup diskusi interaktif antara peseerta dengan narasumber. Penilaian kinerja BLU berbasis maturitas diharapkan akan mendorong kinerja BLU untuk meningkatkan kualitas layanan, menciptakan standar penilaian maturitas yang bersifat komprehensif dan end-to-end, mempermudah identifikasi improvement area BLU secara spesifik, dan menciptakan metode yang bersifat universal namun tetap mempertimbangkan nature of business BLU.<\/p><div><br><\/div>",
+        "image": "20240628_poltekes-kemenkes-tasikmalaya.jpeg",
+        "created_at": "2024-06-22 10:43:00",
+        "updated_at": "2024-07-15 08:55:40"
+    },
+    {
+        "id": "31",
+        "title": "Pelaksanaan Uji Kompetensi Digital Marketing",
+        "slug": "pelaksanaan-uji-kompetensi-digital-marketing",
+        "content": "<p class=\"MsoNormal\" style=\"margin-bottom:0cm;text-align:justify\"><span style=\"font-family: Arial;\">﻿<\/span><span style=\"font-family: Arial;\">Trilogika\r\nEdutama bekerjasama dengan LSP Retail Indonesia melaksanakan kegiatan Program\r\nSertifikasi Kompetensi Kerja (PSKK) Skema Digital Marketing pada 06 Juli 2024,\r\ndi Genesis Yogyakarta. Dalam pelaksanaan kegiatan ini dilakukan 2 metode yaitu\r\nuji demontrasi dan portofolio. Peserta sertifikasi kompetensi harus membuktikan\r\nproges digital marketing yang sudah dilakukan melalui portofolio. Diuji oleh\r\nAsesor Kompetensi yang sudah terlisensi oleh BNSP.<\/span><\/p><p class=\"MsoNormal\" style=\"margin-bottom:0cm;text-align:justify\"><br><\/p><p class=\"MsoNormal\" style=\"margin-bottom:0cm;text-align:justify\"><span style=\"font-family: Arial;\">Pelaksanaan\r\nProgram Sertifikasi Kompetensi Kerja (PSKK) untuk meningkatkan kualitas tenaga\r\nkerja yang unggul. Peserta uji kompetensi mempunyai background sebagai Praktisi\r\nDigital Marketing. Sertifikasi kompetensi digital marketing ini menjadi langkah\r\npenting bagi peserta untuk mengikuti perkembangan teknologi dan tuntutan pasar\r\nkerja.<\/span><\/p><p class=\"MsoNormal\" style=\"margin-bottom:0cm;text-align:justify\"><span style=\"font-family: Arial;\"><br><\/span><o:p><\/o:p><\/p><p class=\"MsoNormal\" style=\"margin-bottom:0cm;text-align:justify\">Gimana?\r\nTertarik untuk Upgrading dan Upskilling Kompetensi Anda?<o:p><\/o:p><\/p><p class=\"MsoNormal\" style=\"margin-bottom:0cm;text-align:justify\">Segera hubungi\r\nKami<o:p><\/o:p><\/p><p class=\"MsoNormal\" style=\"margin-bottom:0cm;text-align:justify\"><span style=\"font-size: 10.5pt; line-height: 107%; font-family: \"Segoe UI\", sans-serif; background-image: initial; background-position: initial; background-size: initial; background-repeat: initial; background-attachment: initial; background-origin: initial; background-clip: initial;\">-------------------------<\/span><span style=\"font-size: 10.5pt; line-height: 107%; font-family: \"Segoe UI\", sans-serif;\"><br>\r\n<span style=\"background-image: initial; background-position: initial; background-size: initial; background-repeat: initial; background-attachment: initial; background-origin: initial; background-clip: initial; font-family: Arial;\">T<\/span><\/span>rilogika Edutama Official Account :<\/p><p class=\"MsoNormal\" style=\"box-sizing: border-box; margin-bottom: 0cm; margin-top: 0px; color: rgb(0, 0, 0); font-family: sans-serif; font-size: 16px; font-style: normal; font-variant-ligatures: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-indent: 0px; text-transform: none; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; white-space: normal; background-color: rgb(255, 255, 255); text-decoration-thickness: initial; text-decoration-style: initial; text-decoration-color: initial; text-align: justify;\"><span style=\"box-sizing: border-box; font-size: 10.5pt; line-height: 14.98px; font-family: \"Segoe UI\", sans-serif; background-image: initial; background-position: initial; background-size: initial; background-repeat: initial; background-attachment: initial; background-origin: initial; background-clip: initial;\">Instagram : <\/span><a href=\"https:\/\/www.instagram.com\/trilogikaedutama\/\" style=\"box-sizing: border-box; color: rgb(51, 122, 183); text-decoration: inherit; background-color: inherit; font-family: inherit; font-weight: inherit;\"><span style=\"box-sizing: border-box; font-size: 10.5pt; line-height: 14.98px; font-family: \"Segoe UI\", sans-serif; border: 1pt none windowtext; padding: 0cm; background-image: initial; background-position: initial; background-size: initial; background-repeat: initial; background-attachment: initial; background-origin: initial; background-clip: initial;\">@trilogikaedutama<\/span><\/a><span style=\"box-sizing: border-box; font-size: 10.5pt; line-height: 14.98px; font-family: \"Segoe UI\", sans-serif;\"><o:p style=\"box-sizing: border-box;\"><\/o:p><\/span><\/p><p class=\"MsoNormal\" style=\"box-sizing: border-box; margin-bottom: 0cm; margin-top: 0px; color: rgb(0, 0, 0); font-family: sans-serif; font-size: 16px; font-style: normal; font-variant-ligatures: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-indent: 0px; text-transform: none; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; white-space: normal; background-color: rgb(255, 255, 255); text-decoration-thickness: initial; text-decoration-style: initial; text-decoration-color: initial; text-align: justify;\"><span style=\"box-sizing: border-box; font-size: 10.5pt; line-height: 14.98px; font-family: \"Segoe UI\", sans-serif; background-image: initial; background-position: initial; background-size: initial; background-repeat: initial; background-attachment: initial; background-origin: initial; background-clip: initial;\">Whatsapp : 0857-0124-6319<\/span><span style=\"box-sizing: border-box; font-size: 10.5pt; line-height: 14.98px; font-family: \"Segoe UI\", sans-serif;\"><o:p style=\"box-sizing: border-box;\"><\/o:p><\/span><\/p><p class=\"MsoNormal\" style=\"box-sizing: border-box; margin-bottom: 0cm; margin-top: 0px; color: rgb(0, 0, 0); font-family: sans-serif; font-size: 16px; font-style: normal; font-variant-ligatures: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-indent: 0px; text-transform: none; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; white-space: normal; background-color: rgb(255, 255, 255); text-decoration-thickness: initial; text-decoration-style: initial; text-decoration-color: initial; text-align: justify;\"><span style=\"box-sizing: border-box; font-size: 10.5pt; line-height: 14.98px; font-family: \"Segoe UI\", sans-serif; background-image: initial; background-position: initial; background-size: initial; background-repeat: initial; background-attachment: initial; background-origin: initial; background-clip: initial;\">Email:<span> <\/span><\/span><a href=\"mailto:info@trilogikaedutama.id\" style=\"box-sizing: border-box; color: rgb(51, 122, 183); text-decoration: inherit; background-color: inherit; font-family: inherit; font-weight: inherit;\"><span style=\"box-sizing: border-box; font-size: 10.5pt; line-height: 14.98px; font-family: \"Segoe UI\", sans-serif; background-image: initial; background-position: initial; background-size: initial; background-repeat: initial; background-attachment: initial; background-origin: initial; background-clip: initial;\">info@trilogikaedutama.id<\/span><\/a><span style=\"box-sizing: border-box; font-size: 10.5pt; line-height: 14.98px; font-family: \"Segoe UI\", sans-serif;\"><o:p style=\"box-sizing: border-box;\"><\/o:p><\/span><\/p><p style=\"box-sizing: border-box; margin-bottom: 1rem; margin-top: 0px; color: rgb(0, 0, 0); font-family: sans-serif; font-size: 16px; font-style: normal; font-variant-ligatures: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; white-space: normal; background-color: rgb(255, 255, 255); text-decoration-thickness: initial; text-decoration-style: initial; text-decoration-color: initial;\"><span style=\"box-sizing: border-box; font-size: 10.5pt; line-height: 14.98px; font-family: \"Segoe UI\", sans-serif; background-image: initial; background-position: initial; background-size: initial; background-repeat: initial; background-attachment: initial; background-origin: initial; background-clip: initial;\">Website : https:\/\/trilogikaedutama.id<\/span><\/p>",
+        "image": "20240719_Screenshot 2024-07-09 093803.png",
+        "created_at": "2024-07-06 08:30:00",
+        "updated_at": "2024-07-19 06:54:54"
+    }
 ]

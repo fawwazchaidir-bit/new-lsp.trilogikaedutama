@@ -21,6 +21,7 @@ return new class extends Migration
             $table->date('start_date')->nullable();
             $table->date('end_date')->nullable();
             $table->decimal('harga', 14, 2)->nullable();
+            $table->string('link')->default('#');
             $table->timestamps();
         });
     }

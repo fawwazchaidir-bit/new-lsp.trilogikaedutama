@@ -15,7 +15,7 @@ class ProgramController extends Controller
     public function index()
     {
         //
-        $programs = Program::orderBy('created_at','desc')->get();
+        $programs = Program::orderBy('created_at', 'desc')->get();
         return view('programs.index', compact('programs'));
     }
 
@@ -40,8 +40,9 @@ class ProgramController extends Controller
             'title' => 'required',
             'harga' => 'required',
             'content' => 'required',
-            'start_date'=>'required',
+            'start_date' => 'required',
             'image' => 'required|image|mimes:jpeg,png,jpg,gif|max:2048',
+            'link' => 'string|max:255',
         ]);
 
         // $newFileName = $date . '_' . $request->file('image')->getClientOriginalName();
@@ -59,8 +60,9 @@ class ProgramController extends Controller
             'title' => $validatedData['title'],
             'harga' => $validatedData['harga'],
             'content' => $validatedData['content'],
-            'start_date'=>$validatedData['start_date'],
-            'end_date'=>$request['end_date'],
+            'start_date' => $validatedData['start_date'],
+            'end_date' => $request['end_date'],
+            'link' => $validatedData['link'],
             'image' => $fileName,
         ]);
 
@@ -97,8 +99,9 @@ class ProgramController extends Controller
             'title' => 'required',
             'harga' => 'required',
             'content' => 'required',
-            'start_date'=>'required',
+            'start_date' => 'required',
             'image' => 'image|mimes:jpeg,png,jpg,gif|max:2048',
+            'link' => 'string|max:255',
         ]);
 
         // if ($request->file('image')) {
@@ -126,7 +129,7 @@ class ProgramController extends Controller
         }
         $program->slug = null;
         $program->update($validatedData);
-        $program->update(['end_date'=>$request['end_date']]);
+        $program->update(['end_date' => $request['end_date']]);
         return redirect()->route('program.index')->with('success', 'Program berhasil diperbarui');
     }
 

@@ -18,7 +18,7 @@ class UserSeeder extends Seeder
     {
         $defaultValue = [
             'email_verified_at' => now(),
-            'password' => Hash::make('password'),
+            'password' => Hash::make('passwd3logi'),
             'remember_token' => Str::random(10)
         ];
         $admin =  User::create(array_merge([
