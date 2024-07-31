@@ -108,7 +108,9 @@ Route::middleware(['auth', 'role:admin'])->group(function () {
     Route::get('/admin/get-user', [UserController::class, 'getUsers'])->name('getUsers');
     Route::resource('/admin/user', UserController::class);
 
-    Route::get('/admin/pesan-program', [PesanProgramController::class, 'index'])->name('pesan.program.index');
+    // Route::get('/admin/pesan-program', [PesanProgramController::class, 'index'])->name('pesan.program.index');
+Route::resource('/admin/pesan-program', PesanProgramController::class);
+Route::patch('/admin/pesan-program/update-status/{pesanProgram}', [PesanProgramController::class,'updateStatus'])->name('pesan-program.update-status');
 
     Route::resource('admin/partner', PartnerController::class);
 });
@@ -117,7 +119,7 @@ Route::get('/program/{slug}', [PageController::class, 'programSlug'])->name('pro
 Route::get('/article/{slug}', [PageController::class, 'articleSlug'])->name('article.slug');
 Route::get('/course/{slug}', [PageController::class, 'courseSlug'])->name('course.slug');
 Route::get('/portofolio/{slug}', [PageController::class, 'portofolioSlug'])->name('portofolio.slug');
-Route::get('/data/create', 'DataController@create')->name('data.create');
+// Route::get('/data/create', 'DataController@create')->name('data.create');
 
 
 

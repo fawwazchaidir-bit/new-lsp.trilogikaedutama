@@ -57,6 +57,12 @@
                             <textarea name="content" id="quill-content" hidden></textarea>
                         </div>
                     </div>
+                    <div class="col-12">
+                        <div class="form-group">
+                            <label for="basicInput">Link</label>
+                            <input type="text" name="link" class="form-control">
+                        </div>
+                    </div>
                 </div>
                 <div class="row">
                     <div class="d-flex justify-content-end">
