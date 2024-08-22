@@ -6,7 +6,7 @@
             <h3 class="text-capitalize">{{ Auth::user()->name }} Dashboard</h3>
         </div>
         <div class="page-content">
-           
+
             <section class="row">
                 <div class="col-12 col-lg-3">
                     <a href="">
@@ -47,7 +47,7 @@
                                     </div>
                                 </div>
                             </a>
-                        </div>                    
+                        </div>
 
                         <div class="col-6 col-lg-3 col-md-6">
                             <a href="{{ route('bukti.persyaratan') }}">
@@ -133,11 +133,11 @@
                     </div>
                     {{-- row profile visit --}}
                 </div>
-         
-             
+
+
             </section>
-           
-          
+
+
         </div>
 
     </div>
