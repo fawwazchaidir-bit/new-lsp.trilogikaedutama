@@ -110,7 +110,7 @@ Route::middleware(['auth', 'role:admin'])->group(function () {
     Route::get('/admin/get-user', [UserController::class, 'getUsers'])->name('getUsers');
     Route::resource('/admin/user', UserController::class);
 
-    // Route::get('/admin/pesan-program', [PesanProgramController::class, 'index'])->name('pesan.program.index');
+    Route::get('/admin/pesan-program', [PesanProgramController::class, 'index'])->name('pesan.program.index');
 Route::resource('/admin/pesan-program', PesanProgramController::class);
 Route::patch('/admin/pesan-program/update-status/{pesanProgram}', [PesanProgramController::class,'updateStatus'])->name('pesan-program.update-status');
 

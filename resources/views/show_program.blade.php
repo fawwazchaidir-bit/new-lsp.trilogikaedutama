@@ -183,7 +183,7 @@ App::setLocale('id');
                     </div>
                 </div>
                 <div class="d-flex justify-content-center">
-                    <a href="{{$program->link}}">  <button id="btn1">Daftar Sekarang</button> </a>
+                    <a href="{{route('pesan.program',$program->slug)}}"><button id="btn1">Daftar Sekarang</button> </a>
                 </div>
                 <div class="col-lg-4 mt-5 mb-2 ms-4 float-md-end" id="recent-article">
                     <h4 class="d-flex justify-content-center mb-3">Program Lainya</h4>
@@ -213,7 +213,7 @@ App::setLocale('id');
                     {!!$program->content!!}
                 </p>
                 <div class="d-flex justify-content-center">
-                    <a href="{{$program->link}}">  <button id="btn1">Daftar Sekarang</button> </a>
+                    <a href="{{route('pesan.program',$program->slug)}}">  <button id="btn1">Daftar Sekarang</button> </a>
                 </div>
             </div>
         </div>

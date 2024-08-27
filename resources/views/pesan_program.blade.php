@@ -197,6 +197,38 @@ section.contact-us #contact textarea {
     padding: 15px;
     margin-bottom: 30px;
 }
+
+.form-check {
+    display: flex;
+    align-items: center;
+}
+
+.form-check-label {
+    margin-left: 5px;
+    font-size: 14px;
+    color: #7a7a7a;
+}
+
+.form-check-input {
+    margin-top: 0;
+    margin-right: 5px;
+    transform: scale(1.1); /* Membuat radio button sedikit lebih besar */
+}
+
+.form-check-label{
+    margin-bottom: 20px;
+}
+
+.form-check-input:checked {
+    background-color: #007bff;
+    border-color: #007bff;
+}
+
+.form-check-input:checked + .form-check-label {
+    color: #007bff;
+    font-weight: bold;
+}
+
 </style>
 @endsection
 @section('content')
@@ -212,7 +244,7 @@ section.contact-us #contact textarea {
                 @csrf
                 <div class="row">
                   <div class="col-lg-12">
-                    <h2>Form Pendaftaran</h2>
+                    <h2 class="fs-2" style="margin-top:90px;">{{$program->title}}</h2>
                   </div>
                   @if ($errors->any())
                   <div class="alert alert-danger">
@@ -253,9 +285,41 @@ section.contact-us #contact textarea {
                       <input name="tgl_lahir" type="date" id="subject" placeholder="12/10/1999*" required="">
                     </fieldset>
                   </div>
+                  <div class="col-lg-4">
+                    <fieldset>
+                        <label for="jenis_kelamin" class="text-muted ps-3">Jenis Kelamin*</label>
+                        <div class="d-flex justify-content-start align-items-center mt-2">
+                            <div class="form-check me-4">
+                                <input class="form-check-input" type="radio" name="jenis_kelamin" id="pria" value="pria" required>
+                                <label class="form-check-label" for="pria">Pria</label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="radio" name="jenis_kelamin" id="perempuan" value="perempuan" required>
+                                <label class="form-check-label" for="perempuan">Perempuan</label>
+                            </div>
+                        </div>
+                    </fieldset>
+                </div>
+                <div class="col-lg-4">
+                    <fieldset>
+                        <label for="" class="text-muted ps-3">Profesi*</label>
+                      <input name="profesi" type="text" id="profesi" placeholder="Pelajar/Mahasiswa/dosen/instruktur/Lainya..." required="">
+                    </fieldset>
+                  </div>
+                  <div class="col-lg-4">
+                    <fieldset>
+                        <label for="" class="text-muted ps-3">Instansi/Organisasi/Perusahaan*</label>
+                      <input name="instansi" type="text" id="instansi" placeholder="Jawaban Anda..." required="">
+                    </fieldset>
+                  </div>
                   <div class="col-lg-12">
                     <fieldset>
-                        <label for="alamat" class="text-muted ps-3">Alamat*</label>
+                        <label for="alamat" class="text-muted ps-3">Alamat Sesuai KTP*</label>
+                      <textarea name="alamat" type="text" class="form-control" id="alamat" placeholder="Alamat tempat tinggal..." required=""></textarea>
+                    </fieldset>
+                  </div> <div class="col-lg-12">
+                    <fieldset>
+                        <label for="alamat" class="text-muted ps-3">Alamat Domisili*</label>
                       <textarea name="alamat" type="text" class="form-control" id="alamat" placeholder="Alamat tempat tinggal..." required=""></textarea>
                     </fieldset>
                   </div>
@@ -280,20 +344,9 @@ section.contact-us #contact textarea {
                       <input name="nama_sekolah" type="text" id="" placeholder="Universitas..." required="">
                     </fieldset>
                   </div>
-                  <div class="col-lg-6">
-                    <fieldset>
-                    <label for="" class="text-muted ps-3">Program Sertifikasi</label>
-                    <input class="bg-danger text-white" type="text" name="program" value="{{ $program->title }}" readonly>
-                    </fieldset>
-                  </div>
 
-                  <div class="col-lg-6">
-                    <fieldset>
-                    <label for="" class="text-muted ps-3">Harga</label>
-                    <input class="bg-danger text-white" type="text" value="Rp {{ number_format($program->harga, 0, '', '.') }},-" readonly>
-                    <input type="hidden" name="harga" value="{{ $program->harga }}">
-                    </fieldset>
-                  </div>
+
+
                   <hr>
 
 
