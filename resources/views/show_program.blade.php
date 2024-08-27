@@ -68,6 +68,71 @@ App::setLocale('id');
         }
     }
 
+    /* Buuton */
+    button {
+    color: white;
+    border: none;
+    background: rgb(60, 156, 246);
+    padding: 15px;
+    font-size: 14px;
+    text-align: center;
+    cursor: pointer;
+    border-radius: 20px;
+
+    box-shadow:
+                0 0 20px #bdb;
+
+    }
+
+
+    button:hover {
+
+    transform: scale(1.05);
+    border: none;
+    background: gray;
+    padding: 15px;
+    font-size: 14px;
+    text-align: center;
+    cursor: pointer;
+    border-radius: 20px;
+
+
+    background: linear-gradient(110deg,  #ff2400, #e81d1d,
+    #e8b71d, #e3e81d, #1de840, #2b1de8,#1ddde8, #dd00f3, #dd00f3);
+
+    background-size: 1800% 1800%;
+
+    -webkit-animation: rainbow 14s ease infinite;
+    -z-animation: rainbow 14s ease infinite;
+    -o-animation: rainbow 14s ease infinite;
+        animation: rainbow 14s ease infinite;
+
+    }
+
+
+    @-webkit-keyframes rainbow {
+    0%{background-position:0% 82%}
+    50%{background-position:100% 19%}
+    100%{background-position:0% 82%}
+    }
+    @-moz-keyframes rainbow {
+    0%{background-position:0% 82%}
+    50%{background-position:100% 19%}
+    100%{background-position:0% 82%}
+    }
+    @-o-keyframes rainbow {
+    0%{background-position:0% 82%}
+    50%{background-position:100% 19%}
+    100%{background-position:0% 82%}
+    }
+    @keyframes rainbow {
+    0%{background-position:0% 82%}
+    50%{background-position:100% 19%}
+    100%{background-position:0% 82%}
+
+    }
+    /* Close Button */
+
     /* Style for consistent image sizes */
     .consistent-image {
         width: 100%;
@@ -77,12 +142,20 @@ App::setLocale('id');
         object-fit: cover;
         /* Ensures the image covers the container while maintaining aspect ratio */
     }
+
+    .bg-1{
+        background: linear-gradient(to left, #000046, #1cb5e0);
+        background-color: #ffffff;
+        background-image: url("https://www.transparenttextures.com/patterns/brick-wall.png");
+/* This is mostly intended for prototyping; please download the pattern and re-host for production environments. Thank you! */
+    }
+
 </style>
 @endsection
-
+<div class="bg-1">
 @section('content')
 <section class="heading-page header-text mb-30" id="top">
-    <div class="container">
+    <div class="container-1">
         <div class="row">
             <div class="col-lg-12">
                 <h6 class="pt-5"></h6>
@@ -90,8 +163,9 @@ App::setLocale('id');
             </div>
         </div>
     </div>
+</div>
 </section>
-<section class="bg-white" style="margin-top: -350px;">
+<section class="bg-1" style="margin-top: -350px;">
     <div class="container">
         <div class="row">
             <div class="col-lg-12 mb-5">
@@ -107,6 +181,9 @@ App::setLocale('id');
                         <h4 class="fs-2" style="margin-top:90px;">{{$program->title}}</h4>
                         <p class="text-secondary">By: Admin | {{Carbon\Carbon::parse($program->update_at)->locale('id')->isoFormat('DD MMMM YYYY')}}</p>
                     </div>
+                </div>
+                <div class="d-flex justify-content-center">
+                    <a href="{{$program->link}}">  <button id="btn1">Daftar Sekarang</button> </a>
                 </div>
                 <div class="col-lg-4 mt-5 mb-2 ms-4 float-md-end" id="recent-article">
                     <h4 class="d-flex justify-content-center mb-3">Program Lainya</h4>
@@ -136,7 +213,7 @@ App::setLocale('id');
                     {!!$program->content!!}
                 </p>
                 <div class="d-flex justify-content-center">
-                    <a href="{{$program->link}}" class="btn btn-primary"> Daftar Sekarang </a>
+                    <a href="{{$program->link}}">  <button id="btn1">Daftar Sekarang</button> </a>
                 </div>
             </div>
         </div>
