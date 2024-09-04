@@ -4,6 +4,7 @@ use App\Http\Controllers\ArticleController;
 use App\Http\Controllers\Auth\SocialiteController;
 use App\Http\Controllers\CardController;
 use App\Http\Controllers\CourseController;
+use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\DataSertifikasiController;
 use App\Http\Controllers\GuestController;
 use App\Http\Controllers\IndoRegionController;
@@ -52,15 +53,14 @@ Route::post('/pesan-program', [PageController::class, 'pesanProgramStore'])->nam
 Route::get('auth/{provider}', [SocialiteController::class, 'redirectToProvider']);
 Route::get('auth/{provider}/callback', [SocialiteController::class, 'handleProvideCallback']);
 
-Route::get('/dashboard', function () {
-    return view('dashboard2');
-})->middleware(['auth', 'verified'])->name('dashboard');
+Route::get('/dashboard', [DashboardController::class, 'index'])->middleware(['auth', 'verified'])->name('dashboard');
 
 Route::middleware('auth')->group(function () {
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
     Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
 
+    Route::get('/apl-01', [GuestController::class, 'index'])->name('apl-01.index');
     Route::get('/from-app', [GuestController::class, 'formApp'])->name('form.app');
     Route::post('/form-app', [GuestController::class, 'formAppStore'])->name('form.app.store');
     Route::patch('/form-app/{userData}', [GuestController::class, 'formAppUpdate'])->name('form.app.update');
@@ -111,8 +111,8 @@ Route::middleware(['auth', 'role:admin'])->group(function () {
     Route::resource('/admin/user', UserController::class);
 
     Route::get('/admin/pesan-program', [PesanProgramController::class, 'index'])->name('pesan.program.index');
-Route::resource('/admin/pesan-program', PesanProgramController::class);
-Route::patch('/admin/pesan-program/update-status/{pesanProgram}', [PesanProgramController::class,'updateStatus'])->name('pesan-program.update-status');
+    Route::resource('/admin/pesan-program', PesanProgramController::class);
+    Route::patch('/admin/pesan-program/update-status/{pesanProgram}', [PesanProgramController::class, 'updateStatus'])->name('pesan-program.update-status');
 
     Route::resource('admin/partner', PartnerController::class);
 });
@@ -122,7 +122,5 @@ Route::get('/article/{slug}', [PageController::class, 'articleSlug'])->name('art
 Route::get('/course/{slug}', [PageController::class, 'courseSlug'])->name('course.slug');
 Route::get('/portofolio/{slug}', [PageController::class, 'portofolioSlug'])->name('portofolio.slug');
 // Route::get('/data/create', 'DataController@create')->name('data.create');
-
-
 
 require __DIR__ . '/auth.php';

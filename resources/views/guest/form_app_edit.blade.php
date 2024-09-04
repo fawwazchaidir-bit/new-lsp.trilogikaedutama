@@ -222,7 +222,7 @@
                                     <div class="col-md-12 mt-3">
                                         <div class="d-flex justify-content-end">
                                             <input type="submit" class="btn btn-primary me-2" value="Simpan">
-                                            <a href="{{ route('dashboard') }}" class="btn btn-primary">Kembali</a>
+                                            <a href="{{ route('apl-01.index') }}" class="btn btn-primary">Kembali</a>
                                         </div>
                                     </div>
                                 </div>

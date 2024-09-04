@@ -16,20 +16,23 @@ class UserSeeder extends Seeder
      */
     public function run(): void
     {
-        $defaultValue = [
+        $adminValue = [
             'email_verified_at' => now(),
             'password' => Hash::make('passwd3logi'),
             'remember_token' => Str::random(10)
         ];
-        $admin =  User::create(array_merge([
+        $admin = User::create(array_merge([
             'name' => 'trilogikaedutama',
             'email' => 'trilogika@edutama.com',
-        ], $defaultValue));
+        ], $adminValue));
 
         $user = User::create(array_merge([
             'name' => 'test',
-            'email' => 'test@gmail.com'
-        ], $defaultValue));
+            'email' => 'test@gmail.com',
+            'email_verified_at' => now(),
+            'password' => Hash::make('password'),
+            'remember_token' => Str::random(10)
+        ]));
 
         $roles = ['admin', 'guest'];
         foreach ($roles as $role) {

@@ -20,6 +20,11 @@ use Illuminate\Support\Str;
 
 class GuestController extends Controller
 {
+
+    public function index()
+    {
+        return view('guest.apl_01.index');
+    }
     public function formApp()
     {
         $userData = UserData::where('user_id', auth()->user()->id)->first();
@@ -109,7 +114,7 @@ class GuestController extends Controller
     public function buktiPersyaratan()
     {
         $datas = BuktiPersyaratan::where('user_id', auth()->user()->id)->get();
-       
+
         $inputs = collect(
             [
                 [
@@ -146,10 +151,10 @@ class GuestController extends Controller
         )->map(function ($item) {
             return (object) $item;
         });
-// dd($inputs);
-        if($datas->count() > 0){
+
+        if ($datas->count() > 0) {
             return view('guest.bukti_persyaratan_edit', compact(['datas', 'inputs']));
-        }else{
+        } else {
             return view('guest.bukti_persyaratan', compact('inputs'));
         }
     }
@@ -188,7 +193,8 @@ class GuestController extends Controller
         return redirect('dashboard')->with('success', 'Data Anda berhasil di simpan');
     }
 
-    public function buktiPersyaratanUpdate(Request $request){
+    public function buktiPersyaratanUpdate(Request $request)
+    {
         $buktiPersyaratan = BuktiPersyaratan::where('user_id', auth()->user()->id)->get();
         // dd($buktiPersyaratan);
         $request->validate([
@@ -212,16 +218,16 @@ class GuestController extends Controller
                 if ($buktiPersyaratan[$key]->path == null) {
                     $path = Storage::disk('private')->putFileAs('bukti_persyaratan/' . $type, $file, $fileName);
                     BuktiPersyaratan::where('user_id', auth()->user()->id)
-                    ->where('type', $type)
-                    ->update([
-                        'path' => $path,
-                    ]);
-                }else{
+                        ->where('type', $type)
+                        ->update([
+                            'path' => $path,
+                        ]);
+                } else {
                     BuktiPersyaratan::where('user_id', auth()->user()->id)
-                    ->where('type', $type)
-                    ->update([
-                        'path' => $path,
-                    ]);
+                        ->where('type', $type)
+                        ->update([
+                            'path' => $path,
+                        ]);
                 }
             }
         }
@@ -264,5 +270,6 @@ class GuestController extends Controller
         DataSertifikasi::create($sertifikasi);
         return redirect('dashboard')->with('success', 'berhasil mendaftar sertifikasi ' . $schema->judul);
     }
+
 
 }
