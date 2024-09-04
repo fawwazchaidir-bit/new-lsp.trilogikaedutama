@@ -323,14 +323,14 @@
                 <div class="col-lg-12">
                   <fieldset>
                     <label for="alamat" class="text-muted ps-3">Alamat Sesuai KTP*</label>
-                    <textarea name="alamat" type="text" class="form-control" id="alamat"
+                    <textarea name="alamat_ktp" type="text" class="form-control" id="alamat"
                       placeholder="Alamat tempat tinggal..." required=""></textarea>
                   </fieldset>
                 </div>
                 <div class="col-lg-12">
                   <fieldset>
                     <label for="alamat" class="text-muted ps-3">Alamat Domisili*</label>
-                    <textarea name="alamat" type="text" class="form-control" id="alamat"
+                    <textarea name="alamat_domisili" type="text" class="form-control" id="alamat"
                       placeholder="Alamat tempat tinggal..." required=""></textarea>
                   </fieldset>
                 </div>

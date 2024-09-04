@@ -12,6 +12,7 @@ use App\Models\Course;
 use App\Models\Portofolio;
 use Illuminate\Support\Facades\File;
 use Illuminate\Support\Facades\View;
+use Symfony\Contracts\Service\Attribute\Required;
 
 class PageController extends Controller
 {
@@ -79,13 +80,18 @@ class PageController extends Controller
             'nama' => 'required',
             'email' => 'required',
             'no_hp' => 'required',
-            'pendidikan' => 'required',
-            'nama_sekolah' => 'required',
-            'harga' => 'required',
             'tempat_lahir' => 'required',
             'tgl_lahir' => 'required',
+            'jenis_kelamin' => 'required',
+            'profesi' => 'required',
+            'instansi' => 'required',
+            'alamat_ktp' => 'required',
+            'alamat_domisili' => 'required',
+            'pendidikan' => 'required',
+            'nama_sekolah' => 'required',
             'program' => 'required',
-            'alamat' => 'required',
+            'harga' => 'required',
+            // 'alamat' => 'required',
         ]);
         $pesan = PesanProgram::create($validate);
         $idBaru = $pesan->id;
