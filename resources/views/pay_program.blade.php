@@ -248,7 +248,8 @@
             <img src="{{asset('image/qris.jpg')}}" alt="">
             <h1 class="text-white">total bayar :Rp {{number_format($pesanProgram->harga, 0, ',', '.')}} </h1>
             <h1 class="text-white">nama pelatihan : {{$program->title}} </h1>
-
+            <h1 class="text-white">Rundown acara</h1>
+            <img class="img-fluid" src="{{asset('image/program/' . $program->rundown)}}" alt="">
           </div>
         </div>
       </div>

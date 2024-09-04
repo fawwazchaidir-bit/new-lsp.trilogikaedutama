@@ -4,8 +4,7 @@ use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
 
-return new class extends Migration
-{
+return new class extends Migration {
     /**
      * Run the migrations.
      */
@@ -22,6 +21,7 @@ return new class extends Migration
             $table->date('end_date')->nullable();
             $table->decimal('harga', 14, 2)->nullable();
             $table->string('link')->default('#');
+            $table->string('rundown')->nullable();
             $table->timestamps();
         });
     }

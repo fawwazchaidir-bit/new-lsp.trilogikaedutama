@@ -33,7 +33,7 @@ class ProgramController extends Controller
      */
     public function store(Request $request)
     {
-
+        // dd($request->all());
         $date = str_replace([' ', '-', ':'], '', date('Y-m-d', time()));
 
         $validatedData = $request->validate([
@@ -42,6 +42,7 @@ class ProgramController extends Controller
             'content' => 'required',
             'start_date' => 'required',
             'image' => 'required|image|mimes:jpeg,png,jpg,gif|max:2048',
+            'rundown' => 'required|image|mimes:jpeg,png,jpg,gif|max:2048',
             'link' => 'string|max:255',
         ]);
 
@@ -55,6 +56,12 @@ class ProgramController extends Controller
             $filePath = public_path() . '/image/program/';
             $file->move($filePath, $fileName);
         }
+        if ($request->hasFile('rundown')) {
+            $fileRundown = $request->file('rundown');
+            $fileNameRundown = $date . '_' . 'RD' . '_' . $fileRundown->getClientOriginalName();
+            $filePathRundown = public_path() . '/image/program/';
+            $fileRundown->move($filePathRundown, $fileNameRundown);
+        }
 
         Program::create([
             'title' => $validatedData['title'],
@@ -64,6 +71,7 @@ class ProgramController extends Controller
             'end_date' => $request['end_date'],
             'link' => $validatedData['link'],
             'image' => $fileName,
+            'rundown' => $fileNameRundown,
         ]);
 
         return redirect()->route('program.index')->with('success', 'Program berhasil ditambahkan');
@@ -100,21 +108,11 @@ class ProgramController extends Controller
             'harga' => 'required',
             'content' => 'required',
             'start_date' => 'required',
+            'end_date' => 'required',
             'image' => 'image|mimes:jpeg,png,jpg,gif|max:2048',
+            'rundown' => 'image|mimes:jpeg,png,jpg,gif|max:2048',
             'link' => 'string|max:255',
         ]);
-
-        // if ($request->file('image')) {
-        //     if (Storage::disk('public')->exists('images/' . $program->image)) {
-        //         Storage::disk('public')->delete('images/' . $program->image);
-        //     }
-        //     $newImage = $date . '_' . $request->file('image')->getClientOriginalName();
-        //     $request->file('image')->storeAs('public/images', $newImage);
-        //     $validatedData['image'] = $newImage;
-        // } else {
-        //     $validatedData['image'] = $program->image;
-        // }      
-        // dd($validatedData);
 
         if ($request->hasFile('image')) {
             $image = $request->file('image');
@@ -127,6 +125,21 @@ class ProgramController extends Controller
         } else {
             $validatedData['image'] = $program->image;
         }
+
+        if ($request->hasFile('rundown')) {
+            $rundown = $request->file('rundown');
+            if (file_exists(public_path('image/program/' . $program->rundown))) {
+                if ($program->rundown != null) {
+                    unlink(public_path('image/program/' . $program->rundown));
+                }
+            }
+            $newRundown = $date . '_' . 'RD' . '_' . $rundown->getClientOriginalName();
+            $rundown->move(public_path('image/program'), $newRundown);
+            $validatedData['rundown'] = $newRundown;
+        } else {
+            $validatedData['rundown'] = $program->rundown;
+        }
+
         $program->slug = null;
         $program->update($validatedData);
         $program->update(['end_date' => $request['end_date']]);
