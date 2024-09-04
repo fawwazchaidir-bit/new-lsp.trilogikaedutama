@@ -41,13 +41,8 @@ Route::get('/programs', [PageController::class, 'programs'])->name('page.program
 Route::get('/articles', [PageController::class, 'articles'])->name('page.articles');
 Route::get('/visi-misi', [PageController::class, 'visiMisi'])->name('page.visi-misi');
 Route::get('/history', [PageController::class, 'history'])->name('page.history');
-// Route::get('/admin/pesan-program/{id}', [PesanProgramController::class, 'edit'])->name('pesan-program.edit');
-// Route::put('/admin/pesan-program/{id}', [PesanProgramController::class, 'update'])->name('pesan-program.update');
-// Route::delete('/admin/pesan-program/{id}', [PesanProgramController::class, 'destroy'])->name('pesan-program.destroy');
-Route::put('/pesan-program/{id}', [PesanProgramController::class, 'update'])->name('pesan-program.update');
-Route::resource('pesan-program', PesanProgramController::class);
-Route::put('/pesan-program/{pesanProgram}', [PesanProgramController::class, 'update'])->name('pesan-program.update');
-Route::post('/pesan-program/store', [PageController::class, 'store'])->name('pesan.program.store');
+
+Route::post('/pesan-program/store', [PageController::class, 'pesanProgramStore'])->name('pesan.program.store');
 Route::get('/pay-program/{pesanProgram}', [PageController::class, 'payProgram'])->name('pay.program');
 Route::get('/pesan-program/{slug}', [PageController::class, 'pesanProgram'])->name('pesan.program');
 
