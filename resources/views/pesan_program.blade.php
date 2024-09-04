@@ -240,8 +240,8 @@ section.contact-us #contact textarea {
         <div class="col-lg-12 align-self-center">
           <div class="row">
             <div class="col-lg-12">
-              <form id="contact" action="{{ route('pesan.program.store') }}" method="post">
-                @csrf
+                <form id="contact" action="{{ route('pesan.program.store') }}" method="post">
+                    @csrf
                 <div class="row">
                   <div class="col-lg-12">
                     <h2 class="fs-2" style="margin-top:90px;">{{$program->title}}</h2>
@@ -314,15 +314,17 @@ section.contact-us #contact textarea {
                   </div>
                   <div class="col-lg-12">
                     <fieldset>
-                        <label for="alamat" class="text-muted ps-3">Alamat Sesuai KTP*</label>
-                      <textarea name="alamat" type="text" class="form-control" id="alamat" placeholder="Alamat tempat tinggal..." required=""></textarea>
+                        <label for="alamat_ktp" class="text-muted ps-3">Alamat Sesuai KTP*</label>
+                        <textarea name="alamat_ktp" class="form-control" id="alamat_ktp" placeholder="Alamat sesuai KTP..." required></textarea>
                     </fieldset>
-                  </div> <div class="col-lg-12">
+                </div>
+                <div class="col-lg-12">
                     <fieldset>
-                        <label for="alamat" class="text-muted ps-3">Alamat Domisili*</label>
-                      <textarea name="alamat" type="text" class="form-control" id="alamat" placeholder="Alamat tempat tinggal..." required=""></textarea>
+                        <label for="alamat_domisili" class="text-muted ps-3">Alamat Domisili*</label>
+                        <textarea name="alamat_domisili" class="form-control" id="alamat_domisili" placeholder="Alamat domisili..." required></textarea>
                     </fieldset>
-                  </div>
+                </div>
+
                   <div class="col-lg-6">
                     <fieldset>
                     <label for="" class="text-muted ps-3">Pendidikan*</label>

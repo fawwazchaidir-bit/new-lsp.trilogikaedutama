@@ -42,7 +42,17 @@ Route::get('/articles', [PageController::class, 'articles'])->name('page.article
 Route::get('/visi-misi', [PageController::class, 'visiMisi'])->name('page.visi-misi');
 Route::get('/history', [PageController::class, 'history'])->name('page.history');
 Route::get('/pesan-program/{slug}', [PageController::class, 'pesanProgram'])->name('pesan.program');
-Route::post('/pesan-program', [PageController::class, 'pesanProgramStore'])->name('pesan.program.store');
+Route::get('/admin/pesan-program/{id}', [PesanProgramController::class, 'edit'])->name('pesan-program.edit');
+Route::put('/admin/pesan-program/{id}', [PesanProgramController::class, 'update'])->name('pesan-program.update');
+Route::put('/pesan-program/{id}', [PesanProgramController::class, 'update'])->name('pesan-program.update');
+Route::resource('pesan-program', PesanProgramController::class);
+Route::put('/pesan-program/{pesanProgram}', [PesanProgramController::class, 'update'])->name('pesan-program.update');
+Route::delete('/admin/pesan-program/{id}', [PesanProgramController::class, 'destroy'])->name('pesan-program.destroy');
+Route::post('/pesan-program/store', [ProgramController::class, 'store'])->name('pesan.program.store');
+
+
+
+
 
 // Route::get('/mengapa-perlu-sertifikasi', function () {
 //     return view('show_mengapa');

@@ -74,20 +74,28 @@ class PageController extends Controller
 
     public function pesanProgramStore(Request $request)
     {
-        $validate = $request->validate([
-            'nama' => 'required',
-            'email' => 'required',
-            'no_hp' => 'required',
-            'pendidikan' => 'required',
-            'nama_sekolah' => 'required',
-            'harga' => 'required',
-            'tempat_lahir' => 'required',
-            'tgl_lahir' => 'required',
-            'program' => 'required',
-            'alamat' => 'required',
+        // Validasi data, termasuk program
+        $validatedData = $request->validate([
+            'nama' => 'required|string|max:255',
+            'email' => 'required|email',
+            'no_hp' => 'required|numeric',
+            'tempat_lahir' => 'required|string|max:255',
+            'tgl_lahir' => 'required|date|after:1900-01-01|before:2100-01-01',
+            'jenis_kelamin' => 'required',
+            'profesi' => 'required|string',
+            'instansi' => 'required|string',
+            'alamat_ktp' => 'required|string|max:255',
+            'alamat_domisili' => 'required|string|max:255',
+            'pendidikan' => 'required|string|max:10',
+            'nama_sekolah' => 'required|string|max:255',
+            // 'program' => 'required|string|max:255',
         ]);
-        PesanProgram::create($validate);
-        return redirect('/')->with('success', 'pendaftaran program ' . $request->program . ' berhasil dikirim');
+
+        // Simpan data ke tabel pesan_programs
+        PesanProgram::create($validatedData);
+
+        // Redirect ke halaman utama dengan pesan sukses
+        return redirect('/')->with('success', 'Pendaftaran program ' . $request->program . ' berhasil dikirim');
     }
 
     public function programSlug($slug)
@@ -139,4 +147,36 @@ class PageController extends Controller
     {
         return view('history');
     }
+
+    public function edit($id)
+{
+    $data = PesanProgram::find($id);
+
+    return response()->json([
+        'data' => $data
+    ]);
 }
+
+public function update(Request $request, $id)
+{
+    $data = PesanProgram::find($id);
+
+    $data->nama = $request->input('nama');
+    $data->email = $request->input('email');
+    $data->tempat_lahir = $request->input('tempat_lahir');
+    $data->tgl_lahir = $request->input('tgl_lahir');
+    $data->no_hp = $request->input('no_hp');
+    $data->alamat = $request->input('alamat');
+    $data->pendidikan = $request->input('pendidikan');
+    $data->nama_sekolah = $request->input('nama_sekolah');
+    $data->program = $request->input('program');
+    $data->harga = $request->input('harga');
+    $data->status = $request->input('status');
+
+    $data->save();
+
+    return redirect()->route('pesan-program.index')->with('success', 'Data berhasil diperbarui!');
+}
+}
+
+
