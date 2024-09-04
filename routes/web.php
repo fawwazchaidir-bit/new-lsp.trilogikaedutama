@@ -47,8 +47,8 @@ Route::get('/history', [PageController::class, 'history'])->name('page.history')
 Route::put('/pesan-program/{id}', [PesanProgramController::class, 'update'])->name('pesan-program.update');
 Route::resource('pesan-program', PesanProgramController::class);
 Route::put('/pesan-program/{pesanProgram}', [PesanProgramController::class, 'update'])->name('pesan-program.update');
-Route::post('/pesan-program/store', [ProgramController::class, 'store'])->name('pesan.program.store');
-Route::get('/pay-program/{pesanProgram}', [PesanProgramController::class, 'payProgram'])->name('pay.program');
+Route::post('/pesan-program/store', [PageController::class, 'store'])->name('pesan.program.store');
+Route::get('/pay-program/{pesanProgram}', [PageController::class, 'payProgram'])->name('pay.program');
 Route::get('/pesan-program/{slug}', [PageController::class, 'pesanProgram'])->name('pesan.program');
 
 // Route::get('/portofolio/{id}', [PageController::class, 'show_portofolio'])->name('page.show.portofolio');
