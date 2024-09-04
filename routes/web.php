@@ -37,14 +37,15 @@ Route::get('/contact', [PageController::class, 'contact'])->name('page.contact')
 Route::get('/list_portofolio', [PageController::class, 'list_portofolio'])->name('page.list.portofolio');
 Route::get('/list-portofolio', [PortofolioController::class, 'index'])->name('page.listportofolio');
 
-// Route::get('/portofolio/{id}', [PageController::class, 'show_portofolio'])->name('page.show.portofolio');
 Route::get('/programs', [PageController::class, 'programs'])->name('page.programs');
 Route::get('/articles', [PageController::class, 'articles'])->name('page.articles');
 Route::get('/visi-misi', [PageController::class, 'visiMisi'])->name('page.visi-misi');
 Route::get('/history', [PageController::class, 'history'])->name('page.history');
-Route::get('/pesan-program/{slug}', [PageController::class, 'pesanProgram'])->name('pesan.program');
 Route::post('/pesan-program', [PageController::class, 'pesanProgramStore'])->name('pesan.program.store');
+Route::get('/pay-program/{pesanProgram}', [PageController::class, 'payProgram'])->name('pay.program');
+Route::get('/pesan-program/{slug}', [PageController::class, 'pesanProgram'])->name('pesan.program');
 
+// Route::get('/portofolio/{id}', [PageController::class, 'show_portofolio'])->name('page.show.portofolio');
 // Route::get('/mengapa-perlu-sertifikasi', function () {
 //     return view('show_mengapa');
 // })->name('page.why-certification');

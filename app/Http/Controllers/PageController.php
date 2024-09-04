@@ -74,6 +74,7 @@ class PageController extends Controller
 
     public function pesanProgramStore(Request $request)
     {
+        // dd($request->all());
         $validate = $request->validate([
             'nama' => 'required',
             'email' => 'required',
@@ -86,8 +87,21 @@ class PageController extends Controller
             'program' => 'required',
             'alamat' => 'required',
         ]);
-        PesanProgram::create($validate);
-        return redirect('/')->with('success', 'pendaftaran program ' . $request->program . ' berhasil dikirim');
+        $pesan = PesanProgram::create($validate);
+        $idBaru = $pesan->id;
+        // $program = Program::where('id', $request->program)->firstOrFail();
+        return redirect()->route('pay.program', $idBaru)->with([
+            'success' => 'pendaftaran program ' . $request->program . ' berhasil dikirim',
+            // 'id_pesan' => $idBaru,
+            // 'harga' => $request->harga
+        ]);
+    }
+
+    public function payProgram(PesanProgram $pesanProgram)
+    {
+        // dd($pesanProgram);
+        $program = Program::where('id', $pesanProgram->program)->first();
+        return view('pay_program', compact(['pesanProgram', 'program']));
     }
 
     public function programSlug($slug)
