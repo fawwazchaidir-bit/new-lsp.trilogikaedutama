@@ -153,4 +153,36 @@ class PageController extends Controller
     {
         return view('history');
     }
+
+    public function edit($id)
+    {
+        $data = PesanProgram::find($id);
+
+        return response()->json([
+            'data' => $data
+        ]);
+    }
+
+    public function update(Request $request, $id)
+    {
+        $data = PesanProgram::find($id);
+
+        $data->nama = $request->input('nama');
+        $data->email = $request->input('email');
+        $data->tempat_lahir = $request->input('tempat_lahir');
+        $data->tgl_lahir = $request->input('tgl_lahir');
+        $data->no_hp = $request->input('no_hp');
+        $data->alamat = $request->input('alamat');
+        $data->pendidikan = $request->input('pendidikan');
+        $data->nama_sekolah = $request->input('nama_sekolah');
+        $data->program = $request->input('program');
+        $data->harga = $request->input('harga');
+        $data->status = $request->input('status');
+
+        $data->save();
+
+        return redirect()->route('pesan-program.index')->with('success', 'Data berhasil diperbarui!');
+    }
 }
+
+
