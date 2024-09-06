@@ -15,50 +15,32 @@
             <h4 class="card-title">New Program</h4>
         </div>
         <div class="card-body">
-            <form id="form" action="{{route('program.update',$program->id)}}" method="post" enctype="multipart/form-data">
+            <form id="form" action="{{route('program.update', $program->id)}}" method="post"
+                enctype="multipart/form-data">
                 @csrf
                 @method('PUT')
                 <div class="row">
-                    <div class="col-6">
+                    <div class="col-12">
                         <div class="form-group">
                             <label for="basicInput">Title</label>
                             <input type="text" value="{{$program->title}}" name="title" class="form-control">
                         </div>
                     </div>
-                    <div class="col-4">
-                        <div class="form-group">
-                            <label for="basicInput">Image</label>
-                            <input type="file" name="image" class="form-control">
-                        </div>
-                    </div>
-                    <div class="col-2">
-                        <div class="form-group">
-                            <img src="{{asset('/image/program/'.$program->image)}}" class="img-thumbnail" width="100px" alt="">
-                        </div>
-                    </div>
-                    <div class="col-4">
+
+                    <div class="col-6">
                         <div class="form-group">
                             <label for="basicInput">Mulai</label>
                             <input type="date" value="{{$program->start_date}}" name="start_date" class="form-control">
                         </div>
                     </div>
-                    <div class="col-4">
+                    <div class="col-6">
                         <div class="form-group">
                             <label for="basicInput">Selesai</label>
                             <input type="date" value="{{$program->end_date}}" name="end_date" class="form-control">
                         </div>
                     </div>
                     <div class="col-4">
-                        <div class="form-group">
-                            <label for="basicInput">Harga</label>
-                            <input type="text" value="{{$program->harga}}" name="harga" class="form-control">
-                        </div>
-                    </div>
-                    <div class="col-12">
-                        <div class="form-group">
-                            <label for="basicInput">Link</label>
-                            <input type="text" value="{{$program->link}}" name="link" class="form-control">
-                        </div>
+
                     </div>
                     <div class="col-12">
                         <div class="form-group">
@@ -68,14 +50,38 @@
                             <textarea name="content" id="quill-content" hidden></textarea>
                         </div>
                     </div>
-                </div>
-                <div class="row">
-                    <div class="d-flex justify-content-end">
-                        <button class="btn btn-primary" id="submit-button" type="submit">Simpan</button>
+                    <div class="col-12">
+                        <table class="table">
+                            <tr>
+                                <td><img src="{{asset('/image/program/' . $program->image)}}" class="img-fluid"
+                                        style="width: 50%;" alt="">
+                                </td>
+                                <td><img src="{{asset('/image/program/' . $program->rundown)}}" class="img-fluid"
+                                        style="width: 50%;" alt=""></td>
+                            </tr>
+                            <tr>
+                                <td><input type="file" class="form-control" name="image"></td>
+                                <td><input type="file" class="form-control" name="rundown"></td>
+                            </tr>
+                        </table>
                     </div>
                 </div>
-            </form>
+                <div class="col-6">
+                    <label for="basicInput">Harga</label>
+                    <input type="text" value="{{$program->harga}}" name="harga" class="form-control">
+                </div>
+                <div class="col-6">
+                    <label for="basicInput">Link</label>
+                    <input type="text" value="{{$program->link}}" name="link" class="form-control">
+                </div>
         </div>
+        <div class="row">
+            <div class="d-flex justify-content-end">
+                <button class="btn btn-primary" id="submit-button" type="submit">Simpan</button>
+            </div>
+        </div>
+        </form>
+    </div>
     </div>
 </section>
 @endsection
@@ -108,7 +114,7 @@
     });
 
     // Tambahkan event listener ke form untuk mengisi nilai input teks saat formulir dikirim
-    document.querySelector('#form').addEventListener('submit', function() {
+    document.querySelector('#form').addEventListener('submit', function () {
         // Dapatkan isi dari editor Quill.js
         var quillContent = document.querySelector('#editor .ql-editor').innerHTML;
 

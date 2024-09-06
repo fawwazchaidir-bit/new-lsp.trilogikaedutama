@@ -57,7 +57,13 @@
                             <textarea name="content" id="quill-content" hidden></textarea>
                         </div>
                     </div>
-                    <div class="col-12">
+                    <div class="col-6">
+                        <div class="form-group">
+                            <label for="rundown">Rundown</label>
+                            <input type="file" id="rundown" name="rundown" class="form-control">
+                        </div>
+                    </div>
+                    <div class="col-6">
                         <div class="form-group">
                             <label for="basicInput">Link</label>
                             <input type="text" name="link" class="form-control">
@@ -79,7 +85,7 @@
 <script>
     var toolbarOptions = [
         ['bold', 'italic', 'underline', 'strike'], // toggled buttons
-        ['blockquote','link'],
+        ['blockquote', 'link'],
         [{
             'list': 'ordered'
         }, {
@@ -103,7 +109,7 @@
     });
 
     // Tambahkan event listener ke form untuk mengisi nilai input teks saat formulir dikirim
-    document.querySelector('#form').addEventListener('submit', function() {
+    document.querySelector('#form').addEventListener('submit', function () {
         // Dapatkan isi dari editor Quill.js
         var quillContent = document.querySelector('#editor .ql-editor').innerHTML;
 
