@@ -67,6 +67,12 @@ class PageController extends Controller
         return view('visi_misi');
     }
 
+    public function mendaftarProgram($link)
+    {
+        $program = Program::where('link', $link)->first();
+        return view('pesan_program', compact('program'));
+    }
+
     public function pesanProgram($slug)
     {
         $program = Program::where('slug', $slug)->firstOrFail();

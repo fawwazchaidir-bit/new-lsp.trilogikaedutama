@@ -1,7 +1,7 @@
 @extends('layouts.main')
 @php
-setlocale(LC_TIME, 'id_ID');
-App::setLocale('id');
+    setlocale(LC_TIME, 'id_ID');
+    App::setLocale('id');
 @endphp
 @section('style')
 <style>
@@ -70,67 +70,103 @@ App::setLocale('id');
 
     /* Buuton */
     button {
-    color: white;
-    border: none;
-    background: rgb(60, 156, 246);
-    padding: 15px;
-    font-size: 14px;
-    text-align: center;
-    cursor: pointer;
-    border-radius: 20px;
+        color: white;
+        border: none;
+        background: rgb(60, 156, 246);
+        padding: 15px;
+        font-size: 14px;
+        text-align: center;
+        cursor: pointer;
+        border-radius: 20px;
 
-    box-shadow:
-                0 0 20px #bdb;
+        box-shadow:
+            0 0 20px #bdb;
 
     }
 
 
     button:hover {
 
-    transform: scale(1.05);
-    border: none;
-    background: gray;
-    padding: 15px;
-    font-size: 14px;
-    text-align: center;
-    cursor: pointer;
-    border-radius: 20px;
+        transform: scale(1.05);
+        border: none;
+        background: gray;
+        padding: 15px;
+        font-size: 14px;
+        text-align: center;
+        cursor: pointer;
+        border-radius: 20px;
 
 
-    background: linear-gradient(110deg,  #ff2400, #e81d1d,
-    #e8b71d, #e3e81d, #1de840, #2b1de8,#1ddde8, #dd00f3, #dd00f3);
+        background: linear-gradient(110deg, #ff2400, #e81d1d,
+                #e8b71d, #e3e81d, #1de840, #2b1de8, #1ddde8, #dd00f3, #dd00f3);
 
-    background-size: 1800% 1800%;
+        background-size: 1800% 1800%;
 
-    -webkit-animation: rainbow 14s ease infinite;
-    -z-animation: rainbow 14s ease infinite;
-    -o-animation: rainbow 14s ease infinite;
+        -webkit-animation: rainbow 14s ease infinite;
+        -z-animation: rainbow 14s ease infinite;
+        -o-animation: rainbow 14s ease infinite;
         animation: rainbow 14s ease infinite;
 
     }
 
 
     @-webkit-keyframes rainbow {
-    0%{background-position:0% 82%}
-    50%{background-position:100% 19%}
-    100%{background-position:0% 82%}
+        0% {
+            background-position: 0% 82%
+        }
+
+        50% {
+            background-position: 100% 19%
+        }
+
+        100% {
+            background-position: 0% 82%
+        }
     }
+
     @-moz-keyframes rainbow {
-    0%{background-position:0% 82%}
-    50%{background-position:100% 19%}
-    100%{background-position:0% 82%}
+        0% {
+            background-position: 0% 82%
+        }
+
+        50% {
+            background-position: 100% 19%
+        }
+
+        100% {
+            background-position: 0% 82%
+        }
     }
+
     @-o-keyframes rainbow {
-    0%{background-position:0% 82%}
-    50%{background-position:100% 19%}
-    100%{background-position:0% 82%}
+        0% {
+            background-position: 0% 82%
+        }
+
+        50% {
+            background-position: 100% 19%
+        }
+
+        100% {
+            background-position: 0% 82%
+        }
     }
+
     @keyframes rainbow {
-    0%{background-position:0% 82%}
-    50%{background-position:100% 19%}
-    100%{background-position:0% 82%}
+        0% {
+            background-position: 0% 82%
+        }
+
+        50% {
+            background-position: 100% 19%
+        }
+
+        100% {
+            background-position: 0% 82%
+        }
 
     }
+
     /* Close Button */
 
     /* Style for consistent image sizes */
@@ -143,26 +179,25 @@ App::setLocale('id');
         /* Ensures the image covers the container while maintaining aspect ratio */
     }
 
-    .bg-1{
+    .bg-1 {
         background: linear-gradient(to left, #000046, #1cb5e0);
         background-color: #ffffff;
         background-image: url("https://www.transparenttextures.com/patterns/brick-wall.png");
-/* This is mostly intended for prototyping; please download the pattern and re-host for production environments. Thank you! */
+        /* This is mostly intended for prototyping; please download the pattern and re-host for production environments. Thank you! */
     }
-
 </style>
 @endsection
 <div class="bg-1">
-@section('content')
-<section class="heading-page header-text mb-30" id="top">
-    <div class="container-1">
-        <div class="row">
-            <div class="col-lg-12">
-                <h6 class="pt-5"></h6>
-                <h2 class="pt-5"></h2>
+    @section('content')
+    <section class="heading-page header-text mb-30" id="top">
+        <div class="container-1">
+            <div class="row">
+                <div class="col-lg-12">
+                    <h6 class="pt-5"></h6>
+                    <h2 class="pt-5"></h2>
+                </div>
             </div>
         </div>
-    </div>
 </div>
 </section>
 <section class="bg-1" style="margin-top: -350px;">
@@ -171,19 +206,23 @@ App::setLocale('id');
             <div class="col-lg-12 mb-5">
                 <div class="meeting-single-item">
                     @if (!$program->image)
-                    <img src="{{asset('image/img_default.jpg')}}" class="img-fluid" alt="Default Image">
+                        <img src="{{asset('image/img_default.jpg')}}" class="img-fluid" alt="Default Image">
                     @else
-                    <div class="d-flex justify-content-center">
-                        <img src="{{asset('image/program/'.$program->image)}}" class="img-fluid" style="width: 70vh" alt="Program Image">
-                    </div>
+                        <div class="d-flex justify-content-center">
+                            <img src="{{asset('image/program/' . $program->image)}}" class="img-fluid" style="width: 70vh"
+                                alt="Program Image">
+                        </div>
                     @endif
                     <div class="text-center">
                         <h4 class="fs-2" style="margin-top:90px;">{{$program->title}}</h4>
-                        <p class="text-secondary">By: Admin | {{Carbon\Carbon::parse($program->update_at)->locale('id')->isoFormat('DD MMMM YYYY')}}</p>
+                        <p class="text-secondary">By: Admin |
+                            {{Carbon\Carbon::parse($program->update_at)->locale('id')->isoFormat('DD MMMM YYYY')}}
+                        </p>
                     </div>
                 </div>
                 <div class="d-flex justify-content-center">
-                    <a href="{{route('pesan.program',$program->slug)}}"><button id="btn1">Daftar Sekarang</button> </a>
+                    <a href="{{route('mendaftar.program', $program->link)}}"><button id="btn1">Daftar Sekarang</button>
+                    </a>
                 </div>
                 <div class="col-lg-4 mt-5 mb-2 ms-4 float-md-end" id="recent-article">
                     <h4 class="d-flex justify-content-center mb-3">Program Lainya</h4>
@@ -192,16 +231,18 @@ App::setLocale('id');
                     <div class="card mt-2" style="border: none;">
                         <div class="row g-0">
                             <div class="col-md-4">
-                                <img src="{{asset('image/program/'.$program->image)}}" class="img-fluid" alt="Related Program Image">
+                                <img src="{{asset('image/program/' . $program->image)}}" class="img-fluid"
+                                    alt="Related Program Image">
                             </div>
                             <div class="col-md-8">
                                 <div class="card-body">
                                     {{-- <a class="text-dark" href="{{route('article.slug',$relate->slug)}}"> --}}
-                                    <h6 class="card-title">{{$program->title}}</h6>
+                                        <h6 class="card-title">{{$program->title}}</h6>
                                     </a>
                                     <p class="card-text"></p>
                                     <p class="card-text"><small class="text-body-secondary">
-                                            <i class="far fa-clock"></i> {{$program->created_at->diffForHumans()}}</small></p>
+                                            <i class="far fa-clock"></i>
+                                            {{$program->created_at->diffForHumans()}}</small></p>
                                 </div>
                             </div>
                         </div>
@@ -213,7 +254,8 @@ App::setLocale('id');
                     {!!$program->content!!}
                 </p>
                 <div class="d-flex justify-content-center">
-                    <a href="{{route('pesan.program',$program->slug)}}">  <button id="btn1">Daftar Sekarang</button> </a>
+                    <a href="{{route('pesan.program', $program->slug)}}"> <button id="btn1">Daftar Sekarang</button>
+                    </a>
                 </div>
             </div>
         </div>
@@ -227,7 +269,7 @@ App::setLocale('id');
     // popover
     const popoverTriggerList = document.querySelectorAll('[data-bs-toggle="popover"]')
     const popoverList = [...popoverTriggerList].map(popoverTriggerEl => new bootstrap.Popover(popoverTriggerEl))
-    $(document).ready(function() {
+    $(document).ready(function () {
         $('[data-toggle="popover"]').popover();
     });
 

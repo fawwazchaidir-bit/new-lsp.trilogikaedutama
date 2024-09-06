@@ -13,6 +13,11 @@ class Program extends Model
 
     protected $fillable = ['title', 'content', 'image', 'slug', 'status', 'start_date', 'end_date', 'harga', 'link', 'rundown'];
 
+    public function pesanProgram()
+    {
+        return $this->hasMany(PesanProgram::class, 'program');
+    }
+
     public function sluggable(): array
     {
         return [

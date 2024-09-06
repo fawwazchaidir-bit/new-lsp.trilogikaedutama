@@ -4,7 +4,8 @@ namespace App\Http\Controllers;
 
 use App\Models\Course;
 use App\Models\PesanProgram;
-use App\Models\Tag; // Assuming that 'PesanProgram' can also have tags like 'Article'
+use App\Models\Program;
+use App\Models\Tag;
 use Illuminate\Http\Request;
 use Illuminate\Support\HtmlString;
 use Illuminate\Support\Facades\Storage;
@@ -18,24 +19,38 @@ class PesanProgramController extends Controller
      */
     public function index()
     {
+        // dd(PesanProgram::with('program')->orderBy('created_at', 'desc')->get());
         if (request()->ajax()) {
             $this->index = 0; // Initialize the index counter
-            $data = PesanProgram::orderBy('created_at', 'desc');
+            // $data = PesanProgram::with('program')->orderBy('created_at', 'desc');
+            $query = PesanProgram::with('program'); // Eager load the 'program' relation
+            // Apply sorting (optional)
+            $query->orderBy('created_at', 'desc'); // Example sorting by 'created_at'
+            $data = $query->get(); // Execute the Eloquent query
+
             return datatables()->of($data)
-                ->addColumn('DT_RowIndex', function () {
+                ->addColumn('DT_RowIndex', function ($row) {
                     return ++$this->index; // Increment the index
                 })
+                ->rawColumns(['created_at'])
+                ->addColumn('created_at', function ($data) {
+                    return date('d-m-Y', strtotime($data->created_at));
+                })
                 ->addColumn('action', function ($row) {
-                    $button = '<a href="' . route('pesan-program.edit', $row->id) . '" class="btn icon btn-success"><i class="bi bi-pencil"></i></a>
-                        <a href="#" class="btn icon btn-danger" onclick="deletePost(' . $row->id . ')"><i class="bi bi-trash"></i></a>
-                        <a href="javascript:void(0)" class="btn icon btn-primary updateStatusBtn" data-id="' . $row->id . '" id="btn-status"><i class="' . ($row->status == 'active' ? 'bi bi-eye' : 'bi bi-eye-slash') . '"></i></a>
-                        <a href="#" class="btn icon btn-secondary btn-konfirmasi" data-id="' . $row->id . '" id="btn-konfirmasi"><i class="bi bi-check"></i></a>';
+                    $button = '
+                    <a href="#" onclick="updateStatus(' . $row->id . ')" class="btn icon ' . ($row->status == 'paid' ? 'btn-success' : 'btn-secondary') . ' updateStatusBtn" data-id="' . $row->id . '"><i class="bi ' . ($row->status == 'paid' ? 'bi-check-square' : 'bi-square') . '"></i></a>  
+                    <a href="' . route('pesan-program.show', $row->id) . '" class="btn icon btn-primary"><i class="bi bi-eye"></i></a>   
+                    <a href="' . route('pesan-program.show', $row->id) . '" class="btn icon btn-success"><i class="bi bi-pencil"></i></a>
+                    <a href="#" class="btn icon btn-danger" onclick="deletePost(' . $row->id . ')"><i class="bi bi-trash"></i></a>
+                       ';
+                    //    <a href="#" class="btn icon btn-primary" data-bs-toggle="modal" data-bs-target="#modalShow"><i class="bi bi-people"></i></a>   
                     return new HtmlString($button);
                 })
                 ->make(true);
         }
         return view('pesan_program.index');
     }
+
 
     /**
      * Show the form for creating a new resource.
@@ -50,26 +65,7 @@ class PesanProgramController extends Controller
      */
     public function store(Request $request)
     {
-        // Validasi data
-        $validated = $request->validate([
-            'nama' => 'required|string|max:255',
-            'email' => 'required|email',
-            'no_hp' => 'required|numeric|max:9999999999999',
-            'tempat_lahir' => 'required|string|max:255',
-            'tgl_lahir' => 'required|date',
-            'jenis_kelamin' => 'required|in:pria,perempuan',
-            'profesi' => 'required|string|max:255',
-            'instansi' => 'required|string|max:255',
-            'alamat_ktp' => 'required|string',
-            'alamat_domisili' => 'required|string',
-            'pendidikan' => 'required|in:SMA,D3,S1/D4,S2,S3',
-            'nama_sekolah' => 'required|string|max:255',
-        ]);
 
-        // Simpan data ke database
-        // Contoh: Program::create($validated);
-
-        return redirect()->route('some.route')->with('success', 'Data berhasil disimpan!');
     }
 
     /**
@@ -77,11 +73,10 @@ class PesanProgramController extends Controller
      */
     public function show(PesanProgram $pesanProgram)
     {
-        return response()->json([
-            'data' => $pesanProgram,
-            'success' => true,
-            'message' => 'Success',
-        ]);
+        // dd($pesanProgram);
+        $program = Program::where('id', $pesanProgram->program)->first();
+        return view('pesan_program.show', compact(['pesanProgram', 'program']));
+        // return json_encode($pesanProgram);
     }
 
     /**
@@ -174,10 +169,10 @@ class PesanProgramController extends Controller
     /**
      * Update the status of the specified resource.
      */
-    // public function updateStatus(PesanProgram $pesanProgram)
-    // {
-    //     $newStatus = $pesanProgram->status == 'active' ? 'inactive' : 'active';
-    //     $pesanProgram->update(['status' => $newStatus]);
-    //     return response()->json(['message' => "Status updated to $newStatus"], 200);
-    // }
+    public function updateStatus(PesanProgram $pesanProgram)
+    {
+        $newStatus = $pesanProgram->status == 'unpaid' ? 'paid' : 'unpaid';
+        $pesanProgram->update(['status' => $newStatus]);
+        return response()->json(['message' => "Status updated to $newStatus"], 200);
+    }
 }

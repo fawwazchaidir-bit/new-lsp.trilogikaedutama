@@ -13,7 +13,7 @@ class PesanProgram extends Model
 
     public function program()
     {
-        return $this->belongsTo(Program::class);
+        return $this->belongsTo(Program::class, 'id');
     }
 
     public function tags()

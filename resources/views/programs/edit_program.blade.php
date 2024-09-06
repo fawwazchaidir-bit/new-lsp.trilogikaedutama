@@ -65,20 +65,21 @@
                             </tr>
                         </table>
                     </div>
+                    <div class="col-6">
+                        <label for="basicInput">Harga</label>
+                        <input type="text" value="{{$program->harga}}" name="harga" class="form-control">
+                    </div>
+                    <div class="col-6">
+                        <label for="basicInput">Link</label>
+                        <input type="text" value="{{$program->link}}" name="link" class="form-control">
+                    </div>
                 </div>
-                <div class="col-6">
-                    <label for="basicInput">Harga</label>
-                    <input type="text" value="{{$program->harga}}" name="harga" class="form-control">
+                <div class="row">
+                    <div class="d-flex justify-content-end mt-3">
+                        <button class="btn btn-primary me-2" id="submit-button" type="submit">Simpan</button>
+                        <a class="btn btn-primary" href="{{route('program.index')}}" type="submit">Kembali</a>
+                    </div>
                 </div>
-                <div class="col-6">
-                    <label for="basicInput">Link</label>
-                    <input type="text" value="{{$program->link}}" name="link" class="form-control">
-                </div>
-        </div>
-        <div class="row">
-            <div class="d-flex justify-content-end">
-                <button class="btn btn-primary" id="submit-button" type="submit">Simpan</button>
-            </div>
         </div>
         </form>
     </div>

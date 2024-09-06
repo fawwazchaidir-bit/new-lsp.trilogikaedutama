@@ -44,6 +44,7 @@ Route::get('/history', [PageController::class, 'history'])->name('page.history')
 
 Route::post('/pesan-program/store', [PageController::class, 'pesanProgramStore'])->name('pesan.program.store');
 Route::get('/pay-program/{pesanProgram}', [PageController::class, 'payProgram'])->name('pay.program');
+Route::get('/daftar/{link}', [PageController::class, 'mendaftarProgram'])->name('mendaftar.program');
 Route::get('/pesan-program/{slug}', [PageController::class, 'pesanProgram'])->name('pesan.program');
 
 // Route::get('/portofolio/{id}', [PageController::class, 'show_portofolio'])->name('page.show.portofolio');
@@ -95,6 +96,7 @@ Route::middleware(['auth', 'role:admin'])->group(function () {
     Route::patch('/admin/course-status/{course}', [CourseController::class, 'status'])->name('course.status');
     Route::resource('/admin/portofolio', PortofolioController::class);
     Route::resource('/admin/pesan-program', PesanProgramController::class);
+
     // SCHEMA
     Route::patch('/admin/schema-status/{schema}', [SchemaController::class, 'status'])->name('schema.status');
     Route::get('/admin/schema/get-schema', [SchemaController::class, 'getSchema'])->name('getSchema');

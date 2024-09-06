@@ -5,8 +5,7 @@ use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
 use phpDocumentor\Reflection\Types\Nullable;
 
-return new class extends Migration
-{
+return new class extends Migration {
     /**
      * Run the migrations.
      */
@@ -29,7 +28,7 @@ return new class extends Migration
             $table->string('program')->nullable();
             $table->decimal('harga', 14, 2)->nullable();
             $table->integer('discount')->default(0)->nullable();
-            $table->string('status')->default('pending');
+            $table->string('status')->default('unpaid');
             $table->timestamps();
         });
     }

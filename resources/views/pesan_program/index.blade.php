@@ -12,11 +12,15 @@
         margin-bottom: 0rem;
         margin-top: 0;
     }
+
     .btn-konfirmasi {
-        background-color: #6c757d; /* Default color */
+        background-color: #6c757d;
+        /* Default color */
     }
+
     .btn-konfirmasi.active {
-        background-color: #28a745; /* Green color */
+        background-color: #28a745;
+        /* Green color */
         border-color: #28a745;
     }
 </style>
@@ -34,9 +38,9 @@
                         <tr>
                             <th>No</th>
                             <th>Nama</th>
-                            <th>Email</th>
-                            <th>No HP/WA</th>
+                            <th>Tanggal</th>
                             <th>Program</th>
+                            <th>Status</th>
                             <th>Aksi</th>
                         </tr>
                     </thead>
@@ -49,87 +53,28 @@
 </div>
 
 <!-- Modal edit -->
-<div class="modal fade" id="modal-edit" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+<div class="modal fade" id="modalShow" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
     <div class="modal-dialog modal-lg">
         <div class="modal-content">
-            <form id="formEdit" action="" method="post">
-                <div class="modal-header">
-                    <h5 class="modal-title" id="exampleModalLabel">Edit Assessment</h5>
-                    <button type="button" class="close" data-bs-dismiss="modal" aria-label="Close">
-                        <span aria-hidden="true">&times;</span>
-                    </button>
-                </div>
-                <div class="modal-body">
-                    @csrf
-                    @method('PUT')
-                    <div class="row">
-                        <div class="col-6">
-                            <label>Nama</label>
-                            <div class="form-group">
-                                <input type="text" name="nama" id="nama_edit" class="form-control" readonly>
-                                <div class="alert alert-danger mt-2 d-none" role="alert" id="alert-name-nama"></div>
-                            </div>
-                        </div>
-                        <div class="col-6">
-                            <label for="email">Email</label>
-                            <div class="form-group">
-                                <input type="text" name="email" id="email_edit" class="form-control" readonly>
-                                <div class="alert alert-danger mt-2 d-none" role="alert" id="alert-name-email"></div>
-                            </div>
-                        </div>
-                        <div class="col-4">
-                            <label for="tempat_lahir">Tempat Lahir</label>
-                            <div class="form-group">
-                                <input name="tempat_lahir" id="tempat_lahir_edit" class="form-control" readonly>
-                                <div class="alert alert-danger mt-2 d-none" role="alert" id="alert-name-tempat_lahir"></div>
-                            </div>
-                        </div>
-                        <div class="col-4">
-                            <label for="tanggal_lahir">Tanggal Lahir</label>
-                            <input type="text" name="tgl_lahir" id="tgl_lahir_edit" class="form-control" readonly>
-                            <div class="alert alert-danger mt-2 d-none" role="alert" id="alert-name-tgl_lahir"></div>
-                        </div>
-                        <div class="col-4">
-                            <label for="no_hp">Nomor HP</label>
-                            <input type="text" name="no_hp" id="no_hp_edit" class="form-control" readonly>
-                            <div class="alert alert-danger mt-2 d-none" role="alert" id="alert-name-no_hp"></div>
-                        </div>
-                        <div class="col-12">
-                            <label for="alamat">Alamat</label>
-                            <textarea name="alamat" id="alamat_edit" class="form-control" readonly></textarea>
-                            <div class="alert alert-danger mt-2 d-none" role="alert" id="alert-name-alamat"></div>
-                        </div>
-                        <div class="col-4">
-                            <label for="pendidikan">Pendidikan</label>
-                            <input type="text" name="pendidikan" id="pendidikan_edit" class="form-control" readonly>
-                            <div class="alert alert-danger mt-2 d-none" role="alert" id="alert-name-pendidikan"></div>
-                        </div>
-                        <div class="col-4">
-                            <label for="nama_sekolah">Nama Sekolah</label>
-                            <input type="text" name="nama_sekolah" id="nama_sekolah_edit" class="form-control" readonly>
-                            <div class="alert alert-danger mt-2 d-none" role="alert" id="alert-name-nama_sekolah"></div>
-                        </div>
-                        <div class="col-4">
-                            <label for="program">Program</label>
-                            <input type="text" name="program" id="program_edit" class="form-control" readonly>
-                            <div class="alert alert-danger mt-2 d-none" role="alert" id="alert-name-program"></div>
-                        </div>
-                        <div class="col-6">
-                            <label for="harga">Harga</label>
-                            <input type="text" name="harga" id="harga_edit" class="form-control" readonly>
-                            <div class="alert alert-danger mt-2 d-none" role="alert" id="alert-name-harga"></div>
-                        </div>
-                        <div class="col-6">
-                            <label for="status">Status</label>
-                            <input type="text" name="status" id="status_edit" class="form-control" readonly>
-                            <div class="alert alert-danger mt-2 d-none" role="alert" id="alert-name-status"></div>
-                        </div>
-                    </div>
-                </div>
-                <div class="modal-footer">
-                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">TUTUP</button>
-                    <button type="submit" class="btn btn-primary" id="update">UPDATE</button>
-                </div>
+            <div class="modal-header">
+                <h3 class="modal-title" id="exampleModalLabel">Show</h3>
+                <button type="button" class="close" data-bs-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <table class="table ">
+                    <tr>
+                        <td>nama</td>
+                        <td>:</td>
+                        <td>saya</td>
+                    </tr>
+                </table>
+
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">TUTUP</button>
+            </div>
             </form>
         </div>
     </div>
@@ -142,80 +87,91 @@
 <script>
 
 
-    $(document).ready(function() {
+    $(document).ready(function () {
         $('#tbl_list').DataTable({
             processing: true,
-            serverSide: true,
+            // serverSide: true,
+            ordering: true,
             ajax: '{{ url()->current() }}',
-            order: [
-                [0, "desc"]
-            ],
+
             columns: [{
-                    data: "DT_RowIndex"
-                },
-                {
-                    data: 'nama'
-                },
-                {
-                    data: 'email'
-                },
-                {
-                    data: 'no_hp'
-                },
-                {
-                    data: 'program'
-                },
-                {
-                    data: 'action'
-                },
+                data: "DT_RowIndex"
+            },
+            {
+                data: 'nama'
+            },
+
+            {
+                data: 'created_at'
+            },
+            {
+                data: 'program.title'
+            },
+            {
+                data: 'status',
+                className: 'status-column',
+            },
+            {
+                data: 'action'
+            },
             ]
         });
 
         // Event listener untuk tombol konfirmasi
-        $(document).on('click', '.btn-konfirmasi', function(event) {
+        $(document).on('click', '.btn-konfirmasi', function (event) {
             event.preventDefault(); // Prevent default action if necessary
             $(this).toggleClass('active');
         });
 
         // Event listener dengan delegasi untuk tombol updateStatusBtn
-    $('#tbl_list tbody').on('click', '.updateStatusBtn', function(event) {
-        event.preventDefault(); // Mencegah tindakan default dari link
-        var id = $(this).data('id');
+        $('#tbl_list tbody').on('click', '.updateStatusBtn', function (event) {
+            event.preventDefault(); // Mencegah tindakan default dari link
+            var id = $(this).data('id');
+            // var row = $(this).closest('tr');
+            // var statusColumn = row.find('.status-column');
+            // var currentStatus = statusColumn.text();
+            // var newStatus = status === 'paid' ? 'unpaid' : 'paid';
+            // Kirim permintaan AJAX untuk memperbarui status
+            $.ajax({
+                url: '{{ route("pesan-program.update-status", ":id") }}'.replace(':id', id),
+                type: 'POST',
+                headers: {
+                    'X-CSRF-TOKEN': '{{ csrf_token() }}',
+                },
+                data: {
+                    _method: 'PATCH' // Menggunakan metode PUT
+                },
+                success: function (response) {
+                    // Toggle kelas-kelas untuk tombol
+                    $(this).toggleClass('btn-success btn-secondary');
+                    // Toggle ikon tombol
+                    $(this).find('i').toggleClass('bi-check-square bi-square');
+                    $(this)
+                        .closest('tr')
+                        .find('.status-column')
+                        .text(function (i, text) {
+                            return text === 'paid' ? 'unpaid' : 'paid'
+                        });
 
-        // Kirim permintaan AJAX untuk memperbarui status
-        $.ajax({
-            url: '{{ route("pesan-program.update-status", ":id") }}'.replace(':id', id),
-            type: 'POST',
-            headers: {
-                'X-CSRF-TOKEN': '{{ csrf_token() }}',
-            },
-            data: {
-                _method: 'PATCH' // Menggunakan metode PUT
-            },
-            success: function(response) {
-                // Toggle kelas-kelas untuk tombol
-                $(this).toggleClass('btn-primary btn-secondary');
-                // Toggle ikon tombol
-                $(this).find('i').toggleClass('bi-eye bi-eye-slash');
-                // Tampilkan pesan sukses atau perbarui tampilan jika perlu
-                // console.log(response);
-            }.bind(this), // Mengikat konteks klik tombol
-            error: function(xhr, status, error) {
-                console.error('There has been a problem with your AJAX request:', error);
-            }
+                    // Tampilkan pesan sukses atau perbarui tampilan jika perlu
+                    // console.log(response);
+                }.bind(this), // Mengikat konteks klik tombol
+                error: function (xhr, status, error) {
+                    console.error('There has been a problem with your AJAX request:', error);
+                }
+            });
         });
-    });
 
     });
 
-    $('body').on('click', '#btn-edit', function() {
+    $('body').on('click', '#btn-edit', function () {
         let id = $(this).data('id');
         // fetch detail post with ajax
         $.ajax({
             url: `/admin/pesan-program/${id}`,
             type: "GET",
             cache: false,
-            success: function(response) {
+            success: function (response) {
                 //fill data to form
                 $('#nama_edit').val(response.data.nama);
                 $('#email_edit').val(response.data.email);
@@ -236,7 +192,7 @@
         });
     });
 
-    document.addEventListener('DOMContentLoaded', function() {
+    document.addEventListener('DOMContentLoaded', function () {
         if ("{{session('success')}}") {
             Toastify({
                 text: "{{ session('success') }}",
@@ -256,21 +212,38 @@
                     'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').getAttribute('content'),
                 },
             })
-            .then(response => {
-                if (response.ok) {
-                    console.log(response);
-                } else {
-                    console.error('Terjadi kesalahan:', response.statusText);
-                }
-            })
-            .catch(error => {
-                console.error(error);
-            });
+                .then(response => {
+                    if (response.ok) {
+                        console.log(response);
+                    } else {
+                        console.error('Terjadi kesalahan:', response.statusText);
+                    }
+                })
+                .catch(error => {
+                    console.error(error);
+                });
         }
         location.reload();
     }
 
-
+    // function updateStatus(id) {
+    //     fetch('/admin/pesan-program/update-status/' + id, {
+    //         method: 'PATCH',
+    //         headers: {
+    //             'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').getAttribute('content'),
+    //         },
+    //     })
+    //         .then(response => {
+    //             if (response.ok) {
+    //                 console.log(response);
+    //             } else {
+    //                 console.error('Terjadi kesalahan:', response.statusText);
+    //             }
+    //         })
+    //         .catch(error => {
+    //             console.error(error);
+    //         });
+    // }
 
 </script>
 @endsection
