@@ -206,7 +206,7 @@
 
     function deletePost(postId) {
         if (confirm('Apakah Anda yakin ingin menghapus posting ini?')) {
-            fetch('/admin/article/' + postId, {
+            fetch('/admin/pesan-program/' + postId, {
                 method: 'DELETE',
                 headers: {
                     'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').getAttribute('content'),

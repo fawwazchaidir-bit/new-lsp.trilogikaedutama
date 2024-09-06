@@ -133,7 +133,11 @@ class PesanProgramController extends Controller
 
         return redirect()->route('pesan_program.index')->with('success', 'Program berhasil diperbarui');
     }
-
+    public function destroy(PesanProgram $pesanProgram)
+    {
+        $pesanProgram->delete();
+        return redirect()->route('home')->with('success', 'Program berhasil di hapus');
+    }
     /**
      * Remove the specified resource from storage.
      */
