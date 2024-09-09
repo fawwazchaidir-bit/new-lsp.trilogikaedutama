@@ -4,15 +4,13 @@ namespace App\Http\Controllers;
 
 use App\Models\PesanProgram;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Storage;
 use App\Models\Card;
 use App\Models\Program;
 use App\Models\Article;
 use App\Models\Course;
 use App\Models\Portofolio;
-use Illuminate\Support\Facades\File;
 use Illuminate\Support\Facades\View;
-use Symfony\Contracts\Service\Attribute\Required;
+use Midtrans\Snap;
 
 class PageController extends Controller
 {
@@ -114,6 +112,11 @@ class PageController extends Controller
         // dd($pesanProgram);
         $program = Program::where('id', $pesanProgram->program)->first();
         return view('pay_program', compact(['pesanProgram', 'program']));
+    }
+
+    public function payMidtrans(PesanProgram $pesanProgram)
+    {
+
     }
 
     public function programSlug($slug)

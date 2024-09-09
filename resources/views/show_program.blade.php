@@ -254,7 +254,7 @@
                     {!!$program->content!!}
                 </p>
                 <div class="d-flex justify-content-center">
-                    <a href="{{route('pesan.program', $program->slug)}}"> <button id="btn1">Daftar Sekarang</button>
+                    <a href="{{route('mendaftar.program', $program->link)}}"> <button id="btn1">Daftar Sekarang</button>
                     </a>
                 </div>
             </div>

@@ -40,7 +40,7 @@ class PesanProgramController extends Controller
                     $button = '
                     <a href="#" onclick="updateStatus(' . $row->id . ')" class="btn icon ' . ($row->status == 'paid' ? 'btn-success' : 'btn-secondary') . ' updateStatusBtn" data-id="' . $row->id . '"><i class="bi ' . ($row->status == 'paid' ? 'bi-check-square' : 'bi-square') . '"></i></a>  
                     <a href="' . route('pesan-program.show', $row->id) . '" class="btn icon btn-primary"><i class="bi bi-eye"></i></a>   
-                    <a href="' . route('pesan-program.show', $row->id) . '" class="btn icon btn-success"><i class="bi bi-pencil"></i></a>
+                    <a href="' . route('pesan-program.edit', $row->id) . '" class="btn icon btn-success"><i class="bi bi-pencil"></i></a>
                     <a href="#" class="btn icon btn-danger" onclick="deletePost(' . $row->id . ')"><i class="bi bi-trash"></i></a>
                        ';
                     //    <a href="#" class="btn icon btn-primary" data-bs-toggle="modal" data-bs-target="#modalShow"><i class="bi bi-people"></i></a>   
@@ -85,10 +85,9 @@ class PesanProgramController extends Controller
     public function edit(PesanProgram $pesanProgram)
     {
         // Check if tags relationship is not null
-        $tags = $pesanProgram->tags ? $pesanProgram->tags->pluck('name')->toArray() : [];
-        $tags = implode(',', $tags);
-
-        return view('pesan_program.edit_pesan_program', compact(['pesanProgram']));
+        // $tags = $pesanProgram->tags ? $pesanProgram->tags->pluck('name')->toArray() : [];
+        // $tags = implode(',', $tags);
+        return view('pesan_program.edit', compact(['pesanProgram']));
     }
 
     /**

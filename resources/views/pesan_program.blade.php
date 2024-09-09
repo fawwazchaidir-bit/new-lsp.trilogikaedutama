@@ -360,7 +360,7 @@
                 </div>
                 <div class="col-lg-6">
                   <label for="harga" class="text-muted ps-3">Harga</label>
-                  <input type="text" value="Rp {{ number_format($program->harga, 0, ',', '.') }}">
+                  <input type="text" disabled value="Rp {{ number_format($program->harga, 0, ',', '.') }}">
                   <input type="hidden" name="harga" value="{{ $program->harga }}">
 
                 </div>
