@@ -9,7 +9,7 @@
         "start_date": "2024-07-19",
         "end_date": "2024-07-26",
         "harga": "800000.00",
-        "link": "https:\/\/bit.ly\/SertifikasiBNSP24",
+        "link": "SertifikasiBNSP24",
         "created_at": "2024-07-19 04:19:05",
         "updated_at": "2024-08-26 03:47:40"
     },
@@ -23,7 +23,7 @@
         "start_date": "2024-05-27",
         "end_date": "2024-06-21",
         "harga": "3500000.00",
-        "link": "https:\/\/bit.ly\/PengawasKoperasi24",
+        "link": "PengawasKoperasi24",
         "created_at": "2024-06-03 01:27:08",
         "updated_at": "2024-07-19 13:15:32"
     },
@@ -37,7 +37,7 @@
         "start_date": "2024-06-01",
         "end_date": "2024-07-31",
         "harga": "500000.00",
-        "link": "https:\/\/bit.ly\/DMTrilogika",
+        "link": "DMTrilogika",
         "created_at": "2024-06-03 01:05:06",
         "updated_at": "2024-07-19 13:15:42"
     },
@@ -51,7 +51,7 @@
         "start_date": "2024-06-01",
         "end_date": "2024-06-02",
         "harga": "2500000.00",
-        "link": "https:\/\/bit.ly\/TOTLevel4BNSP",
+        "link": "TOTLevel4BNSP",
         "created_at": "2024-06-03 00:53:24",
         "updated_at": "2024-07-19 13:15:56"
     },
@@ -65,7 +65,7 @@
         "start_date": "2024-05-27",
         "end_date": "2024-06-22",
         "harga": "2750000.00",
-        "link": "https:\/\/bit.ly\/PengurusKoperasi24",
+        "link": "PengurusKoperasi24",
         "created_at": "2024-06-03 00:33:46",
         "updated_at": "2024-07-19 13:16:16"
     },
@@ -79,7 +79,7 @@
         "start_date": "2024-06-01",
         "end_date": "2024-07-01",
         "harga": "4000000.00",
-        "link": "#",
+        "link": "webDev",
         "created_at": "2024-06-02 20:22:59",
         "updated_at": "2024-06-20 06:51:05"
     },
@@ -93,7 +93,7 @@
         "start_date": "2024-06-01",
         "end_date": "2024-06-20",
         "harga": "1500000.00",
-        "link": "#",
+        "link": "DSgrafis",
         "created_at": "2024-06-02 20:21:45",
         "updated_at": "2024-06-03 20:21:45"
     },
@@ -107,7 +107,7 @@
         "start_date": "2024-06-01",
         "end_date": "2024-06-20",
         "harga": "1500000.00",
-        "link": "#",
+        "link": "DMarket1",
         "created_at": "2024-06-02 20:20:56",
         "updated_at": "2024-06-18 06:57:38"
     },
@@ -121,7 +121,7 @@
         "start_date": "2024-06-01",
         "end_date": "2024-07-31",
         "harga": "1500000.00",
-        "link": "#",
+        "link": "OPmudaKomputer",
         "created_at": "2024-06-02 20:18:28",
         "updated_at": "2024-06-20 06:50:46"
     },
@@ -135,7 +135,7 @@
         "start_date": "2024-05-31",
         "end_date": "2024-06-01",
         "harga": "1500000.00",
-        "link": "#",
+        "link": "CPNS2020",
         "created_at": "2024-06-02 20:11:13",
         "updated_at": "2024-06-03 20:15:16"
     },
@@ -149,7 +149,7 @@
         "start_date": "2024-06-02",
         "end_date": "2024-06-29",
         "harga": "0.00",
-        "link": "#",
+        "link": "JPS2022",
         "created_at": "2023-09-28 21:45:23",
         "updated_at": "2024-06-03 19:46:54"
     },
@@ -163,7 +163,7 @@
         "start_date": "2024-06-02",
         "end_date": "2024-06-03",
         "harga": "0.00",
-        "link": "#",
+        "link": "Ecoprint13",
         "created_at": "2023-09-09 21:45:23",
         "updated_at": "2024-06-03 20:08:07"
     },
@@ -177,7 +177,7 @@
         "start_date": "2024-07-09",
         "end_date": "2024-08-24",
         "harga": "1700000.00",
-        "link": "https:\/\/bit.ly\/FormInstrukturLevel4",
+        "link": "FormInstrukturLevel4",
         "created_at": "2024-07-31 07:30:56",
         "updated_at": "2024-08-27 03:00:40"
     },
@@ -191,7 +191,7 @@
         "start_date": "2024-08-30",
         "end_date": "2024-08-31",
         "harga": "2500000.00",
-        "link": "https:\/\/bit.ly\/Metodologi24",
+        "link": "Metodologi24",
         "created_at": "2024-08-16 02:44:05",
         "updated_at": "2024-08-26 03:28:20"
     },
@@ -205,7 +205,7 @@
         "start_date": "2024-08-22",
         "end_date": "2024-08-23",
         "harga": "1500000.00",
-        "link": "https:\/\/bit.ly\/DMReguler",
+        "link": "DMReguler",
         "created_at": "2024-08-16 03:00:01",
         "updated_at": "2024-08-26 03:17:21"
     }
