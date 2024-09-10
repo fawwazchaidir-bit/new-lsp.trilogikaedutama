@@ -45,6 +45,7 @@ Route::get('/history', [PageController::class, 'history'])->name('page.history')
 Route::post('/pesan-program/store', [PageController::class, 'pesanProgramStore'])->name('pesan.program.store');
 Route::get('/pay-program/{pesanProgram}', [PageController::class, 'payProgram'])->name('pay.program');
 Route::get('/daftar/{link}', [PageController::class, 'mendaftarProgram'])->name('mendaftar.program');
+Route::post('/pay-mitrans', [PageController::class, 'payMidtrans'])->name('pay.midtrans');
 Route::get('/pesan-program/{slug}', [PageController::class, 'pesanProgram'])->name('pesan.program');
 
 // Route::get('/portofolio/{id}', [PageController::class, 'show_portofolio'])->name('page.show.portofolio');

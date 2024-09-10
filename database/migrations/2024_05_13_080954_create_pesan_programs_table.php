@@ -29,6 +29,7 @@ return new class extends Migration {
             $table->decimal('harga', 14, 2)->nullable();
             $table->integer('discount')->default(0)->nullable();
             $table->string('status')->default('unpaid');
+            $table->string('snap_token')->nullable();
             $table->timestamps();
         });
     }

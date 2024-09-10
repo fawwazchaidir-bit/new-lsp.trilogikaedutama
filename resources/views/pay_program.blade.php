@@ -64,6 +64,12 @@
                                     </tr>
                                 </tfoot>
                             </table>
+                            <form action="{{route('pay.midtrans')}}" method="POST">
+                                @csrf
+                                <input type="hidden" name="total" value="{{ $pesanProgram->harga }}">
+                                <input type="submit" class="btn btn-primary" value="Bayar Sekarang">
+                            </form>
+                            
                         </div>
                     </div>
                 </div>
