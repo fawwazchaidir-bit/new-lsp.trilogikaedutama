@@ -22,7 +22,7 @@
                   <h3 class="card-text">Pelatihan : {{ $program->title }}, Nama : ({{ $pesanProgram->nama }})</h3>
                 </div>
                 <div class="mt-auto"> <!-- Bagian untuk harga dan tombol di bawah -->
-                  <h3 class="card-text">Total : <span>Rp. </span>{{ number_format($pesanProgram->harga, 0, ',', '.') }}</h3>
+                  <h class="card-text">Total : <span>Rp. </span>{{ number_format($pesanProgram->harga, 0, ',', '.') }}</h>
                   <button type="button" class="btn btn-outline-danger mt-2">Bayar Sekarang</button>
                 </div>
               </div>
