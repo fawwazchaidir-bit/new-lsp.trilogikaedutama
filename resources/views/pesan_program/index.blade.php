@@ -53,41 +53,14 @@
 </div>
 
 <!-- Modal edit -->
-<div class="modal fade" id="modalShow" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
-    <div class="modal-dialog modal-lg">
-        <div class="modal-content">
-            <div class="modal-header">
-                <h3 class="modal-title" id="exampleModalLabel">Show</h3>
-                <button type="button" class="close" data-bs-dismiss="modal" aria-label="Close">
-                    <span aria-hidden="true">&times;</span>
-                </button>
-            </div>
-            <div class="modal-body">
-                <table class="table ">
-                    <tr>
-                        <td>nama</td>
-                        <td>:</td>
-                        <td>saya</td>
-                    </tr>
-                </table>
 
-            </div>
-            <div class="modal-footer">
-                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">TUTUP</button>
-            </div>
-            </form>
-        </div>
-    </div>
-</div>
 @endsection
 
 @section('script')
 <script src="https://cdn.datatables.net/1.10.16/js/jquery.dataTables.min.js"></script>
 <script src="{{asset('mazer')}}/assets/extensions/datatables.net-bs5/js/dataTables.bootstrap5.min.js"></script>
 <script>
-
-
-    $(document).ready(function () {
+    $(document).ready(function() {
         $('#tbl_list').DataTable({
             processing: true,
             // serverSide: true,
@@ -95,42 +68,39 @@
             ajax: '{{ url()->current() }}',
 
             columns: [{
-                data: "DT_RowIndex"
-            },
-            {
-                data: 'nama'
-            },
+                    data: "DT_RowIndex"
+                },
+                {
+                    data: 'nama'
+                },
 
-            {
-                data: 'created_at'
-            },
-            {
-                data: 'program.title'
-            },
-            {
-                data: 'status',
-                className: 'status-column',
-            },
-            {
-                data: 'action'
-            },
+                {
+                    data: 'created_at'
+                },
+                {
+                    data: 'program',
+                },
+                {
+                    data: 'status',
+                    className: 'status-column',
+                },
+                {
+                    data: 'action'
+                },
             ]
         });
 
         // Event listener untuk tombol konfirmasi
-        $(document).on('click', '.btn-konfirmasi', function (event) {
+        $(document).on('click', '.btn-konfirmasi', function(event) {
             event.preventDefault(); // Prevent default action if necessary
             $(this).toggleClass('active');
         });
 
         // Event listener dengan delegasi untuk tombol updateStatusBtn
-        $('#tbl_list tbody').on('click', '.updateStatusBtn', function (event) {
+        $('#tbl_list tbody').on('click', '.updateStatusBtn', function(event) {
             event.preventDefault(); // Mencegah tindakan default dari link
             var id = $(this).data('id');
-            // var row = $(this).closest('tr');
-            // var statusColumn = row.find('.status-column');
-            // var currentStatus = statusColumn.text();
-            // var newStatus = status === 'paid' ? 'unpaid' : 'paid';
+
             // Kirim permintaan AJAX untuk memperbarui status
             $.ajax({
                 url: '{{ route("pesan-program.update-status", ":id") }}'.replace(':id', id),
@@ -141,7 +111,7 @@
                 data: {
                     _method: 'PATCH' // Menggunakan metode PUT
                 },
-                success: function (response) {
+                success: function(response) {
                     // Toggle kelas-kelas untuk tombol
                     $(this).toggleClass('btn-success btn-secondary');
                     // Toggle ikon tombol
@@ -149,14 +119,14 @@
                     $(this)
                         .closest('tr')
                         .find('.status-column')
-                        .text(function (i, text) {
+                        .text(function(i, text) {
                             return text === 'paid' ? 'unpaid' : 'paid'
                         });
 
                     // Tampilkan pesan sukses atau perbarui tampilan jika perlu
-                    // console.log(response);
+
                 }.bind(this), // Mengikat konteks klik tombol
-                error: function (xhr, status, error) {
+                error: function(xhr, status, error) {
                     console.error('There has been a problem with your AJAX request:', error);
                 }
             });
@@ -164,14 +134,14 @@
 
     });
 
-    $('body').on('click', '#btn-edit', function () {
+    $('body').on('click', '#btn-edit', function() {
         let id = $(this).data('id');
         // fetch detail post with ajax
         $.ajax({
             url: `/admin/pesan-program/${id}`,
             type: "GET",
             cache: false,
-            success: function (response) {
+            success: function(response) {
                 //fill data to form
                 $('#nama_edit').val(response.data.nama);
                 $('#email_edit').val(response.data.email);
@@ -192,7 +162,7 @@
         });
     });
 
-    document.addEventListener('DOMContentLoaded', function () {
+    document.addEventListener('DOMContentLoaded', function() {
         if ("{{session('success')}}") {
             Toastify({
                 text: "{{ session('success') }}",
@@ -207,11 +177,11 @@
     function deletePost(postId) {
         if (confirm('Apakah Anda yakin ingin menghapus posting ini?')) {
             fetch('/admin/pesan-program/' + postId, {
-                method: 'DELETE',
-                headers: {
-                    'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').getAttribute('content'),
-                },
-            })
+                    method: 'DELETE',
+                    headers: {
+                        'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').getAttribute('content'),
+                    },
+                })
                 .then(response => {
                     if (response.ok) {
                         console.log(response);
@@ -225,25 +195,5 @@
         }
         location.reload();
     }
-
-    // function updateStatus(id) {
-    //     fetch('/admin/pesan-program/update-status/' + id, {
-    //         method: 'PATCH',
-    //         headers: {
-    //             'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').getAttribute('content'),
-    //         },
-    //     })
-    //         .then(response => {
-    //             if (response.ok) {
-    //                 console.log(response);
-    //             } else {
-    //                 console.error('Terjadi kesalahan:', response.statusText);
-    //             }
-    //         })
-    //         .catch(error => {
-    //             console.error(error);
-    //         });
-    // }
-
 </script>
 @endsection

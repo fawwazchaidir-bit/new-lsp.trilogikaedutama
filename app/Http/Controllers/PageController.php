@@ -12,6 +12,7 @@ use App\Models\Portofolio;
 use Illuminate\Support\Facades\View;
 use Midtrans\Snap;
 use Midtrans\Config as MidtransConfig;
+use App\Models\Notification;
 
 class PageController extends Controller
 {
@@ -69,13 +70,18 @@ class PageController extends Controller
     public function mendaftarProgram($link)
     {
         $program = Program::where('link', $link)->first();
-        return view('pesan_program', compact('program'));
+        if ($program->status == 'active') {
+            return view('pesan_program', compact('program'));
+        } else {
+            return abort(404);
+        }
     }
 
     public function pesanProgram($slug)
     {
-        $program = Program::where('slug', $slug)->firstOrFail();
-        return view('pesan_program', compact('program'));
+        // $program = Program::where('slug', $slug)->firstOrFail();
+        // return view('pesan_program', compact('program'));
+        return 404;
     }
 
     public function pesanProgramStore(Request $request)
@@ -93,9 +99,10 @@ class PageController extends Controller
             'alamat_domisili' => 'required',
             'pendidikan' => 'required',
             'nama_sekolah' => 'required',
-            'program' => 'required',
-            'harga' => 'required',
+            'id_program' => 'required',
+            // 'harga' => 'required',
         ]);
+        $program = Program::where('id', $validate['id_program'])->first();
 
         MidtransConfig::$serverKey = env('MIDTRANS_SERVER_KEY');
         MidtransConfig::$isProduction = false;
@@ -105,47 +112,61 @@ class PageController extends Controller
         $params = array(
             'transaction_details' => array(
                 'order_id' => rand(),
-                'gross_amount' => $validate['harga'],
+                'gross_amount' => $program->harga,
             ),
             'customer_details' => array(
                 'first_name' => $validate['nama'],
+                'phone' => $validate['no_hp'],
                 'email' => $validate['email'],
+                'billing_address' => array(
+                    'first_name' => $validate['nama'],
+                    'phone' => $validate['no_hp'],
+                    'address' => $validate['alamat_ktp'],
+                )
+            ),
+            'item_details' => array(
+                array(
+                    'id' => $validate['id_program'],
+                    'price' => $program->harga,
+                    'quantity' => 1,
+                    'name' => $program->title
+                )
             ),
         );
         $snapToken = Snap::getSnapToken($params);
+        $pesanProgram = PesanProgram::create($validate);
+        $uuid = $pesanProgram->uuid;
+        $pesanProgram->harga = $program->harga;
+        $pesanProgram->snap_token = $snapToken;
+        $pesanProgram->status = 'processing';
+        $pesanProgram->order_id = $params['transaction_details']['order_id'];
+        $pesanProgram->save();
 
-        $pesan = PesanProgram::create($validate);
-        $idBaru = $pesan->id;
-        $pesan->snap_token = $snapToken;
-        $pesan->save();
-        
-        return redirect()->route('pay.program', $idBaru)->with([
+        return redirect()->route('pay.program', $uuid)->with([
             'success' => 'pendaftaran program ' . $request->program . ' berhasil dikirim',
-
         ]);
     }
 
-    public function payProgram(PesanProgram $pesanProgram)
+    public function payProgram($uuid)
     {
-        $program = Program::where('id', $pesanProgram->program)->first();
+        $pesanProgram = PesanProgram::where('uuid', $uuid)->first();
+        $program = Program::where('id', $pesanProgram->id_program)->first();
         return view('pay_program', compact(['pesanProgram', 'program']));
     }
 
-    public function payMidtrans(Request $request)
+    public function paySuccess(PesanProgram $pesanProgram)
     {
-        $data = [
-            'transaction_id' => 'order' . uniqid(),
-            'gross_amount' => $request->input('harga'),
-            'customer_details' => [
-                'name' => 'budi',
-                'email' => '0r9QY@example.com',
-                'phone' => '081234567890',
-            ]
-        ];
-        $snapToken = Snap::getSnapToken($data);
-        dd($snapToken);
-        // return redirect('https://app.sandbox.midtrans.com/snap/v1/transactions/' . $snapToken);
+        Notification::create([
+            'title' => 'Payment Success',
+            'type' => 'payment',
+            'content' => 'Payment ' . $pesanProgram->nama . ' Success for ' . $pesanProgram->program->title . ' value Rp ' . number_format($pesanProgram->harga, 0, ',', '.'),
+            'link' => '/admin/pesan-program/' . $pesanProgram->id,
+        ]);
+        // $pesanProgram->update([
+        //     'status' => 'paid',
+        // ]);
     }
+
 
     public function programSlug($slug)
     {
@@ -227,5 +248,3 @@ class PageController extends Controller
         return redirect()->route('pesan-program.index')->with('success', 'Data berhasil diperbarui!');
     }
 }
-
-

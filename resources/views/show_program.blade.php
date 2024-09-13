@@ -1,7 +1,7 @@
 @extends('layouts.main')
 @php
-    setlocale(LC_TIME, 'id_ID');
-    App::setLocale('id');
+setlocale(LC_TIME, 'id_ID');
+App::setLocale('id');
 @endphp
 @section('style')
 <style>
@@ -69,7 +69,7 @@
     }
 
     /* Buuton */
-    button {
+    .btn-daftar {
         color: white;
         border: none;
         background: rgb(60, 156, 246);
@@ -85,7 +85,7 @@
     }
 
 
-    button:hover {
+    .btn-daftar:hover {
 
         transform: scale(1.05);
         border: none;
@@ -206,12 +206,12 @@
             <div class="col-lg-12 mb-5">
                 <div class="meeting-single-item">
                     @if (!$program->image)
-                        <img src="{{asset('image/img_default.jpg')}}" class="img-fluid" alt="Default Image">
+                    <img src="{{asset('image/img_default.jpg')}}" class="img-fluid" alt="Default Image">
                     @else
-                        <div class="d-flex justify-content-center">
-                            <img src="{{asset('image/program/' . $program->image)}}" class="img-fluid" style="width: 70vh"
-                                alt="Program Image">
-                        </div>
+                    <div class="d-flex justify-content-center">
+                        <img src="{{asset('image/program/' . $program->image)}}" class="img-fluid" style="width: 70vh"
+                            alt="Program Image">
+                    </div>
                     @endif
                     <div class="text-center">
                         <h4 class="fs-2" style="margin-top:90px;">{{$program->title}}</h4>
@@ -221,8 +221,11 @@
                     </div>
                 </div>
                 <div class="d-flex justify-content-center">
-                    <a href="{{route('mendaftar.program', $program->link)}}"><button id="btn1">Daftar Sekarang</button>
-                    </a>
+                    @if ($program->status == 'active')
+                    <a href="{{route('mendaftar.program', $program->link)}}"> <button class="btn-daftar" id="btn1">Daftar Sekarang</button> </a>
+                    @else
+                    <a href="javascript:void(0)" onclick="buttonAlert()"> <button class="btn-daftar" id="btn1">Daftar Sekarang</button> </a>
+                    @endif
                 </div>
                 <div class="col-lg-4 mt-5 mb-2 ms-4 float-md-end" id="recent-article">
                     <h4 class="d-flex justify-content-center mb-3">Program Lainya</h4>
@@ -237,7 +240,7 @@
                             <div class="col-md-8">
                                 <div class="card-body">
                                     {{-- <a class="text-dark" href="{{route('article.slug',$relate->slug)}}"> --}}
-                                        <h6 class="card-title">{{$program->title}}</h6>
+                                    <h6 class="card-title">{{$program->title}}</h6>
                                     </a>
                                     <p class="card-text"></p>
                                     <p class="card-text"><small class="text-body-secondary">
@@ -254,8 +257,11 @@
                     {!!$program->content!!}
                 </p>
                 <div class="d-flex justify-content-center">
-                    <a href="{{route('mendaftar.program', $program->link)}}"> <button id="btn1">Daftar Sekarang</button>
-                    </a>
+                    @if ($program->status == 'active')
+                    <a href="{{route('mendaftar.program', $program->link)}}"> <button class="btn-daftar" id="btn1">Daftar Sekarang</button> </a>
+                    @else
+                    <a href="javascript:void(0)" onclick="buttonAlert()"> <button class="btn-daftar" id="btn1">Daftar Sekarang</button> </a>
+                    @endif
                 </div>
             </div>
         </div>
@@ -263,13 +269,27 @@
 </section>
 @endsection
 @section('script')
-
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 <script src="https://cdn.jsdelivr.net/npm/sharer.js@latest/sharer.min.js"></script>
 <script>
+    function buttonAlert() {
+        Swal.fire({
+            title: 'Maaf',
+            text: 'Pendaftaran program ini sudah ditutup!',
+            icon: 'warning',
+            confirmButtonText: 'Back',
+            buttonSytling: false,
+        })
+
+    }
+    // $('#sweetAlert').on('click', function() {
+    // })
+
+
     // popover
     const popoverTriggerList = document.querySelectorAll('[data-bs-toggle="popover"]')
     const popoverList = [...popoverTriggerList].map(popoverTriggerEl => new bootstrap.Popover(popoverTriggerEl))
-    $(document).ready(function () {
+    $(document).ready(function() {
         $('[data-toggle="popover"]').popover();
     });
 

@@ -356,13 +356,12 @@
                 <div class="col-lg-6">
                   <label for="program" class="text-muted ps-3">Program</label>
                   <input type="text" id="" value="{{ $program->title }}" disabled>
-                  <input type="hidden" name="program" value="{{ $program->id }}">
+                  <input type="hidden" name="id_program" value="{{ $program->id }}">
                 </div>
                 <div class="col-lg-6">
                   <label for="harga" class="text-muted ps-3">Harga</label>
                   <input type="text" disabled value="Rp {{ number_format($program->harga, 0, ',', '.') }}">
-                  <input type="hidden" name="harga" value="{{ $program->harga }}">
-
+              
                 </div>
                 <hr>
 

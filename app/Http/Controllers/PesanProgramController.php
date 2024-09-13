@@ -9,6 +9,8 @@ use App\Models\Tag;
 use Illuminate\Http\Request;
 use Illuminate\Support\HtmlString;
 use Illuminate\Support\Facades\Storage;
+use Midtrans\Transaction;
+use Midtrans\Config as MidtransConfig;
 
 class PesanProgramController extends Controller
 {
@@ -19,30 +21,52 @@ class PesanProgramController extends Controller
      */
     public function index()
     {
-        // dd(PesanProgram::with('program')->orderBy('created_at', 'desc')->get());
+
+        MidtransConfig::$serverKey = env('MIDTRANS_SERVER_KEY');
+        MidtransConfig::$isProduction = false;
+        MidtransConfig::$isSanitized = true;
+        MidtransConfig::$is3ds = true;
+
         if (request()->ajax()) {
             $this->index = 0; // Initialize the index counter
-            // $data = PesanProgram::with('program')->orderBy('created_at', 'desc');
+
             $query = PesanProgram::with('program'); // Eager load the 'program' relation
             // Apply sorting (optional)
             $query->orderBy('created_at', 'desc'); // Example sorting by 'created_at'
             $data = $query->get(); // Execute the Eloquent query
-
             return datatables()->of($data)
                 ->addColumn('DT_RowIndex', function ($row) {
                     return ++$this->index; // Increment the index
                 })
-                ->rawColumns(['created_at'])
+                ->rawColumns(['created_at', 'status', 'program'])
                 ->addColumn('created_at', function ($data) {
                     return date('d-m-Y', strtotime($data->created_at));
                 })
+                ->addColumn('status', function ($data) {
+
+                    try {
+                        $status =  Transaction::status($data->order_id);
+                        if ($status->transaction_status == 'settlement') {
+                            return '<span class="badge bg-success">paid</span>';
+                        } elseif ($status->transaction_status == 'pending') {
+                            return '<span class="badge bg-warning">pending</span>';
+                        } else {
+                            return '<span class="badge bg-danger">unpaid</span>';
+                        }
+                    } catch (\Exception $e) {
+                        return '<span class="badge bg-danger">canceled</span>';
+                    }
+                })
+                ->addColumn('program', function ($data) {
+                    return $data->program->title;
+                })
                 ->addColumn('action', function ($row) {
                     $button = '
-                    <a href="#" onclick="updateStatus(' . $row->id . ')" class="btn icon ' . ($row->status == 'paid' ? 'btn-success' : 'btn-secondary') . ' updateStatusBtn" data-id="' . $row->id . '"><i class="bi ' . ($row->status == 'paid' ? 'bi-check-square' : 'bi-square') . '"></i></a>  
                     <a href="' . route('pesan-program.show', $row->id) . '" class="btn icon btn-primary"><i class="bi bi-eye"></i></a>   
                     <a href="' . route('pesan-program.edit', $row->id) . '" class="btn icon btn-success"><i class="bi bi-pencil"></i></a>
                     <a href="#" class="btn icon btn-danger" onclick="deletePost(' . $row->id . ')"><i class="bi bi-trash"></i></a>
-                       ';
+                    ';
+                    // <a href="#" onclick="updateStatus(' . $row->id . ')" class="btn icon ' . ($row->status == 'paid' ? 'btn-success' : 'btn-secondary') . ' updateStatusBtn" data-id="' . $row->id . '"><i class="bi ' . ($row->status == 'paid' ? 'bi-check-square' : 'bi-square') . '"></i></a>  
                     //    <a href="#" class="btn icon btn-primary" data-bs-toggle="modal" data-bs-target="#modalShow"><i class="bi bi-people"></i></a>   
                     return new HtmlString($button);
                 })
@@ -63,10 +87,7 @@ class PesanProgramController extends Controller
     /**
      * Store a newly created resource in storage.
      */
-    public function store(Request $request)
-    {
-
-    }
+    public function store(Request $request) {}
 
     /**
      * Display the specified resource.
@@ -74,7 +95,7 @@ class PesanProgramController extends Controller
     public function show(PesanProgram $pesanProgram)
     {
         // dd($pesanProgram);
-        $program = Program::where('id', $pesanProgram->program)->first();
+        $program = Program::where('id', $pesanProgram->id_program)->first();
         return view('pesan_program.show', compact(['pesanProgram', 'program']));
         // return json_encode($pesanProgram);
     }
@@ -140,42 +161,15 @@ class PesanProgramController extends Controller
     /**
      * Remove the specified resource from storage.
      */
-    // public function destroy($id)
-    // {
-    //     try {
-    //         // Menggunakan model PesanProgram yang benar
-    //         $pesanProgram = PesanProgram::findOrFail($id);
-
-    //         // Hapus data
-    //         $pesanProgram->delete();
-
-    //         return response()->json(['success' => 'Data berhasil dihapus.']);
-    //     } catch (\Exception $e) {
-    //         return response()->json(['error' => 'Terjadi kesalahan saat menghapus data.'], 500);
-    //     }
-    // }
-    // public function destroy($id): RedirectResponse
-    // {
-    //     //get post by ID
-    //     $id = PesanProgram::findOrFail($id);
-
-    //     //delete image
-    //     Storage::delete('public/posts/'. $post->image);
-
-    //     //delete post
-    //     $post->delete();
-
-    //     //redirect to index
-    //     return redirect()->route('posts.index')->with(['success' => 'Data Berhasil Dihapus!']);
-    // }
 
     /**
      * Update the status of the specified resource.
      */
-    public function updateStatus(PesanProgram $pesanProgram)
-    {
-        $newStatus = $pesanProgram->status == 'unpaid' ? 'paid' : 'unpaid';
-        $pesanProgram->update(['status' => $newStatus]);
-        return response()->json(['message' => "Status updated to $newStatus"], 200);
-    }
+
+    // public function updateStatus(PesanProgram $pesanProgram)
+    // {
+    //     $newStatus = $pesanProgram->status == 'unpaid' ? 'paid' : 'unpaid';
+    //     $pesanProgram->update(['status' => $newStatus]);
+    //     return response()->json(['message' => "Status updated to $newStatus"], 200);
+    // }
 }

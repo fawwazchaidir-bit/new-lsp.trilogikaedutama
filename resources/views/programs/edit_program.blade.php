@@ -27,21 +27,31 @@
                         </div>
                     </div>
 
-                    <div class="col-6">
+                    <div class="col-4">
                         <div class="form-group">
                             <label for="basicInput">Mulai</label>
                             <input type="date" value="{{$program->start_date}}" name="start_date" class="form-control">
                         </div>
                     </div>
-                    <div class="col-6">
+                    <div class="col-4">
                         <div class="form-group">
                             <label for="basicInput">Selesai</label>
                             <input type="date" value="{{$program->end_date}}" name="end_date" class="form-control">
                         </div>
                     </div>
-                    <div class="col-4">
 
+                    <div class="col-4">
+                        <label for="basicInput">Status</label>
+                        <div class="d-flex">
+                            <input type="radio" class="btn-check" name="status" id="success-outlined" autocomplete="off" value="active" {{$program->status == 'active' ? 'checked' : ''}}>
+                            <label class="btn btn-outline-success me-2" for="success-outlined">Active</label>
+
+                            <input type="radio" class="btn-check" name="status" id="secondary-outlined" autocomplete="off" value="inactive" {{$program->status == 'inactive' ? 'checked' : ''}}>
+                            <label class="btn btn-outline-secondary" for="secondary-outlined">Inactive</label>
+                        </div>
                     </div>
+
+
                     <div class="col-12">
                         <div class="form-group">
                             <label for="basicInput">Content</label>
@@ -115,7 +125,7 @@
     });
 
     // Tambahkan event listener ke form untuk mengisi nilai input teks saat formulir dikirim
-    document.querySelector('#form').addEventListener('submit', function () {
+    document.querySelector('#form').addEventListener('submit', function() {
         // Dapatkan isi dari editor Quill.js
         var quillContent = document.querySelector('#editor .ql-editor').innerHTML;
 

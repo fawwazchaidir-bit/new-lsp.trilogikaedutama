@@ -13,6 +13,8 @@ return new class extends Migration {
     {
         Schema::create('pesan_programs', function (Blueprint $table) {
             $table->id();
+            $table->string('uuid')->unique();
+            $table->foreignId('id_program');
             $table->string('nama');
             $table->string('email');
             $table->string('no_hp');
@@ -25,11 +27,10 @@ return new class extends Migration {
             $table->string('alamat_domisili');
             $table->string('pendidikan');
             $table->string('nama_sekolah');
-            $table->string('program')->nullable();
             $table->decimal('harga', 14, 2)->nullable();
-            $table->integer('discount')->default(0)->nullable();
             $table->string('status')->default('unpaid');
             $table->string('snap_token')->nullable();
+            $table->string('order_id')->nullable();
             $table->timestamps();
         });
     }

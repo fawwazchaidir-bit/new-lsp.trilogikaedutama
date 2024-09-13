@@ -4,6 +4,7 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Support\Str;
 
 class PesanProgram extends Model
 {
@@ -11,9 +12,16 @@ class PesanProgram extends Model
 
     protected $guarded = ['id'];
 
+    public static function boot(){
+        parent::boot();
+        static::creating(function($model){
+            $model->uuid=Str::uuid();
+        });
+    }
+
     public function program()
     {
-        return $this->belongsTo(Program::class, 'id');
+        return $this->belongsTo(Program::class, 'id_program');
     }
 
     public function tags()

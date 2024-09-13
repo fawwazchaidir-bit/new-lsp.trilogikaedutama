@@ -16,7 +16,7 @@ return new class extends Migration {
             $table->text('content');
             $table->string('image')->nullable();
             $table->string('slug')->unique()->nullable();
-            $table->string('status')->nullable()->default('active');
+            $table->string('status')->default('active');
             $table->date('start_date')->nullable();
             $table->date('end_date')->nullable();
             $table->decimal('harga', 14, 2)->nullable();

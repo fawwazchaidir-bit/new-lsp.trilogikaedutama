@@ -1,6 +1,10 @@
 @extends('layouts.main')
-
+@section('meta')
+<!-- csrf token -->
+<meta name="csrf-token" content="{{ csrf_token() }}">
+@endsection
 @section('style')
+
 <style>
     h2 {
         font-size: var(--font-size-h2);
@@ -29,6 +33,7 @@
         color: #343a40;
     }
 </style>
+
 @endsection
 
 @section('content')
@@ -46,10 +51,10 @@
                                     <h1 class="text-ket mt-4">Keterangan</h1>
                                     <tr>
                                         <td colspan="2">
-                                            <p class="fw-normal text-secondary-2">{{ $program->title }}  ( {{ $pesanProgram->nama}} )</p>
+                                            <p class="fw-normal text-secondary-2">{{ $program->title }} ( {{ $pesanProgram->nama}} )</p>
                                         </td>
                                     </tr>
-                                    
+
                                 </tbody>
                                 <tfoot>
 
@@ -64,12 +69,8 @@
                                     </tr>
                                 </tfoot>
                             </table>
-                            <form action="{{route('pay.midtrans')}}" method="POST">
-                                @csrf
-                                <input type="hidden" name="total" value="{{ $pesanProgram->harga }}">
-                                <input type="submit" class="btn btn-primary" value="Bayar Sekarang">
-                            </form>
-                            
+                            <button id="pay-button" class="btn btn-primary">Bayar Sekarang</button>
+                            <button id="sweetAlert" class="btn btn-primary">sweetalert2</button>
                         </div>
                     </div>
                 </div>
@@ -86,10 +87,10 @@
                                     <h1 class="text-ket mt-4">Keterangan</h1>
                                     <tr>
                                         <td colspan="2">
-                                            <p class="fw-normal text-secondary-2">{{ $program->title }}  ( {{ $pesanProgram->nama}} )</p>
+                                            <p class="fw-normal text-secondary-2">{{ $program->title }} ( {{ $pesanProgram->nama}} )</p>
                                         </td>
                                     </tr>
-                                    
+
                                 </tbody>
                                 <tfoot>
 
@@ -131,5 +132,95 @@
         </div>
     </div>
     <div class="mt-5"></div>
+
+    @endsection
+    @section('script')
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="https://app.sandbox.midtrans.com/snap/snap.js" data-client-key="{{env('MIDTRANS_CLIENT_KEY')}}"></script>
+    <script type="text/javascript">
+        document.getElementById('pay-button').onclick = function() {
+            // SnapToken acquired from previous step
+            snap.pay('{{$pesanProgram->snap_token}}', {
+                // Optional
+                onSuccess: function(result) {
+                    /* You may add your own js here, this is just example */
+                    // document.getElementById('result-json').innerHTML += JSON.stringify(result, null, 2);
+                    Swal.fire({
+                        title: 'Success',
+                        text: 'Transaksi sukses silahkan cek email anda!',
+                        icon: 'success',
+                        confirmButtonText: 'Done!',
+                        customClass: {
+                            confirmButton: 'btn btn-success',
+                        },
+                        buttonsStyling: false,
+                    });
+                    fetch(`{{route('pay.success', $pesanProgram->id)}}`, {
+                            method: 'POST',
+                            headers: {
+                                'Content-Type': 'application/json',
+                                //csrf token
+                                'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+                            },
+                        })
+                        .then(response => response.json())
+                        .then(data => {
+                            console.log(data);
+                        })
+                        .catch(error => {
+                            console.error('Error:', error);
+                        });
+                },
+                // Optional
+                onPending: function(result) {
+                    /* You may add your own js here, this is just example */
+                    // document.getElementById('result-json').innerHTML += JSON.stringify(result, null, 2);
+                    Swal.fire({
+                        title: 'Pending',
+                        text: 'Menunggu proses transaksi!',
+                        icon: 'info',
+                        confirmButtonText: 'Done!',
+                        customClass: {
+                            confirmButton: 'btn btn-info',
+                        },
+                        buttonsStyling: false,
+                    });
+
+
+
+                },
+                // Optional
+                onError: function(result) {
+                    /* You may add your own js here, this is just example */
+                    // document.getElementById('result-json').innerHTML += JSON.stringify(result, null, 2);
+                    Swal.fire({
+                        title: 'Gagal',
+                        text: 'Transaksi anda gagal silahkan coba lagi!',
+                        icon: 'error',
+                        confirmButtonText: 'Done!',
+                        customClass: {
+                            confirmButton: 'btn btn-danger',
+                        },
+                        buttonsStyling: false,
+                    });
+
+
+                }
+            });
+        };
+
+        document.getElementById('sweetAlert').onclick = function() {
+            Swal.fire({
+                title: 'Gagal',
+                text: 'Transaksi sukses silahkan cek email anda!',
+                icon: 'info',
+                confirmButtonText: 'Done!',
+                customClass: {
+                    confirmButton: 'btn btn-info',
+                },
+                buttonsStyling: false,
+            })
+        };
+    </script>
 
     @endsection

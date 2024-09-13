@@ -5,18 +5,49 @@ namespace App\Http\Controllers;
 use App\Models\Program;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\HtmlString;
 use Illuminate\Support\Str;
 
 class ProgramController extends Controller
 {
+    private $index = 0;
     /**
      * Display a listing of the resource.
      */
     public function index()
     {
-        //
-        $programs = Program::orderBy('created_at', 'desc')->get();
-        return view('programs.index', compact('programs'));
+        //datatable
+        if (request()->ajax()) {
+            $this->index = 0; // Initialize the index counter
+            $data = Program::orderBy('created_at', 'desc')->get();
+            return datatables()->of($data)
+                ->rawColumns(['status'])
+                ->addColumn('DT_RowIndex', function ($row) {
+                    return ++$this->index; // Increment the index
+                })
+                ->addColumn('created_at', function ($data) {
+                    return date('d-m-Y', strtotime($data->created_at));
+                })
+                ->addColumn('status', function ($data) {
+                    if ($data->status == 'active') {
+                        return '<span class="badge bg-success">Active</span>';
+                    } else {
+                        return '<span class="badge bg-secondary">Inactive</span>';
+                    }
+                })
+                ->addColumn('action', function ($data) {
+                    $button = '
+                <a class="btn btn-primary" href="' . route('program.edit', $data->id) . '"><i class="bi bi-pencil"></i></a>
+                <a class="btn btn-danger " href="#" onclick="deleteProgram(' . $data->id . ')"><i class="bi bi-trash"></i></a>
+                
+                ';
+
+                    return new HtmlString($button);
+                })->make(true);
+        }
+
+        return view('programs.index');
+        // return view('programs.index', compact('programs'));
     }
 
     /**
@@ -112,6 +143,7 @@ class ProgramController extends Controller
             'image' => 'image|mimes:jpeg,png,jpg,gif|max:2048',
             'rundown' => 'image|mimes:jpeg,png,jpg,gif|max:2048',
             'link' => 'string|max:255',
+            'status' => 'required',
         ]);
 
         if ($request->hasFile('image')) {

@@ -15,7 +15,7 @@ class Program extends Model
 
     public function pesanProgram()
     {
-        return $this->hasMany(PesanProgram::class, 'program');
+        return $this->hasMany(PesanProgram::class, 'id_program');
     }
 
     public function sluggable(): array
