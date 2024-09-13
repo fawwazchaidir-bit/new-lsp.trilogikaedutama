@@ -7,34 +7,35 @@
     <title>Trilogika Edutama</title>
     <style>
         /* Default text color (white) */
-        .logo-text {
-            color: white;
-            /* Warna putih untuk tampilan awal */
-            transition: color 0.3s ease;
-            /* Smooth transition */
-        }
+.logo-text {
+    color: white;
+    transition: color 0.3s ease;
+    z-index: 10; /* Memastikan teks di atas elemen lain */
+    position: relative; /* Diperlukan untuk z-index */
+}
 
-        /* Text color on scroll (black) */
-        .scrolled .logo-text {
-            color: black;
-            /* Warna hitam setelah digulir ke bawah */
-        }
+/* Text color on scroll (black) */
+.scrolled .logo-text {
+    color: black;
+}
 
-        @media only screen and (max-width: 600px) {
-            .logo-text {
-                color: black;
-                /* Warna hitam untuk tampilan mobile */
-            }
+/* For screens up to 600px wide */
+@media only screen and (max-width: 600px) {
+    .logo-text {
+        color: black; /* Black text for mobile */
+        z-index: 10; /* Ensure it stays above other elements */
+    }
+}
 
-        }
+/* For screens up to 400px wide */
+@media only screen and (max-width: 400px) {
+    .logo-text {
+        font-size: 11px;
+        color: black; /* Tetap terlihat di layar kecil */
+        z-index: 10; /* Ensure it stays above other elements */
+    }
+}
 
-        @media only screen and (max-width: 400px) {
-            .logo-text {
-                font-size: 11px;
-                display: none;
-                /* Warna hitam untuk tampilan mobile */
-            }
-        }
     </style>
 </head>
 
