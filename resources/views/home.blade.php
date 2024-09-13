@@ -101,6 +101,7 @@
 
     .customer-logos {
         padding: 20px;
+        overflow: hidden;
     }
 
     .slick-slide {

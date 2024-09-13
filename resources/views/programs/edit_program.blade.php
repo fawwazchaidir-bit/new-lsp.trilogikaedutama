@@ -69,11 +69,15 @@
                                 <td><img src="{{asset('/image/program/' . $program->rundown)}}" class="img-fluid"
                                         style="width: 50%;" alt=""></td>
                             </tr>
-                            <tr>
-                                <td><input type="file" class="form-control" name="image"></td>
-                                <td><input type="file" class="form-control" name="rundown"></td>
-                            </tr>
                         </table>
+                    </div>
+                    <div class="col-6">
+                        <label for="basicInput">Image Program</label>
+                        <input type="file" class="form-control" name="image">
+                    </div>
+                    <div class="col-6">
+                        <label for="basicInput">Image Rundown</label>
+                        <input type="file" class="form-control" name="rundown"></td>
                     </div>
                     <div class="col-6">
                         <label for="basicInput">Harga</label>
