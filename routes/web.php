@@ -35,7 +35,7 @@ use Illuminate\Support\Facades\Route;
 Route::get('/', [PageController::class, 'home'])->name('page.home');
 Route::get('/contact', [PageController::class, 'contact'])->name('page.contact');
 Route::get('/list_portofolio', [PageController::class, 'list_portofolio'])->name('page.list.portofolio');
-Route::get('/list-portofolio', [PortofolioController::class, 'index'])->name('page.listportofolio');
+// Route::get('/list-portofolio', [PortofolioController::class, 'index'])->name('page.listportofolio');
 
 Route::get('/programs', [PageController::class, 'programs'])->name('page.programs');
 Route::get('/articles', [PageController::class, 'articles'])->name('page.articles');

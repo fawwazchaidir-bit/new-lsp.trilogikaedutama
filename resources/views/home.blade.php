@@ -278,18 +278,18 @@
             <div class="col-lg-12 text-white mb-3">
                 <div class="row g-2">
                     @foreach ($programs as $program)
-                        <div class="col-md-4">
-                            <div class="tiles">
-                                <a href="{{ route('program.slug', $program->slug) }}" class="thumbnail tile">
-                                    <img src="{{asset('image/program/' . $program->image)}}" class="img-fluid">
-                                    <div class="details">
-                                        <span class="title">{{$program->title}}</span>
-                                        <span
-                                            class="info">{!! strip_tags(Str::words($program->content, '10', '...')) !!}</span>
-                                    </div>
-                                </a>
-                            </div>
+                    <div class="col-md-4">
+                        <div class="tiles">
+                            <a href="{{ route('program.slug', $program->slug) }}" class="thumbnail tile">
+                                <img src="{{asset('image/program/' . $program->image)}}" class="img-fluid">
+                                <div class="details">
+                                    <span class="title">{{$program->title}}</span>
+                                    <span
+                                        class="info">{!! strip_tags(Str::words($program->content, '10', '...')) !!}</span>
+                                </div>
+                            </a>
                         </div>
+                    </div>
                     @endforeach
                 </div>
             </div>
@@ -314,22 +314,22 @@
         </div>
         <div class="row g-2">
             @foreach ($portofolios as $porto)
-                <div class="col-md-4">
-                    <div class="tiles">
-                        <a href="{{route('portofolio.slug', $porto->slug)}}" class="thumbnail tile">
-                            <img src="{{asset('image/portofolio/' . $porto->image)}}"
-                                style="height: 40vh; object-fit: cover;">
-                            <div class="details">
-                                <span class="title">{{$porto->title}}</span>
-                                <span class="info">{!! strip_tags(Str::words($porto->content, '10', '...')) !!}</span>
-                            </div>
-                        </a>
-                    </div>
+            <div class="col-md-4">
+                <div class="tiles">
+                    <a href="{{route('portofolio.slug', $porto->slug)}}" class="thumbnail tile">
+                        <img src="{{asset('image/portofolio/' . $porto->image)}}"
+                            style="height: 40vh; object-fit: cover;">
+                        <div class="details">
+                            <span class="title">{{$porto->title}}</span>
+                            <span class="info">{!! strip_tags(Str::words($porto->content, '10', '...')) !!}</span>
+                        </div>
+                    </a>
                 </div>
+            </div>
             @endforeach
         </div>
         <div class="d-flex justify-content-center">
-            <a href="{{route('page.listportofolio')}}" class="btn btn-lg btn-danger"
+            <a href="{{route('page.list.portofolio')}}" class="btn btn-lg btn-danger"
                 style="background-color: #a12c2f; border: none;">
                 Selengkapnya <i class="fas fa-arrow-circle-right"></i>
             </a>
@@ -365,16 +365,16 @@
             <div class="col-lg-12">
                 <div class="card-list">
                     @foreach($articles as $article)
-                        <a href="{{ route('article.slug', $article->slug) }}" class="card-item">
-                            <img src="{{asset('image/article/' . $article->image)}}" alt="Gambar {{ $loop->iteration }}"
-                                style="height: 240px; object-fit: cover;">
-                            <span class="article-category">{{ $article->category }}</span>
-                            <h3>{{ \Illuminate\Support\Str::words($article->title, 6) }}</h3>
-                            <p>{!! \Illuminate\Support\Str::words(strip_tags($article->content), 10, ' ...') !!}</p>
-                            <div class="arrow">
-                                <i class="fas fa-arrow-right card-icon"></i>
-                            </div>
-                        </a>
+                    <a href="{{ route('article.slug', $article->slug) }}" class="card-item">
+                        <img src="{{asset('image/article/' . $article->image)}}" alt="Gambar {{ $loop->iteration }}"
+                            style="height: 240px; object-fit: cover;">
+                        <span class="article-category">{{ $article->category }}</span>
+                        <h3>{{ \Illuminate\Support\Str::words($article->title, 6) }}</h3>
+                        <p>{!! \Illuminate\Support\Str::words(strip_tags($article->content), 10, ' ...') !!}</p>
+                        <div class="arrow">
+                            <i class="fas fa-arrow-right card-icon"></i>
+                        </div>
+                    </a>
                     @endforeach
                 </div>
                 <div class="d-flex justify-content-center">
@@ -391,7 +391,7 @@
 @endsection
 @section('script')
 <script>
-    $(document).ready(function () {
+    $(document).ready(function() {
         $('.customer-logos').slick({
             slidesToShow: 6,
             slidesToScroll: 1,
