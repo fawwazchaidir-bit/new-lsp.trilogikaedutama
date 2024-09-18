@@ -54,7 +54,8 @@ class PesanProgramController extends Controller
                             return '<span class="badge bg-danger">unpaid</span>';
                         }
                     } catch (\Exception $e) {
-                        return '<span class="badge bg-danger">canceled</span>';
+                        // return '<span class="badge bg-danger">canceled</span>';
+                        return response()->json(['message' => 'An error occurred'], 500);
                     }
                 })
                 ->addColumn('program', function ($data) {
