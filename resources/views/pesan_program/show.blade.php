@@ -9,8 +9,8 @@
     }
 
 
-    // konfirmasi pembayaran
-    $message = 'Halo,%20saya%20ingin%20mengonfirmasi%20pembayaran%20untuk%20program%20' . urlencode($program->title) . '.';
+// konfirmasi pembayaran
+$message = 'Halo,%20saya%20ingin%20mengonfirmasi%20pembayaran%20untuk%20program%20' . urlencode($program->title) . '.';
 
 
 @endphp

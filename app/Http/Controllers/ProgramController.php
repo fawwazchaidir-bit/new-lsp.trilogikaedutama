@@ -191,6 +191,9 @@ class ProgramController extends Controller
         if (file_exists(public_path('image/program/' . $program->image))) {
             unlink(public_path('image/program/' . $program->image));
         }
+        if (file_exists(public_path('image/program/' . $program->rundown))) {
+            unlink(public_path('image/program/' . $program->rundown));
+        }
 
         $program->delete();
 
