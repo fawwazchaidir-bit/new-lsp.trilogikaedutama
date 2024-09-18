@@ -204,7 +204,7 @@ App::setLocale('id');
     <div class="container">
         <div class="row">
             <div class="col-lg-12 mb-5">
-                <h1 class="text-center">Privasy Policy</h1><br><br><br>
+                <h1 class="text-center">Privacy Policy</h1><br><br><br>
                 <b>Kebijakan Privasi</b>
                 <p>LPK Trilogika Edutama berkomitmen untuk melindungi privasi data pribadi Anda. Kebijakan privasi ini menjelaskan bagaimana kami mengumpulkan, menggunakan, mengungkapkan, dan melindungi informasi pribadi Anda ketika Anda melakukan pembayaran untuk pelatihan yang kami tawarkan.
                 </p>

@@ -74,7 +74,7 @@
 @endsection
 @section('script')
 <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
-<script src="https://app.sandbox.midtrans.com/snap/snap.js" data-client-key="{{env('MIDTRANS_CLIENT_KEY')}}"></script>
+<script src="{{env('MIDTRANS_URI')}}" data-client-key="{{env('MIDTRANS_CLIENT_KEY')}}"></script>
 <script type="text/javascript">
     document.getElementById('pay-button').onclick = function() {
         // SnapToken acquired from previous step
