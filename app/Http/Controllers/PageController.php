@@ -105,9 +105,9 @@ class PageController extends Controller
         $program = Program::where('id', $validate['id_program'])->first();
 
         MidtransConfig::$serverKey = env('MIDTRANS_SERVER_KEY');
-        MidtransConfig::$isProduction = false;
-        MidtransConfig::$isSanitized = true;
-        MidtransConfig::$is3ds = true;
+        MidtransConfig::$isProduction = env('MIDTRANS_IS_PRODUCTION');
+        MidtransConfig::$isSanitized = env('MIDTRANS_IS_SANITIZED');
+        MidtransConfig::$is3ds = env('MIDTRANS_IS_3DS');
 
         $params = array(
             'transaction_details' => array(
@@ -253,4 +253,3 @@ class PageController extends Controller
         return view('privacy-policy');
     }
 }
-
