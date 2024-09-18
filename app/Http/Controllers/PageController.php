@@ -247,4 +247,10 @@ class PageController extends Controller
 
         return redirect()->route('pesan-program.index')->with('success', 'Data berhasil diperbarui!');
     }
+
+    public function privacy_policy()
+    {
+        return view('privacy-policy');
+    }
 }
+

@@ -1,7 +1,13 @@
 @extends('layouts.admin.main')
 @php
-    // format no wa
-    $formattedPhoneNumber = '62' . ltrim($pesanProgram->no_hp, '0');
+
+    if (substr($pesanProgram->no_hp, 0, 1) === '0') {
+        $formattedPhoneNumber = '62' . ltrim($pesanProgram->no_hp, '0');
+
+    }else{
+        $formattedPhoneNumber = $pesanProgram->no_hp;
+    }
+
 
     // konfirmasi pembayaran
     $message = 'Halo,%20saya%20ingin%20mengonfirmasi%20pembayaran%20untuk%20program%20' . urlencode($program->title) . '.';

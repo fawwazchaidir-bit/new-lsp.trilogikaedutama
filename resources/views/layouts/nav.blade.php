@@ -64,6 +64,7 @@
             <li class="{{request()->segment(1) ? '': 'scroll-to-section'}}"><a href="{{request()->segment(1) ? '/' : '#courses'}}">Pelatihan</a></li>
             --}}
             <li class="{{request()->segment(1) ? '': ''}}"><a href="{{ route("page.contact") }}">Kontak</a></li>
+            <li class="{{request()->segment(1) ? '': ''}}"><a href="{{ route("page.privacy_policy") }}">Privacy Policy</a></li>
         </ul>
         <a class="menu-trigger">
             <span>Menu</span>
