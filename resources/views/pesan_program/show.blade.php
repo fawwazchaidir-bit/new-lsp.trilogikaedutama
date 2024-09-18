@@ -1,10 +1,10 @@
 @extends('layouts.admin.main')
 @php
-    // format no wa
-    $formattedPhoneNumber = '62' . ltrim($pesanProgram->no_hp, '0');
+// format no wa
+$formattedPhoneNumber = '62' . ltrim($pesanProgram->no_hp, '0');
 
-    // konfirmasi pembayaran
-    $message = 'Halo,%20saya%20ingin%20mengonfirmasi%20pembayaran%20untuk%20program%20' . urlencode($program->title) . '.';
+// konfirmasi pembayaran
+$message = 'Halo,%20saya%20ingin%20mengonfirmasi%20pembayaran%20untuk%20program%20' . urlencode($program->title) . '.';
 
 
 @endphp

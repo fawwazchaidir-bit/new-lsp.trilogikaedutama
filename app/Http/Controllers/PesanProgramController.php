@@ -23,9 +23,9 @@ class PesanProgramController extends Controller
     {
 
         MidtransConfig::$serverKey = env('MIDTRANS_SERVER_KEY');
-        MidtransConfig::$isProduction = false;
-        MidtransConfig::$isSanitized = true;
-        MidtransConfig::$is3ds = true;
+        MidtransConfig::$isProduction = env('MIDTRANS_IS_PRODUCTION');
+        MidtransConfig::$isSanitized = env('MIDTRANS_IS_SANITIZED');
+        MidtransConfig::$is3ds = env('MIDTRANS_IS_3DS');
 
         if (request()->ajax()) {
             $this->index = 0; // Initialize the index counter
