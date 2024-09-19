@@ -162,10 +162,18 @@ class PageController extends Controller
             'content' => 'Payment ' . $pesanProgram->nama . ' Success for ' . $pesanProgram->program->title . ' value Rp ' . number_format($pesanProgram->harga, 0, ',', '.'),
             'link' => '/admin/pesan-program/' . $pesanProgram->id,
         ]);
-        // $pesanProgram->update([
-        //     'status' => 'paid',
-        // ]);
+        $pesanProgram->update([
+            'status' => 'paid',
+        ]);
     }
+
+    // public function payDP(PesanProgram $pesanProgram, Request $request)
+    // {
+    //     $pesanProgram->update([
+    //         'status' => 'DP',
+    //         'harga' => $request->input('down_payment'),
+    //     ]);
+    // }
 
 
     public function programSlug($slug)

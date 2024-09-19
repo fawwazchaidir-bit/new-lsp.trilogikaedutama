@@ -10,6 +10,10 @@
     background-size: cover;
   }
 
+  section.contact-us #contact input {
+    color: #3d3d3d;
+  }
+
   section.heading-page h2 {
     margin-top: 20px;
     margin-bottom: 20px;
@@ -186,51 +190,11 @@
   }
 
   section.contact-us #contact textarea {
-    width: 100%;
-    min-height: 80px;
-    max-height: 180px;
-    border-radius: 20px;
-    background-color: #f7f7f7;
-    outline: none;
-    border: none;
-    box-shadow: none;
-    font-size: 13px;
-    font-weight: 500;
-    color: #7a7a7a;
-    padding: 15px;
-    margin-bottom: 30px;
+    color: #3d3d3d;
   }
 
-  .form-check {
-    display: flex;
-    align-items: center;
-  }
-
-  .form-check-label {
-    margin-left: 5px;
-    font-size: 14px;
-    color: #7a7a7a;
-  }
-
-  .form-check-input {
-    margin-top: 0;
-    margin-right: 5px;
-    transform: scale(1.1);
-    /* Membuat radio button sedikit lebih besar */
-  }
-
-  .form-check-label {
-    margin-bottom: 20px;
-  }
-
-  .form-check-input:checked {
-    background-color: #007bff;
-    border-color: #007bff;
-  }
-
-  .form-check-input:checked+.form-check-label {
-    color: #007bff;
-    font-weight: bold;
+  section.contact-us #contact select {
+    color: #3d3d3d;
   }
 </style>
 @endsection
@@ -247,96 +211,91 @@
               @csrf
               <div class="row">
                 <div class="col-lg-12">
-                  <h2 class="fs-2" style="margin-top:90px;">{{$program->title}}</h2>
+                  <h2 class="fs-2 mt-3">{{$program->title}}</h2>
                 </div>
                 @if ($errors->any())
-          <div class="alert alert-danger">
-            <ul>
-            @foreach ($errors->all() as $error)
-        <li>{{ $error }}</li>
-      @endforeach
-            </ul>
-          </div>
-        @endif
+                <div class="alert alert-danger">
+                  <ul>
+                    @foreach ($errors->all() as $error)
+                    <li>{{ $error }}</li>
+                    @endforeach
+                  </ul>
+                </div>
+                @endif
                 <div class="col-lg-6">
                   <fieldset>
-                    <label for="" class="text-muted ps-3">Nama*</label>
+                    <label for="" class="text-dark ps-3">Nama*</label>
                     <input name="nama" type="text" id="nama" placeholder="Nama Anda..." required="">
                   </fieldset>
                 </div>
                 <div class="col-lg-6">
                   <fieldset>
-                    <label for="" class="text-muted ps-3">E-mail*</label>
+                    <label for="" class="text-dark ps-3">E-mail*</label>
                     <input name="email" type="text" id="email" pattern="[^ @]*@[^ @]*"
                       placeholder="trxxxxxx12@gmail.com" required="">
                   </fieldset>
                 </div>
+                <hr>
                 <div class="col-lg-4">
                   <fieldset>
-                    <label for="" class="text-muted ps-3">Nomor Telepon*</label>
+                    <label for="" class="text-dark ps-3">Nomor Telepon*</label>
                     <input name="no_hp" type="text" id="subject" placeholder="0812xxxxxxxxx | max: 13 digit"
                       required="">
                   </fieldset>
                 </div>
                 <div class="col-lg-4">
                   <fieldset>
-                    <label for="" class="text-muted ps-3">Tempat Lahir*</label>
+                    <label for="" class="text-dark ps-3">Tempat Lahir*</label>
                     <input name="tempat_lahir" type="text" id="subject" placeholder="New York" required="">
                   </fieldset>
                 </div>
                 <div class="col-lg-4">
                   <fieldset>
-                    <label for="" class="text-muted ps-3">Tanggal Lahir*</label>
+                    <label for="" class="text-dark ps-3">Tanggal Lahir*</label>
                     <input name="tgl_lahir" type="date" id="subject" placeholder="12/10/1999*" required="">
                   </fieldset>
                 </div>
-                <div class="col-lg-4">
-                  <fieldset>
-                    <label for="jenis_kelamin" class="text-muted ps-3">Jenis Kelamin*</label>
-                    <div class="d-flex justify-content-start align-items-center mt-2">
-                      <div class="form-check me-4">
-                        <input class="form-check-input" type="radio" name="jenis_kelamin" id="pria" value="pria"
-                          required>
-                        <label class="form-check-label" for="pria">Pria</label>
-                      </div>
-                      <div class="form-check">
-                        <input class="form-check-input" type="radio" name="jenis_kelamin" id="perempuan"
-                          value="perempuan" required>
-                        <label class="form-check-label" for="perempuan">Perempuan</label>
-                      </div>
-                    </div>
-                  </fieldset>
+                <div class="col-lg-4 ">
+                  <label class="text-dark ps-3">Jenis kelamin</label>
+                  <div class="ps-2">
+                    <input type="radio" class="btn-check" name="jenis_kelamin" id="option1" value="laki-laki">
+                    <label class="btn btn-outline-secondary rounded-pill" for="option1">Laki-laki</label>
+                    <input type="radio" class="btn-check" name="jenis_kelamin" id="option2" value="perempuan">
+                    <label class="btn btn-outline-secondary rounded-pill" for="option2">Perempuan</label>
+                  </div>
+
                 </div>
                 <div class="col-lg-4">
                   <fieldset>
-                    <label for="" class="text-muted ps-3">Profesi*</label>
+                    <label for="" class="text-dark ps-3">Profesi*</label>
                     <input name="profesi" type="text" id="profesi"
                       placeholder="Pelajar/Mahasiswa/dosen/instruktur/Lainya..." required="">
                   </fieldset>
                 </div>
                 <div class="col-lg-4">
                   <fieldset>
-                    <label for="" class="text-muted ps-3">Instansi/Organisasi/Perusahaan*</label>
+                    <label for="" class="text-dark ps-3">Instansi/Organisasi/Perusahaan*</label>
                     <input name="instansi" type="text" id="instansi" placeholder="Jawaban Anda..." required="">
                   </fieldset>
                 </div>
-                <div class="col-lg-12">
+                <hr>
+                <div class="col-lg-6">
                   <fieldset>
-                    <label for="alamat" class="text-muted ps-3">Alamat Sesuai KTP*</label>
+                    <label for="alamat" class="text-dark ps-3">Alamat Sesuai KTP*</label>
                     <textarea name="alamat_ktp" type="text" class="form-control" id="alamat"
-                      placeholder="Alamat tempat tinggal..." required=""></textarea>
-                  </fieldset>
-                </div>
-                <div class="col-lg-12">
-                  <fieldset>
-                    <label for="alamat" class="text-muted ps-3">Alamat Domisili*</label>
-                    <textarea name="alamat_domisili" type="text" class="form-control" id="alamat"
-                      placeholder="Alamat tempat tinggal..." required=""></textarea>
+                      placeholder="Alamat tempat tinggal..." required="" style="height: 100px;"></textarea>
                   </fieldset>
                 </div>
                 <div class="col-lg-6">
                   <fieldset>
-                    <label for="" class="text-muted ps-3">Pendidikan*</label>
+                    <label for="alamat" class="text-dark ps-3">Alamat Domisili*</label>
+                    <textarea name="alamat_domisili" type="text" class="form-control" id="alamat"
+                      placeholder="Alamat tempat tinggal..." required="" style="height: 100px;"></textarea>
+                  </fieldset>
+                </div>
+                <div class="col-lg-6">
+                  <fieldset>
+                    <label for="" class="text-dark ps-3">Pendidikan*</label>
                     <select class="form-select" name="pendidikan" id="" required>
                       <option value="">Pilih...</option>
                       <option value="SMA">SMA</option>
@@ -349,17 +308,17 @@
                 </div>
                 <div class="col-lg-6">
                   <fieldset>
-                    <label for="" class="text-muted ps-3">Nama Sekolah / Universitas*</label>
+                    <label for="" class="text-dark ps-3">Nama Sekolah / Universitas*</label>
                     <input name="nama_sekolah" type="text" id="" placeholder="Universitas..." required="">
                   </fieldset>
                 </div>
                 <div class="col-lg-6">
-                  <label for="program" class="text-muted ps-3">Program</label>
+                  <label for="program" class="text-dark ps-3">Program</label>
                   <input type="text" id="" value="{{ $program->title }}" disabled>
                   <input type="hidden" name="id_program" value="{{ $program->id }}">
                 </div>
                 <div class="col-lg-6">
-                  <label for="harga" class="text-muted ps-3">Harga</label>
+                  <label for="harga" class="text-dark ps-3">Investasi</label>
                   <input type="text" disabled value="Rp {{ number_format($program->harga, 0, ',', '.') }}">
 
                 </div>

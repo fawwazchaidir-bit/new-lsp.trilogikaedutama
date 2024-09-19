@@ -216,28 +216,30 @@ App::setLocale('id');
                     <div class="text-center">
                         <h4 class="fs-2" style="margin-top:90px;">{{$program->title}}</h4>
                         <p class="text-secondary">By: Admin |
-                            {{Carbon\Carbon::parse($program->update_at)->locale('id')->isoFormat('DD MMMM YYYY')}}
+                            {{Carbon\Carbon::parse($program->created_at)->locale('id')->isoFormat('DD MMMM YYYY')}}
                         </p>
                     </div>
                 </div>
                 <div class="d-flex justify-content-center">
-                    @if ($program->status == 'active')
-                    <a href="{{route('mendaftar.program', $program->link)}}"> <button class="btn-daftar" id="btn1">Daftar Sekarang</button> </a>
-                    @else
-                    <a href="javascript:void(0)" onclick="buttonAlert()"> <button class="btn-daftar" id="btn1">Daftar Sekarang</button> </a>
-                    @endif
+                    @if ($program->start_date > Carbon\Carbon::now()->isoFormat('YYYY-MM-DD'))
+                    <a href="javascript:void(0)" onclick="btnNotOpen()"> <button class="btn-daftar text-uppercase" id="btn1">Daftar Sekarang</button></a>
+                    @elseif ($program->end_date < Carbon\Carbon::now()->isoFormat('YYYY-MM-DD'))
+                        <a href="javascript:void(0)" onclick="btnClose()"> <button class="btn-daftar text-uppercase" id="btn1">Daftar Sekarang</button></a>
+                        @else
+                        @if ($program->status == 'active')
+                        <a href="{{route('mendaftar.program', $program->link)}}"> <button class="btn-daftar text-uppercase" id="btn1">Daftar Sekarang</button> </a>
+                        @else
+                        <a href="javascript:void(0)" onclick="btnClose()"> <button class="btn-daftar text-uppercase" id="btn1">Daftar Sekarang</button> </a>
+                        @endif
+                        @endif
                 </div>
-                <div class="col-lg-4 mt-5 mb-2 ms-4 float-md-end" id="recent-article">
+                <div class="col-lg-3 mt-5 mb-2 ms-4 float-md-end">
                     <h4 class="d-flex justify-content-center mb-3">Program Lainya</h4>
                     <hr>
                     {{-- @foreach ($related as $relate) --}}
                     <div class="card mt-2" style="border: none;">
                         <div class="row g-0">
-                            <div class="col-md-4">
-                                <img src="{{asset('image/program/' . $program->image)}}" class="img-fluid"
-                                    alt="Related Program Image">
-                            </div>
-                            <div class="col-md-8">
+                            <div class="col-md-12">
                                 <div class="card-body">
                                     {{-- <a class="text-dark" href="{{route('article.slug',$relate->slug)}}"> --}}
                                     <h6 class="card-title">{{$program->title}}</h6>
@@ -257,11 +259,25 @@ App::setLocale('id');
                     {!!$program->content!!}
                 </p>
                 <div class="d-flex justify-content-center">
-                    @if ($program->status == 'active')
-                    <a href="{{route('mendaftar.program', $program->link)}}"> <button class="btn-daftar" id="btn1">Daftar Sekarang</button> </a>
-                    @else
-                    <a href="javascript:void(0)" onclick="buttonAlert()"> <button class="btn-daftar" id="btn1">Daftar Sekarang</button> </a>
-                    @endif
+                    @if ($program->start_date > Carbon\Carbon::now()->isoFormat('YYYY-MM-DD'))
+                    <a href="javascript:void(0)" onclick="btnNotOpen()"> <button class="btn-daftar text-uppercase" id="btn1">
+                            <h5>Daftar Sekarang</h5>
+                        </button></a>
+                    @elseif ($program->end_date < Carbon\Carbon::now()->isoFormat('YYYY-MM-DD'))
+                        <a href="javascript:void(0)" onclick="btnClose()"> <button class="btn-daftar text-uppercase" id="btn1">
+                                <h5>Daftar Sekarang</h5>
+                            </button></a>
+                        @else
+                        @if ($program->status == 'active')
+                        <a href="{{route('mendaftar.program', $program->link)}}"> <button class="btn-daftar text-uppercase" id="btn1">
+                                <h5>Daftar Sekarang</h5>
+                            </button> </a>
+                        @else
+                        <a href="javascript:void(0)" onclick="btnClose()"> <button class="btn-daftar text-uppercase" id="btn1">
+                                <h5>Daftar Sekarang</h5>
+                            </button> </a>
+                        @endif
+                        @endif
                 </div>
             </div>
         </div>
@@ -272,10 +288,21 @@ App::setLocale('id');
 <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 <script src="https://cdn.jsdelivr.net/npm/sharer.js@latest/sharer.min.js"></script>
 <script>
-    function buttonAlert() {
+    function btnClose() {
         Swal.fire({
             title: 'Maaf',
             text: 'Pendaftaran program ini sudah ditutup!',
+            icon: 'warning',
+            confirmButtonText: 'Back',
+            buttonSytling: false,
+        })
+
+    }
+
+    function btnNotOpen() {
+        Swal.fire({
+            title: 'Maaf',
+            text: 'Pendaftaran program ini belum dibuka!',
             icon: 'warning',
             confirmButtonText: 'Back',
             buttonSytling: false,

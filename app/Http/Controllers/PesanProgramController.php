@@ -6,6 +6,7 @@ use App\Models\Course;
 use App\Models\PesanProgram;
 use App\Models\Program;
 use App\Models\Tag;
+use Carbon\Carbon;
 use Illuminate\Http\Request;
 use Illuminate\Support\HtmlString;
 use Illuminate\Support\Facades\Storage;
@@ -54,8 +55,13 @@ class PesanProgramController extends Controller
                             return '<span class="badge bg-danger">unpaid</span>';
                         }
                     } catch (\Exception $e) {
-                        // return '<span class="badge bg-danger">canceled</span>';
-                        return response()->json(['message' => 'An error occurred'], 500);
+                        $dataCreatedAt = $data->created_at;
+                        if ($data->status == 'processing' && $dataCreatedAt->diffInDays(Carbon::now()) > 1) {
+                            return '<span class="badge bg-danger">canceled</span>';
+                        } else {
+                            return '<span class="badge bg-warning">pending</span>';
+                        }
+                        // return response()->json(['message' => 'An error occurred'], 500);
                     }
                 })
                 ->addColumn('program', function ($data) {

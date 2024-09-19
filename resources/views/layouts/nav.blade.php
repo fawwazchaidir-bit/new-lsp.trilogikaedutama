@@ -7,35 +7,40 @@
     <title>Trilogika Edutama</title>
     <style>
         /* Default text color (white) */
-.logo-text {
-    color: white;
-    transition: color 0.3s ease;
-    z-index: 10; /* Memastikan teks di atas elemen lain */
-    position: relative; /* Diperlukan untuk z-index */
-}
+        .logo-text {
+            color: white;
+            transition: color 0.3s ease;
+            z-index: 10;
+            /* Memastikan teks di atas elemen lain */
+            position: relative;
+            /* Diperlukan untuk z-index */
+        }
 
-/* Text color on scroll (black) */
-.scrolled .logo-text {
-    color: black;
-}
+        /* Text color on scroll (black) */
+        .scrolled .logo-text {
+            color: black;
+        }
 
-/* For screens up to 600px wide */
-@media only screen and (max-width: 600px) {
-    .logo-text {
-        color: black; /* Black text for mobile */
-        z-index: 10; /* Ensure it stays above other elements */
-    }
-}
+        /* For screens up to 600px wide */
+        @media only screen and (max-width: 600px) {
+            .logo-text {
+                color: black;
+                /* Black text for mobile */
+                z-index: 10;
+                /* Ensure it stays above other elements */
+            }
+        }
 
-/* For screens up to 400px wide */
-@media only screen and (max-width: 400px) {
-    .logo-text {
-        font-size: 11px;
-        color: black; /* Tetap terlihat di layar kecil */
-        z-index: 10; /* Ensure it stays above other elements */
-    }
-}
-
+        /* For screens up to 400px wide */
+        @media only screen and (max-width: 400px) {
+            .logo-text {
+                font-size: 11px;
+                color: black;
+                /* Tetap terlihat di layar kecil */
+                z-index: 10;
+                /* Ensure it stays above other elements */
+            }
+        }
     </style>
 </head>
 
@@ -50,21 +55,23 @@
         <!-- ***** Menu Start ***** -->
         <ul class="nav">
             <li class="{{request()->segment(1) ? '': 'scroll-to-section'}}"><a href="{{request()->segment(1) ? '/' : '#top'}}">Home</a></li>
+            {{--
             <li class="has-sub">
                 <a href="javascript:void(0)">Pelatihan</a>
                 <ul class="sub-menu" style="list-style: none; width:300px;">
                     @foreach ($courses as $course)
                     <li><a href="#">{{$course->title}}</a></li>
-                    @endforeach
-                </ul>
-            </li>
-            <li class="{{request()->segment(1) ? '': 'scroll-to-section'}}"><a href="{{request()->segment(1) ? '/' : '#meetings'}}">Jadwal</a></li>
-            <li class="{{request()->segment(1) ? '': 'scroll-to-section'}}"><a href="{{request()->segment(1) ? '/' : '#article'}}">Artikel</a></li>
-            {{--
+            @endforeach
+        </ul>
+        </li>
+        --}}
+        <li class="{{request()->segment(1) ? '': 'scroll-to-section'}}"><a href="{{route('page.programs')}}">Program</a></li>
+        <li class="{{request()->segment(1) ? '': 'scroll-to-section'}}"><a href="{{request()->segment(1) ? '/' : '#article'}}">Artikel</a></li>
+        {{--
             <li class="{{request()->segment(1) ? '': 'scroll-to-section'}}"><a href="{{request()->segment(1) ? '/' : '#courses'}}">Pelatihan</a></li>
-            --}}
-            <li class="{{request()->segment(1) ? '': ''}}"><a href="{{ route("page.contact") }}">Kontak</a></li>
-            <li class="{{request()->segment(1) ? '': ''}}"><a href="{{ route("page.privacy_policy") }}">Privacy Policy</a></li>
+        --}}
+        <li class="{{request()->segment(1) ? '': ''}}"><a href="{{ route("page.contact") }}">Kontak</a></li>
+        <li class="{{request()->segment(1) ? '': ''}}"><a href="{{ route("page.privacy_policy") }}">Privacy Policy</a></li>
         </ul>
         <a class="menu-trigger">
             <span>Menu</span>
