@@ -73,7 +73,7 @@ class ProgramController extends Controller
             'content' => 'required',
             'start_date' => 'required',
             'image' => 'required|image|mimes:jpeg,png,jpg,gif|max:2048',
-            'rundown' => 'required|image|mimes:jpeg,png,jpg,gif|max:2048',
+            'rundown' => 'image|mimes:jpeg,png,jpg,gif|max:2048',
             'link' => 'string|max:255',
         ]);
 

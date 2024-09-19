@@ -109,9 +109,11 @@ class PageController extends Controller
         MidtransConfig::$isSanitized = env('MIDTRANS_IS_SANITIZED');
         MidtransConfig::$is3ds = env('MIDTRANS_IS_3DS');
 
+        $pesanProgram = PesanProgram::create($validate);
+
         $params = array(
             'transaction_details' => array(
-                'order_id' => rand(),
+                'order_id' => $pesanProgram->uuid,
                 'gross_amount' => $program->harga,
             ),
             'customer_details' => array(
@@ -134,7 +136,7 @@ class PageController extends Controller
             ),
         );
         $snapToken = Snap::getSnapToken($params);
-        $pesanProgram = PesanProgram::create($validate);
+
         $uuid = $pesanProgram->uuid;
         $pesanProgram->harga = $program->harga;
         $pesanProgram->snap_token = $snapToken;
@@ -167,13 +169,13 @@ class PageController extends Controller
         ]);
     }
 
-    // public function payDP(PesanProgram $pesanProgram, Request $request)
-    // {
-    //     $pesanProgram->update([
-    //         'status' => 'DP',
-    //         'harga' => $request->input('down_payment'),
-    //     ]);
-    // }
+    public function payDP(PesanProgram $pesanProgram, Request $request)
+    {
+        $pesanProgram->update([
+            'status' => 'DP',
+            'harga' => 500000,
+        ]);
+    }
 
 
     public function programSlug($slug)
