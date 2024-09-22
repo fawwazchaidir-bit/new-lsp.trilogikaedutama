@@ -105,13 +105,15 @@ class PageController extends Controller
         $program = Program::where('id', $validate['id_program'])->first();
 
         MidtransConfig::$serverKey = env('MIDTRANS_SERVER_KEY');
-        MidtransConfig::$isProduction = false;
-        MidtransConfig::$isSanitized = true;
-        MidtransConfig::$is3ds = true;
+        MidtransConfig::$isProduction = env('MIDTRANS_IS_PRODUCTION');
+        MidtransConfig::$isSanitized = env('MIDTRANS_IS_SANITIZED');
+        MidtransConfig::$is3ds = env('MIDTRANS_IS_3DS');
+
+        $pesanProgram = PesanProgram::create($validate);
 
         $params = array(
             'transaction_details' => array(
-                'order_id' => rand(),
+                'order_id' => $pesanProgram->uuid,
                 'gross_amount' => $program->harga,
             ),
             'customer_details' => array(
@@ -134,7 +136,7 @@ class PageController extends Controller
             ),
         );
         $snapToken = Snap::getSnapToken($params);
-        $pesanProgram = PesanProgram::create($validate);
+
         $uuid = $pesanProgram->uuid;
         $pesanProgram->harga = $program->harga;
         $pesanProgram->snap_token = $snapToken;
@@ -162,9 +164,17 @@ class PageController extends Controller
             'content' => 'Payment ' . $pesanProgram->nama . ' Success for ' . $pesanProgram->program->title . ' value Rp ' . number_format($pesanProgram->harga, 0, ',', '.'),
             'link' => '/admin/pesan-program/' . $pesanProgram->id,
         ]);
-        // $pesanProgram->update([
-        //     'status' => 'paid',
-        // ]);
+        $pesanProgram->update([
+            'status' => 'paid',
+        ]);
+    }
+
+    public function payDP(PesanProgram $pesanProgram, Request $request)
+    {
+        $pesanProgram->update([
+            'status' => 'DP',
+            'harga' => 500000,
+        ]);
     }
 
 
@@ -263,4 +273,3 @@ class PageController extends Controller
         return view('refund-policy');
     }
 }
-
