@@ -37,6 +37,8 @@ Route::get('/contact', [PageController::class, 'contact'])->name('page.contact')
 Route::get('/list_portofolio', [PageController::class, 'list_portofolio'])->name('page.list.portofolio');
 // Route::get('/list-portofolio', [PortofolioController::class, 'index'])->name('page.listportofolio');
 Route::get('/privacy-policy', [PageController::class, 'privacy_policy'])->name('page.privacy_policy');
+Route::get('/delivery-policy', [PageController::class, 'delivery_policy'])->name('page.delivery_policy');
+Route::get('/refund-policy', [PageController::class, 'refund_policy'])->name('page.refund_policy');
 
 
 Route::get('/programs', [PageController::class, 'programs'])->name('page.programs');
@@ -80,6 +82,7 @@ Route::middleware('auth')->group(function () {
     // Route::get('/berkas',[GuestController::class,'berkas'])->name('berkas');
     // Route::post('/berkas',[GuestController::class,'berkasStore'])->name('berkas.store');
     // Route::patch('/berkas/{buktiPersyaratan}',[GuestController::class,'berkasUpdate'])->name('berkas.update');
+    Route::get('/programs/{program}/edit', [ProgramController::class, 'edit'])->name('program.edit');
 
     Route::get('/daftar-sertifikasi', [GuestController::class, 'allSertifikasi'])->name('all.sertifikasi');
     Route::get('/show-sertifikasi/{id}', [GuestController::class, 'showSertifikasi'])->name('show.sertifikasi');

@@ -54,7 +54,7 @@ $message = 'Halo,%20saya%20ingin%20mengonfirmasi%20pembayaran%20untuk%20program%
         <td>{{$pesanProgram->instansi}}</td>
     </tr>
     <tr>
-        <td>Pendidikan</td>
+        <td>Pendidikan Terakhir</td>
         <td>:</td>
         <td>{{$pesanProgram->pendidikan}}</td>
     </tr>

@@ -39,7 +39,7 @@ class ProgramController extends Controller
                     $button = '
                 <a class="btn btn-primary" href="' . route('program.edit', $data->id) . '"><i class="bi bi-pencil"></i></a>
                 <a class="btn btn-danger " href="#" onclick="deleteProgram(' . $data->id . ')"><i class="bi bi-trash"></i></a>
-                
+
                 ';
 
                     return new HtmlString($button);

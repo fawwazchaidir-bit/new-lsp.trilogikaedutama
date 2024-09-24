@@ -21,6 +21,11 @@
             color: black;
         }
 
+        .scroll-to-section {
+         text-align: center; /* atau atur sesuai tata letak menu */
+         display: inline-block;
+        }
+
         /* For screens up to 600px wide */
         @media only screen and (max-width: 600px) {
             .logo-text {
@@ -35,7 +40,7 @@
         @media only screen and (max-width: 400px) {
             .logo-text {
                 font-size: 11px;
-                color: black;
+                color: white;
                 /* Tetap terlihat di layar kecil */
                 z-index: 10;
                 /* Ensure it stays above other elements */
@@ -54,7 +59,7 @@
         <!-- ***** Logo End ***** -->
         <!-- ***** Menu Start ***** -->
         <ul class="nav">
-            <li class="{{request()->segment(1) ? '': 'scroll-to-section'}}"><a href="{{request()->segment(1) ? '/' : '#top'}}">Home</a></li>
+            <li class="scroll-to-section"><a href="/">Home</a></li>
             {{--
             <li class="has-sub">
                 <a href="javascript:void(0)">Pelatihan</a>
@@ -66,12 +71,22 @@
         </li>
         --}}
         <li class="{{request()->segment(1) ? '': 'scroll-to-section'}}"><a href="{{route('page.programs')}}">Program</a></li>
-        <li class="{{request()->segment(1) ? '': 'scroll-to-section'}}"><a href="{{request()->segment(1) ? '/' : '#article'}}">Artikel</a></li>
-        {{--
+        <li class="{{ request()->segment(1) == 'articles' ? '' : 'scroll-to-section' }}">
+            <a href="/articles">Artikel</a>
+        </li>        {{--
             <li class="{{request()->segment(1) ? '': 'scroll-to-section'}}"><a href="{{request()->segment(1) ? '/' : '#courses'}}">Pelatihan</a></li>
-        --}}
-        <li class="{{request()->segment(1) ? '': ''}}"><a href="{{ route("page.contact") }}">Kontak</a></li>
-        <li class="{{request()->segment(1) ? '': ''}}"><a href="{{ route("page.privacy_policy") }}">Privacy Policy</a></li>
+            --}}
+            <li class="{{request()->segment(1) ? '': ''}}"><a href="{{ route("page.contact") }}">Kontak</a></li>
+            <li class="has-sub">
+                <a href="javascript:void(0)">Privacy Policy</a>
+                <ul class="sub-menu" style="list-style: none; width:300px;">
+
+                    <li class="{{request()->segment(1) ? '': ''}}"><a href="{{ route("page.privacy_policy") }}">Privacy Policy</a></li>
+                    <li class="{{request()->segment(1) ? '': ''}}"><a href="{{ route("page.delivery_policy") }}">Delivery Policy</a></li>
+                    <li class="{{request()->segment(1) ? '': ''}}"><a href="{{ route("page.refund_policy")}}">Refund Policy</a></li>
+
+                </ul>
+            </li>
         </ul>
         <a class="menu-trigger">
             <span>Menu</span>

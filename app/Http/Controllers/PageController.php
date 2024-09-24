@@ -287,4 +287,14 @@ class PageController extends Controller
     {
         return view('privacy-policy');
     }
+
+    public function delivery_policy()
+    {
+        return view('delivery-policy');
+    }
+
+    public function refund_policy()
+    {
+        return view('refund-policy');
+    }
 }

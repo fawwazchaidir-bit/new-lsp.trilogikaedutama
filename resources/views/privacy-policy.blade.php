@@ -5,6 +5,10 @@ App::setLocale('id');
 @endphp
 @section('style')
 <style>
+
+    html, body {
+        overflow-x: hidden;
+    }
     footer {
         background-image: url("{{asset('front/assets')}}/images/meetings-bg.jpg");
         background-position: center center;
@@ -199,6 +203,7 @@ App::setLocale('id');
             </div>
         </div>
 </div>
+
 </section>
 <section class="bg-1" style="margin-top: -350px;">
     <div class="container">
@@ -206,7 +211,7 @@ App::setLocale('id');
             <div class="col-lg-12 mb-5">
                 <h1 class="text-center">Privacy Policy</h1><br><br><br>
                 <b>Kebijakan Privasi</b>
-                <p>LPK Trilogika Edutama berkomitmen untuk melindungi privasi data pribadi Anda. Kebijakan privasi ini menjelaskan bagaimana kami mengumpulkan, menggunakan, mengungkapkan, dan melindungi informasi pribadi Anda ketika Anda melakukan pembayaran untuk pelatihan yang kami tawarkan.
+                <p>Trilogika Edutama berkomitmen untuk melindungi privasi data pribadi Anda. Kebijakan privasi ini menjelaskan bagaimana kami mengumpulkan, menggunakan, mengungkapkan, dan melindungi informasi pribadi Anda ketika Anda melakukan pembayaran untuk pelatihan yang kami tawarkan.
                 </p>
                 <b>Informasi Yang Kami Kumpulkan</b>
                 <ul>
@@ -216,7 +221,7 @@ App::setLocale('id');
                     </li>
                     <li>Informasi Teknis: Alamat IP, jenis browser, dan sistem operasi yang Anda gunakan saat mengakses layanan kami.
                     </li>
-                </ul>
+                </ul><br>
 
                 <b>Penggunaan Informasi</b>
                 <p>Kami menggunakan informasi pribadi Anda untuk:</p>
@@ -232,7 +237,7 @@ App::setLocale('id');
                     <li>Mengirimkan pembaruan: Kami mungkin menggunakan alamat email Anda untuk mengirimkan pembaruan terkait pelatihan, seperti pengingat jadwal, materi tambahan, atau informasi penting lainnya.
                     </li>
                     <li>Menganalisis data: Kami menganalisis data secara agregat untuk meningkatkan kualitas layanan kami dan mengembangkan produk baru.
-                    </li>
+                    </li><br>
                 </ul>
                 <b>Pengungkapan Informasi</b>
                 <p>Kami dapat mengungkapkan informasi pribadi Anda kepada pihak ketiga yang terpercaya dalam hal berikut:
@@ -244,8 +249,8 @@ App::setLocale('id');
                     </li>
                     <li>Pihak berwenang: Kami dapat mengungkapkan informasi Anda jika diwajibkan oleh hukum atau untuk memenuhi permintaan dari pihak berwenang.
                     </li>
-                    <li></li>
-                </ul>
+                </ul><br>
+
                 <b>Keamanan Informasi</b>
                 <p>Kami menerapkan langkah-langkah keamanan yang wajar untuk melindungi informasi pribadi Anda dari akses, penggunaan, pengungkapan, perubahan, atau penghancuran yang tidak sah. Namun, tidak ada metode transmisi data melalui internet atau penyimpanan data elektronik yang sepenuhnya aman.</p>
 

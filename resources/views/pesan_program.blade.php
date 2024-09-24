@@ -1,6 +1,11 @@
 @extends('layouts.main')
 @section('style')
 <style>
+  html,
+  body {
+    overflow-x: hidden;
+  }
+
   footer {
     background-image: none;
     background-color: var(--bs-gray-900);
@@ -308,7 +313,7 @@
                 </div>
                 <div class="col-lg-6">
                   <fieldset>
-                    <label for="" class="text-dark ps-3">Pendidikan*</label>
+                    <label for="" class="text-dark ps-3">Pendidikan Terakhir*</label>
                     <select class="form-select" name="pendidikan" id="" required>
                       <option value="">Pilih...</option>
                       <option value="SMA">SMA</option>
