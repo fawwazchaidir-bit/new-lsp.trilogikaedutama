@@ -11,6 +11,10 @@ App::setLocale('id');
         font-family: 'Poppins', sans-serif;
     } */
 
+    html, body {
+        overflow-x: hidden;
+    }
+
     footer {
         background-image: none;
         /* background-image: url("{{asset('front/assets')}}/images/meetings-bg.jpg"); */

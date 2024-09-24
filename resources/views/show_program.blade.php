@@ -5,6 +5,11 @@ App::setLocale('id');
 @endphp
 @section('style')
 <style>
+
+    html, body {
+        overflow-x: hidden;
+    }
+
     footer {
         background-image: url("{{asset('front/assets')}}/images/meetings-bg.jpg");
         background-position: center center;
@@ -278,6 +283,26 @@ App::setLocale('id');
                             </button> </a>
                         @endif
                         @endif
+                </div>
+                <div class="d-flex justify-content-center align-items-center mt-5">
+                    <div class="col-lg-10 mt-2">
+                        <div class="d-flex justify-content-end">
+                            <div class="card rounded-4 bg-white">
+                                <div class="card-body">
+                                    <h3 class="card-title text-center">Rundown</h3>
+                                    <img src="{{asset('image/program/' . $program->rundown)}}" alt="QRIS" class="img-fluid">
+                                    <table>
+                                        <tbody>
+
+                                        </tbody>
+                                        <tfoot>
+
+                                        </tfoot>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
                 </div>
             </div>
         </div>

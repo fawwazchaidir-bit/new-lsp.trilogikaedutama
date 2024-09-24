@@ -5,6 +5,10 @@ App::setLocale('id');
 @endphp
 @section('style')
 <style>
+
+    html, body {
+        overflow-x: hidden;
+    }
     footer {
         background-image: url("{{asset('front/assets')}}/images/meetings-bg.jpg");
         background-position: center center;

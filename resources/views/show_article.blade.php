@@ -5,6 +5,11 @@ App::setLocale('id');
 @endphp
 @section('style')
 <style>
+
+    html, body {
+        overflow-x: hidden;
+    }
+
     footer {
         background-image: url("{{asset('front/assets')}}/images/meetings-bg.jpg");
         background-position: center center;
@@ -147,7 +152,7 @@ App::setLocale('id');
                     </p>
                     <h5 class="my-3">Tags:</h5>
                     <p>
-                        
+
                         @foreach ($article->tags as $tag)
                         <a class="btn btn-outline-secondary" href="#">{{$tag->name}}</a>
                         @endforeach

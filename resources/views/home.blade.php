@@ -1,6 +1,11 @@
 @extends('layouts.main')
 @section('style')
 <style>
+
+    html, body {
+        overflow-x: hidden;
+    }
+
     section.upcoming-meetings {
         padding-top: 80px;
         padding-bottom: 80px;

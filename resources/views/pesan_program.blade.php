@@ -1,6 +1,10 @@
 @extends('layouts.main')
 @section('style')
 <style>
+  html, body {
+    overflow-x: hidden;
+  }
+
   footer {
     background-image: none;
     background-color: var(--bs-gray-900);
@@ -256,7 +260,7 @@
                   </fieldset>
                 </div>
                 <div class="col-lg-4 ">
-                  <label class="text-dark ps-3">Jenis kelamin</label>
+                  <label class="text-dark ps-3">Jenis kelamin*</label>
                   <div class="ps-2">
                     <input type="radio" class="btn-check" name="jenis_kelamin" id="option1" value="laki-laki">
                     <label class="btn btn-outline-secondary rounded-pill" for="option1">Laki-laki</label>
@@ -295,7 +299,7 @@
                 </div>
                 <div class="col-lg-6">
                   <fieldset>
-                    <label for="" class="text-dark ps-3">Pendidikan*</label>
+                    <label for="" class="text-dark ps-3">Pendidikan Terakhir*</label>
                     <select class="form-select" name="pendidikan" id="" required>
                       <option value="">Pilih...</option>
                       <option value="SMA">SMA</option>
