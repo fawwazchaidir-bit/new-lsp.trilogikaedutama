@@ -183,6 +183,21 @@
     margin-bottom: 30px;
   }
 
+  section.contact-us #contact input {
+    width: 100%;
+    height: 40px;
+    border-radius: 20px;
+    background-color: #f7f7f7;
+    outline: none;
+    border: none;
+    box-shadow: none;
+    font-size: 13px;
+    font-weight: 500;
+    color: #7a7a7a;
+    padding: 0px 15px;
+    margin-bottom: 30px;
+  }
+
   .text-template {
     font-size: 13px;
     font-weight: 500;
@@ -201,13 +216,13 @@
 @section('content')
 
 
-<section class="contact-us" id="top">
+<section class="contact-us" id="contact">
   <div class="container">
     <div class="row">
       <div class="col-lg-12 align-self-center">
         <div class="row">
           <div class="col-lg-12">
-            <form id="contact" action="{{ route('pesan.program.store') }}" method="post">
+            <form id="contact" action="{{ route('pesan.program.store') }}" method="POST">
               @csrf
               <div class="row">
                 <div class="col-lg-12">
@@ -235,7 +250,6 @@
                       placeholder="trxxxxxx12@gmail.com" required="">
                   </fieldset>
                 </div>
-                <hr>
                 <div class="col-lg-4">
                   <fieldset>
                     <label for="" class="text-dark ps-3">Nomor Telepon*</label>
@@ -255,7 +269,7 @@
                     <input name="tgl_lahir" type="date" id="subject" placeholder="12/10/1999*" required="">
                   </fieldset>
                 </div>
-                <div class="col-lg-4 ">
+                <div class="col-lg-4">
                   <label class="text-dark ps-3">Jenis kelamin</label>
                   <div class="ps-2">
                     <input type="radio" class="btn-check" name="jenis_kelamin" id="option1" value="laki-laki">
@@ -263,7 +277,6 @@
                     <input type="radio" class="btn-check" name="jenis_kelamin" id="option2" value="perempuan">
                     <label class="btn btn-outline-secondary rounded-pill" for="option2">Perempuan</label>
                   </div>
-
                 </div>
                 <div class="col-lg-4">
                   <fieldset>
@@ -308,7 +321,7 @@
                 </div>
                 <div class="col-lg-6">
                   <fieldset>
-                    <label for="" class="text-dark ps-3">Nama Sekolah / Universitas*</label>
+                    <label for="" class="text-dark ps-3">Nama Sekolah / Universitas*</label><br>
                     <input name="nama_sekolah" type="text" id="" placeholder="Universitas..." required="">
                   </fieldset>
                 </div>
@@ -317,13 +330,18 @@
                   <input type="text" id="" value="{{ $program->title }}" disabled>
                   <input type="hidden" name="id_program" value="{{ $program->id }}">
                 </div>
-                <div class="col-lg-6">
-                  <label for="harga" class="text-dark ps-3">Investasi</label>
-                  <input type="text" disabled value="Rp {{ number_format($program->harga, 0, ',', '.') }}">
+                <div class="col-lg-6 mb-3">
+                  <label for="harga" class="text-dark ps-3">Investasi</label><br>
+                  <!-- <input type="text" disabled value="Rp {{ number_format($program->harga, 0, ',', '.') }}"> -->
+
+                  <input type="radio" class="btn-check" name="harga" id="harga1" value="DP" required>
+                  <label class="btn btn-outline-danger rounded-pill" for="harga1">DP Rp 500.000</label>
+                  <span class="mx-2 text-danger">atau</span>
+                  <input type="radio" class="btn-check" name="harga" id="harga2" value="FULL" required>
+                  <label class="btn btn-outline-danger rounded-pill" for="harga2">Pembayaran full Rp {{ number_format($program->harga, 0, ',', '.') }}</label>
 
                 </div>
                 <hr>
-
                 <div class="col-lg-12">
                   <fieldset>
                     <button type="submit" id="form-submit" class="button">DAFTAR</button>
@@ -335,11 +353,14 @@
                     <small class="text-danger">maksimal 1 x 24 jam</small> ! Terimakasih
                   </p>
                 </div>
+
               </div>
             </form>
           </div>
         </div>
       </div>
+
     </div>
+  </div>
 </section>
 @endsection

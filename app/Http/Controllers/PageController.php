@@ -12,6 +12,7 @@ use App\Models\Portofolio;
 use Illuminate\Support\Facades\View;
 use Midtrans\Snap;
 use Midtrans\Config as MidtransConfig;
+use Midtrans\Transaction as MidtransTransaction;
 use App\Models\Notification;
 
 class PageController extends Controller
@@ -100,21 +101,46 @@ class PageController extends Controller
             'pendidikan' => 'required',
             'nama_sekolah' => 'required',
             'id_program' => 'required',
-            // 'harga' => 'required',
+            'harga' => 'required|in:DP,FULL',
         ]);
         $program = Program::where('id', $validate['id_program'])->first();
+
+        $harga = 0;
+        $status = '';
+        if ($request->input('harga') == 'DP') {
+            $harga = 500000;
+            $status = 'process_dp';
+        } else if ($request->input('harga') == 'FULL') {
+            $harga = $program->harga;
+            $status = 'process_full';
+        }
 
         MidtransConfig::$serverKey = env('MIDTRANS_SERVER_KEY');
         MidtransConfig::$isProduction = env('MIDTRANS_IS_PRODUCTION');
         MidtransConfig::$isSanitized = env('MIDTRANS_IS_SANITIZED');
         MidtransConfig::$is3ds = env('MIDTRANS_IS_3DS');
 
-        $pesanProgram = PesanProgram::create($validate);
+        $pesanProgram = PesanProgram::create([
+            'nama' => $validate['nama'],
+            'email' => $validate['email'],
+            'no_hp' => $validate['no_hp'],
+            'tempat_lahir' => $validate['tempat_lahir'],
+            'tgl_lahir' => $validate['tgl_lahir'],
+            'jenis_kelamin' => $validate['jenis_kelamin'],
+            'profesi' => $validate['profesi'],
+            'instansi' => $validate['instansi'],
+            'alamat_ktp' => $validate['alamat_ktp'],
+            'alamat_domisili' => $validate['alamat_domisili'],
+            'pendidikan' => $validate['pendidikan'],
+            'nama_sekolah' => $validate['nama_sekolah'],
+            'id_program' => $validate['id_program'],
+            'harga' => $harga,
+        ]);
 
         $params = array(
             'transaction_details' => array(
                 'order_id' => $pesanProgram->uuid,
-                'gross_amount' => $program->harga,
+                'gross_amount' => $harga,
             ),
             'customer_details' => array(
                 'first_name' => $validate['nama'],
@@ -129,22 +155,21 @@ class PageController extends Controller
             'item_details' => array(
                 array(
                     'id' => $validate['id_program'],
-                    'price' => $program->harga,
+                    'price' => $harga,
                     'quantity' => 1,
-                    'name' => $program->title
+                    'name' => $program->title,
                 )
             ),
         );
         $snapToken = Snap::getSnapToken($params);
+        $pesanProgram->harga = $harga;
 
-        $uuid = $pesanProgram->uuid;
-        $pesanProgram->harga = $program->harga;
         $pesanProgram->snap_token = $snapToken;
-        $pesanProgram->status = 'processing';
+        $pesanProgram->status = $status;
         $pesanProgram->order_id = $params['transaction_details']['order_id'];
         $pesanProgram->save();
 
-        return redirect()->route('pay.program', $uuid)->with([
+        return redirect()->route('pay.program', $pesanProgram->uuid)->with([
             'success' => 'pendaftaran program ' . $request->program . ' berhasil dikirim',
         ]);
     }
@@ -158,24 +183,24 @@ class PageController extends Controller
 
     public function paySuccess(PesanProgram $pesanProgram)
     {
-        Notification::create([
-            'title' => 'Payment Success',
-            'type' => 'payment',
-            'content' => 'Payment ' . $pesanProgram->nama . ' Success for ' . $pesanProgram->program->title . ' value Rp ' . number_format($pesanProgram->harga, 0, ',', '.'),
-            'link' => '/admin/pesan-program/' . $pesanProgram->id,
-        ]);
+        // Notification::create([
+        //     'title' => 'Payment Success',
+        //     'type' => 'payment',
+        //     'content' => 'Payment ' . $pesanProgram->nama . ' Success for ' . $pesanProgram->program->title . ' value Rp ' . number_format($pesanProgram->harga, 0, ',', '.'),
+        //     'link' => '/admin/pesan-program/' . $pesanProgram->id,
+        // ]);
         $pesanProgram->update([
-            'status' => 'paid',
+            'status' => $pesanProgram->status == 'process_dp' ? 'dp' : 'full',
         ]);
     }
 
-    public function payDP(PesanProgram $pesanProgram, Request $request)
-    {
-        $pesanProgram->update([
-            'status' => 'DP',
-            'harga' => 500000,
-        ]);
-    }
+    // public function payDP(PesanProgram $pesanProgram, Request $request)
+    // {
+    //     $pesanProgram->update([
+    //         'status' => 'DP',
+    //         'harga' => 5000,
+    //     ]);
+    // }
 
 
     public function programSlug($slug)

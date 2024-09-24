@@ -10,7 +10,15 @@
 </style>
 
 @endsection
+@php
+use Carbon\Carbon;
 
+$time = Carbon::parse($pesanProgram->created_at)->addHours(2)->isoFormat('YYYY-MM-DD HH:mm:ss');
+$check = true;
+if($pesanProgram->status !== 'process_dp' && $pesanProgram->status !== 'process_full'){
+$check = false;
+}
+@endphp
 @section('content')
 <section class="contact-us" id="top">
     <div class="container">
@@ -33,10 +41,9 @@
                                     <p class="card-text fw-bold">{{$pesanProgram->nama}}</p>
 
                                 </div>
-                                <div class="mt-3">
-                                    <a href="https://wa.me/6285701246319/?text={{urlencode('Halo nama saya '.$pesanProgram->nama.' ingin membayar DP Rp 500.000 untuk program '.$program->title. ', Terimakasih ')}}" id="dp-button" class="btn btn-lg btn-outline-danger">DP Rp 500.000 </a>
-                                    <b class="mx-5 text-center text-danger">Atau</b>
-                                    <button type="button" id="pay-button" class="btn btn-lg btn-outline-danger ">Full Bayar</button>
+                                <div class="mt-3 d-grid gap-2">
+                                    <div id="countdown" class="text-center text-primary fw-bold"></div>
+                                    <button type="button" id="pay-button" class="btn btn-lg btn-primary ">Bayar Sekarang</button>
                                 </div>
                             </div>
                         </div>
@@ -71,102 +78,31 @@
 </section>
 
 
-
-
 @endsection
 @section('script')
 <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 <script src="{{env('MIDTRANS_URI')}}" data-client-key="{{env('MIDTRANS_CLIENT_KEY')}}"></script>
 <script type="text/javascript">
-    // document.getElementById('dp-button').onclick = function() {
-    //     fetch(`{{route('down.payment.program', $pesanProgram->id)}}`, {
-    //             method: 'PATCH',
-    //             headers: {
-    //                 'Content-Type': 'application/json',
-    //                 //csrf token
-    //                 'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
-    //             },
-    //         })
-    //         .then(response => {
-    //             if (response.ok) {
-    //                 snap.pay('{{$pesanProgram->snap_token}}', {
-    //                     // Optional
-    //                     onSuccess: function(result) {
-    //                         /* You may add your own js here, this is just example */
-    //                         // document.getElementById('result-json').innerHTML += JSON.stringify(result, null, 2);
-    //                         Swal.fire({
-    //                             title: 'Success',
-    //                             text: 'Transaksi sukses silahkan cek email anda!',
-    //                             icon: 'success',
-    //                             confirmButtonText: 'Done!',
-    //                             customClass: {
-    //                                 confirmButton: 'btn btn-success',
-    //                             },
-    //                             buttonsStyling: false,
-    //                         });
-    //                         fetch(`{{route('pay.success', $pesanProgram->id)}}`, {
-    //                                 method: 'POST',
-    //                                 headers: {
-    //                                     'Content-Type': 'application/json',
-    //                                     //csrf token
-    //                                     'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
-    //                                 },
-    //                             })
-    //                             .then(response => response.json())
-    //                             .then(data => {
-    //                                 console.log(data);
-    //                             })
-    //                             .catch(error => {
-    //                                 console.error('Error:', error);
-    //                             });
-    //                     },
-    //                     // Optional
-    //                     onPending: function(result) {
-    //                         /* You may add your own js here, this is just example */
-    //                         // document.getElementById('result-json').innerHTML += JSON.stringify(result, null, 2);
-    //                         Swal.fire({
-    //                             title: 'Pending',
-    //                             text: 'Menunggu proses transaksi!',
-    //                             icon: 'info',
-    //                             confirmButtonText: 'Done!',
-    //                             customClass: {
-    //                                 confirmButton: 'btn btn-info',
-    //                             },
-    //                             buttonsStyling: false,
-    //                         });
+    const check = '{{ $check }}';
+    if (check) {
+        const countDownTime = new Date('{{ $time }}').getTime();
+        const x = setInterval(function() {
+            const now = new Date().getTime();
 
+            const distance = countDownTime - now;
+            const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((distance % (1000 * 60)) / 1000);
 
+            document.getElementById("countdown").innerHTML = "Selesaikan pembayaran dalam " + hours + "j " + minutes + "m " + seconds + "d ";
 
-    //                     },
-    //                     // Optional
-    //                     onError: function(result) {
-    //                         /* You may add your own js here, this is just example */
-    //                         // document.getElementById('result-json').innerHTML += JSON.stringify(result, null, 2);
-    //                         Swal.fire({
-    //                             title: 'Gagal',
-    //                             text: 'Transaksi anda gagal silahkan coba lagi!',
-    //                             icon: 'error',
-    //                             confirmButtonText: 'Done!',
-    //                             customClass: {
-    //                                 confirmButton: 'btn btn-danger',
-    //                             },
-    //                             buttonsStyling: false,
-    //                         });
+            if (distance < 0) {
+                clearInterval(x);
+                document.getElementById("countdown").innerHTML = "Waktu habis";
+            }
+        }, 1000);
 
-
-    //                     }
-    //                 });
-    //             } else {
-    //                 throw new Error('Network response was not ok');
-    //             }
-    //         })
-    //         .then(data => {
-    //             console.log(data);
-    //         })
-    //         .catch(error => {
-    //             console.error('Error:', error);
-    //         });
-    // }
+    }
 
 
     document.getElementById('pay-button').onclick = function() {
@@ -176,6 +112,7 @@
             onSuccess: function(result) {
                 /* You may add your own js here, this is just example */
                 // document.getElementById('result-json').innerHTML += JSON.stringify(result, null, 2);
+
                 Swal.fire({
                     title: 'Success',
                     text: 'Transaksi sukses silahkan cek email anda!',
@@ -238,19 +175,6 @@
 
             }
         });
-    };
-
-    document.getElementById('sweetAlert').onclick = function() {
-        Swal.fire({
-            title: 'Gagal',
-            text: 'Transaksi sukses silahkan cek email anda!',
-            icon: 'info',
-            confirmButtonText: 'Done!',
-            customClass: {
-                confirmButton: 'btn btn-info',
-            },
-            buttonsStyling: false,
-        })
     };
 </script>
 

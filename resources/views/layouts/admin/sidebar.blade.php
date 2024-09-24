@@ -48,9 +48,9 @@
                         <i class="bi bi-grid-fill"></i>
                         <span>Form APL 01</span>
                         @if (session('check'))
-                            <div class="badge bg-success ms-auto">
-                                <small class="bi bi-check"></small>
-                            </div>
+                        <div class="badge bg-success ms-auto">
+                            <small class="bi bi-check"></small>
+                        </div>
                         @endif
                     </a>
                 </li>
@@ -79,7 +79,7 @@
                         <i class="bi bi-gear"></i>
                         <span>Pages Feature</span>
                     </a>
-                    <ul class="submenu active">
+                    <ul class="submenu">
                         <li class="submenu-item ">
                             <a href="{{route('card.index')}}">Cards</a>
                         </li>

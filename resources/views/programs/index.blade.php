@@ -13,55 +13,13 @@
 </style>
 @endsection
 @section('content')
-{{--
-<div class="card">
-    <div class="card-header">
-        <h4 class="card-title">Programs Management</h4>
-        <!-- <button class="btn btn-success mt-2" data-bs-toggle="modal" data-bs-target="#inlineForm">Tambah</button> -->
-        <a href="{{route('program.create')}}" class="btn btn-success mt-2">Tambah</a>
-</div>
-<div class="card-content">
-    <!-- table head dark -->
-    <div class="table-responsive">
-        <table class="table mb-0" id="dataTable">
-            <thead class="thead-dark">
-                <tr>
-                    <th>NO</th>
-                    <th>NAMA</th>
-                    <th>TANGGAL</th>
-                    <th>GAMBAR</th>
-                    <th>AKSI</th>
-                </tr>
-            </thead>
-            <tbody>
-
-                @foreach ($programs as $program)
-                <tr>
-                    <td class="text-bold-500">{{$program->title}}</td>
-                    @if (!$program->image)
-                    <td class="text-bold-500"><img class="rounded" src="{{asset('/image/img_default.jpg')}}" alt="" width="100px"></td>
-                    @else
-                    <td class="text-bold-500"><img class="rounded" src="{{asset('/image/program/'.$program->image)}}" alt="" width="100px"></td>
-                    @endif
-                    <td>
-                        <a href="{{route('program.edit',$program->id)}}" class="btn icon btn-success"><i class="bi bi-pencil"></i></a>
-                        <a href="" class="btn icon btn-danger" onclick="deletePost('{{$program->id}}')"><i class="bi bi-trash"></i></a>
-                    </td>
-                </tr>
-                @endforeach
-
-            </tbody>
-        </table>
-    </div>
-</div>
-</div>
---}}
 
 <div class="row justify-content-center">
     <div class="col-md-12">
         <div class="card">
             <div class="card-header">
                 <h3>Data Program</h3>
+                <a href="{{route('program.create')}}" class="btn btn-success mt-2">Tambah</a>
             </div>
 
             <div class="card-body">

@@ -12,6 +12,7 @@ use Illuminate\Support\HtmlString;
 use Illuminate\Support\Facades\Storage;
 use Midtrans\Transaction;
 use Midtrans\Config as MidtransConfig;
+use Midtrans\CoreApi as MidtransCoreApi;
 
 class PesanProgramController extends Controller
 {
@@ -46,22 +47,27 @@ class PesanProgramController extends Controller
                 ->addColumn('status', function ($data) {
 
                     try {
+                        // jika data ada di midtrans
                         $status =  Transaction::status($data->order_id);
                         if ($status->transaction_status == 'settlement') {
-                            return '<span class="badge bg-success">paid</span>';
+                            return '<span class="badge bg-success">paid ' . $data->status . ' </span>';
                         } elseif ($status->transaction_status == 'pending') {
                             return '<span class="badge bg-warning">pending</span>';
                         } else {
                             return '<span class="badge bg-danger">unpaid</span>';
                         }
                     } catch (\Exception $e) {
+                        // jika data tidak ada di midtrans maka akan menggunakan status secara manual
                         $dataCreatedAt = $data->created_at;
-                        if ($data->status == 'processing' && $dataCreatedAt->diffInDays(Carbon::now()) > 1) {
+                        if ($data->status == 'canceled' || $dataCreatedAt->diffInDays(Carbon::now()) > 1) {
                             return '<span class="badge bg-danger">canceled</span>';
+                        } elseif ($data->status == 'paid_dp') {
+                            return '<span class="badge bg-success">paid dp</span>';
+                        } elseif ($data->status == 'paid_full') {
+                            return '<span class="badge bg-success">paid full</span>';
                         } else {
                             return '<span class="badge bg-warning">pending</span>';
                         }
-                        // return response()->json(['message' => 'An error occurred'], 500);
                     }
                 })
                 ->addColumn('program', function ($data) {
@@ -112,10 +118,26 @@ class PesanProgramController extends Controller
      */
     public function edit(PesanProgram $pesanProgram)
     {
+        MidtransConfig::$serverKey = env('MIDTRANS_SERVER_KEY');
+        MidtransConfig::$isProduction = env('MIDTRANS_IS_PRODUCTION');
+        MidtransConfig::$isSanitized = env('MIDTRANS_IS_SANITIZED');
+        MidtransConfig::$is3ds = env('MIDTRANS_IS_3DS');
+
         // Check if tags relationship is not null
         // $tags = $pesanProgram->tags ? $pesanProgram->tags->pluck('name')->toArray() : [];
         // $tags = implode(',', $tags);
-        return view('pesan_program.edit', compact(['pesanProgram']));
+
+        try {
+            $transaction =  Transaction::status($pesanProgram->order_id);
+            $status = $transaction->transaction_status;
+            // dd($transaction);
+        } catch (\Exception $e) {
+            $status = 'manual';
+        }
+
+        // dd($transaction->transaction_status);
+
+        return view('pesan_program.edit', compact(['pesanProgram', 'status']));
     }
 
     /**
@@ -125,58 +147,42 @@ class PesanProgramController extends Controller
     {
         // Validasi data
         $validatedData = $request->validate([
-            'title' => 'required|min:5',
-            'content' => 'required|min:10',
-            'image' => 'image|mimes:jpeg,png,jpg,gif,svg|max:2048',
+            'status' => 'required'
         ]);
 
         // Handle file image jika ada
-        if ($request->hasFile('image')) {
-            $image = $request->file('image');
-            if (file_exists(public_path('images/pesan_program/' . $pesanProgram->image))) {
-                unlink(public_path('images/pesan_program/' . $pesanProgram->image));
-            }
-            $newImage = date('YmdHis') . '_' . $image->getClientOriginalName();
-            $image->move(public_path('images/pesan_program'), $newImage);
-            $validatedData['image'] = $newImage;
-        } else {
-            $validatedData['image'] = $pesanProgram->image;
-        }
+        // if ($request->hasFile('image')) {
+        //     $image = $request->file('image');
+        //     if (file_exists(public_path('images/pesan_program/' . $pesanProgram->image))) {
+        //         unlink(public_path('images/pesan_program/' . $pesanProgram->image));
+        //     }
+        //     $newImage = date('YmdHis') . '_' . $image->getClientOriginalName();
+        //     $image->move(public_path('images/pesan_program'), $newImage);
+        //     $validatedData['image'] = $newImage;
+        // } else {
+        //     $validatedData['image'] = $pesanProgram->image;
+        // }
 
         // Update data program
         $pesanProgram->update($validatedData);
 
         // Sinkronisasi tags jika ada
-        if ($request->tags) {
-            $tags = explode(',', $request->tags);
-            $tags = collect($tags)->unique()->values()->all();
-            $tagIds = [];
-            foreach ($tags as $tag) {
-                $tag = Tag::firstOrCreate(['name' => $tag]);
-                $tagIds[] = $tag->id;
-            }
-            $pesanProgram->tags()->sync($tagIds);
-        }
+        // if ($request->tags) {
+        //     $tags = explode(',', $request->tags);
+        //     $tags = collect($tags)->unique()->values()->all();
+        //     $tagIds = [];
+        //     foreach ($tags as $tag) {
+        //         $tag = Tag::firstOrCreate(['name' => $tag]);
+        //         $tagIds[] = $tag->id;
+        //     }
+        //     $pesanProgram->tags()->sync($tagIds);
+        // }
 
-        return redirect()->route('pesan_program.index')->with('success', 'Program berhasil diperbarui');
+        return redirect()->route('pesan-program.index')->with('success', 'Program berhasil diperbarui');
     }
     public function destroy(PesanProgram $pesanProgram)
     {
         $pesanProgram->delete();
         return redirect()->route('home')->with('success', 'Program berhasil di hapus');
     }
-    /**
-     * Remove the specified resource from storage.
-     */
-
-    /**
-     * Update the status of the specified resource.
-     */
-
-    // public function updateStatus(PesanProgram $pesanProgram)
-    // {
-    //     $newStatus = $pesanProgram->status == 'unpaid' ? 'paid' : 'unpaid';
-    //     $pesanProgram->update(['status' => $newStatus]);
-    //     return response()->json(['message' => "Status updated to $newStatus"], 200);
-    // }
 }
