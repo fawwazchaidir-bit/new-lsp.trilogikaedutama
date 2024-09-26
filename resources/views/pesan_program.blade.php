@@ -336,14 +336,14 @@
                   <input type="hidden" name="id_program" value="{{ $program->id }}">
                 </div>
                 <div class="col-lg-6 mb-3">
-                  <label for="harga" class="text-dark ps-3">Investasi</label><br>
+                  <label for="harga" class="text-dark ps-3">Investasi*</label><br>
                   <!-- <input type="text" disabled value="Rp {{ number_format($program->harga, 0, ',', '.') }}"> -->
 
                   <input type="radio" class="btn-check" name="harga" id="harga1" value="DP" required>
                   <label class="btn btn-outline-danger rounded-pill" for="harga1">DP Rp 500.000</label>
-                  <span class="mx-2 text-danger">atau</span>
+                  <span class="mx-2 text-danger">Atau</span>
                   <input type="radio" class="btn-check" name="harga" id="harga2" value="FULL" required>
-                  <label class="btn btn-outline-danger rounded-pill" for="harga2">Pembayaran full Rp {{ number_format($program->harga, 0, ',', '.') }}</label>
+                  <label class="btn btn-outline-danger rounded-pill" for="harga2">PEMBAYARAN FULL Rp {{ number_format($program->harga, 0, ',', '.') }}</label>
 
                 </div>
                 <hr>
