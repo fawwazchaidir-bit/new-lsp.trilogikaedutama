@@ -232,7 +232,7 @@ App::setLocale('id');
                         <a href="javascript:void(0)" onclick="btnClose()"> <button class="btn-daftar text-uppercase" id="btn1">Daftar Sekarang</button></a>
                         @else
                         @if ($program->status == 'active')
-                        <a href="{{route('mendaftar.program', $program->link)}}"> <button class="btn-daftar text-uppercase" id="btn1">Daftar Sekarang</button> </a>
+                        <a href="{{route('mendaftar.program', $program->link)}}"> <button class="btn-daftar text-uppercase" id="btn1"><h5>Daftar Sekarang </h5><span><i><h6>(Register Now)</h6></i></span></button> </a>
                         @else
                         <a href="javascript:void(0)" onclick="btnClose()"> <button class="btn-daftar text-uppercase" id="btn1">Daftar Sekarang</button> </a>
                         @endif
@@ -275,7 +275,7 @@ App::setLocale('id');
                         @else
                         @if ($program->status == 'active')
                         <a href="{{route('mendaftar.program', $program->link)}}"> <button class="btn-daftar text-uppercase" id="btn1">
-                                <h5>Daftar Sekarang</h5>
+                                <h5>Daftar Sekarang <span><i><h6>(Registrasi Now)</h6></i></span></h5>
                             </button> </a>
                         @else
                         <a href="javascript:void(0)" onclick="btnClose()"> <button class="btn-daftar text-uppercase" id="btn1">
