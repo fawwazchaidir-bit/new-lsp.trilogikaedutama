@@ -59,7 +59,9 @@ class PesanProgramController extends Controller
                     } catch (\Exception $e) {
                         // jika data tidak ada di midtrans maka akan menggunakan status secara manual
                         $dataCreatedAt = $data->created_at;
-                        if ($data->status == 'canceled' || $dataCreatedAt->diffInDays(Carbon::now()) > 1) {
+                        if ($data->status == 'canceled') {
+                            return '<span class="badge bg-danger">canceled</span>';
+                        } elseif (($dataCreatedAt->diffInDays(Carbon::now()) >= 1 && $data->status == 'process_dp') || ($dataCreatedAt->diffInDays(Carbon::now()) >= 1 && $data->status == 'process_full')) {
                             return '<span class="badge bg-danger">canceled</span>';
                         } elseif ($data->status == 'paid_dp') {
                             return '<span class="badge bg-success">paid dp</span>';
@@ -75,12 +77,12 @@ class PesanProgramController extends Controller
                 })
                 ->addColumn('action', function ($row) {
                     $button = '
-                    <a href="' . route('pesan-program.show', $row->id) . '" class="btn icon btn-primary"><i class="bi bi-eye"></i></a>   
+                    <a href="' . route('pesan-program.show', $row->id) . '" class="btn icon btn-primary"><i class="bi bi-eye"></i></a>
                     <a href="' . route('pesan-program.edit', $row->id) . '" class="btn icon btn-success"><i class="bi bi-pencil"></i></a>
                     <a href="#" class="btn icon btn-danger" onclick="deletePost(' . $row->id . ')"><i class="bi bi-trash"></i></a>
                     ';
-                    // <a href="#" onclick="updateStatus(' . $row->id . ')" class="btn icon ' . ($row->status == 'paid' ? 'btn-success' : 'btn-secondary') . ' updateStatusBtn" data-id="' . $row->id . '"><i class="bi ' . ($row->status == 'paid' ? 'bi-check-square' : 'bi-square') . '"></i></a>  
-                    //    <a href="#" class="btn icon btn-primary" data-bs-toggle="modal" data-bs-target="#modalShow"><i class="bi bi-people"></i></a>   
+                    // <a href="#" onclick="updateStatus(' . $row->id . ')" class="btn icon ' . ($row->status == 'paid' ? 'btn-success' : 'btn-secondary') . ' updateStatusBtn" data-id="' . $row->id . '"><i class="bi ' . ($row->status == 'paid' ? 'bi-check-square' : 'bi-square') . '"></i></a>
+                    //    <a href="#" class="btn icon btn-primary" data-bs-toggle="modal" data-bs-target="#modalShow"><i class="bi bi-people"></i></a>
                     return new HtmlString($button);
                 })
                 ->make(true);
