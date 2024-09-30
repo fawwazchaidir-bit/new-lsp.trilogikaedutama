@@ -50,6 +50,7 @@ input {
     font-weight: bold;
     cursor: pointer;
     font-size: 20px;
+    align-items: center; /* Menyejajarkan elemen vertikal */
 }
 .accordion-label:hover {
     background: rgba(4,57,94,1);
@@ -62,6 +63,7 @@ input {
     -webkit-transition: all 0.3s;
     transition: all 0.3s;
 }
+
 .accordion-content {
     max-height: 0;
     padding: 0 16px;
@@ -148,7 +150,7 @@ $check = false;
                                 </div>
                                 <div class="mt-3 d-grid gap-2">
                                     <div id="countdown" class="text-center text-primary fw-bold"></div>
-                                    <button type="button" id="pay-button" class="btn btn-lg btn-primary ">KLIK BAYAR SEKARANG DISINI</button>
+                                    <button type="button" id="pay-button" class="btn btn-lg btn-primary ">KLIK BAYAR DISINI SEKARANG</button>
                                 </div>
                             </div>
                         </div>
@@ -166,7 +168,8 @@ $check = false;
                             <div class="accordion-wrapper">
                               <div class="accordion">
                                 <input type="radio" name="radio-a" id="check1" checked>
-                                <label class="accordion-label" for="check1">Via Mandiri</label>
+                                <label class="accordion-label" for="check1">Via Mandiri<img src="{{ asset('image/mandiri2.png') }}" alt="Mandiri Logo" style="width: 80px; height: auto;">
+                                </label>
                                 <div class="accordion-content">
                                     <b>Livin by Mandiri</b>
                                   <ol>
@@ -199,7 +202,7 @@ $check = false;
                               </div>
                               <div class="accordion">
                                 <input type="radio" name="radio-a" id="check2">
-                                <label class="accordion-label" for="check2">Via BCA</label>
+                                <label class="accordion-label" for="check2">Via BCA<img src="{{ asset('image/mandiri2.png') }}" alt="Mandiri Logo" style="width: 80px; height: auto;"></label>
                                 <div class="accordion-content">
                                     <b>M-BCA</b>
                                     <ol>
@@ -230,7 +233,7 @@ $check = false;
                               </div>
                               <div class="accordion">
                                 <input type="radio" name="radio-a" id="check3">
-                                <label class="accordion-label" for="check3">Via BRI</label>
+                                <label class="accordion-label" for="check3">Via BRI<img src="{{ asset('image/mandiri2.png') }}" alt="Mandiri Logo" style="width: 80px; height: auto;"></label>
                                 <div class="accordion-content">
                                     <b>Brimo</b>
                                     <ol>
@@ -268,7 +271,7 @@ $check = false;
                               </div>
                               <div class="accordion">
                                 <input type="radio" name="radio-a" id="check5">
-                                <label class="accordion-label" for="check5">Via BNI</label>
+                                <label class="accordion-label" for="check5">Via BNI<img src="{{ asset('image/mandiri2.png') }}" alt="Mandiri Logo" style="width: 80px; height: auto;"></label>
                                 <div class="accordion-content">
                                     <b>Mobile Banking</b>
                                     <ol>
@@ -300,7 +303,7 @@ $check = false;
                               </div>
                               <div class="accordion">
                                 <input type="radio" name="radio-a" id="check6">
-                                <label class="accordion-label" for="check6">Via PermataBank</label>
+                                <label class="accordion-label" for="check6">Via PermataBank<img src="{{ asset('image/mandiri2.png') }}" alt="Mandiri Logo" style="width: 80px; height: auto;"></label>
                                 <div class="accordion-content">
                                     <b>ATM Permata/ALTO</b>
                                     <ol>
@@ -323,7 +326,7 @@ $check = false;
                               </div>
                               <div class="accordion">
                                 <input type="radio" name="radio-a" id="check7">
-                                <label class="accordion-label" for="check7">Via CimbNiaga</label>
+                                <label class="accordion-label" for="check7">Via CimbNiaga<img src="{{ asset('image/mandiri2.png') }}" alt="Mandiri Logo" style="width: 80px; height: auto;"></label>
                                 <div class="accordion-content">
                                     <b>OCTO Mobile</b>
                                     <ol>
