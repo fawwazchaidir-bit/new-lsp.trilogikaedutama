@@ -227,14 +227,14 @@ App::setLocale('id');
                 </div>
                 <div class="d-flex justify-content-center">
                     @if ($program->start_date > Carbon\Carbon::now()->isoFormat('YYYY-MM-DD'))
-                    <a href="javascript:void(0)" onclick="btnNotOpen()"> <button class="btn-daftar text-uppercase" id="btn1">Daftar Sekarang</button></a>
+                    <a href="javascript:void(0)" onclick="btnNotOpen()"> <button class="btn-daftar text-uppercase" id="btn1">Daftar Sekarang <span>(Register Now)</span></button></a>
                     @elseif ($program->end_date < Carbon\Carbon::now()->isoFormat('YYYY-MM-DD'))
-                        <a href="javascript:void(0)" onclick="btnClose()"> <button class="btn-daftar text-uppercase" id="btn1">Daftar Sekarang</button></a>
+                        <a href="javascript:void(0)" onclick="btnClose()"> <button class="btn-daftar text-uppercase" id="btn1">Daftar Sekarang <span>(Register Now)</span></button></a>
                         @else
                         @if ($program->status == 'active')
                         <a href="{{route('mendaftar.program', $program->link)}}"> <button class="btn-daftar text-uppercase" id="btn1"><h5>Daftar Sekarang </h5><span><i><span>(Register Now)</span></i></span></button> </a>
                         @else
-                        <a href="javascript:void(0)" onclick="btnClose()"> <button class="btn-daftar text-uppercase" id="btn1">Daftar Sekarang</button> </a>
+                        <a href="javascript:void(0)" onclick="btnClose()"> <button class="btn-daftar text-uppercase" id="btn1">Daftar Sekarang <span>(Register Now)</span></button> </a>
                         @endif
                         @endif
                 </div>
@@ -266,11 +266,11 @@ App::setLocale('id');
                 <div class="d-flex justify-content-center">
                     @if ($program->start_date > Carbon\Carbon::now()->isoFormat('YYYY-MM-DD'))
                     <a href="javascript:void(0)" onclick="btnNotOpen()"> <button class="btn-daftar text-uppercase" id="btn1">
-                            <h5>Daftar Sekarang</h5>
+                            <h5>Daftar Sekarang <span>(Register Now)</span></h5>
                         </button></a>
                     @elseif ($program->end_date < Carbon\Carbon::now()->isoFormat('YYYY-MM-DD'))
                         <a href="javascript:void(0)" onclick="btnClose()"> <button class="btn-daftar text-uppercase" id="btn1">
-                                <h5>Daftar Sekarang</h5>
+                                <h5>Daftar Sekarang</h5><span>(Register Now)</span>
                             </button></a>
                         @else
                         @if ($program->status == 'active')
@@ -279,7 +279,7 @@ App::setLocale('id');
                             </button> </a>
                         @else
                         <a href="javascript:void(0)" onclick="btnClose()"> <button class="btn-daftar text-uppercase" id="btn1">
-                                <h5>Daftar Sekarang</h5>
+                                <h5>Daftar Sekarang</h5><span>(Register Now)</span>
                             </button> </a>
                         @endif
                         @endif
