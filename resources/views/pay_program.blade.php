@@ -170,7 +170,7 @@
                                     <div class="mt-3 d-grid gap-2">
                                         <div id="countdown" class="text-center text-primary fw-bold"></div>
                                         <button type="button" id="pay-button" class="btn btn-lg btn-primary ">KLIK BAYAR
-                                            DISINI SEKARANG</button>
+                                            DISINI SEKARANG <br><small class="fst-italic">CLICK TO PAY</small></button>
                                     </div>
                                 </div>
                             </div>
