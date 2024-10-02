@@ -253,7 +253,7 @@
                 @endif
                 <div class="col-lg-6">
                   <fieldset>
-                    <label for="" class="text-dark ps-3">Nama <span><i>(Full Name)</i></span>*</label>
+                    <label for="" class="text-dark ps-3">Nama <small>(Full Name)</small>*</label>
                     <input name="nama" type="text" id="nama" placeholder="Nama Anda..." required="">
                   </fieldset>
                 </div>
@@ -266,63 +266,63 @@
                 </div>
                 <div class="col-lg-4">
                   <fieldset>
-                    <label for="" class="text-dark ps-3">Nomor Telepon <span><i>(Phone Number)</i></span>*</label>
+                    <label for="" class="text-dark ps-3">Nomor Telepon <small>(Phone Number)</small>*</label>
                     <input name="no_hp" type="text" id="subject" placeholder="0812xxxxxxxxx | max: 13 digit"
                       required="">
                   </fieldset>
                 </div>
                 <div class="col-lg-4">
                   <fieldset>
-                    <label for="" class="text-dark ps-3">Tempat Lahir <span><i>(Place of Birth)</i></span>*</label>
+                    <label for="" class="text-dark ps-3">Tempat Lahir <small>(Place of Birth)</small>*</label>
                     <input name="tempat_lahir" type="text" id="subject" placeholder="New York" required="">
                   </fieldset>
                 </div>
                 <div class="col-lg-4">
                   <fieldset>
-                    <label for="" class="text-dark ps-3">Tanggal Lahir <span><i>(Date of Birth)</i></span>*</label>
+                    <label for="" class="text-dark ps-3">Tanggal Lahir <small>(Date of Birth)</small>*</label>
                     <input name="tgl_lahir" type="date" id="subject" placeholder="12/10/1999*" required="">
                   </fieldset>
                 </div>
                 <div class="col-lg-4">
-                  <label class="text-dark ps-3">Jenis kelamin <span><i>(Gender)</i></span>*</label>
+                  <label class="text-dark ps-3">Jenis kelamin <small>(Sex)</small>*</label>
                   <div class="ps-2">
                     <input type="radio" class="btn-check" name="jenis_kelamin" id="option1" value="laki-laki">
-                    <label class="btn btn-outline-secondary rounded-pill" for="option1">Laki-laki <span><i>(Male)</i></span></label>
+                    <label class="btn btn-outline-secondary rounded" for="option1">Laki-laki <br> <small>(Male)</small></label>
                     <input type="radio" class="btn-check" name="jenis_kelamin" id="option2" value="perempuan">
-                    <label class="btn btn-outline-secondary rounded-pill" for="option2">Perempuan <span><i>(Famale)</i></span></label>
+                    <label class="btn btn-outline-secondary rounded" for="option2">Perempuan <br>  <small>(Famale)</small></label>
                   </div>
                 </div>
                 <div class="col-lg-4">
                   <fieldset>
-                    <label for="" class="profesi text-dark ps-3">Profesi <span><i>(profession)</i></span>*</label>
+                    <label for="" class="profesi text-dark ps-3">Profesi <small>(Profession)</small>*</label>
                     <input name="profesi" type="text" id="profesi"
                       placeholder="Pelajar/Mahasiswa/dosen/instruktur/Lainya..." required="">
                   </fieldset>
                 </div>
                 <div class="col-lg-4">
                   <fieldset>
-                    <label for="" class="text-dark ps-3">Instansi/Organisasi/Perusahaan <span><i>(Company)</i></span>*</label>
+                    <label for="" class="text-dark ps-3">Perusahaan / Organisasi <small>(Company)</small>*</label>
                     <input name="instansi" type="text" id="instansi" placeholder="Jawaban Anda..." required="">
                   </fieldset>
                 </div>
                 <hr>
                 <div class="col-lg-6">
                   <fieldset>
-                    <label for="alamat" class="text-dark ps-3">Alamat Sesuai KTP <span><i>(Address according to ID card)</i></span>*</label>
+                    <label for="alamat" class="text-dark ps-3">Alamat KTP / Paspor <small>(Registered Address)</small>*</label>
                     <textarea name="alamat_ktp" type="text" class="form-control" id="alamat"
                       placeholder="Alamat tempat tinggal..." required="" style="height: 100px;"></textarea>
                   </fieldset>
                 </div>
                 <div class="col-lg-6">
                   <fieldset>
-                    <label for="alamat" class="text-dark ps-3">Alamat Domisili <span><i>(Domicile Address)</i></span>*</label>
+                    <label for="alamat" class="text-dark ps-3">Alamat Domisili <small>(Current Address)</small>*</label>
                     <textarea name="alamat_domisili" type="text" class="form-control" id="alamat"
                       placeholder="Alamat tempat tinggal..." required="" style="height: 100px;"></textarea>
                   </fieldset>
                 </div>
                 <div class="col-lg-6">
                   <fieldset>
-                    <label for="" class="text-dark ps-3">Pendidikan Terakhir <span><i>(Last education)</i></span>*</label>
+                    <label for="" class="text-dark ps-3">Pendidikan Terakhir <small>(Education)</small>*</label>
                     <select class="form-select" name="pendidikan" id="" required>
                       <option value="">Pilih...</option>
                       <option value="SMA">SMA</option>
@@ -335,24 +335,24 @@
                 </div>
                 <div class="col-lg-6">
                   <fieldset>
-                    <label for="" class="text-dark ps-3">Nama Sekolah / Universitas <span><i>(School / University Name)</i></span>*</label><br>
+                    <label for="" class="text-dark ps-3">Nama Sekolah / Universitas <small>(School / University)</small>*</label><br>
                     <input name="nama_sekolah" type="text" id="" placeholder="Universitas..." required="">
                   </fieldset>
                 </div>
                 <div class="col-lg-6">
                   <label for="program" class="text-dark ps-3">Program</label>
-                  <input type="text" id="" value="{{ $program->title }}" disabled>
+                  <input type="text" class="text-dark" id="" value="{{ $program->title }}" disabled>
                   <input type="hidden" name="id_program" value="{{ $program->id }}">
                 </div>
                 <div class="col-lg-6 mb-3">
-                  <label for="harga" class="text-dark ps-3">Investasi <span><i>(investment)</i></span>*</label><br>
+                  <label for="harga" class="text-dark ps-3">Investasi <small>(price)</small>*</label><br>
                   <!-- <input type="text" disabled value="Rp {{ number_format($program->harga, 0, ',', '.') }}"> -->
 
                   <input type="radio" class="btn-check" name="harga" id="harga1" value="DP" required>
-                  <label class="btn btn-outline-danger rounded-pill" for="harga1">Down payment (DP) Rp 500.000</label>
+                  <label class="btn btn-outline-danger rounded" for="harga1">Rp 500.000 <br><small>DOWN PAYMENT/DP</small></label>
                   <span class="mx-2 text-danger">Atau</span>
                   <input type="radio" class="btn-check" name="harga" id="harga2" value="FULL" required>
-                  <label class="btn btn-outline-danger rounded-pill" for="harga2">Full Payment Rp {{ number_format($program->harga, 0, ',', '.') }}</label>
+                  <label class="btn btn-outline-danger rounded" for="harga2">Rp {{ number_format($program->harga, 0, ',', '.') }} <br><small>FULL PAYMENT</small></label>
 
                 </div>
                 <hr>

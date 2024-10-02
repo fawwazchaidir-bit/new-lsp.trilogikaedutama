@@ -232,7 +232,7 @@ App::setLocale('id');
                         <a href="javascript:void(0)" onclick="btnClose()"> <button class="btn-daftar text-uppercase" id="btn1">Daftar Sekarang</button></a>
                         @else
                         @if ($program->status == 'active')
-                        <a href="{{route('mendaftar.program', $program->link)}}"> <button class="btn-daftar text-uppercase" id="btn1"><h5>Daftar Sekarang </h5><span><i><h6>(Register Now)</h6></i></span></button> </a>
+                        <a href="{{route('mendaftar.program', $program->link)}}"> <button class="btn-daftar text-uppercase" id="btn1"><h5>Daftar Sekarang </h5><span><i><span>(Register Now)</span></i></span></button> </a>
                         @else
                         <a href="javascript:void(0)" onclick="btnClose()"> <button class="btn-daftar text-uppercase" id="btn1">Daftar Sekarang</button> </a>
                         @endif
@@ -275,7 +275,7 @@ App::setLocale('id');
                         @else
                         @if ($program->status == 'active')
                         <a href="{{route('mendaftar.program', $program->link)}}"> <button class="btn-daftar text-uppercase" id="btn1">
-                                <h5>Daftar Sekarang <span><i><h6>(Registrasi Now)</h6></i></span></h5>
+                                <h5>Daftar Sekarang</h5><span>(Register Now)</span>
                             </button> </a>
                         @else
                         <a href="javascript:void(0)" onclick="btnClose()"> <button class="btn-daftar text-uppercase" id="btn1">
@@ -286,11 +286,11 @@ App::setLocale('id');
                 </div>
                 <div class="d-flex justify-content-center align-items-center mt-5">
                     <div class="col-lg-10 mt-2">
-                        <div class="d-flex justify-content-end">
+                        <div class="d-flex justify-content-center">
                             <div class="card rounded-4 bg-white">
                                 <div class="card-body">
                                     <h3 class="card-title text-center">Rundown</h3>
-                                    <img src="{{asset('image/program/' . $program->rundown)}}" alt="QRIS" class="img-fluid">
+                                    <img src="{{asset('image/program/' . $program->rundown)}}" alt="Rundown" class="img-fluid">
                                     <table>
                                         <tbody>
 
