@@ -20,7 +20,7 @@ class DatabaseSeeder extends Seeder
         //     'name' => 'Test User',
         //     'email' => 'test@example.com',
         // ]);
-        
+
         $this->call([
             UserSeeder::class,
             CardSeeder::class,
@@ -30,6 +30,7 @@ class DatabaseSeeder extends Seeder
             SchemaSeeder::class,
             UnitKompetensiSeeder::class,
             PortofolioSeeder::class,
+            PesanProgramSeeder::class,
             IndoRegionSeeder::class,
         ]);
     }
