@@ -11,7 +11,7 @@ class Program extends Model
 {
     use HasFactory, Sluggable;
 
-    protected $fillable = ['title', 'content', 'image', 'slug', 'status', 'start_date', 'end_date', 'harga', 'link', 'rundown'];
+    protected $fillable = ['title', 'content', 'image', 'slug', 'status', 'start_date', 'end_date', 'harga', 'link', 'rundown','harga_dp'];
 
     public function pesanProgram()
     {

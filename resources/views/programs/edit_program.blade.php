@@ -87,6 +87,10 @@
                         <label for="basicInput">Link</label>
                         <input type="text" value="{{$program->link}}" name="link" class="form-control">
                     </div>
+                    <div class="col-6">
+                        <label for="basicInput">Harga DP</label>
+                        <input type="text" value="{{$program->harga_dp}}" name="harga_dp" class="form-control">
+                    </div>
                 </div>
                 <div class="row">
                     <div class="d-flex justify-content-end mt-3">

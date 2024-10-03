@@ -322,7 +322,7 @@
                 </div>
                 <div class="col-lg-6">
                   <fieldset>
-                    <label for="" class="text-dark ps-3">Pendidikan Terakhir <small>(Education)</small>*</label>
+                    <label for="" class="text-dark ps-3">Pendidikan Terakhir <small>(Educational Background)</small>*</label>
                     <select class="form-select" name="pendidikan" id="" required>
                       <option value="">Pilih...</option>
                       <option value="SMA">SMA</option>
@@ -349,7 +349,7 @@
                   <!-- <input type="text" disabled value="Rp {{ number_format($program->harga, 0, ',', '.') }}"> -->
 
                   <input type="radio" class="btn-check" name="harga" id="harga1" value="DP" required>
-                  <label class="btn btn-outline-danger rounded" for="harga1">Rp 500.000 <br><small>DOWN PAYMENT/DP</small></label>
+                  <label class="btn btn-outline-danger rounded" for="harga1">Rp {{number_format($program->harga_dp,0,',','.')}} <br><small>DOWN PAYMENT/DP</small></label>
                   <span class="mx-2 text-danger">Atau</span>
                   <input type="radio" class="btn-check" name="harga" id="harga2" value="FULL" required>
                   <label class="btn btn-outline-danger rounded" for="harga2">Rp {{ number_format($program->harga, 0, ',', '.') }} <br><small>FULL PAYMENT</small></label>

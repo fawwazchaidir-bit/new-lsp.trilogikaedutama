@@ -70,6 +70,7 @@ class ProgramController extends Controller
         $validatedData = $request->validate([
             'title' => 'required',
             'harga' => 'required',
+            'harga_dp' => 'required',
             'content' => 'required',
             'start_date' => 'required',
             'image' => 'required|image|mimes:jpeg,png,jpg,gif|max:2048',
@@ -103,6 +104,7 @@ class ProgramController extends Controller
             'link' => $validatedData['link'],
             'image' => $fileName,
             'rundown' => $fileNameRundown,
+            'harga_dp' => $validatedData['harga_dp'],
         ]);
 
         return redirect()->route('program.index')->with('success', 'Program berhasil ditambahkan');
@@ -144,6 +146,7 @@ class ProgramController extends Controller
             'rundown' => 'image|mimes:jpeg,png,jpg,gif|max:2048',
             'link' => 'string|max:255',
             'status' => 'required',
+            'harga_dp' => 'required',
         ]);
 
         if ($request->hasFile('image')) {
@@ -172,7 +175,7 @@ class ProgramController extends Controller
             $validatedData['rundown'] = $program->rundown;
         }
 
-        $program->slug = null;
+        // $program->slug = null;
         $program->update($validatedData);
         $program->update(['end_date' => $request['end_date']]);
         return redirect()->route('program.index')->with('success', 'Program berhasil diperbarui');

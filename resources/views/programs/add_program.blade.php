@@ -69,6 +69,12 @@
                             <input type="text" name="link" class="form-control">
                         </div>
                     </div>
+                    <div class="col-6">
+                        <div class="form-group">
+                            <label for="basicInput">Harga DP</label>
+                            <input type="text" name="harga_dp" class="form-control">
+                        </div>
+                    </div>
                 </div>
                 <div class="row">
                     <div class="d-flex justify-content-end">
