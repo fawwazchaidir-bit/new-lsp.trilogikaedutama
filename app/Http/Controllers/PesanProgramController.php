@@ -113,11 +113,8 @@ class PesanProgramController extends Controller
      */
     public function show(PesanProgram $pesanProgram)
     {
-
-        $midtrans = Transaction::status($pesanProgram->order_id);
-        // dd($midtrans);
         $program = Program::where('id', $pesanProgram->id_program)->first();
-        return view('pesan_program.show', compact(['pesanProgram', 'program','midtrans']));
+        return view('pesan_program.show', compact(['pesanProgram', 'program']));
         // return json_encode($pesanProgram);
     }
 

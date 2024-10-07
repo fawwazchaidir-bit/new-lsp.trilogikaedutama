@@ -90,7 +90,8 @@
         <tr>
             <td>Transaction time</td>
             <td>:</td>
-            <td>{{ \Carbon\Carbon::parse($midtrans->transaction_time)->translatedFormat('d F Y H:i') }}</td>
+            <td>
+                {{ \Carbon\Carbon::parse($pesanProgram->updated_at)->translatedFormat('d F Y H:i') }}</td>
         </tr>
         <tr>
             <td>Harga
