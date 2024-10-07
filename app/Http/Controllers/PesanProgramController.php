@@ -18,16 +18,20 @@ class PesanProgramController extends Controller
 {
     private $index = 0;
 
+    public function __construct(){
+        MidtransConfig::$serverKey = env('MIDTRANS_SERVER_KEY');
+        MidtransConfig::$isProduction = env('MIDTRANS_IS_PRODUCTION');
+        MidtransConfig::$isSanitized = env('MIDTRANS_IS_SANITIZED');
+        MidtransConfig::$is3ds = env('MIDTRANS_IS_3DS');
+    }
+
     /**
      * Display a listing of the resource.
      */
     public function index()
     {
 
-        MidtransConfig::$serverKey = env('MIDTRANS_SERVER_KEY');
-        MidtransConfig::$isProduction = env('MIDTRANS_IS_PRODUCTION');
-        MidtransConfig::$isSanitized = env('MIDTRANS_IS_SANITIZED');
-        MidtransConfig::$is3ds = env('MIDTRANS_IS_3DS');
+
 
         if (request()->ajax()) {
             $this->index = 0; // Initialize the index counter
@@ -109,9 +113,11 @@ class PesanProgramController extends Controller
      */
     public function show(PesanProgram $pesanProgram)
     {
-        // dd($pesanProgram);
+
+        $midtrans = Transaction::status($pesanProgram->order_id);
+        // dd($midtrans);
         $program = Program::where('id', $pesanProgram->id_program)->first();
-        return view('pesan_program.show', compact(['pesanProgram', 'program']));
+        return view('pesan_program.show', compact(['pesanProgram', 'program','midtrans']));
         // return json_encode($pesanProgram);
     }
 
@@ -120,10 +126,7 @@ class PesanProgramController extends Controller
      */
     public function edit(PesanProgram $pesanProgram)
     {
-        MidtransConfig::$serverKey = env('MIDTRANS_SERVER_KEY');
-        MidtransConfig::$isProduction = env('MIDTRANS_IS_PRODUCTION');
-        MidtransConfig::$isSanitized = env('MIDTRANS_IS_SANITIZED');
-        MidtransConfig::$is3ds = env('MIDTRANS_IS_3DS');
+
 
         // Check if tags relationship is not null
         // $tags = $pesanProgram->tags ? $pesanProgram->tags->pluck('name')->toArray() : [];

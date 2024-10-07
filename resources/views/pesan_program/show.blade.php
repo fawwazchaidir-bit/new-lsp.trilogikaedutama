@@ -16,6 +16,11 @@
     <h1>Detail Order</h1>
     <table class="table">
         <tr>
+            <td colspan="3">
+                <h4>Biodata</h4>
+            </td>
+        </tr>
+        <tr>
             <td>Nama</td>
             <td>:</td>
             <td>{{ $pesanProgram->nama }}</td>
@@ -73,9 +78,19 @@
             <td>{{ $pesanProgram->alamat_domisili }}</td>
         </tr>
         <tr>
+            <td colspan="3" class="pt-3">
+                <h4>Pembayaran</h4>
+            </td>
+        </tr>
+        <tr>
             <td>Program</td>
             <td>:</td>
             <td>{{ $program->title }}</td>
+        </tr>
+        <tr>
+            <td>Transaction time</td>
+            <td>:</td>
+            <td>{{ \Carbon\Carbon::parse($midtrans->transaction_time)->translatedFormat('d F Y H:i') }}</td>
         </tr>
         <tr>
             <td>Harga
@@ -96,8 +111,9 @@
                             title="ex: trilogikaedutama.id/pay-program/<order_id>">{{ $pesanProgram->order_id }}</span>
                     </div>
                     <div>
-                        <a href="javascript:void(0)" id="btnCopy" class="badge bg-primary"><i class="bi bi-copy"></i>
-                            copy</a>
+                        <a href="javascript:void(0)" id="btnCopy" class="badge bg-primary">
+                            id</a>
+                        <a href="javascript:void(0)" id="btnLink" class="badge bg-primary">link</a>
                     </div>
                 </div>
             </td>
@@ -115,31 +131,42 @@
                 @endif
             </td>
         </tr>
-        <tr>
-            <td>
-                <a href="https://wa.me/{{ $formattedPhoneNumber }}?text={{ $message }}" target="_blank"
-                    class="btn btn-success mt-4">
-                    <i class="fab fa-whatsapp"></i> Chat via WhatsApp
-                </a>
-            </td>
-        </tr>
+
     </table>
+    <div class="container">
+        <div class="d-flex justify-content-center mb-5">
+            <div>
+                <a href="https://wa.me/{{ $formattedPhoneNumber }}?text={{ $message }}" target="_blank"
+        class="btn btn-success mt-4">
+        <i class="fab fa-whatsapp"></i> Chat via WhatsApp
+    </a>
+            </div>
+        </div>
+    </div>
+
 @endsection
 @section('script')
-<script>
-    document.addEventListener('DOMContentLoaded', function() {
-        var tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'))
-        var tooltipList = tooltipTriggerList.map(function(tooltipTriggerEl) {
-            return new bootstrap.Tooltip(tooltipTriggerEl)
-        })
-    }, false);
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            var tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'))
+            var tooltipList = tooltipTriggerList.map(function(tooltipTriggerEl) {
+                return new bootstrap.Tooltip(tooltipTriggerEl)
+            })
+        }, false);
 
-    document.getElementById('btnCopy').addEventListener('click', function() {
-        navigator.clipboard.writeText('https://trilogikaedutama.id/pay-program/{{ $pesanProgram->order_id }}');
-        //change badge to secondary
-        this.classList.remove('bg-primary');
-        this.classList.add('bg-success');
-        this.innerHTML = '<i class="bi bi-check"></i> copied';
-    });
-</script>
+        document.getElementById('btnCopy').addEventListener('click', function() {
+            navigator.clipboard.writeText('{{ $pesanProgram->order_id }}');
+            //change badge to secondary
+            this.classList.remove('bg-primary');
+            this.classList.add('bg-success');
+            this.innerHTML = '<i class="bi bi-check"></i> copied';
+        });
+
+        document.getElementById('btnLink').addEventListener('click', function() {
+            navigator.clipboard.writeText('https://trilogikaedutama.id/pay-program/{{ $pesanProgram->order_id }}');
+            this.classList.remove('bg-primary');
+            this.classList.add('bg-success');
+            this.innerHTML = '<i class="bi bi-check"></i> copied';
+        });
+    </script>
 @endsection
