@@ -108,8 +108,13 @@ class PageController extends Controller
         $harga = 0;
         $status = '';
         if ($request->input('harga') == 'DP') {
-            $harga = $program->harga_dp;
-            $status = 'process_dp';
+            if($program->harga_dp > 100){
+                $harga = $program->harga_dp;
+                $status = 'process_dp';
+            }else{
+                $harga = $program->harga;
+                $status = 'process_full';
+            }
         } else if ($request->input('harga') == 'FULL') {
             $harga = $program->harga;
             $status = 'process_full';

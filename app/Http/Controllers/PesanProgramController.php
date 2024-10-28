@@ -31,8 +31,6 @@ class PesanProgramController extends Controller
     public function index()
     {
 
-
-
         if (request()->ajax()) {
             $this->index = 0; // Initialize the index counter
 
@@ -49,36 +47,51 @@ class PesanProgramController extends Controller
                     return date('d-m-Y', strtotime($data->created_at));
                 })
                 ->addColumn('status', function ($data) {
-
-                    try {
-                        // jika data ada di midtrans
-                        $status =  Transaction::status($data->order_id);
-                        if ($status->transaction_status == 'settlement') {
-                            return '<span class="badge bg-success">paid ' . $data->status . ' </span>';
-                        } elseif ($status->transaction_status == 'pending') {
-                            return '<span class="badge bg-warning">pending</span>';
-                        } else {
-                            return '<span class="badge bg-danger">unpaid</span>';
-                        }
-                    } catch (\Exception $e) {
-                        // jika data tidak ada di midtrans maka akan menggunakan status secara manual
-                        $dataCreatedAt = $data->created_at;
+                    $dataCreatedAt = $data->created_at;
                         if ($data->status == 'canceled') {
                             return '<span class="badge bg-danger">canceled</span>';
-                        } elseif (($dataCreatedAt->diffInDays(Carbon::now()) >= 1 && $data->status == 'process_dp') || ($dataCreatedAt->diffInDays(Carbon::now()) >= 1 && $data->status == 'process_full')) {
-                            return '<span class="badge bg-danger">canceled</span>';
-                        } elseif ($data->status == 'paid_dp') {
+                        }
+                         elseif (($dataCreatedAt->diffInDays(Carbon::now()) >= 1 && $data->status == 'process_dp') || ($dataCreatedAt->diffInDays(Carbon::now()) >= 1 && $data->status == 'process_full')) {
+                            return '<span class="badge text-bg-warning">need action</span>';
+                        }
+
+                         elseif ($data->status == 'paid_dp' || $data->status == 'dp') {
                             return '<span class="badge bg-success">paid dp</span>';
-                        } elseif ($data->status == 'paid_full') {
+                        } elseif ($data->status == 'paid_full' || $data->status == 'full') {
                             return '<span class="badge bg-success">paid full</span>';
                         } else {
-                            return '<span class="badge bg-warning">pending</span>';
+                            return '<span class="badge text-bg-warning">pending</span>';
                         }
-                    }
                 })
-                ->addColumn('program', function ($data) {
-                    return $data->program->title;
-                })
+                // ->addColumn('status', function ($data) {
+
+                //     try {
+                //         // jika data ada di midtrans
+                //         $status =  Transaction::status($data->order_id);
+                //         if ($status->transaction_status == 'settlement') {
+                //             return '<span class="badge bg-success">paid ' . $data->status . ' </span>';
+                //         } elseif ($status->transaction_status == 'pending') {
+                //             return '<span class="badge bg-warning">pending</span>';
+                //         } else {
+                //             return '<span class="badge bg-danger">unpaid</span>';
+                //         }
+                //     } catch (\Exception $e) {
+                //         // jika data tidak ada di midtrans maka akan menggunakan status secara manual
+                //         $dataCreatedAt = $data->created_at;
+                //         if ($data->status == 'canceled') {
+                //             return '<span class="badge bg-danger">canceled</span>';
+                //         } elseif (($dataCreatedAt->diffInDays(Carbon::now()) >= 1 && $data->status == 'process_dp') || ($dataCreatedAt->diffInDays(Carbon::now()) >= 1 && $data->status == 'process_full')) {
+                //             return '<span class="badge bg-danger">canceled</span>';
+                //         } elseif ($data->status == 'paid_dp') {
+                //             return '<span class="badge bg-success">paid dp</span>';
+                //         } elseif ($data->status == 'paid_full') {
+                //             return '<span class="badge bg-success">paid full</span>';
+                //         } else {
+                //             return '<span class="badge bg-warning">pending</span>';
+                //         }
+                //     }
+                // })
+
                 ->addColumn('action', function ($row) {
                     $button = '
                     <a href="' . route('pesan-program.show', $row->id) . '" class="btn icon btn-primary"><i class="bi bi-eye"></i></a>
@@ -113,8 +126,14 @@ class PesanProgramController extends Controller
      */
     public function show(PesanProgram $pesanProgram)
     {
+        try{
+            $midtransStatus =  Transaction::status($pesanProgram->order_id)->transaction_status;
+        }catch (\Exception $e) {
+            $midtransStatus = 'empty';
+        }
+
         $program = Program::where('id', $pesanProgram->id_program)->first();
-        return view('pesan_program.show', compact(['pesanProgram', 'program']));
+        return view('pesan_program.show', compact(['pesanProgram', 'program', 'midtransStatus']));
         // return json_encode($pesanProgram);
     }
 
@@ -134,7 +153,7 @@ class PesanProgramController extends Controller
             $status = $transaction->transaction_status;
             // dd($transaction);
         } catch (\Exception $e) {
-            $status = 'manual';
+            $status = 'not found';
         }
 
         // dd($transaction->transaction_status);

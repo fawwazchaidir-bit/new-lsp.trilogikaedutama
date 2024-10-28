@@ -1,45 +1,3 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <!-- Meta tags and other head elements -->
-    <style>
-        body {
-            text-align: left;
-        }
-
-        footer .contact-item {
-            display: flex;
-            align-items: top;
-            margin-bottom: 10px; /* Optional: Adds space between contact items */
-        }
-
-        footer .contact-item i {
-            margin-right: 10px; /* Adds space between icon and text */
-        }
-
-        footer .text-center,
-        footer .text-md-center,
-        .container.text-center {
-            text-align: center !important;
-        }
-
-        footer p {
-            word-wrap: break-word;
-            overflow-wrap: break-word;
-        }
-
-        .fa-facebook-f,
-        .fa-instagram {
-            padding: 2px;
-        }
-
-        /* New class for left-aligned text */
-        .text-left {
-            text-align: left !important;
-        }
-    </style>
-</head>
-<body>
 
 <!-- Your page content -->
 
@@ -105,7 +63,7 @@
 
     <!-- Copyright -->
     <div class="text-center p-4" style="background-color: rgba(0, 0, 0, 0.05);">
-        © 2023 Copyright:
+        © 2024 Copyright:
         <a class="text-reset fw-bold" href="https://trilogikaedutama.id">Trilogika Edutama</a>
     </div>
     <!-- Copyright -->

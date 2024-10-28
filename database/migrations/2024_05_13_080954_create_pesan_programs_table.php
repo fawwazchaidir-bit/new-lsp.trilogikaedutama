@@ -28,7 +28,7 @@ return new class extends Migration {
             $table->string('pendidikan');
             $table->string('nama_sekolah');
             $table->decimal('harga', 14, 2)->nullable();
-            $table->string('status')->default('unpaid');
+            $table->string('status')->default('pedding');
             $table->string('snap_token')->nullable();
             $table->string('order_id')->nullable();
             $table->timestamps();

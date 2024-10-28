@@ -254,14 +254,14 @@
                 <div class="col-lg-6">
                   <fieldset>
                     <label for="" class="text-dark ps-3">Nama <small>(Full Name)</small>*</label>
-                    <input name="nama" type="text" id="nama" placeholder="Nama Anda..." required="">
+                    <input name="nama" type="text" id="nama" placeholder="Ex : Dr. Sri Mulyani, M.Sc" required="">
                   </fieldset>
                 </div>
                 <div class="col-lg-6">
                   <fieldset>
                     <label for="" class="text-dark ps-3">E-mail*</label>
                     <input name="email" type="text" id="email" pattern="[^ @]*@[^ @]*"
-                      placeholder="trxxxxxx12@gmail.com" required="">
+                      placeholder="Ex: trxxxxxx12@gmail.com" required="">
                   </fieldset>
                 </div>
                 <div class="col-lg-4">
@@ -274,7 +274,7 @@
                 <div class="col-lg-4">
                   <fieldset>
                     <label for="" class="text-dark ps-3">Tempat Lahir <small>(Place of Birth)</small>*</label>
-                    <input name="tempat_lahir" type="text" id="subject" placeholder="New York" required="">
+                    <input name="tempat_lahir" type="text" id="subject" placeholder="Ex: Jakarta" required="">
                   </fieldset>
                 </div>
                 <div class="col-lg-4">
@@ -348,13 +348,13 @@
                   <input type="text" class="text-dark" id="" value="{{ $program->title }}" disabled>
                   <input type="hidden" name="id_program" value="{{ $program->id }}">
                 </div>
-                <div class="col-lg-6 mb-3">
+                <div class="col-lg-6 mb-3 ">
                   <label for="harga" class="text-dark ps-3">Investasi <small>(price)</small>*</label><br>
-                  <!-- <input type="text" disabled value="Rp {{ number_format($program->harga, 0, ',', '.') }}"> -->
-
-                  <input type="radio" class="btn-check" name="harga" id="harga1" value="DP" required>
-                  <label class="btn btn-outline-danger rounded" for="harga1">Rp {{number_format($program->harga_dp,0,',','.')}} <br><small>DOWN PAYMENT/DP</small></label>
-                  <span class="mx-2 text-danger">Atau</span>
+@if ($program->harga_dp > 100)
+<input type="radio" class="btn-check" name="harga" id="harga1" value="DP" required>
+<label class="btn btn-outline-danger rounded" for="harga1">Rp {{number_format($program->harga_dp,0,',','.')}} <br><small>DOWN PAYMENT/DP</small></label>
+<span class="mx-2 text-danger">Atau</span>
+@endif
                   <input type="radio" class="btn-check" name="harga" id="harga2" value="FULL" required>
                   <label class="btn btn-outline-danger rounded" for="harga2">Rp {{ number_format($program->harga, 0, ',', '.') }} <br><small>FULL PAYMENT</small></label>
 

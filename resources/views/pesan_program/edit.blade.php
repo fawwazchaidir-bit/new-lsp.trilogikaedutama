@@ -10,9 +10,13 @@
             @csrf
             @method('PATCH')
             <div class="row">
-                @if ($status == 'manual')
-                <div class="col-6">
-                    <label for="">Manual payment</label>
+                    <div class="col-4 mb-2">
+                        <p>Midtrans Status:  <span class="badge text-bg-info">{{ $status }}</span></p>
+
+                    </div>
+                    <hr>
+                <div class="col-12">
+                    <label for="">Status Payment</label>
                     <div class="form-group">
                         <input type="radio" class="btn-check" name="status" id="option1" value="paid_dp" {{$pesanProgram->status == 'paid_dp' ? 'checked' : ''}}>
                         <label class="btn btn-outline-success" for="option1">Paid DP</label>
@@ -20,9 +24,9 @@
                         <label class="btn btn-outline-success" for="option2">Paid Full</label>
                         <input type="radio" class="btn-check" name="status" id="option3" value="canceled" {{$pesanProgram->status == 'canceled' ? 'checked' : ''}}>
                         <label class="btn btn-outline-danger" for="option3">Canceled</label>
+
                     </div>
                 </div>
-                @endif
                 <!-- <div class="col-6">
                     <div class="form-group">
                         <label for="basicInput">Nama</label>
@@ -113,6 +117,7 @@
                 </div> -->
             </div>
             <button class="btn btn-primary">Simpan</button>
+            {{-- <button class="btn btn-primary">Upload Bukti transaksi</button> --}}
         </form>
     </div>
 </div>

@@ -132,6 +132,21 @@
                 @endif
             </td>
         </tr>
+        <tr>
+            <td>Midtrans Status</td>
+            <td>:</td>
+            <td>
+                @if ($midtransStatus == 'expired')
+                    <span class="badge bg-danger">{{ $midtransStatus }}</span>
+                @elseif ($midtransStatus == 'pending')
+                    <span class="badge text-bg-warning">{{ $midtransStatus }}</span>
+                @elseif ($midtransStatus == 'empty')
+                    <span class="badge bg-secondary">{{ $midtransStatus }}</span>
+                @else
+                    <span class="badge text-bg-success">{{ $midtransStatus }}</span>
+                @endif
+            </td>
+        </tr>
 
     </table>
     <div class="container">

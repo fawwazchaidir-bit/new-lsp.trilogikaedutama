@@ -66,6 +66,7 @@
             // serverSide: true,
             ordering: true,
             ajax: '{{ url()->current() }}',
+            pageLength: 10,
 
             columns: [{
                     data: "DT_RowIndex"
@@ -78,7 +79,7 @@
                     data: 'created_at'
                 },
                 {
-                    data: 'program',
+                    data: 'program.title',
                 },
                 {
                     data: 'status',
@@ -87,7 +88,9 @@
                 {
                     data: 'action'
                 },
-            ]
+            ],
+
+            paging: true,
         });
 
         // Event listener untuk tombol konfirmasi
