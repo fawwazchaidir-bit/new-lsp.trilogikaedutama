@@ -7,7 +7,6 @@ use Illuminate\Http\Request;
 use App\Models\Card;
 use App\Models\Program;
 use App\Models\Article;
-use App\Models\Course;
 use App\Models\Portofolio;
 use Illuminate\Support\Facades\View;
 use Midtrans\Snap;
@@ -18,11 +17,10 @@ use App\Models\Notification;
 class PageController extends Controller
 {
     //
-    protected $courses;
+
     public function __construct()
     {
-        $this->courses = Course::orderBy('created_at', 'desc')->where('status', 'active')->take(6)->get();
-        View::share('courses', $this->courses);
+
     }
     public function home()
     {
@@ -80,8 +78,6 @@ class PageController extends Controller
 
     public function pesanProgram($slug)
     {
-        // $program = Program::where('slug', $slug)->firstOrFail();
-        // return view('pesan_program', compact('program'));
         return 404;
     }
 
@@ -188,24 +184,13 @@ class PageController extends Controller
 
     public function paySuccess(PesanProgram $pesanProgram)
     {
-        // Notification::create([
-        //     'title' => 'Payment Success',
-        //     'type' => 'payment',
-        //     'content' => 'Payment ' . $pesanProgram->nama . ' Success for ' . $pesanProgram->program->title . ' value Rp ' . number_format($pesanProgram->harga, 0, ',', '.'),
-        //     'link' => '/admin/pesan-program/' . $pesanProgram->id,
-        // ]);
+
         $pesanProgram->update([
             'status' => $pesanProgram->status == 'process_dp' ? 'dp' : 'full',
         ]);
     }
 
-    // public function payDP(PesanProgram $pesanProgram, Request $request)
-    // {
-    //     $pesanProgram->update([
-    //         'status' => 'DP',
-    //         'harga' => 5000,
-    //     ]);
-    // }
+
 
 
     public function programSlug($slug)
@@ -236,14 +221,7 @@ class PageController extends Controller
         }
         return view('show_article', compact(['article', 'related']));
     }
-    public function courseSlug($slug)
-    {
-        $course = Course::where('slug', $slug)->first();
-        if (!$course) {
-            abort(404);
-        }
-        return view('show_course', compact('course'));
-    }
+
     public function portofolioSlug($slug)
     {
         $portofolio = Portofolio::where('slug', $slug)->first();

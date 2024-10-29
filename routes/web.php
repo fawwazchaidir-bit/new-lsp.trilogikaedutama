@@ -3,7 +3,6 @@
 use App\Http\Controllers\ArticleController;
 use App\Http\Controllers\Auth\SocialiteController;
 use App\Http\Controllers\CardController;
-use App\Http\Controllers\CourseController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\DataSertifikasiController;
 use App\Http\Controllers\GuestController;
@@ -35,7 +34,6 @@ use Illuminate\Support\Facades\Route;
 Route::get('/', [PageController::class, 'home'])->name('page.home');
 Route::get('/contact', [PageController::class, 'contact'])->name('page.contact');
 Route::get('/list_portofolio', [PageController::class, 'list_portofolio'])->name('page.list.portofolio');
-// Route::get('/list-portofolio', [PortofolioController::class, 'index'])->name('page.listportofolio');
 Route::get('/privacy-policy', [PageController::class, 'privacy_policy'])->name('page.privacy_policy');
 Route::get('/delivery-policy', [PageController::class, 'delivery_policy'])->name('page.delivery_policy');
 Route::get('/refund-policy', [PageController::class, 'refund_policy'])->name('page.refund_policy');
@@ -54,10 +52,7 @@ Route::patch('/pay-dp/{pesanProgram}', [PageController::class, 'payDP'])->name('
 
 Route::get('/pesan-program/{slug}', [PageController::class, 'pesanProgram'])->name('pesan.program');
 
-// Route::get('/portofolio/{id}', [PageController::class, 'show_portofolio'])->name('page.show.portofolio');
-// Route::get('/mengapa-perlu-sertifikasi', function () {
-//     return view('show_mengapa');
-// })->name('page.why-certification');
+
 
 // socialite auth
 Route::get('auth/{provider}', [SocialiteController::class, 'redirectToProvider']);
@@ -100,8 +95,7 @@ Route::middleware(['auth', 'role:admin'])->group(function () {
     Route::resource('/admin/card', CardController::class);
     Route::resource('/admin/program', ProgramController::class);
     Route::resource('/admin/article', ArticleController::class);
-    Route::resource('/admin/course', CourseController::class);
-    Route::patch('/admin/course-status/{course}', [CourseController::class, 'status'])->name('course.status');
+
     Route::resource('/admin/portofolio', PortofolioController::class);
     Route::resource('/admin/pesan-program', PesanProgramController::class);
 
@@ -131,7 +125,6 @@ Route::middleware(['auth', 'role:admin'])->group(function () {
 
 Route::get('/program/{slug}', [PageController::class, 'programSlug'])->name('program.slug');
 Route::get('/article/{slug}', [PageController::class, 'articleSlug'])->name('article.slug');
-Route::get('/course/{slug}', [PageController::class, 'courseSlug'])->name('course.slug');
 Route::get('/portofolio/{slug}', [PageController::class, 'portofolioSlug'])->name('portofolio.slug');
 // Route::get('/data/create', 'DataController@create')->name('data.create');
 

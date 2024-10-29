@@ -60,22 +60,11 @@
         <!-- ***** Menu Start ***** -->
         <ul class="nav">
             <li class="scroll-to-section"><a href="/">Home</a></li>
-            {{--
-            <li class="has-sub">
-                <a href="javascript:void(0)">Pelatihan</a>
-                <ul class="sub-menu" style="list-style: none; width:300px;">
-                    @foreach ($courses as $course)
-                    <li><a href="#">{{$course->title}}</a></li>
-            @endforeach
-        </ul>
-        </li>
-        --}}
+
         <li class="{{request()->segment(1) ? '': 'scroll-to-section'}}"><a href="{{route('page.programs')}}">Program</a></li>
         <li class="{{ request()->segment(1) == 'articles' ? '' : 'scroll-to-section' }}">
             <a href="/articles">Artikel</a>
-        </li>        {{--
-            <li class="{{request()->segment(1) ? '': 'scroll-to-section'}}"><a href="{{request()->segment(1) ? '/' : '#courses'}}">Pelatihan</a></li>
-            --}}
+        </li>
             <li class="{{request()->segment(1) ? '': ''}}"><a href="{{ route("page.contact") }}">Kontak</a></li>
             <li class="has-sub">
                 <a href="javascript:void(0)">Privacy Policy</a>
