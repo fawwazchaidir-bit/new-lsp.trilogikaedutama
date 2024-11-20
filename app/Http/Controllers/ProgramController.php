@@ -64,9 +64,9 @@ class ProgramController extends Controller
      */
     public function store(Request $request)
     {
-        // dd($request->all());
-        $date = str_replace([' ', '-', ':'], '', date('Y-m-d', time()));
-
+        
+        $date = str_replace([' ', '-', ':'], '', date('Y-m-d H:i:s', time()));
+        // dd($date);
         $validatedData = $request->validate([
             'title' => 'required',
             'harga' => 'required',
@@ -135,7 +135,7 @@ class ProgramController extends Controller
     public function update(Request $request, program $program)
     {
         //
-        $date = str_replace([' ', '-', ':'], '', date('Y-m-d', time()));
+        $date = str_replace([' ', '-', ':'], '', date('Y-m-d H:i:s', time()));
         $validatedData = $request->validate([
             'title' => 'required',
             'harga' => 'required',

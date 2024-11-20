@@ -3,6 +3,8 @@
 
     if (substr($pesanProgram->no_hp, 0, 1) === '0') {
         $formattedPhoneNumber = '62' . ltrim($pesanProgram->no_hp, '0');
+    }elseif(substr($pesanProgram->no_hp, 0, 1) === '+') {
+        $formattedPhoneNumber = ltrim($pesanProgram->no_hp, '+');
     } else {
         $formattedPhoneNumber = $pesanProgram->no_hp;
     }

@@ -32,6 +32,7 @@ return new class extends Migration {
             $table->string('snap_token')->nullable();
             $table->string('order_id')->nullable();
             $table->timestamps();
+            $table->softDeletes();
         });
     }
 
