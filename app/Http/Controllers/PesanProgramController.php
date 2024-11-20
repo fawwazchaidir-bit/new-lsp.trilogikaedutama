@@ -33,8 +33,8 @@ class PesanProgramController extends Controller
 
         if (request()->ajax()) {
             $this->index = 0; // Initialize the index counter
-
             $query = PesanProgram::with('program'); // Eager load the 'program' relation
+
             // Apply sorting (optional)
             $query->orderBy('created_at', 'desc'); // Example sorting by 'created_at'
             $data = $query->get(); // Execute the Eloquent query

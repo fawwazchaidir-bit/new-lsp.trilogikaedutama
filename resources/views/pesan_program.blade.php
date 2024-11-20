@@ -202,6 +202,20 @@
     padding: 0px 15px;
     margin-bottom: 30px;
   }
+  section.contact-us #contact input[type="radio"] {
+    width: unset;
+    height: 40px;
+    border-radius: 20px;
+    background-color: #f7f7f7;
+    outline: none;
+    border: none;
+    box-shadow: none;
+    font-size: 13px;
+    font-weight: 500;
+    color: #7a7a7a;
+    padding: 0px 15px;
+    margin-bottom: 30px;
+  }
 
   .text-template {
     font-size: 13px;
@@ -343,22 +357,49 @@
                     <input name="nama_sekolah" type="text" id="" placeholder="Universitas..." required="">
                   </fieldset>
                 </div>
-                <div class="col-lg-6">
+                <div class="col-lg-12">
                   <label for="program" class="text-dark ps-3">Program</label>
                   <input type="text" class="text-dark" id="" value="{{ $program->title }}" disabled>
                   <input type="hidden" name="id_program" value="{{ $program->id }}">
                 </div>
-                <div class="col-lg-6 mb-3 ">
+                {{-- <div class="col-lg-6 mb-3">
                   <label for="harga" class="text-dark ps-3">Investasi <small>(price)</small>*</label><br>
-@if ($program->harga_dp > 100)
-<input type="radio" class="btn-check" name="harga" id="harga1" value="DP" required>
-<label class="btn btn-outline-danger rounded" for="harga1">Rp {{number_format($program->harga_dp,0,',','.')}} <br><small>DOWN PAYMENT/DP</small></label>
-<span class="mx-2 text-danger">Atau</span>
-@endif
-                  <input type="radio" class="btn-check" name="harga" id="harga2" value="FULL" required>
-                  <label class="btn btn-outline-danger rounded" for="harga2">Rp {{ number_format($program->harga, 0, ',', '.') }} <br><small>FULL PAYMENT</small></label>
+                  <div class="row g-2">
+                    <div class="col-12 col-md-5">
+                      @if ($program->harga_dp > 100)
+                        <input type="radio" class="btn-check" name="harga" id="harga1" value="DP" required>
+                        <label class="btn btn-outline-danger rounded" for="harga1">Rp {{number_format($program->harga_dp,0,',','.')}} <br><small>DOWN PAYMENT/DP</small></label>
+                        @endif
+                      </div>
+                      <div class="col-12 col-md-2 my-auto pt-2">
+                        <span class="mx-2 text-danger">Atau</span>
+                      </div>
+                    <div class="col-12 col-md-5 border">
+                      <input type="radio" class="btn-check" name="harga" id="harga2" value="FULL" required>
+                      <label class="btn btn-outline-danger rounded" for="harga2">Rp {{ number_format($program->harga, 0, ',', '.') }} <br><small>FULL PAYMENT</small></label>
+                    </div>
+                    
+                  </div>
 
+                </div> --}}
+                <label for="harga" class="text-dark ps-3">Investasi <small>(price)</small>*</label><br>
+                <div class="row g-2">
+                  <div class="d-grid gap-2 col-12 col-md-5">
+                    <input type="radio" class="btn-check" name="harga" id="harga2" value="FULL">
+                    <label class="btn btn-outline-danger" for="harga2">Rp {{ number_format($program->harga, 0, ',', '.') }} <br>FULL PAYMENT</label>
+                  </div>
+                  @if ($program->harga_dp > 100)
+                  <div class="col-12 col-md-2 text-center my-auto pt-2 fw-bold text-danger">
+                    Atau
+                  </div>
+                  <div class="d-grid col-12 col-md-5">
+                    <input type="radio" class="btn-check" name="harga" id="harga1" value="DP">
+                    <label class="btn btn-outline-danger" for="harga1">Rp {{number_format($program->harga_dp,0,',','.')}} <br>DOWN PAYMENT/DP</label>
+                  </div>
+                  @endif
+                 
                 </div>
+              </div>
                 <hr>
                 <div class="col-lg-12">
                   <fieldset>

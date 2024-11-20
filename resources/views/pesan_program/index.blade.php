@@ -66,7 +66,8 @@
             // serverSide: true,
             ordering: true,
             ajax: '{{ url()->current() }}',
-            pageLength: 10,
+            pageLength: 10
+            ,
 
             columns: [{
                     data: "DT_RowIndex"
