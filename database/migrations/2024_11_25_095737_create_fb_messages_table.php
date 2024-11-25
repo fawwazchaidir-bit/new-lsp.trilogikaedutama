@@ -14,7 +14,7 @@ return new class extends Migration
         Schema::create('fb_messages', function (Blueprint $table) {
             $table->id();
             $table->string('name');
-            $table->string('email');
+            $table->string('no_tlp');
             $table->text('instansi');
             $table->timestamps();
         });
