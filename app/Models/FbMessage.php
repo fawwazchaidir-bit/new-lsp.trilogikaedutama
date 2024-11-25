@@ -11,4 +11,8 @@ class FbMessage extends Model
     use HasFactory, SoftDeletes;
     
     protected $guarded = ['id'];
+
+    public function fbads(){
+        return $this->belongsTo(FbAds::class);
+    }
 }

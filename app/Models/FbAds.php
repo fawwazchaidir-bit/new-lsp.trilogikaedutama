@@ -10,4 +10,8 @@ class FbAds extends Model
     use HasFactory;
 
     protected $guarded = ['id'];
+
+    public function fbmessages(){
+        return $this->hasMany(FbMessage::class);
+    }
 }
