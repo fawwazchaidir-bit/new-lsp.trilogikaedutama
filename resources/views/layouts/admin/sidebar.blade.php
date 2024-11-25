@@ -116,6 +116,22 @@
                     </ul>
                 </li>
 
+                <li class="sidebar-item  has-sub">
+                    <a href="#" class='sidebar-link'>
+                        <i class="bi bi-gear"></i>
+                        <span>Form Fb Adds</span>
+                    </a>
+                    <ul class="submenu">
+                        <li class="submenu-item ">
+                            <a href="{{ route ('fbAds.index')}}">Ads</a>
+                        </li>
+                        <li class="submenu-item ">
+                            <a href="#">Message</a>
+                        </li>
+                    </ul>
+                </li>
+
+
 
                 @endrole
                 <li class="sidebar-item  ">
@@ -124,7 +140,7 @@
                         <a href="#" class='sidebar-link' onclick="event.preventDefault();
                                 this.closest('form').submit();"><i class="bi bi-box-arrow-left"></i>
                             <span>Logout</span></a>
-                    </form>
+                    </form>passwd3logi
                 </li>
             </ul>
         </div>

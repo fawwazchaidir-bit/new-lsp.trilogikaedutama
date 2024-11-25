@@ -12,7 +12,9 @@ class FbAdsController extends Controller
      */
     public function index()
     {
-        //
+        $fbAds =  FbAds::orderBy('created_at','desc');
+
+        return view('fbAds.index', compact('fbAds')); 
     }
 
     /**
@@ -20,7 +22,7 @@ class FbAdsController extends Controller
      */
     public function create()
     {
-        //
+        return view ('fbAds.create'); 
     }
 
     /**
@@ -28,7 +30,29 @@ class FbAdsController extends Controller
      */
     public function store(Request $request)
     {
-        //
+        $validatedData = $request->validate([
+            'title' => 'required',
+            'price' => 'required',
+            'image' => 'required|image|mimes:jpeg,png,jpg,gif|max:2048',
+            'link' => 'string|max:255',
+        ]);
+
+        if ($request->hasFile('image')) {
+            $file = $request->file('image');
+            $fileName = $file->getClientOriginalName();
+            $filePath = public_path() . '/image/fbadds/';
+            $file->move($filePath, $fileName);
+        }
+
+        FbAds::create([
+            'title' => $validatedData['title'],
+            'price' => $validatedData['price'],
+            'image' => $fileName,
+            'link' => $validatedData['link'],
+            
+        ]);
+
+        return redirect()->route('fbAds.index')->with('success', 'Program berhasil ditambahkan');
     }
 
     /**
