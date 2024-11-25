@@ -140,7 +140,7 @@
                         <a href="#" class='sidebar-link' onclick="event.preventDefault();
                                 this.closest('form').submit();"><i class="bi bi-box-arrow-left"></i>
                             <span>Logout</span></a>
-                    </form>passwd3logi
+                    </form>
                 </li>
             </ul>
         </div>
