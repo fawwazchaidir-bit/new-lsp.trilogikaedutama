@@ -7,7 +7,7 @@
     <div class="max-w-4xl mx-auto">
         <!-- Card Container -->
         <div
-            class="overflow-hidden transition-all duration-300 shadow-2xl bg-white/80 backdrop-blur-md rounded-3xl hover:shadow-indigo-200/50">
+            class="overflow-hidden transition-all duration-300 shadow-2xl bg-white/80 rounded-3xl hover:shadow-indigo-200/50">
             <!-- Image Section - Enhanced version -->
             <div class="relative w-full overflow-hidden group h-72 sm:h-96 md:h-[28rem]">
                 <!-- Background gradient overlay -->
@@ -43,45 +43,6 @@
                                 kesuksesan.
                             </p>
                         </div>
-
-                        <!-- Stats Section -->
-                        {{-- <div class="grid grid-cols-2 gap-4 pt-4 sm:flex sm:gap-8 md:gap-12">
-                            <!-- Alumni Stats -->
-                            <div
-                                class="flex items-center gap-3 transition-all duration-300 transform group/item hover:translate-x-1">
-                                <div
-                                    class="flex items-center justify-center w-10 h-10 transition-all duration-300 rounded-lg bg-white/10 backdrop-blur-sm group-hover:bg-white/20 md:w-12 md:h-12">
-                                    <svg class="w-5 h-5 text-white transition-transform duration-300 group-hover/item:scale-110 md:w-6 md:h-6"
-                                        fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                            d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z">
-                                        </path>
-                                    </svg>
-                                </div>
-                                <div class="text-white">
-                                    <div class="text-sm font-semibold md:text-base">10,000+</div>
-                                    <div class="text-xs text-gray-300 md:text-sm">Alumni Sukses</div>
-                                </div>
-                            </div>
-
-                            <!-- Partner Stats -->
-                            <div
-                                class="flex items-center gap-3 transition-all duration-300 transform group/item hover:translate-x-1">
-                                <div
-                                    class="flex items-center justify-center w-10 h-10 transition-all duration-300 rounded-lg bg-white/10 backdrop-blur-sm group-hover:bg-white/20 md:w-12 md:h-12">
-                                    <svg class="w-5 h-5 text-white transition-transform duration-300 group-hover/item:scale-110 md:w-6 md:h-6"
-                                        fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                            d="M21 13.255A23.931 23.931 0 0112 15c-3.183 0-6.22-.62-9-1.745M16 6V4a2 2 0 00-2-2h-4a2 2 0 00-2 2v2m4 6h.01M5 20h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z">
-                                        </path>
-                                    </svg>
-                                </div>
-                                <div class="text-white">
-                                    <div class="text-sm font-semibold md:text-base">500+</div>
-                                    <div class="text-xs text-gray-300 md:text-sm">Perusahaan Partner</div>
-                                </div>
-                            </div>
-                        </div> --}}
                     </div>
                 </div>
             </div>
@@ -114,28 +75,6 @@
                             </div>
                         </div>
                         @error('name')
-                        <p class="mt-1 text-sm text-red-500">{{ $message }}</p>
-                        @enderror
-                    </div>
-
-                    <!-- Email -->
-                    <div class="group">
-                        <label for="email" class="block mb-1 text-sm font-medium text-gray-700">Email</label>
-                        <div class="relative">
-                            <input type="email" id="email" name="email"
-                                class="w-full px-4 py-3 transition-colors duration-200 border-2 border-gray-200 outline-none peer rounded-xl focus:ring-0 focus:border-indigo-500"
-                                placeholder="email@example.com" required>
-                            <div
-                                class="absolute inset-y-0 right-0 flex items-center pr-3 transition-opacity duration-200 opacity-0 pointer-events-none peer-focus:opacity-100">
-                                <svg class="w-5 h-5 text-indigo-500" fill="none" stroke="currentColor"
-                                    viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                        d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z">
-                                    </path>
-                                </svg>
-                            </div>
-                        </div>
-                        @error('email')
                         <p class="mt-1 text-sm text-red-500">{{ $message }}</p>
                         @enderror
                     </div>
@@ -189,49 +128,6 @@
                         @enderror
                     </div>
 
-                    <!-- Interest Checkboxes -->
-                    <div class="space-y-4">
-                        <label class="block mb-2 text-sm font-medium text-gray-700">Pilih Ketertarikan Anda</label>
-                        <div class="grid grid-cols-1 gap-4 md:grid-cols-2">
-                            <div
-                                class="flex items-center p-4 space-x-3 transition-colors duration-200 border-2 border-gray-100 cursor-pointer rounded-xl hover:border-indigo-500 group">
-                                <input type="checkbox" id="interest1" name="interests[]" value="career"
-                                    class="w-5 h-5 text-indigo-600 border-gray-300 rounded focus:ring-indigo-500">
-                                <label for="interest1"
-                                    class="text-sm text-gray-700 transition-colors duration-200 group-hover:text-indigo-600">
-                                    Pengembangan Karir
-                                </label>
-                            </div>
-                            <div
-                                class="flex items-center p-4 space-x-3 transition-colors duration-200 border-2 border-gray-100 cursor-pointer rounded-xl hover:border-indigo-500 group">
-                                <input type="checkbox" id="interest2" name="interests[]" value="skill"
-                                    class="w-5 h-5 text-indigo-600 border-gray-300 rounded focus:ring-indigo-500">
-                                <label for="interest2"
-                                    class="text-sm text-gray-700 transition-colors duration-200 group-hover:text-indigo-600">
-                                    Peningkatan Skill
-                                </label>
-                            </div>
-                            <div
-                                class="flex items-center p-4 space-x-3 transition-colors duration-200 border-2 border-gray-100 cursor-pointer rounded-xl hover:border-indigo-500 group">
-                                <input type="checkbox" id="interest3" name="interests[]" value="network"
-                                    class="w-5 h-5 text-indigo-600 border-gray-300 rounded focus:ring-indigo-500">
-                                <label for="interest3"
-                                    class="text-sm text-gray-700 transition-colors duration-200 group-hover:text-indigo-600">
-                                    Networking
-                                </label>
-                            </div>
-                            <div
-                                class="flex items-center p-4 space-x-3 transition-colors duration-200 border-2 border-gray-100 cursor-pointer rounded-xl hover:border-indigo-500 group">
-                                <input type="checkbox" id="interest4" name="interests[]" value="business"
-                                    class="w-5 h-5 text-indigo-600 border-gray-300 rounded focus:ring-indigo-500">
-                                <label for="interest4"
-                                    class="text-sm text-gray-700 transition-colors duration-200 group-hover:text-indigo-600">
-                                    Pengembangan Bisnis
-                                </label>
-                            </div>
-                        </div>
-                    </div>
-
                     <!-- Terms and Agreement -->
                     <div class="relative flex items-start">
                         <div class="flex items-center h-5">
@@ -239,11 +135,7 @@
                                 class="w-4 h-4 text-indigo-600 border-gray-300 rounded focus:ring-indigo-500">
                         </div>
                         <div class="ml-3 text-sm">
-                            <label for="terms" class="font-medium text-gray-700">Saya menyetujui</label>
-                            <span class="text-gray-500">
-                                <a href="#" class="text-indigo-600 hover:text-indigo-500">Syarat & Ketentuan</a> dan
-                                <a href="#" class="text-indigo-600 hover:text-indigo-500">Kebijakan Privasi</a>
-                            </span>
+                            <label for="terms" class="font-medium text-gray-700">Saya Bersedia mendapatkan informasi terkait program</label>
                         </div>
                     </div>
 
