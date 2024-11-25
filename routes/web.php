@@ -45,6 +45,16 @@ Route::get('/articles', [PageController::class, 'articles'])->name('page.article
 Route::get('/visi-misi', [PageController::class, 'visiMisi'])->name('page.visi-misi');
 Route::get('/history', [PageController::class, 'history'])->name('page.history');
 
+// route meta
+Route::get('/meta', function () {
+    return view('layouts/meta/fb_ads');
+})->name('meta');
+
+Route::get('/metamassage', function () {
+    return view('layouts/meta/fb_massage');
+})->name('metamassage');
+// end
+
 Route::get('/daftar/{link}', [PageController::class, 'mendaftarProgram'])->name('mendaftar.program');
 Route::post('/pesan-program/store', [PageController::class, 'pesanProgramStore'])->name('pesan.program.store');
 Route::get('/pay-program/{uuid}', [PageController::class, 'payProgram'])->name('pay.program');
@@ -129,5 +139,7 @@ Route::get('/program/{slug}', [PageController::class, 'programSlug'])->name('pro
 Route::get('/article/{slug}', [PageController::class, 'articleSlug'])->name('article.slug');
 Route::get('/portofolio/{slug}', [PageController::class, 'portofolioSlug'])->name('portofolio.slug');
 // Route::get('/data/create', 'DataController@create')->name('data.create');
+
+
 
 require __DIR__ . '/auth.php';
