@@ -123,7 +123,7 @@
                     </a>
                     <ul class="submenu">
                         <li class="submenu-item ">
-                            <a href="#">Ads</a>
+                            <a href="{{ route ('fbAds.index')}}">Ads</a>
                         </li>
                         <li class="submenu-item ">
                             <a href="#">Message</a>

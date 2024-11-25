@@ -13,6 +13,7 @@ use App\Http\Controllers\PesanProgramController;
 use App\Http\Controllers\PortofolioController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\ProgramController;
+use App\Http\Controllers\FbAdsController;
 
 use App\Http\Controllers\SchemaController;
 use App\Http\Controllers\UnitKompetensiController;
@@ -98,6 +99,7 @@ Route::middleware(['auth', 'role:admin'])->group(function () {
 
     Route::resource('/admin/portofolio', PortofolioController::class);
     Route::resource('/admin/pesan-program', PesanProgramController::class);
+    Route::resource('/admin/fbAds', FbAdsController::class);
 
     // SCHEMA
     Route::patch('/admin/schema-status/{schema}', [SchemaController::class, 'status'])->name('schema.status');
