@@ -29,7 +29,7 @@
                         <table class="table">
                             <tr>
                                 <td>
-                                    <img src="{{ asset('/image/fbadds/' . $fbAd->image) }}" class="img-fluid" style="width: 50%;" alt="">
+                                    <img src="{{ asset('/image/fbadds/' . $fbAd->image) }}" class="img-fluid" style="width: 25%;" alt="">
                                 </td>
                             </tr>
                         </table>
