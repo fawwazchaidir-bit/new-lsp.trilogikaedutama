@@ -12,7 +12,7 @@ class FbAdsController extends Controller
      */
     public function index()
     {
-        $fbAds =  FbAds::orderBy('created_at','desc');
+        $fbAds =  FbAds::orderBy('created_at','desc')->get();
 
         return view('fbAds.index', compact('fbAds')); 
     }
@@ -66,24 +66,70 @@ class FbAdsController extends Controller
     /**
      * Show the form for editing the specified resource.
      */
-    public function edit(FbAds $fbAds)
+    public function edit(FbAds $fbAd)
     {
-        //
+        // dd($fbAd);
+        return view('fbAds.edit', compact('fbAd'));
     }
+    
 
     /**
      * Update the specified resource in storage.
      */
-    public function update(Request $request, FbAds $fbAds)
+    public function update(Request $request, FbAds $fbAd)
     {
-        //
+        $validatedData = $request->validate([
+            'title' => 'required',
+            'price' => 'required',
+            'image' => 'nullable|image|mimes:jpeg,png,jpg,gif|max:2048',
+            'link' => 'nullable|string|max:255',
+        ]);
+
+        // Inisialisasi nama file untuk gambar
+        $fileName = $fbAd->image;
+
+        // Jika ada file gambar baru yang diunggah
+        if ($request->hasFile('image')) {
+            $file = $request->file('image');
+            $fileName = $file->getClientOriginalName();
+            $filePath = public_path() . '/image/fbadds/';
+            
+            // Hapus gambar lama jika ada
+            if (file_exists($filePath . $fbAd->image)) {
+                unlink($filePath . $fbAd->image);
+            }
+
+            // Simpan gambar baru
+            $file->move($filePath, $fileName);
+        }
+
+        // Update data FbAds
+        $fbAd->update([
+            'title' => $validatedData['title'],
+            'price' => $validatedData['price'],
+            'image' => $fileName,
+            'link' => $validatedData['link'],
+        ]);
+
+        return redirect()->route('fbAds.index')->with('success', 'Program berhasil diperbarui');
     }
+
 
     /**
      * Remove the specified resource from storage.
      */
     public function destroy(FbAds $fbAds)
     {
-        //
+
+        $filePath = public_path() . '/image/fbadds/' . $fbAds->image;
+
+        if (file_exists($filePath)) {
+            unlink($filePath);
+        }
+    
+        $fbAds->delete();
+
+        return redirect()->route('fbAds.index')->with('success', 'Program berhasil dihapus');
     }
+    
 }
