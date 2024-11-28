@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\FbMessage;
 use Illuminate\Http\Request;
+use Illuminate\Support\HtmlString;
 
 class FbMessageController extends Controller
 {
@@ -12,7 +13,27 @@ class FbMessageController extends Controller
      */
     public function index()
     {
-        //
+        if(request()->ajax()){
+            $this->index = 0;
+            $data = FbMessage::orderBy("created_at","desc")->get();
+            return datatables()->of($data)
+            ->addColumn("DT_RowIndex", function ($data) {
+                return ++$this->index;
+            })
+                ->addColumn('created_at', function ($data) {
+            })
+            ->addColumn('action', function ($row) {
+                $button = '
+                <a href="'.route("fbMessage.show", $row->id).'" class="btn icon btn-primary"><i class="bi bi-eye"></i></a>
+                <a href="#" class="btn icon btn-success"><i class="bi bi-whatsapp"></i></a>
+                <a href="#" class="btn icon btn-danger" onclick="deletePost(' . $row->id . ')"><i class="bi bi-trash"></i></a>
+                ';
+                return new HtmlString($button);
+            })
+            ->make(true);
+        }
+
+        return view("fbMessage.index");
     }
 
     /**
@@ -36,7 +57,8 @@ class FbMessageController extends Controller
      */
     public function show(FbMessage $fbMessage)
     {
-        //
+        $data = FbMessage::with("fbads")->get();
+        dd($data);
     }
 
     /**
@@ -44,7 +66,7 @@ class FbMessageController extends Controller
      */
     public function edit(FbMessage $fbMessage)
     {
-        //
+        
     }
 
     /**
@@ -60,6 +82,7 @@ class FbMessageController extends Controller
      */
     public function destroy(FbMessage $fbMessage)
     {
-        //
+        $fbMessage->delete();
+        return redirect()->back()->with('success', 'Pesan berhasil di hapus');
     }
 }

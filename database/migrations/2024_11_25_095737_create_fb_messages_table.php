@@ -13,9 +13,11 @@ return new class extends Migration
     {
         Schema::create('fb_messages', function (Blueprint $table) {
             $table->id();
+            $table->unsignedBigInteger('fbads_id');
             $table->string('name');
             $table->string('no_tlp');
             $table->text('instansi');
+            $table->softDeletes();
             $table->timestamps();
         });
     }

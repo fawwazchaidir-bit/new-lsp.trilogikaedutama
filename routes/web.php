@@ -5,6 +5,7 @@ use App\Http\Controllers\Auth\SocialiteController;
 use App\Http\Controllers\CardController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\DataSertifikasiController;
+use App\Http\Controllers\FbMessageController;
 use App\Http\Controllers\GuestController;
 use App\Http\Controllers\IndoRegionController;
 use App\Http\Controllers\PageController;
@@ -18,6 +19,7 @@ use App\Http\Controllers\FbAdsController;
 use App\Http\Controllers\SchemaController;
 use App\Http\Controllers\UnitKompetensiController;
 use App\Http\Controllers\UserController;
+use App\Models\FbMessage;
 use App\Models\Partner;
 use Illuminate\Support\Facades\Route;
 
@@ -110,6 +112,7 @@ Route::middleware(['auth', 'role:admin'])->group(function () {
     Route::resource('/admin/portofolio', PortofolioController::class);
     Route::resource('/admin/pesan-program', PesanProgramController::class);
     Route::resource('/admin/fbAds', FbAdsController::class);
+    Route::resource('/admin/fbMessage', FbMessageController::class);
 
     // SCHEMA
     Route::patch('/admin/schema-status/{schema}', [SchemaController::class, 'status'])->name('schema.status');

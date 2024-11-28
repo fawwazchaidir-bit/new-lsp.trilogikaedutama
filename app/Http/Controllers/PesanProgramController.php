@@ -62,34 +62,7 @@ class PesanProgramController extends Controller
                             return '<span class="badge text-bg-warning">pending</span>';
                         }
                 })
-                // ->addColumn('status', function ($data) {
-
-                //     try {
-                //         // jika data ada di midtrans
-                //         $status =  Transaction::status($data->order_id);
-                //         if ($status->transaction_status == 'settlement') {
-                //             return '<span class="badge bg-success">paid ' . $data->status . ' </span>';
-                //         } elseif ($status->transaction_status == 'pending') {
-                //             return '<span class="badge bg-warning">pending</span>';
-                //         } else {
-                //             return '<span class="badge bg-danger">unpaid</span>';
-                //         }
-                //     } catch (\Exception $e) {
-                //         // jika data tidak ada di midtrans maka akan menggunakan status secara manual
-                //         $dataCreatedAt = $data->created_at;
-                //         if ($data->status == 'canceled') {
-                //             return '<span class="badge bg-danger">canceled</span>';
-                //         } elseif (($dataCreatedAt->diffInDays(Carbon::now()) >= 1 && $data->status == 'process_dp') || ($dataCreatedAt->diffInDays(Carbon::now()) >= 1 && $data->status == 'process_full')) {
-                //             return '<span class="badge bg-danger">canceled</span>';
-                //         } elseif ($data->status == 'paid_dp') {
-                //             return '<span class="badge bg-success">paid dp</span>';
-                //         } elseif ($data->status == 'paid_full') {
-                //             return '<span class="badge bg-success">paid full</span>';
-                //         } else {
-                //             return '<span class="badge bg-warning">pending</span>';
-                //         }
-                //     }
-                // })
+                
 
                 ->addColumn('action', function ($row) {
                     $button = '

@@ -11,7 +11,9 @@ class FbAds extends Model
 
     protected $guarded = ['id'];
 
+     
+
     public function fbmessages(){
-        return $this->hasMany(FbMessage::class);
+        return $this->hasMany(FbMessage::class,'fbads_id');
     }
 }

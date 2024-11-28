@@ -126,12 +126,10 @@
                             <a href="{{ route ('fbAds.index')}}">Ads</a>
                         </li>
                         <li class="submenu-item ">
-                            <a href="#">Message</a>
+                            <a href="{{ route ('fbMessage.index')}}">Message</a>
                         </li>
                     </ul>
                 </li>
-
-
 
                 @endrole
                 <li class="sidebar-item  ">
