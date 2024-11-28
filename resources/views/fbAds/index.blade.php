@@ -21,11 +21,11 @@
           <th scope="row">{{ $loop->iteration }}</th>
           <td>{{ $fbads->title }}</td>
           <td>{{ $fbads->price }}</td>
-          <td><img src="{{ asset('storage/partner/' . $fbads->image) }}" alt="{{ $data->title }}" style="width: 100px;"></td>
+          <td><img src="{{ asset('image/fbadds/' . $fbads->image) }}" alt="{{ $fbads->title }}" style="width: 100px;"></td>
           <td>{{ $fbads->link }}</td>
           <td>
-            <a href="{{ route('partner.edit', $data->id) }}">Edit</a>
-            <form onsubmit="return confirm('Hapus data ini?');" action="{{ route('partner.destroy', $data->id) }}" method="POST" style="display:inline;">
+            <a href="{{ route('fbAds.edit', $fbads->id) }}" class="btn btn-warning btn-sm">Edit</a>
+            <form onsubmit="return confirm('Hapus data ini?');" action="{{ route('fbAds.destroy', $fbads->id) }}" method="POST" style="display:inline;">
                 @csrf
                 @method('DELETE')
                 <button type="submit" class="btn btn-danger btn-sm">Delete</button>
@@ -34,5 +34,5 @@
         </tr>
         @endforeach
     </tbody>
-  </table>
+</table>
 @endsection
