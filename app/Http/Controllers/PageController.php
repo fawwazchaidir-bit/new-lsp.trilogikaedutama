@@ -291,14 +291,22 @@ class PageController extends Controller
 
     public function metaStore(Request $request)
 {
+    // Ambil data yang dikirimkan dari form
+    $phone = $request->input('phone'); // Nomor telepon (dengan kode negara)
+    $countryCode = $request->input('country_code'); // Kode negara
+
+    // Gabungkan kode negara dengan nomor telepon untuk disimpan
+    $fullPhoneNumber = '+' . $countryCode . $phone;
+
+    // Simpan data ke database
     $message = FbMessage::create([
         'fbads_id' => $request->input('fbads_id'),
         'name' => $request->input('name'),
-        'no_tlp' => $request->input('phone'),
+        'no_tlp' => $fullPhoneNumber, // Menyimpan nomor telepon lengkap
         'instansi' => $request->input('institution'),
     ]);
 
-    // Redirect ke halaman utama atau halaman lain dengan pesan sukses
+
     return view('layouts.meta.sukses')->with('success', 'Data berhasil disimpan!');
 }
 

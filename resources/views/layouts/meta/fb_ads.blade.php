@@ -1,4 +1,3 @@
-<!-- resources/views/registration.blade.php -->
 @extends('layouts.meta')
 
 @section('content')
@@ -132,34 +131,111 @@
                 </div>
 
                 <!-- Terms and Agreement -->
-                <div class="relative flex items-start">
-                    <div class="flex items-center h-5">
-                        <input id="terms" name="terms" type="checkbox" required
-                            class="w-4 h-4 text-indigo-600 border-gray-300 rounded focus:ring-indigo-500">
-                    </div>
-                    <div class="ml-3 text-sm">
-                        <label for="terms" class="font-medium text-gray-700">Saya tertarik mengikuti pelatihan ini</label>
-                    </div>
+                <div class="flex items-center mb-4">
+                    <input type="checkbox" id="agreeCheckbox" name="agree" class="mr-2" />
+                    <label for="agreeCheckbox" class="text-sm text-gray-700">Saya bersedia mendapatkan informasi</label>
                 </div>
-                    <!-- Submit Button -->
-                    <div>
-                        <button type="submit"
-                            class="relative flex justify-center w-full px-4 py-3 text-white transition-all duration-200 bg-indigo-600 border border-transparent group rounded-xl hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500">
-                            <span class="absolute inset-y-0 left-0 flex items-center pl-3">
-                                <svg class="w-5 h-5 text-indigo-500 group-hover:text-indigo-400" fill="none"
-                                    stroke="currentColor" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                        d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
-                                </svg>
-                            </span>
-                            Submit
-                        </button>
-                    </div>
+
+                <!-- Submit Button -->
+                <button
+                    type="submit"
+                    id="submitButton"
+                    class="w-full px-6 py-3 mt-6 text-white bg-indigo-600 rounded-lg disabled:opacity-50"
+                    disabled>
+                    Submit
+                </button>
                 </form>
             </div>
         </div>
     </div>
 </div>
 </div>
+<!-- Modal Notification -->
+<div id="notificationModal" class="fixed inset-0 z-50 flex items-center justify-center hidden bg-black bg-opacity-50">
+    <div class="bg-white p-8 rounded-lg shadow-xl text-center max-w-md w-full">
+        <div class="mb-4">
+            <svg class="mx-auto w-16 h-16 text-green-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+            </svg>
+        </div>
+        <h2 class="text-2xl font-bold mb-4">Pendaftaran Berhasil!</h2>
+        <p class="mb-6 text-gray-600">Terima kasih telah mendaftar. Tim kami akan segera menghubungi Anda.</p>
+        <button id="closeModal" class="w-full px-6 py-3 bg-indigo-600 text-white rounded-lg hover:bg-indigo-700">
+            Tutup
+        </button>
+    </div>
+</div>
 
+<!-- Include intl-tel-input JS and CSS -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/intl-tel-input/17.0.8/css/intlTelInput.min.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/intl-tel-input/17.0.8/js/intlTelInput.min.js"></script>
+
+
+<script>
+
+    // Get checkbox and submit button elements
+    const checkbox = document.getElementById('agreeCheckbox');
+    const submitButton = document.getElementById('submitButton');
+    const notificationModal = document.getElementById('notificationModal');
+    const closeModalButton = document.getElementById('closeModal');
+
+
+    // Event listener for checkbox change
+    checkbox.addEventListener('change', function() {
+        // Enable the button if checked, otherwise disable it
+        submitButton.disabled = !checkbox.checked;
+    });
+
+    // Function to handle form submission
+    function handleSubmit(event) {
+        event.preventDefault(); // Prevent default form submission
+
+        // Perform form submission via AJAX or your preferred method
+        fetch("{{ route('meta.store') }}", {
+            method: 'POST',
+            body: new FormData(registrationForm),
+            headers: {
+                'X-CSRF-TOKEN': document.querySelector('input[name="_token"]').value
+            }
+        })
+        .then(response => {
+            if (response.ok) {
+                // Show notification modal
+                notificationModal.classList.remove('hidden');
+                registrationForm.reset(); // Optional: reset form after successful submission
+                checkbox.checked = false; // Disable submit button again
+                submitButton.disabled = true;
+            } else {
+                // Handle error (optional)
+                alert('Terjadi kesalahan dalam pendaftaran');
+            }
+        })
+        .catch(error => {
+            console.error('Error:', error);
+            alert('Terjadi kesalahan dalam pendaftaran');
+        });
+
+        return false; // Prevent form submission
+    }
+
+    // Close modal event listener
+    closeModalButton.addEventListener('click', () => {
+        notificationModal.classList.add('hidden');
+    });
+
+    // Initialize intl-tel-input
+    const phoneInput = document.querySelector("#phone");
+    const iti = window.intlTelInput(phoneInput, {
+        initialCountry: "ID", // Default country can be set to your preference
+        separateDialCode: true,
+        utilsScript: "https://cdnjs.cloudflare.com/ajax/libs/intl-tel-input/17.0.8/js/utils.js",
+    });
+    // Submit the phone number with country code included
+    const form = document.querySelector("form");
+        form.addEventListener("submit", function(event) {
+            // Add country code to phone input value before submitting
+            input.value = iti.getNumber(); // Get full phone number with country code
+        });
+</script>
 @endsection
+
