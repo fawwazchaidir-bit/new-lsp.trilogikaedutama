@@ -142,39 +142,21 @@
                     </div>
                 </div>
                     <!-- Submit Button -->
-                    <div class="group">
+                    <div>
                         <button type="submit"
-                            class="w-full px-4 py-3 font-semibold text-white bg-indigo-600 rounded-xl hover:bg-indigo-700 focus:ring-4 focus:ring-indigo-200">Submit</button>
+                            class="relative flex justify-center w-full px-4 py-3 text-white transition-all duration-200 bg-indigo-600 border border-transparent group rounded-xl hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500">
+                            <span class="absolute inset-y-0 left-0 flex items-center pl-3">
+                                <svg class="w-5 h-5 text-indigo-500 group-hover:text-indigo-400" fill="none"
+                                    stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                                </svg>
+                            </span>
+                            Submit
+                        </button>
                     </div>
                 </form>
             </div>
-
-            <!-- Modal Notification -->
-            <div id="successModal"
-                class="fixed inset-0 flex items-center justify-center bg-gray-800 bg-opacity-50 hidden">
-                <div class="bg-white rounded-lg shadow-lg p-8 max-w-lg w-full">
-                    <h3 class="text-xl font-bold text-green-600">Data Berhasil Disimpan!</h3>
-                    <p class="mt-4 text-sm text-gray-600">Terima kasih telah mengisi formulir. Data Anda telah berhasil
-                        disimpan.</p>
-                    <div class="mt-6 flex justify-end">
-                        <button id="closeModal"
-                            class="px-4 py-2 bg-indigo-600 text-white rounded-lg hover:bg-indigo-700">Tutup</button>
-                    </div>
-                </div>
-            </div>
-
-            <div id="errorModal"
-                class="fixed inset-0 flex items-center justify-center bg-gray-800 bg-opacity-50 hidden">
-                <div class="bg-white rounded-lg shadow-lg p-8 max-w-lg w-full">
-                    <h3 class="text-xl font-bold text-red-600">Terjadi Kesalahan!</h3>
-                    <p class="mt-4 text-sm text-gray-600">Gagal mengirimkan data. Harap coba lagi nanti.</p>
-                    <div class="mt-6 flex justify-end">
-                        <button id="closeErrorModal"
-                            class="px-4 py-2 bg-red-600 text-white rounded-lg hover:bg-red-700">Tutup</button>
-                    </div>
-                </div>
-            </div>
-
         </div>
     </div>
 </div>

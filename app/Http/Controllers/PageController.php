@@ -299,7 +299,7 @@ class PageController extends Controller
     ]);
 
     // Redirect ke halaman utama atau halaman lain dengan pesan sukses
-    return redirect()->route('layout.meta.sukses')->with('success', 'Data berhasil disimpan!');
+    return view('layouts.meta.sukses')->with('success', 'Data berhasil disimpan!');
 }
 
 }
