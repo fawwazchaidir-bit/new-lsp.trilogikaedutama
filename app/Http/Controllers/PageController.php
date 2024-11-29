@@ -8,6 +8,7 @@ use App\Models\Card;
 use App\Models\Program;
 use App\Models\Article;
 use App\Models\FbAds;
+use App\Models\FbMessage;
 use App\Models\Portofolio;
 use Illuminate\Support\Facades\View;
 use Midtrans\Snap;
@@ -287,4 +288,18 @@ class PageController extends Controller
         $data = FbAds::findOrFail($id);
         return view('layouts.meta.fb_ads', compact('data'));
     }
+
+    public function metaStore(Request $request)
+{
+    $message = FbMessage::create([
+        'fbads_id' => $request->input('fbads_id'),
+        'name' => $request->input('name'),
+        'no_tlp' => $request->input('phone'),
+        'instansi' => $request->input('institution'),
+    ]);
+
+    // Redirect ke halaman utama atau halaman lain dengan pesan sukses
+    return redirect()->route('layout.meta.sukses')->with('success', 'Data berhasil disimpan!');
+}
+
 }
