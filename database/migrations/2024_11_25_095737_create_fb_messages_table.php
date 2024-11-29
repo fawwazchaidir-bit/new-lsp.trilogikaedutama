@@ -17,6 +17,7 @@ return new class extends Migration
             $table->string('name');
             $table->string('no_tlp');
             $table->text('instansi');
+            $table->string('status')->default('uncheck');
             $table->softDeletes();
             $table->timestamps();
         });

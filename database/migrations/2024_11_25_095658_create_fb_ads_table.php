@@ -15,8 +15,9 @@ return new class extends Migration
             $table->id();
             $table->string('title');
             $table->float('price');
+            $table->text('description')->nullable();
             $table->string('image');
-            $table->string('link');
+            $table->string('link')->unique();
             $table->timestamps();
         });
     }

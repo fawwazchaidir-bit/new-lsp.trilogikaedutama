@@ -26,8 +26,13 @@ class FbMessageController extends Controller
                 $button = '
                 <a href="'.route("fbMessage.show", $row->id).'" class="btn icon btn-primary"><i class="bi bi-eye"></i></a>
                 <a href="#" class="btn icon btn-success"><i class="bi bi-whatsapp"></i></a>
-                <a href="#" class="btn icon btn-danger" onclick="deletePost(' . $row->id . ')"><i class="bi bi-trash"></i></a>
                 ';
+                if ($row->status == 'uncheck') {
+                    $button .= '<a href="#" class="btn icon btn-secondary"><i class="bi bi-x-circle"></i></a>';
+                } else {
+                    $button .= '<a href="#" class="btn icon btn-success"><i class="bi bi-check-circle"></i></a>';
+                }
+                $button .= '<a href="#" class="btn icon btn-danger" onclick="deletePost(' . $row->id . ')"><i class="bi bi-trash"></i></a>';
                 return new HtmlString($button);
             })
             ->make(true);
@@ -58,6 +63,7 @@ class FbMessageController extends Controller
     public function show(FbMessage $fbMessage)
     {
         $data = FbMessage::with("fbads")->get();
+        $meta = FbAds::findOrFail($id);
         dd($data);
     }
 
