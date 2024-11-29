@@ -7,6 +7,7 @@ use Illuminate\Http\Request;
 use App\Models\Card;
 use App\Models\Program;
 use App\Models\Article;
+use App\Models\FbAds;
 use App\Models\Portofolio;
 use Illuminate\Support\Facades\View;
 use Midtrans\Snap;
@@ -279,5 +280,11 @@ class PageController extends Controller
     public function refund_policy()
     {
         return view('refund-policy');
+    }
+
+    // controller meta
+    public function meta($id) {
+        $data = FbAds::findOrFail($id);
+        return view('layouts.meta.fb_ads', compact('data'));
     }
 }

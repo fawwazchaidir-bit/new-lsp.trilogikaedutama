@@ -16,7 +16,7 @@
                 </div>
 
                 <!-- Main image -->
-                <img src="/api/placeholder/800/600" alt="Program Image"
+                <img src="{{asset('image/fbadds/'. $data->image)}}" alt="Program Image"
                     class="object-cover w-full h-full transition-all duration-700 transform scale-100 group-hover:scale-110" />
 
                 <!-- Content overlay -->
@@ -28,14 +28,14 @@
                         <div
                             class="inline-flex items-center px-3 py-1 space-x-2 text-xs text-white transition-all duration-300 rounded-full bg-indigo-600/80 backdrop-blur-sm md:text-sm group-hover:bg-indigo-500/90">
                             <span class="animate-pulse">🔥</span>
-                            <span>Batch Terbaru 2024</span>
+                            <span>{{$data->price}}</span>
                         </div>
 
                         <!-- Heading and description -->
                         <div class="space-y-3">
                             <h2
                                 class="text-2xl font-bold text-white transition-all duration-300 sm:text-3xl md:text-4xl group-hover:text-indigo-100">
-                                Program Unggulan 2024
+                                {{$data->title}}
                             </h2>
                             <p
                                 class="max-w-xl text-sm leading-relaxed text-gray-200 transition-all duration-300 md:text-base group-hover:text-white">
