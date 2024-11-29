@@ -118,7 +118,7 @@
 
                 <li class="sidebar-item  has-sub">
                     <a href="#" class='sidebar-link'>
-                        <i class="bi bi-gear"></i>
+                        <i class="bi bi-facebook"></i>
                         <span>Form Fb Adds</span>
                     </a>
                     <ul class="submenu">

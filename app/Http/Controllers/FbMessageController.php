@@ -23,10 +23,7 @@ class FbMessageController extends Controller
                 ->addColumn('created_at', function ($data) {
             })
             ->addColumn('action', function ($row) {
-                $button = '
-                <a href="'.route("fbMessage.show", $row->id).'" class="btn icon btn-primary"><i class="bi bi-eye"></i></a>
-                <a href="#" class="btn icon btn-success"><i class="bi bi-whatsapp"></i></a>
-                ';
+                $button = '<a href="https://wa.me/'.$row->no_tlp.'" class="btn icon btn-success"><i class="bi bi-whatsapp"></i></a>';
                 if ($row->status == 'uncheck') {
                     $button .= '<a href="#" class="btn icon btn-secondary"><i class="bi bi-x-circle"></i></a>';
                 } else {
@@ -63,7 +60,6 @@ class FbMessageController extends Controller
     public function show(FbMessage $fbMessage)
     {
         $data = FbMessage::with("fbads")->get();
-        $meta = FbAds::findOrFail($id);
         dd($data);
     }
 
