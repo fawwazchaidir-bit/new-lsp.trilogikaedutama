@@ -41,7 +41,6 @@ Route::get('/privacy-policy', [PageController::class, 'privacy_policy'])->name('
 Route::get('/delivery-policy', [PageController::class, 'delivery_policy'])->name('page.delivery_policy');
 Route::get('/refund-policy', [PageController::class, 'refund_policy'])->name('page.refund_policy');
 
-
 Route::get('/programs', [PageController::class, 'programs'])->name('page.programs');
 Route::get('/articles', [PageController::class, 'articles'])->name('page.articles');
 Route::get('/visi-misi', [PageController::class, 'visiMisi'])->name('page.visi-misi');
@@ -51,7 +50,6 @@ Route::get('/history', [PageController::class, 'history'])->name('page.history')
 Route::get('/meta/{id}', [PageController::class, 'meta'])->name('page.meta');
 
 Route::post('/meta/sukses', [PageController::class, 'metaStore'])->name('meta.store');
-
 
 Route::get('/metamassage', function () {
     return view('layouts/meta/fb_massage');
@@ -65,8 +63,6 @@ Route::post('/pay-success/{pesanProgram}', [PageController::class, 'paySuccess']
 Route::patch('/pay-dp/{pesanProgram}', [PageController::class, 'payDP'])->name('down.payment.program');
 
 Route::get('/pesan-program/{slug}', [PageController::class, 'pesanProgram'])->name('pesan.program');
-
-
 
 // socialite auth
 Route::get('auth/{provider}', [SocialiteController::class, 'redirectToProvider']);
@@ -113,7 +109,9 @@ Route::middleware(['auth', 'role:admin'])->group(function () {
     Route::resource('/admin/portofolio', PortofolioController::class);
     Route::resource('/admin/pesan-program', PesanProgramController::class);
     Route::resource('/admin/fbAds', FbAdsController::class);
+
     Route::resource('/admin/fbMessage', FbMessageController::class);
+    Route::post('/admin/fbMessage/update-status/{id}', [FbMessageController::class, 'updateStatus'])->name('fbMessage.update.status');
 
     // SCHEMA
     Route::patch('/admin/schema-status/{schema}', [SchemaController::class, 'status'])->name('schema.status');

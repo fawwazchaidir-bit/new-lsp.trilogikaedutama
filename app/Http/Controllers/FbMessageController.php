@@ -23,13 +23,16 @@ class FbMessageController extends Controller
                 ->addColumn('created_at', function ($data) {
             })
             ->addColumn('action', function ($row) {
-                $button = '<a href="https://wa.me/'.$row->no_tlp.'" class="btn icon btn-success"><i class="bi bi-whatsapp"></i></a>';
+                $button = '
+                <div class="btn-group">
+                <a href="https://wa.me/'.$row->no_tlp.'" class="btn icon btn-success"><i class="bi bi-whatsapp"></i></a>';
                 if ($row->status == 'uncheck') {
-                    $button .= '<a href="#" class="btn icon btn-secondary"><i class="bi bi-x-circle"></i></a>';
+                    $button .= '<a href="#" class="btn icon btn-secondary btn-status" data-id=' . $row->id . '><i class="bi bi-x-circle"></i></a>';
                 } else {
-                    $button .= '<a href="#" class="btn icon btn-success"><i class="bi bi-check-circle"></i></a>';
+                    $button .= '<a href="#" class="btn icon btn-primary btn-status" data-id=' . $row->id . '><i class="bi bi-check-circle"></i></a>';
                 }
-                $button .= '<a href="#" class="btn icon btn-danger" onclick="deletePost(' . $row->id . ')"><i class="bi bi-trash"></i></a>';
+                $button .= '<a href="#" class="btn icon btn-danger" onclick="deletePost(' . $row->id . ')"><i class="bi bi-trash"></i></a>
+                </div>';
                 return new HtmlString($button);
             })
             ->make(true);
@@ -86,5 +89,27 @@ class FbMessageController extends Controller
     {
         $fbMessage->delete();
         return redirect()->back()->with('success', 'Pesan berhasil di hapus');
+    }
+
+    public function updateStatus($id){
+        $fbMessage = FbMessage::find($id);
+        // dd($data);
+        if ($fbMessage->status == "check") {
+            $fbMessage->update([
+                "status" => "uncheck"
+            ]);
+            return response()->json([
+                'success' => true,
+                'message' => 'Pesan berhasil di update'
+            ]);
+        }else{
+            $fbMessage->update([
+                "status" => "check"
+            ]);
+            return response()->json([
+                'success' => true,
+                'message' => 'Pesan berhasil di update'
+            ]);
+        }
     }
 }

@@ -35,12 +35,41 @@
 <script src="https://cdn.datatables.net/1.10.16/js/jquery.dataTables.min.js"></script>
 <script src="{{asset('mazer')}}/assets/extensions/datatables.net-bs5/js/dataTables.bootstrap5.min.js"></script>
 <script>
+$(document).on('click', '.btn-status', function (e) {
+    e.preventDefault();
+
+    let button = $(this);
+    let id = button.data('id');
+    // console.log(button);
+    $.ajax({
+        url: "/admin/fbMessage/update-status/" + id,
+        method: "POST",
+        data: {
+            _token: "{{ csrf_token() }}",
+            id: id
+        },
+        success: function (response) {
+            console.log(response.success);
+            if (response.success) {
+                // Ubah kelas dan ikon tombol berdasarkan status terbaru
+                button.toggleClass('btn-secondary btn-primary');
+                let icon = button.find('i');
+                icon.toggleClass('bi-x-circle bi-check-circle');
+            } else {
+                alert(response.message);
+            }
+        },
+        error: function (xhr) {
+            alert('Error occurred!');
+        }
+    });
+});
     $(document).ready(function () {
    $('#tbl_list').DataTable({
         processing: true,
         serverSide: true,
         ajax: '{{ url()->current() }}',
-        order: [[ 0, "desc" ]], 
+        order: [[ 0, "asc" ]], 
         columns: [
             { data: "DT_RowIndex"},
             { data: 'name' },
