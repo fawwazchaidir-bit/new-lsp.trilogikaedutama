@@ -300,23 +300,6 @@ class PageController extends Controller
         // Ambil data dari form
         $phone = $request->input('phone'); // Nomor telepon lengkap (dengan kode negara)
 
-        // Memastikan nomor telepon memiliki kode negara, jika tidak ada tambahkan kode negara Indonesia (+62)
-        if (substr($phone, 0, 1) !== '+') {
-            $phone = '+62' . ltrim($phone, '0'); // Menambahkan +62 jika tidak ada kode negara
-        }
-
-        // Cek apakah sudah ada data dengan fbads_id dan nomor telepon yang sama
-        $existingEntry = FbMessage::where('fbads_id', $request->input('fbads_id'))
-            ->where('no_tlp', $phone)
-            ->first();
-
-        if ($existingEntry) {
-            // Jika ada, kembalikan pesan error
-            return response()->json([
-                'message' => 'Data dengan nomor telepon ini sudah terdaftar.',
-                'success' => false
-            ]);
-        }
 
         // Simpan data ke database jika belum ada
         FbMessage::create([

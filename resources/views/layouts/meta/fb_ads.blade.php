@@ -55,7 +55,7 @@
                 </div>
 
                 <!-- Form Input -->
-                <form id="registrationForm" class="space-y-6" method="POST" onsubmit="return handleSubmit(event)">
+                <form id="registrationForm" class="space-y-6">
                     @csrf
 
                     <input type="hidden" name="fbads_id" value="{{$data->id}}">
