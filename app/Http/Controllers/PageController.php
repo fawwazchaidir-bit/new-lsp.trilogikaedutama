@@ -280,11 +280,13 @@ class PageController extends Controller
         return view('refund-policy');
     }
 
-    // controller meta
-    public function meta($id)
+    // controller metas
+    public function meta($link)
     {
-        $data = FbAds::findOrFail($id);
-        return view('layouts.meta.fb_ads', compact('data'));
+        $data = FbAds::where('link', $link)->firstOrFail();
+
+    // Kirim data ke view
+    return view('layouts.meta.fb_ads', compact('data'));
     }
 
     public function metaStore(Request $request)

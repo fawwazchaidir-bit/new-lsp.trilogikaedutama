@@ -12,9 +12,9 @@ class FbAdsController extends Controller
      */
     public function index()
     {
-        $fbAds =  FbAds::orderBy('created_at','desc')->get();
+        $fbAds =  FbAds::orderBy('created_at', 'desc')->get();
 
-        return view('fbAds.index', compact('fbAds')); 
+        return view('fbAds.index', compact('fbAds'));
     }
 
     /**
@@ -22,7 +22,7 @@ class FbAdsController extends Controller
      */
     public function create()
     {
-        return view ('fbAds.create'); 
+        return view('fbAds.create');
     }
 
     /**
@@ -33,8 +33,8 @@ class FbAdsController extends Controller
         $validatedData = $request->validate([
             'title' => 'required',
             'price' => 'required',
-            'image' => 'required|image|mimes:jpeg,png,jpg,gif|max:2048',
-            'link' => 'string|max:255',
+            'image' => 'required|image|mimes:jpeg,png,jpg,gif|max:1024',
+            'link' => 'required|unique:fb_ads,link|string|max:255',
         ]);
 
         if ($request->hasFile('image')) {
@@ -49,7 +49,7 @@ class FbAdsController extends Controller
             'price' => $validatedData['price'],
             'image' => $fileName,
             'link' => $validatedData['link'],
-            
+
         ]);
 
         return redirect()->route('fbAds.index')->with('success', 'Program berhasil ditambahkan');
@@ -71,7 +71,7 @@ class FbAdsController extends Controller
         // dd($fbAd);
         return view('fbAds.edit', compact('fbAd'));
     }
-    
+
 
     /**
      * Update the specified resource in storage.
@@ -81,8 +81,8 @@ class FbAdsController extends Controller
         $validatedData = $request->validate([
             'title' => 'required',
             'price' => 'required',
-            'image' => 'nullable|image|mimes:jpeg,png,jpg,gif|max:2048',
-            'link' => 'nullable|string|max:255',
+            'image' => 'nullable|image|mimes:jpeg,png,jpg,gif|max:1024',
+            'link' => 'required|unique:fb_ads,link|string|max:255',
         ]);
 
         // Inisialisasi nama file untuk gambar
@@ -93,7 +93,7 @@ class FbAdsController extends Controller
             $file = $request->file('image');
             $fileName = $file->getClientOriginalName();
             $filePath = public_path() . '/image/fbadds/';
-            
+
             // Hapus gambar lama jika ada
             if (file_exists($filePath . $fbAd->image)) {
                 unlink($filePath . $fbAd->image);
@@ -126,10 +126,9 @@ class FbAdsController extends Controller
         if (file_exists($filePath)) {
             unlink($filePath);
         }
-    
+
         $fbAds->delete();
 
         return redirect()->route('fbAds.index')->with('success', 'Program berhasil dihapus');
     }
-    
 }

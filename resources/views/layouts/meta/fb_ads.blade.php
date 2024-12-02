@@ -27,7 +27,7 @@
                         <!-- Badge -->
                         <div
                             class="inline-flex items-center px-3 py-1 text-xs text-white bg-indigo-600/80 backdrop-blur-sm rounded-full md:text-sm group-hover:bg-indigo-500/90">
-                            <span class="animate-pulse">🔥</span>
+                            
                             <span>{{$data->price}}</span>
                         </div>
 
@@ -37,11 +37,6 @@
                                 class="text-2xl font-bold text-white sm:text-3xl md:text-4xl group-hover:text-indigo-100 transition-all duration-300">
                                 {{$data->title}}
                             </h2>
-                            <p
-                                class="text-sm leading-relaxed text-gray-200 md:text-base group-hover:text-white transition-all duration-300">
-                                Bergabunglah dengan ribuan alumni sukses kami dan mulai perjalanan Anda menuju
-                                kesuksesan.
-                            </p>
                         </div>
                     </div>
                 </div>
