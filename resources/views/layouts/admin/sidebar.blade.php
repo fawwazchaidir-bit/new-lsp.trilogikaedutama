@@ -98,6 +98,7 @@
 
                     </ul>
                 </li>
+{{--                 
                 <li class="sidebar-item  has-sub">
                     <a href="#" class='sidebar-link'>
                         <i class="bi bi-gear"></i>
@@ -114,7 +115,7 @@
                             <a href="{{ route('data-sertifikasi.index') }}">Sertifikasi</a>
                         </li>
                     </ul>
-                </li>
+                </li> --}}
 
                 <li class="sidebar-item  has-sub">
                     <a href="#" class='sidebar-link'>
