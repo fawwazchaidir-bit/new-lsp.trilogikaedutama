@@ -58,10 +58,12 @@ class FbAdsController extends Controller
     /**
      * Display the specified resource.
      */
-    public function show(FbAds $fbAds)
-    {
-        //
-    }
+    public function show($link)
+{
+    $fbAd = FbAds::where('link', $link)->firstOrFail(); // Ambil data berdasarkan 'link'
+
+    return view('layouts.meta.fb_ads', compact('fbAd')); // Kirim data ke view
+}
 
     /**
      * Show the form for editing the specified resource.

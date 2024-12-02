@@ -30,6 +30,11 @@
                 @method('DELETE')
                 <button type="submit" class="btn btn-danger btn-sm">Delete</button>
             </form>
+            <!-- Link to show page -->
+            <div class="mt-3">
+                <a href="{{ route('page.meta', ['link' => $fbads->link]) }}" class="btn btn-info">Show</a>
+
+            </div>
           </td>
         </tr>
         @endforeach

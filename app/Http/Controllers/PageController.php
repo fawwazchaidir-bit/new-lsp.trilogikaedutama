@@ -287,6 +287,7 @@ class PageController extends Controller
 
     // Kirim data ke view
     return view('layouts.meta.fb_ads', compact('data'));
+
     }
 
     public function metaStore(Request $request)
