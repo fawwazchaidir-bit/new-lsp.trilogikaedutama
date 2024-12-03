@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\FbAds;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
+use Yajra\DataTables\DataTables;
 
 class FbAdsController extends Controller
 {
@@ -13,8 +14,30 @@ class FbAdsController extends Controller
      */
     public function index()
     {
-        $fbAds = FbAds::orderBy('created_at', 'desc')->get();
-        return view('fbAds.index', compact('fbAds'));
+        $fbAds = FbAds::orderBy('created_at', 'desc');
+
+        // Menggunakan DataTables untuk server-side processing
+        if (request()->ajax()) {
+            return DataTables::of($fbAds)
+                ->addIndexColumn() // Menambahkan nomor urut otomatis
+                ->addColumn('action', function($row) {
+                    // Kolom aksi: Edit, Hapus, Show
+                    return '
+                        <a href="' . route('fbAds.edit', $row->id) . '" class="btn btn-warning btn-sm">Edit</a>
+                        <button type="button" onclick="deletePost(' . $row->id . ')" class="btn btn-danger btn-sm">Delete</button>
+                        <a href="' . route('page.meta', ['link' => $row->link]) . '" class="btn btn-info">Show</a>
+                    ';
+                })
+                ->editColumn('image', function($row) {
+                    // Menampilkan gambar jika ada
+                    return $row->image ? '<img src="' . asset('storage/'.$row->image) . '" width="50">' : 'No Image';
+                })
+                ->rawColumns(['action', 'image']) // Mengaktifkan HTML pada kolom aksi dan gambar
+                ->make(true);  // Mengembalikan response dalam format JSON
+        }
+
+        // Jika bukan AJAX, tampilkan halaman biasa
+        return view('fbAds.index');
     }
 
     /**
@@ -30,17 +53,18 @@ class FbAdsController extends Controller
      */
     public function store(Request $request)
     {
+        // Validasi data yang diterima dari form
         $validatedData = $request->validate([
             'title' => 'required',
             'price' => 'required|numeric|min:500000',
-            'image' => 'required|image|mimes:jpeg,png,jpg,gif|max:1024',
+            'image' => 'required|image|mimes:jpeg,png,jpg,gif|max:2084', // Validasi untuk file gambar
             'link' => 'required|unique:fb_ads,link|string|max:255',
         ]);
 
-        // Handle the image upload
+        // Menyimpan gambar yang diupload
         $imagePath = $request->file('image')->storeAs('public/fbadds', uniqid() . '.' . $request->file('image')->getClientOriginalExtension());
 
-        // Create the FbAd record
+        // Membuat record FbAds
         FbAds::create([
             'title' => $validatedData['title'],
             'price' => $validatedData['price'],
@@ -72,6 +96,7 @@ class FbAdsController extends Controller
      */
     public function update(Request $request, FbAds $fbAd)
     {
+        // Validasi data yang diterima dari form
         $validatedData = $request->validate([
             'title' => 'required',
             'price' => 'required',
@@ -79,19 +104,19 @@ class FbAdsController extends Controller
             'link' => 'required|unique:fb_ads,link,' . $fbAd->id . '|string|max:255',
         ]);
 
-        // Update image if a new one is uploaded
+        // Jika ada gambar baru yang diupload
         if ($request->hasFile('image')) {
-            // Delete old image from storage
+            // Menghapus gambar lama jika ada
             if (Storage::exists('public/fbadds/' . $fbAd->image)) {
                 Storage::delete('public/fbadds/' . $fbAd->image);
             }
 
-            // Store new image
+            // Menyimpan gambar baru
             $imagePath = $request->file('image')->storeAs('public/fbadds', uniqid() . '.' . $request->file('image')->getClientOriginalExtension());
-            $fbAd->image = basename($imagePath);
+            $fbAd->image = basename($imagePath); // Mengupdate path gambar di database
         }
 
-        // Update FbAd data
+        // Memperbarui data FbAd
         $fbAd->update([
             'title' => $validatedData['title'],
             'price' => $validatedData['price'],
@@ -106,12 +131,12 @@ class FbAdsController extends Controller
      */
     public function destroy(FbAds $fbAd)
     {
-        // Delete the image from storage
+        // Menghapus gambar dari storage
         if (Storage::exists('public/fbadds/' . $fbAd->image)) {
             Storage::delete('public/fbadds/' . $fbAd->image);
         }
 
-        // Delete the FbAd record
+        // Menghapus record FbAd
         $fbAd->delete();
 
         return redirect()->route('fbAds.index')->with('success', 'Program berhasil dihapus');
