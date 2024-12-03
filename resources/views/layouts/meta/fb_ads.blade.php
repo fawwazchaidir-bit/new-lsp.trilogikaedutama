@@ -27,7 +27,7 @@
                         <!-- Badge -->
                         <div
                             class="inline-flex items-center px-3 py-1 text-xs text-white bg-indigo-600/80 backdrop-blur-sm rounded-full md:text-sm group-hover:bg-indigo-500/90">
-                            
+
                             <span>{{$data->price}}</span>
                         </div>
 
@@ -170,6 +170,8 @@ function handleSubmit(event) {
             form.reset(); // Reset form setelah pengiriman berhasil
             checkbox.checked = false; // Matikan checkbox
             submitButton.disabled = true; // Disable submit button
+            // Track Facebook Pixel event for Lead/Registration success
+            fbq('track', 'CompleteRegistration'); // Event untuk tracking registrasi selesai
         } else {
             alert('Terjadi kesalahan dalam pendaftaran');
         }

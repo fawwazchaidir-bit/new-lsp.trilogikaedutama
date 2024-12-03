@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\FbAds;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Storage;
 
 class FbAdsController extends Controller
 {
@@ -12,8 +13,7 @@ class FbAdsController extends Controller
      */
     public function index()
     {
-        $fbAds =  FbAds::orderBy('created_at', 'desc')->get();
-
+        $fbAds = FbAds::orderBy('created_at', 'desc')->get();
         return view('fbAds.index', compact('fbAds'));
     }
 
@@ -32,24 +32,20 @@ class FbAdsController extends Controller
     {
         $validatedData = $request->validate([
             'title' => 'required',
-            'price' => 'required',
+            'price' => 'required|numeric|min:500000',
             'image' => 'required|image|mimes:jpeg,png,jpg,gif|max:1024',
             'link' => 'required|unique:fb_ads,link|string|max:255',
         ]);
 
-        if ($request->hasFile('image')) {
-            $file = $request->file('image');
-            $fileName = $file->getClientOriginalName();
-            $filePath = public_path() . '/image/fbadds/';
-            $file->move($filePath, $fileName);
-        }
+        // Handle the image upload
+        $imagePath = $request->file('image')->storeAs('public/fbadds', uniqid() . '.' . $request->file('image')->getClientOriginalExtension());
 
+        // Create the FbAd record
         FbAds::create([
             'title' => $validatedData['title'],
             'price' => $validatedData['price'],
-            'image' => $fileName,
+            'image' => basename($imagePath),
             'link' => $validatedData['link'],
-
         ]);
 
         return redirect()->route('fbAds.index')->with('success', 'Program berhasil ditambahkan');
@@ -58,22 +54,18 @@ class FbAdsController extends Controller
     /**
      * Display the specified resource.
      */
-    public function show($link)
-{
-    $fbAd = FbAds::where('link', $link)->firstOrFail(); // Ambil data berdasarkan 'link'
-
-    return view('layouts.meta.fb_ads', compact('fbAd')); // Kirim data ke view
-}
+    public function show(FbAds $fbAd)
+    {
+        return view('layouts.meta.fb_ads', compact('fbAd'));
+    }
 
     /**
      * Show the form for editing the specified resource.
      */
     public function edit(FbAds $fbAd)
     {
-        // dd($fbAd);
         return view('fbAds.edit', compact('fbAd'));
     }
-
 
     /**
      * Update the specified resource in storage.
@@ -84,52 +76,43 @@ class FbAdsController extends Controller
             'title' => 'required',
             'price' => 'required',
             'image' => 'nullable|image|mimes:jpeg,png,jpg,gif|max:1024',
-            'link' => 'required|unique:fb_ads,link|string|max:255',
+            'link' => 'required|unique:fb_ads,link,' . $fbAd->id . '|string|max:255',
         ]);
 
-        // Inisialisasi nama file untuk gambar
-        $fileName = $fbAd->image;
-
-        // Jika ada file gambar baru yang diunggah
+        // Update image if a new one is uploaded
         if ($request->hasFile('image')) {
-            $file = $request->file('image');
-            $fileName = $file->getClientOriginalName();
-            $filePath = public_path() . '/image/fbadds/';
-
-            // Hapus gambar lama jika ada
-            if (file_exists($filePath . $fbAd->image)) {
-                unlink($filePath . $fbAd->image);
+            // Delete old image from storage
+            if (Storage::exists('public/fbadds/' . $fbAd->image)) {
+                Storage::delete('public/fbadds/' . $fbAd->image);
             }
 
-            // Simpan gambar baru
-            $file->move($filePath, $fileName);
+            // Store new image
+            $imagePath = $request->file('image')->storeAs('public/fbadds', uniqid() . '.' . $request->file('image')->getClientOriginalExtension());
+            $fbAd->image = basename($imagePath);
         }
 
-        // Update data FbAds
+        // Update FbAd data
         $fbAd->update([
             'title' => $validatedData['title'],
             'price' => $validatedData['price'],
-            'image' => $fileName,
             'link' => $validatedData['link'],
         ]);
 
         return redirect()->route('fbAds.index')->with('success', 'Program berhasil diperbarui');
     }
 
-
     /**
      * Remove the specified resource from storage.
      */
-    public function destroy(FbAds $fbAds)
+    public function destroy(FbAds $fbAd)
     {
-
-        $filePath = public_path() . '/image/fbadds/' . $fbAds->image;
-
-        if (file_exists($filePath)) {
-            unlink($filePath);
+        // Delete the image from storage
+        if (Storage::exists('public/fbadds/' . $fbAd->image)) {
+            Storage::delete('public/fbadds/' . $fbAd->image);
         }
 
-        $fbAds->delete();
+        // Delete the FbAd record
+        $fbAd->delete();
 
         return redirect()->route('fbAds.index')->with('success', 'Program berhasil dihapus');
     }
