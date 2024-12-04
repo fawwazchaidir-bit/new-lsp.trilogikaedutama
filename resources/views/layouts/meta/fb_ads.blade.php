@@ -16,7 +16,8 @@
                 </div>
 
                 <!-- Main image -->
-                <img src="{{asset('image/fbadds/'. $data->image)}}" alt="Program Image"
+                <img src="{{ asset('storage/fbadds/' . $data->image) }}" alt="Program Image"
+
                     class="object-cover w-full h-full transition-all duration-700 transform scale-100 group-hover:scale-110" />
 
                 <!-- Content overlay -->
@@ -92,7 +93,7 @@
                     <div class="flex items-center mb-4">
                         <input type="checkbox" id="agreeCheckbox" name="agree" class="mr-2" />
                         <label for="agreeCheckbox" class="text-sm text-gray-700">Saya bersedia mendapatkan
-                            informasi</label>
+                            informasi lengkap terkait program ini</label>
                     </div>
 
                     <!-- Submit Button -->

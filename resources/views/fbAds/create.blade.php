@@ -23,22 +23,23 @@
 
                 <!-- Menampilkan pesan error umum -->
                 @if($errors->any())
-                    <div class="alert alert-danger">
-                        <ul>
-                            @foreach($errors->all() as $error)
-                                <li>{{ $error }}</li>
-                            @endforeach
-                        </ul>
-                    </div>
+                <div class="alert alert-danger">
+                    <ul>
+                        @foreach($errors->all() as $error)
+                        <li>{{ $error }}</li>
+                        @endforeach
+                    </ul>
+                </div>
                 @endif
 
                 <div class="row">
                     <div class="col-6">
                         <div class="form-group">
                             <label for="basicInput">Title</label>
-                            <input type="text" name="title" class="form-control @error('title') is-invalid @enderror" value="{{ old('title') }}">
+                            <input type="text" name="title" class="form-control @error('title') is-invalid @enderror"
+                                value="{{ old('title') }}">
                             @error('title')
-                                <div class="invalid-feedback">{{ $message }}</div>
+                            <div class="invalid-feedback">{{ $message }}</div>
                             @enderror
                         </div>
                     </div>
@@ -46,9 +47,10 @@
                     <div class="col-6">
                         <div class="form-group">
                             <label for="basicInput">Price</label>
-                            <input type="text" name="price" class="form-control @error('price') is-invalid @enderror" value="{{ old('price') }}">
+                            <input type="number" name="price" class="form-control @error('price') is-invalid @enderror"
+                                value="{{ old('price') }}" min="500000">
                             @error('price')
-                                <div class="invalid-feedback">{{ $message }}</div>
+                            <div class="invalid-feedback">{{ $message }}</div>
                             @enderror
                         </div>
                     </div>
@@ -58,7 +60,7 @@
                             <label for="basicInput">Image</label>
                             <input type="file" name="image" class="form-control @error('image') is-invalid @enderror">
                             @error('image')
-                                <div class="invalid-feedback">{{ $message }}</div>
+                            <div class="invalid-feedback">{{ $message }}</div>
                             @enderror
                         </div>
                     </div>
@@ -66,12 +68,25 @@
                     <div class="col-6">
                         <div class="form-group">
                             <label for="basicInput">Link</label>
-                            <input type="text" name="link" class="form-control @error('link') is-invalid @enderror" value="{{ old('link') }}">
+                            <input type="text" name="link" class="form-control @error('link') is-invalid @enderror"
+                                value="{{ old('link') }}">
                             @error('link')
-                                <div class="invalid-feedback">{{ $message }}</div>
+                            <div class="invalid-feedback">{{ $message }}</div>
                             @enderror
                         </div>
                     </div>
+
+                    {{-- <div class="col-6">
+                        <div class="form-group">
+                            <label for="pixel_id">Pixel ID</label>
+                            <input type="text" name="pixel_id"
+                                class="form-control @error('pixel_id') is-invalid @enderror"
+                                value="{{ old('pixel_id') }}">
+                            @error('pixel_id')
+                            <div class="invalid-feedback">{{ $message }}</div>
+                            @enderror
+                        </div>
+                    </div> --}}
                 </div>
 
                 <div class="row">
