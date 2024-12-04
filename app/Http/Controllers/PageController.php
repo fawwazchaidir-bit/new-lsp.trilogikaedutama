@@ -20,10 +20,7 @@ class PageController extends Controller
 {
     //
 
-    public function __construct()
-    {
-
-    }
+    public function __construct() {}
     public function home()
     {
         $cards = Card::all();
@@ -106,10 +103,10 @@ class PageController extends Controller
         $harga = 0;
         $status = '';
         if ($request->input('harga') == 'DP') {
-            if($program->harga_dp > 100){
+            if ($program->harga_dp > 100) {
                 $harga = $program->harga_dp;
                 $status = 'process_dp';
-            }else{
+            } else {
                 $harga = $program->harga;
                 $status = 'process_full';
             }
@@ -283,31 +280,42 @@ class PageController extends Controller
         return view('refund-policy');
     }
 
-    // controller meta
-    public function meta($id) {
-        $data = FbAds::findOrFail($id);
-        return view('layouts.meta.fb_ads', compact('data'));
+    // controller metas
+    public function meta($link)
+    {
+        $data = FbAds::where('link', $link)->firstOrFail();
+
+    // Kirim data ke view
+    return view('layouts.meta.fb_ads', compact('data'));
+
     }
 
     public function metaStore(Request $request)
-{
-    // Ambil data yang dikirimkan dari form
-    $phone = $request->input('phone'); // Nomor telepon (dengan kode negara)
-    $countryCode = $request->input('country_code'); // Kode negara
+    {
+        // Validasi input
+        $request->validate([
+            'phone' => 'required|string',
+            'fbads_id' => 'required|integer',
+            'name' => 'required|string',
+            'institution' => 'nullable|string',
+        ]);
 
-    // Gabungkan kode negara dengan nomor telepon untuk disimpan
-    $fullPhoneNumber = '+' . $countryCode . $phone;
-
-    // Simpan data ke database
-    $message = FbMessage::create([
-        'fbads_id' => $request->input('fbads_id'),
-        'name' => $request->input('name'),
-        'no_tlp' => $fullPhoneNumber, // Menyimpan nomor telepon lengkap
-        'instansi' => $request->input('institution'),
-    ]);
+        // Ambil data dari form
+        $phone = $request->input('phone'); // Nomor telepon lengkap (dengan kode negara)
 
 
-    return view('layouts.meta.sukses')->with('success', 'Data berhasil disimpan!');
-}
+        // Simpan data ke database jika belum ada
+        FbMessage::create([
+            'fbads_id' => $request->input('fbads_id'),
+            'name' => $request->input('name'),
+            'no_tlp' => $phone, // Menyimpan nomor telepon lengkap dengan kode negara
+            'instansi' => $request->input('institution'),
+        ]);
 
+        // Kembalikan tampilan sukses
+        return response()->json([
+            'message' => 'Data berhasil disimpan!',
+            'success' => true
+        ]);
+    }
 }

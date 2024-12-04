@@ -3,7 +3,8 @@
         <div class="sidebar-header position-relative">
             <div class="d-flex justify-content-between align-items-center">
                 <div class="logo">
-                    <a href="index.html"><img src="{{asset('mazer')}}/assets/images/logo/logo.svg" alt="Logo"
+                    <a href="{{route('dashboard')}}">
+                        <img src="{{asset('image/logoadmin.png')}}" alt="Logo"
                             srcset=""></a>
                 </div>
                 <div class="theme-toggle d-flex gap-2  align-items-center mt-2">
@@ -120,7 +121,7 @@
                 <li class="sidebar-item  has-sub">
                     <a href="#" class='sidebar-link'>
                         <i class="bi bi-facebook"></i>
-                        <span>Form Fb Adds</span>
+                        <span>Form Fb Ads</span>
                     </a>
                     <ul class="submenu">
                         <li class="submenu-item ">

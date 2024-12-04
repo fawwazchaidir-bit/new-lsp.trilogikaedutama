@@ -47,7 +47,8 @@ Route::get('/visi-misi', [PageController::class, 'visiMisi'])->name('page.visi-m
 Route::get('/history', [PageController::class, 'history'])->name('page.history');
 
 // route meta
-Route::get('/meta/{id}', [PageController::class, 'meta'])->name('page.meta');
+Route::get('/meta/{link}', [PageController::class, 'meta'])->name('page.meta');
+    
 
 Route::post('/meta/sukses', [PageController::class, 'metaStore'])->name('meta.store');
 
