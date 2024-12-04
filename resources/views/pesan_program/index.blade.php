@@ -31,7 +31,15 @@
     <div class="col-md-12">
         <div class="card">
             <div class="card-header">Data Pendaftaran Langsung</div>
-
+            <div class="row ps-4 pb-3">
+                <div class="col-3">
+                    <!-- Button trigger for export modal -->
+                    <button type="button" class="btn btn-outline-primary block" data-bs-toggle="modal"
+                    data-bs-target="#default">
+                    Export Excel
+                    </button>
+                </div>
+            </div>
             <div class="card-body">
                 <table id="tbl_list" class="table table-striped" cellspacing="0" width="100%">
                     <thead>
@@ -52,8 +60,46 @@
     </div>
 </div>
 
-<!-- Modal edit -->
 
+<!--Basic Modal -->
+<div class="modal fade text-left" id="default" tabindex="-1" role="dialog"
+aria-labelledby="myModalLabel1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-scrollable" role="document">
+        <form action="{{ route('pesan.program.export') }}" method="POST">
+            @csrf
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="myModalLabel1">Date Range Filter</h5>
+                <button type="button" class="close rounded-pill" data-bs-dismiss="modal"
+                    aria-label="Close">
+                    <i data-feather="x"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                   <div class="form-group">
+                       <label for="start_date">Start Date</label>
+                       <input type="date" name="start_date" class="form-control" id="start_date">
+                   </div>
+                   <div class="form-group">
+                       <label for="end_date">End Date</label>
+                       <input type="date" name="end_date" class="form-control" id="end_date">
+                   </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn" data-bs-dismiss="modal">
+                        <i class="bx bx-x d-block d-sm-none"></i>
+                        <span class="d-none d-sm-block">Close</span>
+                    </button>
+                    <button type="submit" name="submit" class="btn btn-primary ms-1" data-bs-dismiss="modal">
+                        <i class="bx bx-check d-block d-sm-none"></i>
+                        <span class="d-none d-sm-block">Export</span>
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+{{-- end modal --}}
 @endsection
 
 @section('script')
