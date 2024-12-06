@@ -108,9 +108,10 @@ Route::middleware(['auth', 'role:admin'])->group(function () {
     Route::resource('/admin/article', ArticleController::class);
 
     Route::resource('/admin/portofolio', PortofolioController::class);
+    Route::post('/admin/pesan-program/export', [PesanProgramController::class, 'export'])->name('pesan.program.export');
     Route::resource('/admin/pesan-program', PesanProgramController::class);
-    Route::resource('/admin/fbAds', FbAdsController::class);
 
+    Route::resource('/admin/fbAds', FbAdsController::class);
     Route::resource('/admin/fbMessage', FbMessageController::class);
     Route::post('/admin/fbMessage/update-status/{id}', [FbMessageController::class, 'updateStatus'])->name('fbMessage.update.status');
 

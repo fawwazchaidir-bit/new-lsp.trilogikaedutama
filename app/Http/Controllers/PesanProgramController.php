@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Exports\PesanProgramExport;
 use App\Models\PesanProgram;
 use App\Models\Program;
 use App\Models\Tag;
@@ -9,6 +10,7 @@ use Carbon\Carbon;
 use Illuminate\Http\Request;
 use Illuminate\Support\HtmlString;
 use Illuminate\Support\Facades\Storage;
+use Maatwebsite\Excel\Facades\Excel;
 use Midtrans\Transaction;
 use Midtrans\Config as MidtransConfig;
 use Midtrans\CoreApi as MidtransCoreApi;
@@ -177,5 +179,22 @@ class PesanProgramController extends Controller
     {
         $pesanProgram->delete();
         return redirect()->route('home')->with('success', 'Program berhasil di hapus');
+    }
+
+    public function export(Request $request){
+
+        $startDate = $request->start_date;
+        $endDate = $request->end_date;
+        // $data = PesanProgram::with('program')
+        // ->whereBetween('created_at', [$startDate, $endDate])
+        // ->get();
+        // dd($data);
+        // $request->validate([
+        //     'start_date' => 'required|date',
+        //     'end_date' => 'required|date|after_or_equal:start_date',
+        // ]);
+        $date = $startDate.'_'.$endDate;
+
+        return Excel::download(new PesanProgramExport($startDate, $endDate), 'pesan_program'.$date.'.xlsx');
     }
 }
