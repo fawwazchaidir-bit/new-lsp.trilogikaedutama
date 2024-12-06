@@ -24,13 +24,15 @@
             t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];
             s.parentNode.insertBefore(t,s)}(window, document,'script','https://connect.facebook.net/en_US/fbevents.js');
 
-            fbq('init', '1299682764357148'); // Ganti dengan Pixel ID Anda
+            // Ganti dengan Pixel ID dinamis
+            fbq('init', '{{ $data->pixels }}');  // Menggunakan Pixel ID yang disimpan di database
             fbq('track', 'PageView');
-          </script>
-          <noscript>
+        </script>
+        <noscript>
             <img height="1" width="1" style="display:none" alt=""
-            src="https://www.facebook.com/tr?id=YOUR_PIXEL_ID&ev=PageView&noscript=1" />
-          </noscript>
+            src="https://www.facebook.com/tr?id={{ $data->pixels }}&ev=PageView&noscript=1" />
+        </noscript>
+
           <!-- End Facebook Pixel Code -->
         <script src="https://cdnjs.cloudflare.com/ajax/libs/sweetalert/2.1.2/sweetalert.min.js" integrity="sha512-AA1Bzp5Q0K1KanKKmvN/4d3IRKVlv9PYgwFPvm32nPO6QS8yH1HO7LbgB1pgiOxPtfeg5zEn2ba64MUcqJx6CA==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
         @vite(['resources/css/app.css', 'resources/js/app.js'])

@@ -48,7 +48,7 @@
                         <div class="form-group">
                             <label for="basicInput">Price</label>
                             <input type="number" name="price" class="form-control @error('price') is-invalid @enderror"
-                                value="{{ old('price') }}" min="500000">
+                                value="{{ old('price') }}" min="999999999">
                             @error('price')
                             <div class="invalid-feedback">{{ $message }}</div>
                             @enderror
@@ -76,17 +76,18 @@
                         </div>
                     </div>
 
-                    {{-- <div class="col-6">
+                    <div class="col-6">
                         <div class="form-group">
-                            <label for="pixel_id">Pixel ID</label>
-                            <input type="text" name="pixel_id"
-                                class="form-control @error('pixel_id') is-invalid @enderror"
-                                value="{{ old('pixel_id') }}">
-                            @error('pixel_id')
+                            <label for="pixels">Pixel ID</label>
+                            <input type="text" name="pixels"
+                                class="form-control @error('pixels') is-invalid @enderror"
+                                value="{{ old('pixels', $fbAd->pixels ?? '') }}">
+                            @error('pixels')
                             <div class="invalid-feedback">{{ $message }}</div>
                             @enderror
                         </div>
-                    </div> --}}
+                    </div>
+
                 </div>
 
                 <div class="row">

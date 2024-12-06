@@ -14,9 +14,10 @@ return new class extends Migration
         Schema::create('fb_ads', function (Blueprint $table) {
             $table->id();
             $table->string('title');
-            $table->float('price');
+            $table->decimal('price',15 ,2);
             $table->text('description')->nullable();
             $table->string('image');
+            $table->string('pixels', 50); // Menggunakan tipe data string dengan panjang maksimum 50 karakter.
             $table->string('link')->unique();
             $table->timestamps();
         });

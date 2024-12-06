@@ -17,7 +17,6 @@
 
                 <!-- Main image -->
                 <img src="{{ asset('storage/fbadds/' . $data->image) }}" alt="Program Image"
-
                     class="object-cover w-full h-full transition-all duration-700 transform scale-100 group-hover:scale-110" />
 
                 <!-- Content overlay -->
@@ -55,6 +54,9 @@
                     @csrf
 
                     <input type="hidden" name="fbads_id" value="{{$data->id}}">
+                    <!-- Menambahkan Pixel ID sebagai input tersembunyi -->
+                    <input type="hidden" name="pixel_id" value="{{ $data->pixels }}">
+
 
                     <!-- Nama Lengkap -->
                     <div class="group">
@@ -152,6 +154,7 @@ form.addEventListener("submit", function(event) {
 });
 
 // Fungsi untuk handle submit AJAX
+// Fungsi untuk handle submit AJAX
 function handleSubmit(event) {
     event.preventDefault(); // Menghindari pengiriman form biasa
 
@@ -182,6 +185,7 @@ function handleSubmit(event) {
         alert('Terjadi kesalahan dalam pendaftaran');
     });
 }
+
 
 
     // Event listener untuk checkbox

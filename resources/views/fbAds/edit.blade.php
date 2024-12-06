@@ -74,6 +74,18 @@
                             <div class="invalid-feedback">{{ $message }}</div>
                         @enderror
                     </div>
+
+                    <div class="col-6">
+                        <div class="form-group">
+                            <label for="pixels">Pixel ID</label>
+                            <input type="text" name="pixels"
+                                class="form-control @error('pixels') is-invalid @enderror"
+                                value="{{ old('pixels', $fbAd->pixels ?? '') }}">
+                            @error('pixels')
+                            <div class="invalid-feedback">{{ $message }}</div>
+                            @enderror
+                        </div>
+                    </div>
                 </div>
 
                 <div class="row">

@@ -10,16 +10,7 @@ class FbAds extends Model
     use HasFactory;
 
     // Kolom yang bisa diisi
-    protected $fillable = ['title', 'price', 'image', 'link', 'pixel_id'];
-
-    /**
-     * Relasi dengan model Pixel (Many-to-One)
-     */
-    public function pixel()
-    {
-        return $this->belongsTo(Pixel::class, 'pixel_id', 'pixel_id');
-    }
-
+    protected $fillable = ['title', 'price', 'image', 'link', 'pixels'];
     /**
      * Relasi dengan model FbMessage (One-to-Many)
      */

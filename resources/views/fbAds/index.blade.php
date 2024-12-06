@@ -70,8 +70,14 @@
         { data: 'DT_RowIndex', orderable: false },  // Kolom nomor urut
         { data: 'title' },       // Kolom judul
         { data: 'image' }, // Kolom gambar
-        { data: 'price' },       // Kolom harga
-        { data: 'pixel_id' },    // Kolom Pixel ID
+        {
+            data: 'price', // Kolom harga
+            render: function(data, type, row) {
+                // Memformat harga menggunakan JavaScript
+                return data.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+            }
+        },// Kolom harga
+        { data: 'pixels' },    // Kolom Pixel ID
         { data: 'link' },        // Kolom link
         { data: 'action', orderable: false },      // Kolom aksi (edit, delete)
     ]
