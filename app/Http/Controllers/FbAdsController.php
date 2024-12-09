@@ -112,11 +112,12 @@ class FbAdsController extends Controller
             'pixels' => 'required|string|size:16', // Validasi pixels dengan panjang 16 karakter
         ]);
         
+        // dd(file_exists(public_path() . '/image/fbadds/' . $fbAd->image));
         // Jika ada gambar baru yang diupload
         if ($request->hasFile('image')) {
             // Menghapus gambar lama jika ada
-            if (Storage::exists('public/image/fbadds/' . $fbAd->image)) {
-                Storage::delete('public/image/fbadds/' . $fbAd->image);
+            if (file_exists(public_path() . '/image/fbadds/' . $fbAd->image)) {
+                unlink(public_path('image/fbadds/' . $fbAd->image));
             }
 
             // Menyimpan gambar baru
@@ -145,8 +146,8 @@ class FbAdsController extends Controller
     {
         try {
             // Menghapus gambar dari storage
-            if (Storage::exists('public/fbadds/' . $fbAd->image)) {
-                Storage::delete('public/fbadds/' . $fbAd->image);
+            if (Storage::exists('public/image/fbadds/' . $fbAd->image)) {
+                Storage::delete('public/image/fbadds/' . $fbAd->image);
             }
 
             // Menghapus record FbAd
