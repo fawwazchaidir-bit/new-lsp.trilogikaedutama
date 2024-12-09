@@ -9,6 +9,8 @@
             class="overflow-hidden shadow-2xl bg-white/80 rounded-3xl hover:shadow-indigo-200/50 transition-all duration-300">
 
             <!-- Image Section -->
+            <a href="{{ asset('image/fbadds/' . $data->image) }}">
+           
             <div class="relative w-full h-72 sm:h-96 md:h-[28rem] group overflow-hidden">
                 <!-- Background gradient overlay -->
                 <div
@@ -16,8 +18,10 @@
                 </div>
 
                 <!-- Main image -->
-                <img src="{{ asset('storage/fbadds/' . $data->image) }}" alt="Program Image"
-                    class="object-cover w-full h-full transition-all duration-700 transform scale-100 group-hover:scale-110" />
+                <img src="{{ asset('image/fbadds/' . $data->image) }}" alt="Program Image"
+                    class="object-contain w-full h-full transition-all duration-700 transform scale-100 group-hover:scale-110" />
+                   
+                        <img src="{{ asset('image/fbadds/' . $data->image) }}" alt="Description of image" class="w-full h-full object-contain">
 
                 <!-- Content overlay -->
                 <div class="absolute inset-0 flex flex-col justify-end">
@@ -25,28 +29,28 @@
                     <div
                         class="p-6 sm:p-8 md:p-10 space-y-4 transition-all duration-500 transform translate-y-2 group-hover:translate-y-0">
                         <!-- Badge -->
-                        <div
+                        {{-- <div
                             class="inline-flex items-center px-3 py-1 text-xs text-white bg-indigo-600/80 backdrop-blur-sm rounded-full md:text-sm group-hover:bg-indigo-500/90">
 
                             <span>{{$data->price}}</span>
-                        </div>
+                        </div> --}}
 
                         <!-- Heading and description -->
                         <div class="space-y-3">
-                            <h2
+                            {{-- <h2
                                 class="text-2xl font-bold text-white sm:text-3xl md:text-4xl group-hover:text-indigo-100 transition-all duration-300">
                                 {{$data->title}}
-                            </h2>
+                            </h2> --}}
                         </div>
                     </div>
                 </div>
             </div>
-
+            </a>
             <!-- Form Section -->
             <div class="p-6 md:p-8">
                 <div class="text-center mb-6 md:mb-8">
                     <h3 class="text-2xl font-bold text-gray-900 md:text-3xl mb-2">Formulir Pendaftaran</h3>
-                    <p class="text-sm text-gray-600 md:text-base">Mulai langkah pertama Anda menuju kesuksesan</p>
+                    <p class="text-sm text-gray-600 md:text-base">{{$data->title}}</p>
                 </div>
 
                 <!-- Form Input -->

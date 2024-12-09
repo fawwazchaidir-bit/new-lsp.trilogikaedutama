@@ -23,9 +23,9 @@ class FbAdsController extends Controller
                 ->addIndexColumn()
                 ->addColumn('action', function ($row) {
                     return '
-                        <a href="' . route('fbAds.edit', $row->id) . '" class="btn btn-warning btn-sm">Edit</a>
-                        <button type="button" onclick="deletePost(' . $row->id . ')" class="btn btn-danger btn-sm">Delete</button>
-                        <a href="' . route('page.meta', ['link' => $row->link]) . '" class="btn btn-info">Show</a>
+                        <a href="' . route('fbAds.edit', $row->id) . '" class="btn btn-primary"><i class="bi bi-pencil"></i></a>
+                        <a href="' . route('page.meta', ['link' => $row->link]) . '" class="btn btn-primary" target="_blank"><i class="bi bi-eye"></i></a>
+                        <button type="button" onclick="deletePost(' . $row->id . ')" class="btn btn-danger"><i class="bi bi-trash"></i></button>
                     ';
                 })
                 ->addColumn('image', function ($row) {
@@ -54,6 +54,8 @@ class FbAdsController extends Controller
      */
     public function store(Request $request)
     {
+        $date = str_replace([' ', '-', ':'], '', date('Y-m-d', time()));
+
         // Validasi data yang diterima dari form
         $validatedData = $request->validate([
             'title' => 'required|string|max:255',
@@ -63,17 +65,22 @@ class FbAdsController extends Controller
             'pixels' => 'required|string|size:16', // Validasi pixels dengan panjang 16 karakter
         ]);
 
-        // Pastikan harga disimpan dengan format yang benar
-        $validatedData['price'] = number_format($validatedData['price'], 2, ',', '.');
+        // Menyimpan gambar yang diupload
+        if($request->hasFile('image')) {
+            $file = $request->file('image');
+            $fileName = $date. '_' . $file->getClientOriginalName();
+            $filePath = public_path() . '/image/fbadds/';
+            $file->move($filePath, $fileName);
+        }
 
         // Menyimpan gambar yang diupload
-        $imagePath = $request->file('image')->storeAs('public/fbadds', uniqid() . '.' . $request->file('image')->getClientOriginalExtension());
+        // $imagePath = $request->file('image')->storeAs('public/fbadds', uniqid() . '.' . $request->file('image')->getClientOriginalExtension());
 
         // Membuat record FbAd
         $fbAd = FbAds::create([
             'title' => $validatedData['title'],
             'price' => $validatedData['price'],
-            'image' => basename($imagePath),
+            'image' => $fileName,
             'link' => $validatedData['link'],
             'pixels' => $validatedData['pixels'], // Menyimpan pixel_id
         ]);
@@ -94,6 +101,8 @@ class FbAdsController extends Controller
      */
     public function update(Request $request, FbAds $fbAd)
     {
+        $date = str_replace([' ', '-', ':'], '', date('Y-m-d', time()));
+        $fileName = $fbAd->image;
         // Validasi data yang diterima dari form
         $validatedData = $request->validate([
             'title' => 'required|string|max:255',
@@ -102,17 +111,19 @@ class FbAdsController extends Controller
             'link' => 'required|unique:fb_ads,link,' . $fbAd->id . '|string|max:255',
             'pixels' => 'required|string|size:16', // Validasi pixels dengan panjang 16 karakter
         ]);
-
+        
         // Jika ada gambar baru yang diupload
         if ($request->hasFile('image')) {
             // Menghapus gambar lama jika ada
-            if (Storage::exists('public/fbadds/' . $fbAd->image)) {
-                Storage::delete('public/fbadds/' . $fbAd->image);
+            if (Storage::exists('public/image/fbadds/' . $fbAd->image)) {
+                Storage::delete('public/image/fbadds/' . $fbAd->image);
             }
 
             // Menyimpan gambar baru
-            $imagePath = $request->file('image')->storeAs('public/fbadds', uniqid() . '.' . $request->file('image')->getClientOriginalExtension());
-            $fbAd->image = basename($imagePath);
+            $file = $request->file('image');
+            $fileName = $date. '_' . $file->getClientOriginalName();
+            $filePath = public_path() . '/image/fbadds/';
+            $file->move($filePath, $fileName);
         }
 
         // Memperbarui data FbAd
@@ -121,7 +132,7 @@ class FbAdsController extends Controller
             'price' => $validatedData['price'],
             'link' => $validatedData['link'],
             'pixels' => $validatedData['pixels'], // Memperbarui pixel_id
-            'image' => $fbAd->image,
+            'image' => $fileName,
         ]);
 
         return redirect()->route('fbAds.index')->with('success', 'Iklan Facebook berhasil diperbarui');

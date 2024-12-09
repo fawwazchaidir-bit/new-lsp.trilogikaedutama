@@ -34,12 +34,11 @@
                 <a href="{{ route('fbAds.create') }}" class="btn btn-success mb-3">Tambah Iklan</a>
 
                 <!-- Tabel data -->
-                <table id="tbl_list" class="table table-striped table-bordered" cellspacing="0" width="100%">
+                <table id="tbl_list" class="table table-striped" cellspacing="0" width="100%">
                     <thead>
                         <tr>
                             <th>No</th>
                             <th>Title</th>
-                            <th>Image</th>
                             <th>Price</th>
                             <th>Pixel ID</th>
                             <th>Link</th>
@@ -69,12 +68,11 @@
         columns: [
         { data: 'DT_RowIndex', orderable: false },  // Kolom nomor urut
         { data: 'title' },       // Kolom judul
-        { data: 'image' }, // Kolom gambar
         {
             data: 'price', // Kolom harga
             render: function(data, type, row) {
-                // Memformat harga menggunakan JavaScript
-                return data.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+                // format to IDR Rupiah
+                return 'Rp ' + data.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ".");
             }
         },// Kolom harga
         { data: 'pixels' },    // Kolom Pixel ID
@@ -87,7 +85,7 @@
 
 // Fungsi untuk menghapus data menggunakan Fetch API
 function deletePost(postId) {
-    if (confirm('Apakah Anda yakin ingin menghapus posting ini?')) {
+    if (confirm('Apakah Anda yakin ingin menghapus iklan ini?')) {
         // Jika pengguna mengonfirmasi, maka lanjutkan untuk menghapus data
         fetch('/admin/fbAds/' + postId, {
             method: 'DELETE',

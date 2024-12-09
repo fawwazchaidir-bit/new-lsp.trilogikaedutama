@@ -48,7 +48,7 @@
                         <div class="form-group">
                             <label for="basicInput">Price</label>
                             <input type="number" name="price" class="form-control @error('price') is-invalid @enderror"
-                                value="{{ old('price') }}" min="999999999">
+                                value="{{ old('price') }}">
                             @error('price')
                             <div class="invalid-feedback">{{ $message }}</div>
                             @enderror
