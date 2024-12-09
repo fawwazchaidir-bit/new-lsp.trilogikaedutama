@@ -54,7 +54,7 @@ class FbAdsController extends Controller
      */
     public function store(Request $request)
     {
-        $date = str_replace([' ', '-', ':'], '', date('Y-m-d', time()));
+        $date = str_replace([' ', '-', ':'], '', date('Y-m-d_H:i:s', time()));
 
         // Validasi data yang diterima dari form
         $validatedData = $request->validate([
@@ -101,7 +101,7 @@ class FbAdsController extends Controller
      */
     public function update(Request $request, FbAds $fbAd)
     {
-        $date = str_replace([' ', '-', ':'], '', date('Y-m-d', time()));
+        $date = str_replace([' ', '-', ':'], '', date('Y-m-d_H:i:s', time()));
         $fileName = $fbAd->image;
         // Validasi data yang diterima dari form
         $validatedData = $request->validate([
