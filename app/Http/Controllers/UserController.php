@@ -14,8 +14,21 @@ class UserController extends Controller
      */
     public function index()
     {
-        
         // dd($users);
+        if(request()->ajax()){
+            $users = User::orderBy('created_at','desc');
+            $number = 1;
+            return datatables()->of($users)
+            ->addColumn('DT_RowIndex', function() use (&$number) {
+                return $number++;
+            })
+            ->addColumn('action', function ($row) {
+                $button = '<a href="javascript:void(0)" id="btn-edit-post" class="btn icon btn-primary btn-edit" data-id=' .$row->id.'><i class="bi bi-diagram-2"></i></a>';
+                return new HtmlString($button);
+            })
+            ->make(true);
+            
+        }
         return view('user.index');
     }
 

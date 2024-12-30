@@ -10,18 +10,23 @@
 
         }
 
-        .bg-image {
+        .bg-cyan-white {
+            background-color: rgb(138, 220, 193);
+        }
+
+        /* .bg-image {
             background-image: url('image/lpk_te.png');
             width: 100%;
             height: 100%;
             background-size: contain;
-            /* Adjust to cover or contain based on your requirement */
-            background-repeat: no-repeat;
+             */
+        /* Adjust to cover or contain based on your requirement */
+        /* background-repeat: no-repeat;
             background-position: center center;
             opacity: 0.1;
             position: absolute;
-            /* object-fit: none; */
-        }
+            
+        } */
 
         table {
             font-family: Arial, Helvetica, sans-serif;
@@ -64,20 +69,21 @@
         }
 
         .table-border {
-            border: 1px solid #dddddd;
+            border: 1px solid #7c7c7c;
         }
 
         .table-border tr td {
-            border: 1px solid #dddddd;
+            border: 1px solid #7c7c7c;
             /* Atur ketebalan dan warna border sel sesuai kebutuhan */
         }
 
         .table-border tr th {
-            border: 1px solid #dddddd;
+            border: 1px solid #7c7c7c;
         }
+
         .capitalize {
-  text-transform: capitalize;
-}
+            text-transform: capitalize;
+        }
     </style>
 </head>
 @php
@@ -201,7 +207,7 @@
             <td></td>
             <td>Jabatan</td>
             <td>:</td>
-            <td>{{ $dataKerja->jabatan ?? '-'}}</td>
+            <td>{{ $dataKerja->jabatan ?? '-' }}</td>
         </tr>
         <tr>
             <td></td>
@@ -219,18 +225,18 @@
             <td></td>
             <td>E-mail</td>
             <td>:</td>
-            <td>{{ $dataKerja->email_kantor ?? '-'}}</td>
+            <td>{{ $dataKerja->email_kantor ?? '-' }}</td>
         </tr>
         <tr>
             <td></td>
             <td>Fax</td>
             <td>:</td>
-            <td>{{ $dataKerja->fax_kantor ?? '-'}}</td>
+            <td>{{ $dataKerja->fax_kantor ?? '-' }}</td>
         </tr>
     </table>
     <div class="footer-red">
-        <hr style="height:4px;border-width:0;background-color:rgb(228, 29, 29); ">
-        <div style="font-size: 0.7em;">Trilogika Edutama {{ Carbon::now()->isoFormat('YYYY') }}</div>
+        <hr style="height:4px;border-width:0;background-color:rgb(29, 228, 145); ">
+        <div style="font-size: 0.7em;">LSP Pariwisata Indo Nusa {{ Carbon::now()->isoFormat('YYYY') }}</div>
     </div>
     {{-- bagian 2 --}}
     <div class="page-break"></div>
@@ -263,7 +269,7 @@
         <br>
         <b>Daftar Unit Kompetensi sesuai kemasan:</b>
         <table class="table-border">
-            <tr style="background-color:rgb(220, 138, 138)">
+            <tr class="bg-cyan-white">
                 <th><b>No</b></th>
                 <th><b>Kode Unit</b></th>
                 <th><b>Judul Unit</b></th>
@@ -281,13 +287,13 @@
         <br>
         <b>Bagian 3: Bukti Kelengkapan Pemohon <br>Bukti Persyaratan Dasar Pemohon</b>
         <table class="table-border">
-            <tr style="background-color:rgb(220, 138, 138)" class="text-center">
+            <tr class="text-center bg-cyan-white">
                 <th rowspan="2" width="5%">No</th>
                 <th rowspan="2" width="40%">Bukti Persyaratan dasar</th>
                 <th colspan="2" width="30%">Ada</th>
                 <th rowspan="2" width="25%">Tidak Ada</th>
             </tr>
-            <tr style="background-color: rgb(220, 138, 138)" class="text-center">
+            <tr class="text-center bg-cyan-white">
                 <td><b>Memenuhi Syarat</b></td>
                 <td><b>Tidak Memenuhi Syarat</b></td>
             </tr>
@@ -331,41 +337,41 @@
     <div class="page-break"></div>
     <div class="flex-container">
         <div class="bg-image"></div>
-    </table>
-    <table class="table-border">
-        <tr >
-            <td rowspan="3" width="50%" style="vertical-align: baseline"><b>Rekomendasi (diisi oleh LSP):</b>
-                Berdasarkan ketentuan persyaratan dasar, maka pemohon: 
-                @if ($dataSertif->status == 'diterima')
-                    <b>Diterima / <del>Tidak diterima</del></b>
-                @else
-                   <b><del>Diterima</del> / Tidak Diterima</b>
-                @endif
-                sebagai peserta  sertifikasi
+        </table>
+        <table class="table-border">
+            <tr>
+                <td rowspan="3" width="50%" style="vertical-align: baseline"><b>Rekomendasi (diisi oleh LSP):</b>
+                    Berdasarkan ketentuan persyaratan dasar, maka pemohon:
+                    @if ($dataSertif->status == 'diterima')
+                        <b>Diterima / <del>Tidak diterima</del></b>
+                    @else
+                        <b><del>Diterima</del> / Tidak Diterima</b>
+                    @endif
+                    sebagai peserta sertifikasi
                 </td>
-            <td colspan="2"><b>Pemohon / Kandidat</b></td>
-        </tr>
-        <tr>
-            <td width="20%">Nama</td>
-            <td  width="30%"></td>
-        </tr>
-        <tr>
-            <td>Tanda Tangan</td>
-            <td height="60px"></td>
-        </tr>
-        <tr>
-            <td rowspan="3" width="60%" style="vertical-align: baseline"><b>Catatan :</b></td>
-            <td colspan="2"><b>Admin LSP</b></td>
-        </tr>
-        <tr>
-            <td>Nama</td>
-            <td></td>
-        </tr>
-        <tr>
-            <td>Tanda Tangan</td>
-            <td height="60px"></td>
-        </tr>
-    </table>
+                <td colspan="2"><b>Pemohon / Kandidat</b></td>
+            </tr>
+            <tr>
+                <td width="20%">Nama</td>
+                <td width="30%"></td>
+            </tr>
+            <tr>
+                <td>Tanda Tangan</td>
+                <td height="60px"></td>
+            </tr>
+            <tr>
+                <td rowspan="3" width="60%" style="vertical-align: baseline"><b>Catatan :</b></td>
+                <td colspan="2"><b>Admin LSP</b></td>
+            </tr>
+            <tr>
+                <td>Nama</td>
+                <td></td>
+            </tr>
+            <tr>
+                <td>Tanda Tangan</td>
+                <td height="60px"></td>
+            </tr>
+        </table>
     </div>
 </body>
 

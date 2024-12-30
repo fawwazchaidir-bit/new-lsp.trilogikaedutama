@@ -23,7 +23,7 @@ class UserSeeder extends Seeder
         ];
         $admin = User::create(array_merge([
             'name' => 'trilogikaedutama',
-            'email' => 'trilogika@edutama.com',
+            'email' => 'trilogikaedutamayk@gmail.com',
         ], $adminValue));
 
         $user = User::create(array_merge([
@@ -34,7 +34,7 @@ class UserSeeder extends Seeder
             'remember_token' => Str::random(10)
         ]));
 
-        $roles = ['admin', 'guest'];
+        $roles = ['admin','co-admin', 'guest'];
         foreach ($roles as $role) {
             Role::create(['name' => $role]);
         }
