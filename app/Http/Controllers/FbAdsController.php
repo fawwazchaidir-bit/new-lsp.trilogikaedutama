@@ -109,7 +109,7 @@ class FbAdsController extends Controller
             'price' => 'required|numeric',
             'image' => 'nullable|image|mimes:jpeg,png,jpg,gif|max:1024',
             'link' => 'required|unique:fb_ads,link,' . $fbAd->id . '|string|max:255',
-            'pixels' => 'required|string|size:16', // Validasi pixels dengan panjang 16 karakter
+            'pixels' => 'required|string|max:16', // Validasi pixels dengan panjang 16 karakter
         ]);
         
         // dd(file_exists(public_path() . '/image/fbadds/' . $fbAd->image));
