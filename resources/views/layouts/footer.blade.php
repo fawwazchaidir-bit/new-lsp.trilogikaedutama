@@ -1,4 +1,3 @@
-
 <!-- Your page content -->
 
 <!-- Footer -->
@@ -30,9 +29,12 @@
                 <div class="col-6 col-md-4 col-lg-3 col-xl-3 mb-md-0 mb-4">
                     <!-- Links -->
                     <h6 class="text-uppercase fw-bold mb-4 text-white">Contact</h6>
-                    <p class="contact-item"><i class="fas fa-home text-white"></i><span class="text-white">Jl. Nogosaren Kidul, Nogosaren, Nogotirto, Gamping, Sleman, DI Yogyakarta 55592</span></p>
-                    <p class="contact-item text-break"><i class="fas fa-envelope text-white"></i><a href="mailto:trilogikaedutamayk@gmail.com" class="text-white">trilogikaedutamayk@gmail.com</a></p>
-                    <p class="contact-item"><i class="fas fa-phone-alt text-white"></i><span class="text-white"> 0857-0124-6319</span></p>
+                    <p class="contact-item"><i class="fas fa-home text-white"></i><span class="text-white">Jl. Nogosaren
+                            Kidul, Nogosaren, Nogotirto, Gamping, Sleman, DI Yogyakarta 55592</span></p>
+                    <p class="contact-item text-break"><i class="fas fa-envelope text-white"></i><a
+                            href="mailto:info@trilogikaedutama.id" class="text-white"> info@trilogikaedutama.id</a></p>
+                    <p class="contact-item"><i class="fas fa-phone-alt text-white"></i><span class="text-white">
+                            0857-0124-6319</span></p>
                 </div>
                 <!-- Grid column -->
 
@@ -48,11 +50,15 @@
                 <div class="col-6 col-md-4 col-lg-3 col-xl-3 mb-md-0 mb-4">
                     <!-- Links -->
                     <h6 class="text-uppercase fw-bold mb-4 text-white">Follow Us</h6>
-                    <a href="https://www.facebook.com/trilogikaedutama?locale=id_ID" type="button" class="btn btn-floating btn-danger btn-lg"><i class="fab fa-facebook-f"></i></a>
-                    <a href="https://www.instagram.com/trilogikaedutama" type="button" class="btn btn-floating btn-danger btn-lg"><i class="fab fa-instagram"></i></a>
+                    <a href="https://www.facebook.com/trilogikaedutama?locale=id_ID" type="button"
+                        class="btn btn-floating btn-danger btn-lg"><i class="fab fa-facebook-f"></i></a>
+                    <a href="https://www.instagram.com/trilogikaedutama" type="button"
+                        class="btn btn-floating btn-danger btn-lg"><i class="fab fa-instagram"></i></a>
                     <h6 class="text-uppercase fw-bold mb-4 text-white"></h6>
-                    <a href="https://www.tiktok.com/@trilogikaedutama" type="button" class="btn btn-floating btn-danger btn-lg"><i class="fab fa-tiktok"></i></a>
-                    <a href="https://www.youtube.com/@TrilogikaEdutama" type="button" class="btn btn-floating btn-danger btn-lg"><i class="fab fa-youtube"></i></a>
+                    <a href="https://www.tiktok.com/@trilogikaedutama" type="button"
+                        class="btn btn-floating btn-danger btn-lg"><i class="fab fa-tiktok"></i></a>
+                    <a href="https://www.youtube.com/@TrilogikaEdutama" type="button"
+                        class="btn btn-floating btn-danger btn-lg"><i class="fab fa-youtube"></i></a>
                 </div>
                 <!-- Grid column -->
             </div>
@@ -73,7 +79,8 @@
 <div id="WhatsApp"></div>
 
 <!-- Scripts -->
-<script src="https://code.jquery.com/jquery-3.7.1.min.js" integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=" crossorigin="anonymous"></script>
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"
+    integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=" crossorigin="anonymous"></script>
 <script src="{{ asset('front') }}/assets/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
 <script src="{{ asset('front') }}/assets/js/owl-carousel.js"></script>
 <script src="{{ asset('front') }}/assets/js/lightbox.js"></script>
@@ -95,4 +102,5 @@
     });
 </script>
 </body>
+
 </html>

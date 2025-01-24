@@ -62,7 +62,7 @@ class FbAdsController extends Controller
             'price' => 'required|numeric|min:0',
             'image' => 'required|image|mimes:jpeg,png,jpg,gif|max:2084',
             'link' => 'required|unique:fb_ads,link|string|max:255',
-            'pixels' => 'required|string|size:16', // Validasi pixels dengan panjang 16 karakter
+            'pixels' => 'required|string|max:16',
         ]);
 
         // Menyimpan gambar yang diupload

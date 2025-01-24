@@ -22,8 +22,9 @@
         }
 
         .scroll-to-section {
-         text-align: center; /* atau atur sesuai tata letak menu */
-         display: inline-block;
+            text-align: center;
+            /* atau atur sesuai tata letak menu */
+            display: inline-block;
         }
 
         /* For screens up to 600px wide */
@@ -53,7 +54,7 @@
     <nav class="main-nav">
         <!-- ***** Logo Start ***** -->
         <a href="{{ route('page.home') }}" class="logo" style="font-size: 16px;">
-            <img src="{{asset('front/assets/images/lpk.svg')}}" alt="" style="width: 60px;">
+            <img src="{{ asset('front/assets/images/lpk.svg') }}" alt="" style="width: 60px;">
             <span class="logo-text">Trilogika Edutama</span>
         </a>
         <!-- ***** Logo End ***** -->
@@ -61,12 +62,13 @@
         <ul class="nav">
             <li class="scroll-to-section"><a href="/">Home</a></li>
 
-        <li class="{{request()->segment(1) ? '': 'scroll-to-section'}}"><a href="{{route('page.programs')}}">Program</a></li>
-        <li class="{{ request()->segment(1) == 'articles' ? '' : 'scroll-to-section' }}">
-            <a href="/articles">Artikel</a>
-        </li>
-            <li class="{{request()->segment(1) ? '': ''}}"><a href="{{ route("page.contact") }}">Kontak</a></li>
-            <li class="has-sub">
+            <li class="{{ request()->segment(1) ? '' : 'scroll-to-section' }}"><a
+                    href="{{ route('page.programs') }}">Program</a></li>
+            <li class="{{ request()->segment(1) == 'articles' ? '' : 'scroll-to-section' }}">
+                <a href="/articles">Artikel</a>
+            </li>
+            <li class="{{ request()->segment(1) ? '' : '' }}"><a href="{{ route('page.contact') }}">Kontak</a></li>
+            {{-- <li class="has-sub">
                 <a href="javascript:void(0)">Privacy Policy</a>
                 <ul class="sub-menu" style="list-style: none; width:300px;">
 
@@ -75,7 +77,7 @@
                     <li class="{{request()->segment(1) ? '': ''}}"><a href="{{ route("page.refund_policy")}}">Refund Policy</a></li>
 
                 </ul>
-            </li>
+            </li> --}}
         </ul>
         <a class="menu-trigger">
             <span>Menu</span>
