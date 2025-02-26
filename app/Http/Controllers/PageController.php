@@ -84,7 +84,7 @@ class PageController extends Controller
     {
         $validate = $request->validate([
             'nama' => 'required',
-            'email' => 'required',
+            'email' => 'required|email',
             'no_hp' => 'required',
             'tempat_lahir' => 'required',
             'tgl_lahir' => 'required',
