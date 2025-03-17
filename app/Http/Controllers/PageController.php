@@ -23,13 +23,12 @@ class PageController extends Controller
     public function __construct() {}
     public function home()
     {
-        $cards = Card::all();
-        $programs = Program::orderBy('created_at', 'desc')->take(6)->get();
-        $articles = Article::orderBy('created_at', 'desc')->take(6)->get();
-        $portofolios = Portofolio::orderBy('created_at', 'desc')->take(3)->get();
+        // $cards = Card::all();
+        $programs = Program::orderBy('created_at', 'desc')->take(3)->get();
+        // $articles = Article::orderBy('created_at', 'desc')->take(6)->get();
+        // $portofolios = Portofolio::orderBy('created_at', 'desc')->take(3)->get();
 
-        // dd($article);
-        return view('home', compact(['cards', 'programs', 'articles', 'portofolios']));
+        return view('guest.home', compact(['programs']));
     }
 
     public function contact()
@@ -47,19 +46,62 @@ class PageController extends Controller
         $portofolio = Portofolio::find($id);
         return view('show_portofolio', compact('portofolio'));
     }
+
+    public function portofolioSlug($slug)
+    {
+        $portofolio = Portofolio::where('slug', $slug)->first();
+        if (!$portofolio) {
+            abort(404);
+        }
+        return view('show_portofolio', compact('portofolio'));
+    }
     public function programs()
     {
         $programs = Program::orderByDesc('created_at')->paginate(6);
-        $ads = Program::inRandomOrder()->first();
-        // dd($programs);
-        return view('programs', compact(['programs', 'ads']));
+        // $ads = Program::inRandomOrder()->first();
+        return view('guest.category_program', compact(['programs']));
     }
+    public function categoryProgram($category){
+        $programs = Program::where('category', $category)->orderBy('created_at', 'desc')->paginate(6);
+        return view ('guest.category_program', compact('programs'));
+        // dd($programs);
+    }
+    public function programSlug($slug)
+    {
+        $program = Program::where('slug', $slug)->first();
+        if (!$program) {
+            abort(404);
+        }
+        return view('show_program', compact('program'));
+    }
+
+
     public function articles()
     {
         $articles = Article::orderBy('created_at', 'desc')->paginate(6);
         return view('articles', compact('articles'));
     }
 
+    public function articleSlug($slug)
+    {
+        $article = Article::where('slug', $slug)->first();
+        $related = Article::whereDate('created_at', '<=', $article->created_at)
+            ->where('id', '!=', $article->id)
+            ->orderBy('created_at', 'desc')
+            ->take(3)->get();
+        if ($related->count() === 0) {
+            $related = Article::whereDate('created_at', '>=', $article->created_at)
+                ->where('id', '!=', $article->id)
+                ->orderBy('created_at', 'desc')
+                ->take(3)->get();
+        }
+
+        // dd($related);
+        if (!$article) {
+            abort(404);
+        }
+        return view('show_article', compact(['article', 'related']));
+    }
     public function visiMisi()
     {
         return view('visi_misi');
@@ -192,43 +234,7 @@ class PageController extends Controller
 
 
 
-    public function programSlug($slug)
-    {
-        $program = Program::where('slug', $slug)->first();
-        if (!$program) {
-            abort(404);
-        }
-        return view('show_program', compact('program'));
-    }
-    public function articleSlug($slug)
-    {
-        $article = Article::where('slug', $slug)->first();
-        $related = Article::whereDate('created_at', '<=', $article->created_at)
-            ->where('id', '!=', $article->id)
-            ->orderBy('created_at', 'desc')
-            ->take(3)->get();
-        if ($related->count() === 0) {
-            $related = Article::whereDate('created_at', '>=', $article->created_at)
-                ->where('id', '!=', $article->id)
-                ->orderBy('created_at', 'desc')
-                ->take(3)->get();
-        }
-
-        // dd($related);
-        if (!$article) {
-            abort(404);
-        }
-        return view('show_article', compact(['article', 'related']));
-    }
-
-    public function portofolioSlug($slug)
-    {
-        $portofolio = Portofolio::where('slug', $slug)->first();
-        if (!$portofolio) {
-            abort(404);
-        }
-        return view('show_portofolio', compact('portofolio'));
-    }
+    
 
     public function history()
     {

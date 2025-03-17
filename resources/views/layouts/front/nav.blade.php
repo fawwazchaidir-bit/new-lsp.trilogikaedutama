@@ -1,0 +1,51 @@
+<header id="header" class="header d-flex align-items-center fixed-top">
+    <div class="container-fluid container-xl position-relative d-flex align-items-center">
+
+        <a href="index.html" class="logo d-flex align-items-center me-auto">
+            <img src="{{ asset('newfront') }}/assets/img/logo.png" alt="">
+            <h1 class="sitename">Trilogika Edutama</h1>
+        </a>
+
+        <nav id="navmenu" class="navmenu">
+            <ul>
+                <li><a href="index.html#hero" class="active">Beranda</a></li>
+                <li class="dropdown"><a href="#features"><span>Profil</span>
+                        <i class="bi bi-chevron-down toggle-dropdown"> </i></a>
+                    <ul>
+                        <li><a href="#">Stuktur Organisasi</a></li>
+                        <li><a href="#">Profil Pimpinan</a></li>
+                        <li><a href="#">Visi dan Misi</a></li>
+                        <li><a href="#">Sejarah Singkat</a></li>
+                    </ul>
+                </li>
+                <li class="dropdown"><a href="#features"><span>Program</span>
+                        <i class="bi bi-chevron-down toggle-dropdown"> </i></a>
+                    <ul>
+                        <li><a href="{{ route('page.category.program', 'pelatihan_berbasis_kompetensi') }}">Pelatihan
+                                berbasis kompetensi</a></li>
+                        <li><a href="{{ route('page.category.program', 'webinar') }}">Webinar</a></li>
+                        <li><a href="{{ route('page.category.program', 'kelas_internasional') }}">Kelas Internasional</a>
+                        </li>
+                        <li><a href="{{ route('page.category.program', 'kelas_reguler') }}">Kelas Reguler</a></li>
+                    </ul>
+                </li>
+                <li><a href="index.html#services">Galeri</a></li>
+                <li><a href="index.html#services">Artikel</a></li>
+                <li><a href="index.html#services">Kontak</a></li>
+
+                <li class="dropdown"><a href="#features"><span>Bantuan</span> <i
+                            class="bi bi-chevron-down toggle-dropdown"></i></a>
+                    <ul>
+                        <li><a href="#">Cara Daftar</a></li>
+                        <li><a href="#">Cara Bayar</a></li>
+                        <!-- <li><a href="#">Bantuan 3</a></li> -->
+                    </ul>
+                </li>
+            </ul>
+            <i class="mobile-nav-toggle d-xl-none bi bi-list"></i>
+        </nav>
+
+        <!-- <a class="btn-getstarted" href="index.html#about">Get Started</a> -->
+
+    </div>
+</header>

@@ -42,6 +42,7 @@ Route::get('/list_portofolio', [PageController::class, 'list_portofolio'])->name
 // Route::get('/refund-policy', [PageController::class, 'refund_policy'])->name('page.refund_policy');
 
 Route::get('/programs', [PageController::class, 'programs'])->name('page.programs');
+Route::get('/category-program/{category}',[PageController::class,'categoryProgram'])->name('page.category.program');
 Route::get('/articles', [PageController::class, 'articles'])->name('page.articles');
 Route::get('/visi-misi', [PageController::class, 'visiMisi'])->name('page.visi-misi');
 Route::get('/history', [PageController::class, 'history'])->name('page.history');
@@ -63,7 +64,7 @@ Route::get('/pay-program/{uuid}', [PageController::class, 'payProgram'])->name('
 Route::post('/pay-success/{pesanProgram}', [PageController::class, 'paySuccess'])->name('pay.success');
 Route::patch('/pay-dp/{pesanProgram}', [PageController::class, 'payDP'])->name('down.payment.program');
 
-Route::get('/pesan-program/{slug}', [PageController::class, 'pesanProgram'])->name('pesan.program');
+// Route::get('/pesan-program/{slug}', [PageController::class, 'pesanProgram'])->name('pesan.program');
 
 // socialite auth
 Route::get('auth/{provider}', [SocialiteController::class, 'redirectToProvider']);

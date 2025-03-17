@@ -23,6 +23,7 @@ return new class extends Migration {
             $table->decimal('harga_dp',14,2)->default(500000);
             $table->string('link')->unique()->nullable();
             $table->string('rundown')->nullable();
+            $table->string('category')->default('pelatihan_berbasis_kompetensi');
             $table->timestamps();
         });
     }
