@@ -192,14 +192,27 @@ class PageController extends Controller
 
 
 
+    // public function programSlug($slug)
+    // {
+    //     $program = Program::where('slug', $slug)->first();
+    //     if (!$program) {
+    //         abort(404);
+    //     }
+    //     return view('show_program', compact('program'));
+    // }
+
     public function programSlug($slug)
-    {
-        $program = Program::where('slug', $slug)->first();
-        if (!$program) {
-            abort(404);
-        }
-        return view('show_program', compact('program'));
+{
+    $program = Program::where('slug', $slug)->first();
+
+    if (!$program) {
+        abort(404); // Program tidak ditemukan
     }
+
+
+    return view('show_program', compact('program'));
+}
+
     public function articleSlug($slug)
     {
         $article = Article::where('slug', $slug)->first();

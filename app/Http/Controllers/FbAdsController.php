@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 
 use App\Models\FbAds;
+use App\Models\Program;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
 use Yajra\DataTables\DataTables;
@@ -29,7 +30,13 @@ class FbAdsController extends Controller
                     ';
                 })
                 ->addColumn('image', function ($row) {
-                    return '<img src="' . asset('storage/fbadds/' . $row->image) . '" width="100" height="100" alt="Image">';
+                    return '
+                    <img src="' . asset('storage/fbadds/' . $row->image) . '"
+                         class="img-thumbnail rounded"
+                         style="max-width: 100px; height: auto;"
+                         alt="Ad Image"
+                         onclick="showFullImage(this.src)"
+                         role="button">';
                 })
                 ->addColumn('pixels', function ($row) {
                     return $row->pixels; // Menampilkan pixel_id yang disimpan di kolom pixels
@@ -41,14 +48,37 @@ class FbAdsController extends Controller
         return view('fbAds.index');
     }
 
+
+    public function showByPixel($pixelId)
+    {
+        // Ambil data iklan berdasarkan pixel_id
+        $data = FbAds::where('pixels', $pixelId)->first();
+
+        if (!$data) {
+            abort(404, 'Data iklan tidak ditemukan');
+        }
+
+        // Ambil program terkait
+        $program = Program::find($data->program_id);
+
+        return view('fbAds.show', compact('data', 'program'));
+    }
+
+    public function programSlug($slug)
+    {
+        $program = Program::where('slug', $slug)->firstOrFail();
+        return view('show_program', compact('program'));
+    }
+
+
     /**
      * Show the form for creating a new resource.
      */
     public function create()
     {
-        return view('fbAds.create');
+        $programs = Program::all(); // Ambil semua program dari database
+        return view('fbAds.create', compact('programs'));
     }
-
     /**
      * Store a newly created resource in storage.
      */
@@ -59,6 +89,7 @@ class FbAdsController extends Controller
         // Validasi data yang diterima dari form
         $validatedData = $request->validate([
             'title' => 'required|string|max:255',
+            'program_id' => 'required|exists:programs,id', // Validasi program_id
             'price' => 'required|numeric|min:0',
             'image' => 'required|image|mimes:jpeg,png,jpg,gif|max:2084',
             'link' => 'required|unique:fb_ads,link|string|max:255',
@@ -79,6 +110,7 @@ class FbAdsController extends Controller
         // Membuat record FbAd
         $fbAd = FbAds::create([
             'title' => $validatedData['title'],
+            'program_id' => $validatedData['program_id'],
             'price' => $validatedData['price'],
             'image' => $fileName,
             'link' => $validatedData['link'],
@@ -111,7 +143,7 @@ class FbAdsController extends Controller
             'link' => 'required|unique:fb_ads,link,' . $fbAd->id . '|string|max:255',
             'pixels' => 'required|string|max:16', // Validasi pixels dengan panjang 16 karakter
         ]);
-        
+
         // dd(file_exists(public_path() . '/image/fbadds/' . $fbAd->image));
         // Jika ada gambar baru yang diupload
         if ($request->hasFile('image')) {

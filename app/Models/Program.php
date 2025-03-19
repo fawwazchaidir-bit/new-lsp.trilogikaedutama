@@ -18,6 +18,12 @@ class Program extends Model
         return $this->hasMany(PesanProgram::class, 'id_program');
     }
 
+    public function fbAds()
+    {
+        // Setiap program dapat memiliki banyak fbAd
+        return $this->hasMany(FbAds::class, 'program_id');
+    }
+
     public function sluggable(): array
     {
         return [

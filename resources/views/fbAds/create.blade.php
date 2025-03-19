@@ -43,6 +43,22 @@
                             @enderror
                         </div>
                     </div>
+                    <div class="col-12 col-md-6 mb-3">
+                        <div class="form-group">
+                            <label for="program">Program</label>
+                            <select id="program_id" name="program_id" class="form-control @error('program_id') is-invalid @enderror" required>
+                                <option value="">Pilih Program</option>
+                                @foreach($programs as $program)
+                                    <option value="{{ $program->id }}" {{ old('program_id') == $program->id ? 'selected' : '' }}>
+                                        {{ $program->title }}
+                                    </option>
+                                @endforeach
+                            </select>
+                            @error('program_id')
+                            <div class="invalid-feedback">{{ $message }}</div>
+                            @enderror
+                        </div>
+                    </div>
 
                     <div class="col-6">
                         <div class="form-group">
