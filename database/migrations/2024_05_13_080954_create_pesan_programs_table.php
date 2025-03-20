@@ -21,12 +21,12 @@ return new class extends Migration {
             $table->string('tempat_lahir');
             $table->date('tgl_lahir');
             $table->string('jenis_kelamin');
-            $table->string('profesi');
-            $table->string('instansi')->nullable();
             $table->string('alamat_ktp');
             $table->string('alamat_domisili');
             $table->string('pendidikan');
-            $table->string('nama_sekolah');
+            $table->string('instansi')->nullable();
+            $table->string('profesi')->nullable();
+            $table->string('nama_sekolah')->nullable();
             $table->decimal('harga', 14, 2)->nullable();
             $table->string('status')->default('pending');
             $table->string('snap_token')->nullable();

@@ -23,7 +23,16 @@ return new class extends Migration {
             $table->decimal('harga_dp',14,2)->default(500000);
             $table->string('link')->unique()->nullable();
             $table->string('rundown')->nullable();
+            // new =====================================================
             $table->string('category')->default('pelatihan_berbasis_kompetensi');
+            $table->decimal('harga_diskon',14,2)->nullable();
+            $table->json('kurikulum')->nullable(); //menggantikan rundown
+            $table->enum('setifikasi',['pelatihan','bnsp'])->default('pelatihan');
+            $table->integer('quota')->default(1);
+            $table->date('registration_start')->nullable(); // menggantikan start date
+            $table->date('registration_end')->nullable(); // menggantikan end date
+            $table->date('event_start')->nullable();
+            $table->date('event_end')->nullable();
             $table->timestamps();
         });
     }

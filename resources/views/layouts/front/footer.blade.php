@@ -136,10 +136,11 @@
 <script src="{{ asset('newfront') }}/assets/vendor/aos/aos.js"></script>
 <script src="{{ asset('newfront') }}/assets/vendor/glightbox/js/glightbox.min.js"></script>
 <script src="{{ asset('newfront') }}/assets/vendor/swiper/swiper-bundle.min.js"></script>
-
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"
+    integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=" crossorigin="anonymous"></script>
 <!-- Main JS File -->
 <script src="{{ asset('newfront') }}/assets/js/main.js"></script>
-
+@yield('script')
 </body>
 
 </html>

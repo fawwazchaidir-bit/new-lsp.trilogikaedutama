@@ -72,9 +72,8 @@ class PageController extends Controller
         if (!$program) {
             abort(404);
         }
-        return view('show_program', compact('program'));
+        return view('guest.show_program', compact('program'));
     }
-
 
     public function articles()
     {
@@ -111,7 +110,8 @@ class PageController extends Controller
     {
         $program = Program::where('link', $link)->first();
         if ($program->status == 'active') {
-            return view('pesan_program', compact('program'));
+            return view('guest.form_daftar_program', compact('program'));
+            // return view('pesan_program', compact('program'));
         } else {
             return abort(404);
         }
@@ -124,6 +124,8 @@ class PageController extends Controller
 
     public function pesanProgramStore(Request $request)
     {
+
+        // dd($request->all());
         $validate = $request->validate([
             'nama' => 'required',
             'email' => 'required|email',
@@ -220,18 +222,29 @@ class PageController extends Controller
     {
         $pesanProgram = PesanProgram::where('uuid', $uuid)->first();
         $program = Program::where('id', $pesanProgram->id_program)->first();
-        return view('pay_program', compact(['pesanProgram', 'program']));
+        // dd($pesanProgram);
+        return view('guest.payment', compact(['pesanProgram', 'program']));
     }
 
     public function paySuccess(PesanProgram $pesanProgram)
     {
-
-        $pesanProgram->update([
-            'status' => $pesanProgram->status == 'process_dp' ? 'dp' : 'full',
-        ]);
+        if($pesanProgram->status == 'process_full') {
+            $pesanProgram->update([
+                'status' => 'paid_full',
+            ]);
+        }else{
+            $pesanProgram->update([
+                'status' => 'paid_dp',
+            ]);
+        }
+        // $pesanProgram->update([
+        //     'status' => $pesanProgram->status == 'process_dp' ? 'paid_dp' : 'paid_full',
+        // ]);
     }
 
-
+    public function paymentMethod(){
+        return view('guest.payment_method');
+    }
 
 
     

@@ -1,4 +1,4 @@
-<header id="header" class="header d-flex align-items-center fixed-top">
+<header id="header" class="header d-flex align-items-center sticky-top">
     <div class="container-fluid container-xl position-relative d-flex align-items-center">
 
         <a href="index.html" class="logo d-flex align-items-center me-auto">
@@ -8,7 +8,7 @@
 
         <nav id="navmenu" class="navmenu">
             <ul>
-                <li><a href="index.html#hero" class="active">Beranda</a></li>
+                <li><a href="{{ route('page.home') }}" class="active">Beranda</a></li>
                 <li class="dropdown"><a href="#features"><span>Profil</span>
                         <i class="bi bi-chevron-down toggle-dropdown"> </i></a>
                     <ul>
@@ -24,7 +24,8 @@
                         <li><a href="{{ route('page.category.program', 'pelatihan_berbasis_kompetensi') }}">Pelatihan
                                 berbasis kompetensi</a></li>
                         <li><a href="{{ route('page.category.program', 'webinar') }}">Webinar</a></li>
-                        <li><a href="{{ route('page.category.program', 'kelas_internasional') }}">Kelas Internasional</a>
+                        <li><a href="{{ route('page.category.program', 'kelas_internasional') }}">Kelas
+                                Internasional</a>
                         </li>
                         <li><a href="{{ route('page.category.program', 'kelas_reguler') }}">Kelas Reguler</a></li>
                     </ul>

@@ -7,6 +7,7 @@
     <title>Index - QuickStart Bootstrap Template</title>
     <meta name="description" content="">
     <meta name="keywords" content="">
+    @yield('meta')
 
     <!-- Favicons -->
     <link href="{{ asset('newfront') }}/assets/img/favicon.png" rel="icon">
@@ -28,7 +29,7 @@
 
     <!-- Main CSS File -->
     <link href="{{ asset('newfront') }}/assets/css/main.css" rel="stylesheet">
-
+    @yield('style')
     <!-- =======================================================
   * Template Name: QuickStart
   * Template URL: https://bootstrapmade.com/quickstart-bootstrap-startup-website-template/

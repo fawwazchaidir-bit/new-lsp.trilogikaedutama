@@ -407,7 +407,7 @@
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
     <script src="{{ env('MIDTRANS_URI') }}" data-client-key="{{ env('MIDTRANS_CLIENT_KEY') }}"></script>
     <script type="text/javascript">
-        const check = '{{ $check }}';
+        let check = '{{ $check }}';
         if (check) {
             const countDownTime = new Date('{{ $time }}').getTime();
             const x = setInterval(function() {
@@ -428,7 +428,6 @@
             }, 1000);
 
         }
-
 
         document.getElementById('pay-button').onclick = function() {
             // SnapToken acquired from previous step
@@ -459,6 +458,7 @@
                         .then(response => response.json())
                         .then(data => {
                             console.log(data);
+                            check = false;
                         })
                         .catch(error => {
                             console.error('Error:', error);

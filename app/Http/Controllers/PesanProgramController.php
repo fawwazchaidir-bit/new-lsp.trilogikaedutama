@@ -116,8 +116,6 @@ class PesanProgramController extends Controller
      */
     public function edit(PesanProgram $pesanProgram)
     {
-
-
         // Check if tags relationship is not null
         // $tags = $pesanProgram->tags ? $pesanProgram->tags->pluck('name')->toArray() : [];
         // $tags = implode(',', $tags);
