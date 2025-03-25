@@ -37,7 +37,7 @@ use Illuminate\Support\Facades\Route;
 Route::get('/', [PageController::class, 'home'])->name('page.home');
 Route::get('/contact', [PageController::class, 'contact'])->name('page.contact');
 Route::get('/list_portofolio', [PageController::class, 'list_portofolio'])->name('page.list.portofolio');
-// Route::get('/privacy-policy', [PageController::class, 'privacy_policy'])->name('page.privacy_policy');
+Route::get('/privacy-policy', [PageController::class, 'privacy_policy'])->name('page.privacy_policy');
 // Route::get('/delivery-policy', [PageController::class, 'delivery_policy'])->name('page.delivery_policy');
 // Route::get('/refund-policy', [PageController::class, 'refund_policy'])->name('page.refund_policy');
 
@@ -63,6 +63,7 @@ Route::post('/pesan-program/store', [PageController::class, 'pesanProgramStore']
 Route::get('/pay-program/{uuid}', [PageController::class, 'payProgram'])->name('pay.program');
 Route::post('/pay-success/{pesanProgram}', [PageController::class, 'paySuccess'])->name('pay.success');
 Route::get('/payment-method',[PageController::class,'paymentMethod'])->name('payment.method');
+Route::get('/gallery',[PageController::class,'gallery'])->name('page.gallery');
 // Route::patch('/pay-dp/{pesanProgram}', [PageController::class, 'payDP'])->name('down.payment.program');
 
 // Route::get('/pesan-program/{slug}', [PageController::class, 'pesanProgram'])->name('pesan.program');

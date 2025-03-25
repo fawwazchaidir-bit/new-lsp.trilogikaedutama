@@ -199,85 +199,7 @@
         </section>
         <!-- /Features Details Section -->
 
-        <!-- Clients Section -->
-        <section section id="clients" class="clients section">
-            <div class="container section-title" data-aos="fade-up">
-                <h2>Partner kami</h2>
-                <p>Kerjasama dengan beberapa mitra kami</p>
-            </div>
-            <div class="container" data-aos="fade-up">
 
-                <div class="row gy-4">
-
-                    <div class="col-xl-2 col-md-3 col-4 client-logo">
-                        <img src="{{ asset('newfront') }}/assets/img/clients/client-1.png" class="img-fluid" alt="">
-                    </div><!-- End Client Item -->
-
-                    <div class="col-xl-2 col-md-3 col-4 client-logo">
-                        <img src="{{ asset('newfront') }}/assets/img/clients/client-2.png" class="img-fluid"
-                            alt="">
-                    </div><!-- End Client Item -->
-
-                    <div class="col-xl-2 col-md-3 col-4 client-logo">
-                        <img src="{{ asset('newfront') }}/assets/img/clients/client-3.png" class="img-fluid"
-                            alt="">
-                    </div><!-- End Client Item -->
-
-                    <div class="col-xl-2 col-md-3 col-4 client-logo">
-                        <img src="{{ asset('newfront') }}/assets/img/clients/client-4.png" class="img-fluid"
-                            alt="">
-                    </div><!-- End Client Item -->
-
-                    <div class="col-xl-2 col-md-3 col-4 client-logo">
-                        <img src="{{ asset('newfront') }}/assets/img/clients/client-5.png" class="img-fluid"
-                            alt="">
-                    </div><!-- End Client Item -->
-
-                    <div class="col-xl-2 col-md-3 col-4 client-logo">
-                        <img src="{{ asset('newfront') }}/assets/img/clients/client-6.png" class="img-fluid"
-                            alt="">
-                    </div><!-- End Client Item -->
-
-                    <div class="col-xl-2 col-md-3 col-4 client-logo">
-                        <img src="{{ asset('newfront') }}/assets/img/clients/client-7.png" class="img-fluid"
-                            alt="">
-                    </div><!-- End Client Item -->
-
-                    <div class="col-xl-2 col-md-3 col-4 client-logo">
-                        <img src="{{ asset('newfront') }}/assets/img/clients/client-8.png" class="img-fluid"
-                            alt="">
-                    </div><!-- End Client Item -->
-
-                    <div class="col-xl-2 col-md-3 col-4 client-logo">
-                        <img src="{{ asset('newfront') }}/assets/img/clients/client-9.png" class="img-fluid"
-                            alt="">
-                    </div><!-- End Client Item -->
-                    <div class="col-xl-2 col-md-3 col-4 client-logo">
-                        <img src="{{ asset('newfront') }}/assets/img/clients/client-10.png" class="img-fluid"
-                            alt="">
-                    </div><!-- End Client Item -->
-                    <div class="col-xl-2 col-md-3 col-4 client-logo">
-                        <img src="{{ asset('newfront') }}/assets/img/clients/client-11.webp" class="img-fluid"
-                            alt="">
-                    </div><!-- End Client Item -->
-                    <div class="col-xl-2 col-md-3 col-4 client-logo">
-                        <img src="{{ asset('newfront') }}/assets/img/clients/client-12.png" class="img-fluid"
-                            alt="">
-                    </div><!-- End Client Item -->
-                    <div class="col-xl-2 col-md-3 col-4 client-logo">
-                        <img src="{{ asset('newfront') }}/assets/img/clients/client-13.png" class="img-fluid"
-                            alt="">
-                    </div><!-- End Client Item -->
-                    <div class="col-xl-2 col-md-3 col-4 client-logo">
-                        <img src="{{ asset('newfront') }}/assets/img/clients/client-14.png" class="img-fluid"
-                            alt="">
-                    </div><!-- End Client Item -->
-                </div>
-
-            </div>
-
-        </section>
-        <!-- /Clients Section -->
 
         <!-- About Section -->
         <section id="about" class="about section">
@@ -410,6 +332,87 @@
         </section>
         <!-- /More Features Section -->
 
+        <!-- Clients Section -->
+        <section section id="clients" class="clients section">
+            <div class="container section-title" data-aos="fade-up">
+                <h2>Partner kami</h2>
+                <p>Kerjasama dengan beberapa mitra kami</p>
+            </div>
+            <div class="container" data-aos="fade-up">
+
+                <div class="row gy-4">
+
+                    <div class="col-xl-2 col-md-3 col-4 client-logo">
+                        <img src="{{ asset('newfront') }}/assets/img/clients/client-1.png" class="img-fluid"
+                            alt="">
+                    </div><!-- End Client Item -->
+
+                    <div class="col-xl-2 col-md-3 col-4 client-logo">
+                        <img src="{{ asset('newfront') }}/assets/img/clients/client-2.png" class="img-fluid"
+                            alt="">
+                    </div><!-- End Client Item -->
+
+                    <div class="col-xl-2 col-md-3 col-4 client-logo">
+                        <img src="{{ asset('newfront') }}/assets/img/clients/client-3.png" class="img-fluid"
+                            alt="">
+                    </div><!-- End Client Item -->
+
+                    <div class="col-xl-2 col-md-3 col-4 client-logo">
+                        <img src="{{ asset('newfront') }}/assets/img/clients/client-4.png" class="img-fluid"
+                            alt="">
+                    </div><!-- End Client Item -->
+
+                    <div class="col-xl-2 col-md-3 col-4 client-logo">
+                        <img src="{{ asset('newfront') }}/assets/img/clients/client-5.png" class="img-fluid"
+                            alt="">
+                    </div><!-- End Client Item -->
+
+                    <div class="col-xl-2 col-md-3 col-4 client-logo">
+                        <img src="{{ asset('newfront') }}/assets/img/clients/client-6.png" class="img-fluid"
+                            alt="">
+                    </div><!-- End Client Item -->
+
+                    <div class="col-xl-2 col-md-3 col-4 client-logo">
+                        <img src="{{ asset('newfront') }}/assets/img/clients/client-7.png" class="img-fluid"
+                            alt="">
+                    </div><!-- End Client Item -->
+
+                    <div class="col-xl-2 col-md-3 col-4 client-logo">
+                        <img src="{{ asset('newfront') }}/assets/img/clients/client-8.png" class="img-fluid"
+                            alt="">
+                    </div><!-- End Client Item -->
+
+                    <div class="col-xl-2 col-md-3 col-4 client-logo">
+                        <img src="{{ asset('newfront') }}/assets/img/clients/client-9.png" class="img-fluid"
+                            alt="">
+                    </div><!-- End Client Item -->
+                    <div class="col-xl-2 col-md-3 col-4 client-logo">
+                        <img src="{{ asset('newfront') }}/assets/img/clients/client-10.png" class="img-fluid"
+                            alt="">
+                    </div><!-- End Client Item -->
+                    <div class="col-xl-2 col-md-3 col-4 client-logo">
+                        <img src="{{ asset('newfront') }}/assets/img/clients/client-11.webp" class="img-fluid"
+                            alt="">
+                    </div><!-- End Client Item -->
+                    <div class="col-xl-2 col-md-3 col-4 client-logo">
+                        <img src="{{ asset('newfront') }}/assets/img/clients/client-12.png" class="img-fluid"
+                            alt="">
+                    </div><!-- End Client Item -->
+                    <div class="col-xl-2 col-md-3 col-4 client-logo">
+                        <img src="{{ asset('newfront') }}/assets/img/clients/client-13.png" class="img-fluid"
+                            alt="">
+                    </div><!-- End Client Item -->
+                    <div class="col-xl-2 col-md-3 col-4 client-logo">
+                        <img src="{{ asset('newfront') }}/assets/img/clients/client-14.png" class="img-fluid"
+                            alt="">
+                    </div><!-- End Client Item -->
+                </div>
+
+            </div>
+
+        </section>
+        <!-- /Clients Section -->
+
         <!-- Faq Section -->
         <section id="faq" class="faq section">
 
@@ -426,27 +429,41 @@
 
                         <div class="faq-container">
 
-                            <div class="faq-item faq-active">
-                                <h3>Apa itu TOT ?</h3>
+                            <div class="faq-item">
+                                <h3>Bagaimana cara mendaftar program Training Of Trianer di Trilogika Edutama ?</h3>
                                 <div class="faq-content">
                                     <p>TOT atau Training of Trainer adalah suatu program pelatihan untuk menjadi
-                                        pelatih atau trainer. Program pelatihan untuk meningkatkan keterampilan dan
-                                        pengetahuan para trainer. Tujuannya agar peserta dapat menjadi pelatih yang kompeten
-                                        dan dapat menyampaikan
-                                        materi dengan baik </p>
+                                        pelatih atau trainer. Cara daftarnya yaitu dengan melakukan pendaftaran online
+                                        melalui
+                                        <a href="{{ route('page.category.program', 'pelatihan_berbasis_kompetensi') }}"><u>link
+                                                ini</u></a>. Setelah itu isi formulir dengan lengkap
+                                        sesuai data
+                                        peserta. selanjutnya
+                                        dilanjutkan dengan step pembayaran langsung melalui sistem kami. Setelah selesai
+                                        membayar maka admin dari Trilogika Akan menghubungi peserta melalui pesan WhatsApp
+                                    </p>
                                 </div>
                                 <i class="faq-toggle bi bi-chevron-right"></i>
                             </div><!-- End Faq item-->
 
                             <div class="faq-item">
-                                <h3>Sertifikasi BNSP ?</h3>
+                                <h3>Lokasi saya jauh dari tempat pelatihan Trilogika Edutama ?</h3>
                                 <div class="faq-content">
-                                    <p>Sertifikasi BNSP adalah sertifikasi kompetensi kerja yang diselenggarakan oleh Badan
-                                        Nasional Sertifikasi Profesi (BNSP). Sertifikasi ini bertujuan untuk mengakui
-                                        kompetensi seseorang sesuai dengan standar nasional yang berlaku. </p>
+                                    <p>Kami menyediakan pelatihan jarak kauh / daring / online, sehingga peserta tetap dapat
+                                        mengikuti pelatihan dari kami </p>
                                 </div>
                                 <i class="faq-toggle bi bi-chevron-right"></i>
-                            </div><!-- End Faq item-->
+                            </div>
+                            <div class="faq-item">
+                                <h3>Apakah saya bisa mengikuti pelatihan sambil bekerja ?</h3>
+                                <div class="faq-content">
+                                    <p>Kami menyediakan pelatihan secara online yang di rekam menjadi video yang nantinya
+                                        dapat di lihat lagi oleh para peserta yang berhalangan hadir dalam mengikuti
+                                        pelatihan </p>
+                                </div>
+                                <i class="faq-toggle bi bi-chevron-right"></i>
+                            </div>
+                            <!-- End Faq item-->
                             <!-- End Faq item-->
 
                         </div>

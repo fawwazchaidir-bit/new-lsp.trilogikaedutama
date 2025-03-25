@@ -98,8 +98,8 @@
                                     </p>
                                 </div>
                                 <!-- <div class="d-flex justify-content-between ">
-                                                                                                      <p class=" fs-4 fw-bold text-red">Rp 2.520.000</p>
-                                                                                                     </div> -->
+                                                                                                              <p class=" fs-4 fw-bold text-red">Rp 2.520.000</p>
+                                                                                                             </div> -->
                                 <div class="d-flex flex-column">
                                     <p class="text-center text-secondary">
                                         Daftarkan dirimu sekarang dan dapatkan harga spesial
@@ -137,20 +137,6 @@
                 </div>
             </section>
             <!-- end informasi -->
-            <section id="peluangKarir">
-                <div class="container">
-                    <div class="row">
-                        <div class="col-12 col-lg-10 mx-auto">
-                            <h2>Peluang Karir</h2>
-                            <div class="d-flex gap-2">
-                                <a href="#" class="btn btn-outline-primary-2">Trainer</a>
-                                <a href="#" class="btn btn-outline-primary-2">Supervisor</a>
-                                <a href="#" class="btn btn-outline-primary-2">Manajer</a>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </section>
 
             <section id="kurikulum">
                 <div class="container">
@@ -194,9 +180,9 @@
                                 </div>
                                 <div class="accordion-item">
                                     <h2 class="accordion-header">
-                                        <button class="accordion-button collapsed" type="button"
-                                            data-bs-toggle="collapse" data-bs-target="#panelsStayOpen-collapseTwo"
-                                            aria-expanded="false" aria-controls="panelsStayOpen-collapseTwo">
+                                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                                            data-bs-target="#panelsStayOpen-collapseTwo" aria-expanded="false"
+                                            aria-controls="panelsStayOpen-collapseTwo">
                                             Accordion Item #2
                                         </button>
                                     </h2>

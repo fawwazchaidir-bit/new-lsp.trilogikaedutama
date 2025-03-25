@@ -78,7 +78,7 @@ class PageController extends Controller
     public function articles()
     {
         $articles = Article::orderBy('created_at', 'desc')->paginate(6);
-        return view('articles', compact('articles'));
+        return view('guest.article-list', compact('articles'));
     }
 
     public function articleSlug($slug)
@@ -99,7 +99,7 @@ class PageController extends Controller
         if (!$article) {
             abort(404);
         }
-        return view('show_article', compact(['article', 'related']));
+        return view('guest.article-show', compact(['article', 'related']));
     }
     public function visiMisi()
     {
@@ -245,7 +245,11 @@ class PageController extends Controller
     public function paymentMethod(){
         return view('guest.payment_method');
     }
-
+    public function gallery(){
+        $gallery = Portofolio::orderBy('created_at', 'desc')->paginate(12);
+        // dd($images);
+        return view('guest.gallery',compact('gallery'));
+    }
 
     
 
@@ -286,7 +290,7 @@ class PageController extends Controller
 
     public function privacy_policy()
     {
-        return view('privacy-policy');
+        return view('guest.privacy-policy');
     }
 
     public function delivery_policy()

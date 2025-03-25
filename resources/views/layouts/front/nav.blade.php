@@ -8,7 +8,7 @@
 
         <nav id="navmenu" class="navmenu">
             <ul>
-                <li><a href="{{ route('page.home') }}" class="active">Beranda</a></li>
+                <li><a href="{{ route('page.home') }}" class="">Beranda</a></li>
                 <li class="dropdown"><a href="#features"><span>Profil</span>
                         <i class="bi bi-chevron-down toggle-dropdown"> </i></a>
                     <ul>
@@ -30,13 +30,14 @@
                         <li><a href="{{ route('page.category.program', 'kelas_reguler') }}">Kelas Reguler</a></li>
                     </ul>
                 </li>
-                <li><a href="index.html#services">Galeri</a></li>
-                <li><a href="index.html#services">Artikel</a></li>
+                <li><a href="{{ route('page.gallery') }}">Galeri</a></li>
+                <li><a href="{{ route('page.articles') }}">Artikel</a></li>
                 <li><a href="index.html#services">Kontak</a></li>
 
                 <li class="dropdown"><a href="#features"><span>Bantuan</span> <i
                             class="bi bi-chevron-down toggle-dropdown"></i></a>
                     <ul>
+                        <li><a href="{{ route('page.privacy_policy') }}">Kebijakan Privasi</a></li>
                         <li><a href="#">Cara Daftar</a></li>
                         <li><a href="#">Cara Bayar</a></li>
                         <!-- <li><a href="#">Bantuan 3</a></li> -->

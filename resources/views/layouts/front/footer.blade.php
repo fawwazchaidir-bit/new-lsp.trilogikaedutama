@@ -26,7 +26,7 @@
                 <h4>Lainnya</h4>
                 <ul>
                     <li><a href="#">Artikel</a></li>
-                    <li><a href="#">Tentang kami</a></li>
+                    <li><a href="#">Profile</a></li>
                     <li><a href="#">Visi & Misi</a></li>
                     <!-- <li><a href="#">FAQ</a></li> -->
                     <li><a href="#">Privacy policy</a></li>
@@ -36,10 +36,10 @@
             <div class="col-lg-2 col-md-3 footer-links">
                 <h4>Program Poluler</h4>
                 <ul>
-                    <li><a href="#">Training of Trainer</a></li>
-                    <li><a href="#">Master Trainer</a></li>
-                    <li><a href="#">Digital Marketing</a></li>
-                    <li><a href="#">HR Staff</a></li>
+                    <li><a href="#">Pelatihan Berbasis Kompetensi</a></li>
+                    <li><a href="#">Webinar</a></li>
+                    <li><a href="#">Kelas Internasional</a></li>
+                    <li><a href="#">Kelas Reguler</a></li>
                 </ul>
             </div>
 
