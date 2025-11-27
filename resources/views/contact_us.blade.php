@@ -243,8 +243,8 @@
                                                 <i class="fas fa-map-marker-alt" style="font-size: 3em"></i>
                                             </div>
                                             <h4>Alamat</h4>
-                                            <p> Jl. Lingkar Barat Siliwangi, Nogosaren, RT.05/RW.22 Nogotirto, Gamping,
-                                                Sleman, D.I. Yogyakarta</p>
+                                            <p> Jl. Jambon No.01/21, Salakan, Trihanggo, Kec. 
+                                                Gamping, Kabupaten Sleman, Daerah Istimewa Yogyakarta 55592</p>
                                         </div>
                                     </div>
                                 </div>
