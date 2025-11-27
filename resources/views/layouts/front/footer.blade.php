@@ -7,9 +7,9 @@
                     <span class="sitename">Trilogika Edutama</span>
                 </a>
                 <div class="footer-contact pt-3">
-                    <p><strong>Alamat:</strong> <span>Jl. Nogosaren Kidul Nogosaren Nogotirto Gamping Sleman DI
-                            Yogyakarta
-                            55592</span></p>
+                    <p><strong>Alamat:</strong> <span>Jl. Jambon No.01/21, Salakan, Trihanggo, Kec. 
+                        Gamping, Kabupaten Sleman, Daerah Istimewa Yogyakarta 
+                        55592</span></p>
                     <p><strong>Telepon:</strong> <span>+62 857 0124 6319</span></p>
                     <p><strong>Email:</strong> <span>info@trilogikaedutama.id</span></p>
                 </div>
