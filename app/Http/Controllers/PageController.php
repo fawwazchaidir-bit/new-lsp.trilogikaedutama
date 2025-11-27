@@ -287,7 +287,7 @@ class PageController extends Controller
 
     public function history()
     {
-        return view('history');
+        return view('guest.history');
     }
 
     public function howToRegister()
