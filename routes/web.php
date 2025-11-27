@@ -46,10 +46,11 @@ Route::get('/category-program/{category}',[PageController::class,'categoryProgra
 Route::get('/articles', [PageController::class, 'articles'])->name('page.articles');
 Route::get('/visi-misi', [PageController::class, 'visiMisi'])->name('page.visi-misi');
 Route::get('/history', [PageController::class, 'history'])->name('page.history');
+Route::get('/cara-daftar', [PageController::class, 'howToRegister'])->name('page.how.to.register');
 
 // route meta
 Route::get('/meta/{link}', [PageController::class, 'meta'])->name('page.meta');
-    
+
 
 Route::post('/meta/sukses', [PageController::class, 'metaStore'])->name('meta.store');
 

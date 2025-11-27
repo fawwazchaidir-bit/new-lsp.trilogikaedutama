@@ -290,6 +290,11 @@ class PageController extends Controller
         return view('history');
     }
 
+    public function howToRegister()
+    {
+        return view('guest.how-to-register');
+    }
+
     public function edit($id)
     {
         $data = PesanProgram::find($id);
