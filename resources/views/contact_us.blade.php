@@ -30,7 +30,7 @@
                 <div class="row gy-4">
                     <!-- Contact Info Cards -->
                     <div class="col-lg-4">
-                        <div class="info-item d-flex flex-column" data-aos="fade-up" data-aos-delay="200">
+                        <div class="info-item d-flex flex-column align-items-center text-center" data-aos="fade-up" data-aos-delay="200">
                             <i class="bi bi-geo-alt flex-shrink-0"></i>
                             <div>
                                 <h3>Alamat</h3>
@@ -39,7 +39,7 @@
                             </div>
                         </div><!-- End Info Item -->
 
-                        <div class="info-item d-flex flex-column" data-aos="fade-up" data-aos-delay="300">
+                        <div class="info-item d-flex flex-column align-items-center text-center" data-aos="fade-up" data-aos-delay="300">
                             <i class="bi bi-telephone flex-shrink-0"></i>
                             <div>
                                 <h3>Hubungi Kami</h3>
@@ -47,7 +47,7 @@
                             </div>
                         </div><!-- End Info Item -->
 
-                        <div class="info-item d-flex flex-column" data-aos="fade-up" data-aos-delay="400">
+                        <div class="info-item d-flex flex-column align-items-center text-center" data-aos="fade-up" data-aos-delay="400">
                             <i class="bi bi-envelope flex-shrink-0"></i>
                             <div>
                                 <h3>Email</h3>
