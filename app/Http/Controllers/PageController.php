@@ -75,10 +75,42 @@ class PageController extends Controller
         return view('guest.show_program', compact('program'));
     }
 
-    public function articles()
+    public function articles(Request $request)
     {
-        $articles = Article::orderBy('created_at', 'desc')->paginate(6);
-        return view('guest.article-list', compact('articles'));
+        $query = Article::with('tags');
+
+        if ($request->filled('q')) {
+            $q = $request->input('q');
+            $query->where(function ($sub) use ($q) {
+                $sub->where('title', 'like', "%$q%")->orWhere('content', 'like', "%$q%");
+            });
+        }
+
+        if ($request->filled('tag')) {
+            $tag = $request->input('tag');
+            $query->whereHas('tags', function ($tagQuery) use ($tag) {
+                $tagQuery->where('name', $tag);
+            });
+        }
+
+        $sort = $request->input('sort', 'newest');
+        if ($sort === 'oldest') {
+            $query->orderBy('created_at', 'asc');
+        } else {
+            $query->orderBy('created_at', 'desc');
+        }
+
+        $articles = $query->paginate(9)->appends($request->query());
+
+        $tags = \App\Models\Tag::has('articles')->orderBy('name')->get();
+
+        return view('guest.article-list', [
+            'articles' => $articles,
+            'tags' => $tags,
+            'activeTag' => $request->input('tag'),
+            'search' => $request->input('q'),
+            'sort' => $sort,
+        ]);
     }
 
     public function articleSlug($slug)
@@ -251,7 +283,7 @@ class PageController extends Controller
         return view('guest.gallery',compact('gallery'));
     }
 
-    
+
 
     public function history()
     {
