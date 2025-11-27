@@ -32,7 +32,7 @@
                 </li>
                 <li><a href="{{ route('page.gallery') }}">Galeri</a></li>
                 <li><a href="{{ route('page.articles') }}">Artikel</a></li>
-                <li><a href="index.html#services">Kontak</a></li>
+                <li><a href="{{ route('page.contact') }}">Kontak</a></li>
 
                 <li class="dropdown"><a href="#features"><span>Bantuan</span> <i
                             class="bi bi-chevron-down toggle-dropdown"></i></a>
