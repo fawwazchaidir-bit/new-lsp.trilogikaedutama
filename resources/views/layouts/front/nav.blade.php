@@ -14,7 +14,7 @@
                     <ul>
                         <li><a href="#">Stuktur Organisasi</a></li>
                         <li><a href="#">Profil Pimpinan</a></li>
-                        <li><a href="#">Visi dan Misi</a></li>
+                        <li><a href="{{ route('page.visi-misi') }}">Visi dan Misi</a></li>
                         <li><a href="#">Sejarah Singkat</a></li>
                     </ul>
                 </li>

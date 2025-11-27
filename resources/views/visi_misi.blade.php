@@ -158,7 +158,7 @@
     .tiles .tile:hover .info {
         transition-delay: 0.25s;
     }
-</style>
+</style> 
 @endsection
 @section('content')
 {{-- <section class="heading-page header-text" id="top">

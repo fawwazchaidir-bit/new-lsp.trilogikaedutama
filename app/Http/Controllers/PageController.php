@@ -135,7 +135,7 @@ class PageController extends Controller
     }
     public function visiMisi()
     {
-        return view('visi_misi');
+        return view('guest.visi-misi');
     }
 
     public function mendaftarProgram($link)
@@ -327,7 +327,7 @@ class PageController extends Controller
 
     public function privacy_policy()
     {
-        return view('guest.privacy-policy');
+        return view('guest.privacy-policy'); 
     }
 
     public function delivery_policy()
