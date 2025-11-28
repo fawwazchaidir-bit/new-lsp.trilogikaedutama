@@ -5,38 +5,13 @@
     <!-- Metode Pembayaran -->
     <div class="mb-4" data-aos="fade-up">
         <h2 class="h5 mb-3">Metode Pembayaran</h2>
-        <p class="text-muted mb-3">Transaksi bisa langsung diselesaikan di cabang minimarket terdekat</p>
-
-        <!-- Minimarket -->
-        <div class="card border-0 shadow-sm mb-3">
-            <div class="card-body">
-                <div class="d-flex justify-content-between align-items-center" style="cursor:pointer;" data-bs-toggle="collapse" data-bs-target="#minimarketCollapse">
-                    <span class="fw-semibold">Pembayaran via Minimarket (Indomaret, Alfamart)</span>
-                    <i class="bi bi-chevron-down"></i>
-                </div>
-                <div id="minimarketCollapse" class="collapse">
-                    <hr class="my-3">
-                    <div class="row row-cols-2 row-cols-md-4 g-3">
-                        <div class="col text-center">
-                            <div class="border rounded p-2">
-                                <span class="badge bg-danger-subtle text-danger border border-danger">Indomaret</span>
-                            </div>
-                        </div>
-                        <div class="col text-center">
-                            <div class="border rounded p-2">
-                                <span class="badge bg-danger-subtle text-danger border border-danger">Alfamart</span>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
+        <p class="text-muted mb-3">Pilih metode pembayaran yang tersedia sesuai kenyamanan Anda.</p>
 
         <!-- Transfer Bank -->
         <div class="card border-0 shadow-sm mb-3">
             <div class="card-body">
                 <div class="d-flex justify-content-between align-items-center" style="cursor:pointer;" data-bs-toggle="collapse" data-bs-target="#bankCollapse">
-                    <span class="fw-semibold">Transfer Bank (Mandiri, BNI, BRI, BCA, BSI, Permata, CIMB Niaga, ATM Bersama)</span>
+                    <span class="fw-semibold">Transfer Bank (Mandiri, BNI, BCA, ATM Bersama, BPD DIY)</span>
                     <i class="bi bi-chevron-down"></i>
                 </div>
                 <div id="bankCollapse" class="collapse">
@@ -54,32 +29,17 @@
                         </div>
                         <div class="col text-center">
                             <div class="border rounded p-2">
-                                <img src="{{ asset('newfront/assets/img/bank/logo-bri.webp') }}" class="img-fluid" alt="BRI" style="max-height:40px;">
-                            </div>
-                        </div>
-                        <div class="col text-center">
-                            <div class="border rounded p-2">
                                 <img src="{{ asset('newfront/assets/img/bank/logo-bca.webp') }}" class="img-fluid" alt="BCA" style="max-height:40px;">
                             </div>
                         </div>
                         <div class="col text-center">
                             <div class="border rounded p-2">
-                                <img src="{{ asset('newfront/assets/img/bank/logo-bsi.webp') }}" class="img-fluid" alt="BSI" style="max-height:40px;">
-                            </div>
-                        </div>
-                        <div class="col text-center">
-                            <div class="border rounded p-2">
-                                <img src="{{ asset('newfront/assets/img/bank/logo-permata.png') }}" class="img-fluid" alt="Permata" style="max-height:40px;">
-                            </div>
-                        </div>
-                        <div class="col text-center">
-                            <div class="border rounded p-2">
-                                <img src="{{ asset('newfront/assets/img/bank/logo-cimb.webp') }}" class="img-fluid" alt="CIMB Niaga" style="max-height:40px;">
-                            </div>
-                        </div>
-                        <div class="col text-center">
-                            <div class="border rounded p-2">
                                 <img src="{{ asset('newfront/assets/img/bank/logo-atmbersama.webp') }}" class="img-fluid" alt="ATM Bersama" style="max-height:40px;">
+                            </div>
+                        </div>
+                        <div class="col text-center">
+                            <div class="border rounded p-2">
+                                <img src="{{ asset('newfront/assets/img/bank/bpd-diy.png') }}" class="img-fluid" alt="BPD DIY" style="max-height:40px;">
                             </div>
                         </div>
                     </div>
@@ -132,19 +92,7 @@
             </div>
         </div>
 
-        <!-- Virtual Account -->
-        <div class="card border-0 shadow-sm">
-            <div class="card-body">
-                <div class="d-flex justify-content-between align-items-center" style="cursor:pointer;" data-bs-toggle="collapse" data-bs-target="#vaCollapse">
-                    <span class="fw-semibold">Transfer Virtual Account</span>
-                    <i class="bi bi-chevron-down"></i>
-                </div>
-                <div id="vaCollapse" class="collapse">
-                    <hr class="my-3">
-                    <p class="text-muted small mb-0">Dengan kode unik, semuanya jadi cepat</p>
-                </div>
-            </div>
-        </div>
+        <!-- Virtual Account removed (automatic) -->
     </div>
 
     <!-- Langkah-Langkah Pembayaran -->
@@ -158,7 +106,7 @@
                 ['title' => 'Pilih Metode Pembayaran', 'desc' => 'Pilih salah satu metode pembayaran yang tersedia sesuai kenyamanan Anda'],
                 ['title' => 'Lakukan Pembayaran', 'desc' => 'Ikuti instruksi pembayaran sesuai metode yang dipilih dan selesaikan transaksi'],
                 ['title' => 'Konfirmasi Otomatis', 'desc' => 'Sistem akan otomatis mengkonfirmasi pembayaran Anda dalam hitungan menit'],
-                ['title' => 'Akses Materi', 'desc' => 'Setelah pembayaran dikonfirmasi, Anda dapat langsung mengakses materi pembelajaran'],
+                ['title' => 'Akses Kelas', 'desc' => 'Admin akan menghubungi Anda untuk detail pelaksanaan kelas'],
             ];
         @endphp
 
@@ -187,7 +135,7 @@
                             <i class="bi bi-clock" style="color:#dc3545;font-size:28px;"></i>
                         </div>
                         <div class="fw-semibold mb-2">Batas Waktu Pembayaran</div>
-                        <div class="text-muted">Selesaikan pembayaran dalam 24 jam setelah melakukan pendaftaran untuk mengamankan tempat Anda.</div>
+                        <div class="text-muted">Selesaikan pembayaran dalam 1x24 jam setelah melakukan pendaftaran untuk mengamankan tempat kelas Anda.</div>
                     </div>
                 </div>
             </div>
@@ -227,19 +175,7 @@
                 </h2>
                 <div id="faq1Collapse" class="accordion-collapse collapse show" aria-labelledby="faq1" data-bs-parent="#paymentFAQ">
                     <div class="accordion-body text-muted">
-                        Pembayaran melalui e-wallet dan kartu kredit biasanya dikonfirmasi secara otomatis dalam 5-10 menit. Untuk transfer bank dan virtual account, konfirmasi membutuhkan waktu maksimal 2 jam di hari kerja.
-                    </div>
-                </div>
-            </div>
-            <div class="accordion-item">
-                <h2 class="accordion-header" id="faq2">
-                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq2Collapse" aria-expanded="false" aria-controls="faq2Collapse">
-                        Apakah ada biaya tambahan untuk pembayaran?
-                    </button>
-                </h2>
-                <div id="faq2Collapse" class="accordion-collapse collapse" aria-labelledby="faq2" data-bs-parent="#paymentFAQ">
-                    <div class="accordion-body text-muted">
-                        Tidak ada biaya tambahan dari Trilogika Edutama. Namun, beberapa metode pembayaran mungkin mengenakan biaya administrasi sesuai kebijakan penyedia layanan (bank/e-wallet).
+                        Pembayaran melalui e-wallet biasanya dikonfirmasi secara otomatis dalam 5-10 menit. Untuk transfer bank, konfirmasi membutuhkan waktu maksimal 2 jam di hari kerja.
                     </div>
                 </div>
             </div>
@@ -251,19 +187,19 @@
                 </h2>
                 <div id="faq3Collapse" class="accordion-collapse collapse" aria-labelledby="faq3" data-bs-parent="#paymentFAQ">
                     <div class="accordion-body text-muted">
-                        Jika pembayaran gagal, Anda dapat mencoba kembali dengan metode pembayaran yang sama atau memilih metode lain. Pastikan saldo Anda mencukupi dan data pembayaran sudah benar.
+                        Jika pembayaran gagal, Anda dapat menghubungi customer service kami di <a href="https://wa.me/628123456789">+62 812-3456-789</a> untuk bantuan.
                     </div>
                 </div>
             </div>
             <div class="accordion-item">
                 <h2 class="accordion-header" id="faq4">
                     <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq4Collapse" aria-expanded="false" aria-controls="faq4Collapse">
-                        Apakah bisa membayar secara cicilan?
+                        Apa bisa DP?
                     </button>
                 </h2>
                 <div id="faq4Collapse" class="accordion-collapse collapse" aria-labelledby="faq4" data-bs-parent="#paymentFAQ">
                     <div class="accordion-body text-muted">
-                        Ya, untuk program tertentu kami menyediakan opsi pembayaran cicilan dengan kartu kredit. Silakan hubungi customer service untuk informasi lebih lanjut.
+                        Bisa, tapi tidak semua kelas menyediakan opsi DP. Silakan hubungi customer service untuk ketersediaan DP pada kelas yang Anda pilih.
                     </div>
                 </div>
             </div>
@@ -275,11 +211,11 @@
             <div class="fw-semibold mb-2">Butuh Bantuan dengan Pembayaran?</div>
             <div class="text-muted mb-3">Tim customer service kami siap membantu Anda 24/7</div>
             <div class="d-flex flex-column flex-md-row justify-content-center gap-2">
-                <a class="btn btn-danger" href="https://wa.me/628123456789" target="_blank">
-                    <i class="bi bi-whatsapp me-1"></i> WhatsApp: +62 812-3456-789
+                <a class="btn btn-danger" href="https://wa.me/6285701246319" target="_blank">
+                    <i class="bi bi-whatsapp me-1"></i> WhatsApp: +62 857-0124-6319
                 </a>
-                <a class="btn btn-outline-danger" href="mailto:payment@trilogikaedutama.com">
-                    <i class="bi bi-envelope me-1"></i> Email: payment@trilogikaedutama.com
+                <a class="btn btn-outline-danger" href="mailto:superadmin@trilogikaedutama.id">
+                    <i class="bi bi-envelope me-1"></i> Email: superadmin@trilogikaedutama.id
                 </a>
             </div>
         </div>

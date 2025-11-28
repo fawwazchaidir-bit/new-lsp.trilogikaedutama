@@ -35,33 +35,8 @@
                     </div>
                 </div>
 
-                <!-- Step 1 -->
+                <!-- Step 1 (was Step 2) -->
                 <div class="row mb-4" data-aos="fade-up" data-aos-delay="100">
-                    <div class="col-12">
-                        <div class="card border-0 shadow-sm">
-                            <div class="card-body p-4">
-                                <div class="d-flex align-items-start">
-                                    <div class="flex-shrink-0 me-3">
-                                        <div class="rounded-circle d-flex align-items-center justify-content-center"
-                                             style="width: 60px; height: 60px; background-color: #4285F4;">
-                                            <i class="bi bi-person-plus-fill text-white fs-4"></i>
-                                        </div>
-                                    </div>
-                                    <div class="flex-grow-1">
-                                        <div class="d-flex justify-content-between align-items-center mb-2">
-                                            <h5 class="mb-0">Langkah 1</h5>
-                                            <span class="badge bg-danger">Buat Akun</span>
-                                        </div>
-                                        <p class="text-muted mb-0">Daftar dengan mengisi formulir pendaftaran. Anda hanya perlu email dan password untuk memulai.</p>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Step 2 -->
-                <div class="row mb-4" data-aos="fade-up" data-aos-delay="200">
                     <div class="col-12">
                         <div class="card border-0 shadow-sm">
                             <div class="card-body p-4">
@@ -74,10 +49,35 @@
                                     </div>
                                     <div class="flex-grow-1">
                                         <div class="d-flex justify-content-between align-items-center mb-2">
-                                            <h5 class="mb-0">Langkah 2</h5>
+                                            <h5 class="mb-0">Langkah 1</h5>
                                             <span class="badge bg-danger">Pilih Program</span>
                                         </div>
                                         <p class="text-muted mb-0">Jelajahi berbagai program pelatihan kami dan pilih yang sesuai dengan kebutuhan Anda.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Step 2 (registration data) -->
+                <div class="row mb-4" data-aos="fade-up" data-aos-delay="200">
+                    <div class="col-12">
+                        <div class="card border-0 shadow-sm">
+                            <div class="card-body p-4">
+                                <div class="d-flex align-items-start">
+                                    <div class="flex-shrink-0 me-3">
+                                        <div class="rounded-circle d-flex align-items-center justify-content-center"
+                                             style="width: 60px; height: 60px; background-color: #4285F4;">
+                                            <i class="bi bi-person-plus-fill text-white fs-4"></i>
+                                        </div>
+                                    </div>
+                                    <div class="flex-grow-1">
+                                        <div class="d-flex justify-content-between align-items-center mb-2">
+                                            <h5 class="mb-0">Langkah 2</h5>
+                                            <span class="badge bg-danger">Daftar</span>
+                                        </div>
+                                        <p class="text-muted mb-0">Daftar dengan mengisi formulir pendaftaran data diri.</p>
                                     </div>
                                 </div>
                             </div>
@@ -102,7 +102,7 @@
                                             <h5 class="mb-0">Langkah 3</h5>
                                             <span class="badge bg-danger">Lakukan Pembayaran</span>
                                         </div>
-                                        <p class="text-muted mb-0">Pilih metode pembayaran yang tersedia dan selesaikan transaksi dengan aman.</p>
+                                        <p class="text-muted mb-0">Pilih metode pembayaran yang tersedia (Transfer Bank, E-wallet, atau QRIS) dan selesaikan transaksi dengan aman.</p>
                                     </div>
                                 </div>
                             </div>
@@ -110,7 +110,7 @@
                     </div>
                 </div>
 
-                <!-- Step 4 -->
+                <!-- Step 4 (confirmation) -->
                 <div class="row mb-5" data-aos="fade-up" data-aos-delay="400">
                     <div class="col-12">
                         <div class="card border-0 shadow-sm">
@@ -125,9 +125,9 @@
                                     <div class="flex-grow-1">
                                         <div class="d-flex justify-content-between align-items-center mb-2">
                                             <h5 class="mb-0">Langkah 4</h5>
-                                            <span class="badge bg-danger">Mulai Belajar</span>
+                                            <span class="badge bg-danger">Konfirmasi</span>
                                         </div>
-                                        <p class="text-muted mb-0">Setelah pembayaran dikonfirmasi, Anda dapat langsung mengakses materi pembelajaran.</p>
+                                        <p class="text-muted mb-0">Anda akan mendapatkan konfirmasi dari admin via WhatsApp setelah pendaftaran/pembayaran diproses.</p>
                                     </div>
                                 </div>
                             </div>
@@ -153,11 +153,27 @@
                                     </li>
                                     <li class="mb-2">
                                         <i class="bi bi-check-circle-fill text-danger me-2"></i>
-                                        Identitas diri (KTP/Paspor)
+                                        Alamat
                                     </li>
                                     <li class="mb-2">
                                         <i class="bi bi-check-circle-fill text-danger me-2"></i>
-                                        Metode pembayaran (Transfer Bank, E-wallet, atau Kartu Kredit)
+                                        Jenjang pendidikan terakhir
+                                    </li>
+                                    <li class="mb-2">
+                                        <i class="bi bi-check-circle-fill text-danger me-2"></i>
+                                        Pekerjaan / Profesi
+                                    </li>
+                                    <li class="mb-2">
+                                        <i class="bi bi-check-circle-fill text-danger me-2"></i>
+                                        Instansi (jika ada)
+                                    </li>
+                                    <li class="mb-2">
+                                        <i class="bi bi-check-circle-fill text-danger me-2"></i>
+                                        Metode pembayaran (Transfer Bank, E-wallet, atau QRIS)
+                                    </li>
+                                    <li class="mb-2">
+                                        <i class="bi bi-check-circle-fill text-danger me-2"></i>
+                                        Identitas diri sesuai KTP
                                     </li>
                                 </ul>
                             </div>
@@ -217,7 +233,35 @@
                                 </h2>
                                 <div id="faq3" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
                                     <div class="accordion-body">
-                                        Kami menerima berbagai metode pembayaran termasuk transfer bank, e-wallet (GoPay, OVO, DANA), dan kartu kredit.
+                                        Kami menerima berbagai metode pembayaran termasuk transfer bank, e-wallet (GoPay, OVO, DANA), dan QRIS.
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- FAQ 4 -->
+                            <div class="accordion-item border-0 shadow-sm mb-3">
+                                <h2 class="accordion-header">
+                                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq4">
+                                        <strong>Berapa lama durasi penerbitan sertifikat kompetensi BNSP?</strong>
+                                    </button>
+                                </h2>
+                                <div id="faq4" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                                    <div class="accordion-body">
+                                        Dalam rentang waktu 3-4 minggu setelah uji kompetensi dan dinyatakan kompeten oleh asesor.
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- FAQ 5 -->
+                            <div class="accordion-item border-0 shadow-sm mb-3">
+                                <h2 class="accordion-header">
+                                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq5">
+                                        <strong>Apakah bisa In House Training?</strong>
+                                    </button>
+                                </h2>
+                                <div id="faq5" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                                    <div class="accordion-body">
+                                        Bisa, silahkan hubungi Trilogika Edutama di nomor berikut: <a href="https://wa.me/6285701246319">+62 857 0124 6319</a>.
                                     </div>
                                 </div>
                             </div>
@@ -232,7 +276,7 @@
                             <i class="bi bi-info-circle-fill me-3 fs-4"></i>
                             <div>
                                 Masih ada pertanyaan? Hubungi tim support kami di
-                                <a href="mailto:info@trilogikaedutama.id" class="alert-link">info@trilogikaedutama.id</a>
+                                <a href="mailto:superadmin@trilogikaedutama.id" class="alert-link">superadmin@trilogikaedutama.id</a>
                                 atau melalui WhatsApp di
                                 <a href="https://wa.me/6285701246319" class="alert-link">+62 857 0124 6319</a>
                             </div>
