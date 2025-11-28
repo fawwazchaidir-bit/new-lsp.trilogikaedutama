@@ -30,7 +30,7 @@
                  style="background: linear-gradient(135deg, #b30000, #4a0000);" 
                  data-aos="fade-up">
 
-                <h2 class="fw-bold mb-3">Visi</h2>
+                <h2 class="fw-bold mb-3 text-white">Visi</h2>
                 <p class="fs-5 mb-0">
                     Lembaga yang kredibel sebagai partner dalam meningkatkan kualitas Sumber Daya Manusia Indonesia berbasis kompetensi secara komprehensif.
                 </p>
@@ -75,7 +75,7 @@
                  style="background: #1c1c1c;" 
                  data-aos="fade-up">
 
-                <h2 class="fw-bold mb-3">Mengapa Perlu Sertifikasi?</h2>
+                <h2 class="fw-bold mb-3 text-white">Mengapa Perlu Sertifikasi?</h2>
 
                 <p class="mb-0">
                     Dalam rangka menuju Masyarakat Ekonomi ASEAN, Trilogika Edutama Yogyakarta sebagai lembaga Pendidikan Vokasi dan Pelatihan Ketenagakerjaan menyediakan berbagai skema sertifikasi profesi untuk memberikan Program Sertifikasi.

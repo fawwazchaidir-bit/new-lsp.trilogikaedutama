@@ -108,7 +108,7 @@
     <!-- JOIN US -->
     <div class="container text-center my-5" data-aos="fade-up">
         
-        <a href="#" class="btn join-btn px-5 py-3 rounded-pill fs-4 text-white">
+        <a href="{{ route('page.category.program', 'pelatihan_berbasis_kompetensi') }}" class="btn join-btn px-5 py-3 rounded-pill fs-4 text-white">
             Join Us ↗<i class="fas fa-arrow-right ms-2"></i>
         </a>
 
