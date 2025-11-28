@@ -23,7 +23,7 @@
                 <!-- Hero Text -->
                 <div class="row mb-5" data-aos="fade-up">
                     <div class="col-12 text-center">
-                        <h2 class="mb-3">Bergabung dengan Trilogita Edutama sangat mudah!</h2>
+                        <h2 class="mb-3">Bergabung dengan Trilogika Edutama sangat mudah!</h2>
                         <p class="text-muted">Ikuti langkah-langkah sederhana berikut untuk memulai perjalanan pembelajaran Anda bersama kami.</p>
                     </div>
                 </div>
@@ -184,9 +184,9 @@
                 <!-- CTA Button -->
                 <div class="row mb-5" data-aos="fade-up">
                     <div class="col-12 text-center">
-                        <a href="{{ route('register') }}" class="btn btn-danger btn-lg px-5 py-3">
-                            <i class="bi bi-person-plus me-2"></i>Daftar Sekarang
-                        </a>
+                        <a href="{{ route('page.category.program', 'berbasis-kompetensi') }}" class="btn btn-primary btn-lg px-5 py-3">
+                                    <i class="bi bi-person-plus me-2"></i>Daftar Sekarang
+                                </a>
                     </div>
                 </div>
 
@@ -272,7 +272,7 @@
                 <!-- Contact Support -->
                 <div class="row mt-5" data-aos="fade-up">
                     <div class="col-12">
-                        <div class="alert alert-danger d-flex align-items-center" role="alert">
+                            <div class="alert alert-info d-flex align-items-center" role="alert">
                             <i class="bi bi-info-circle-fill me-3 fs-4"></i>
                             <div>
                                 Masih ada pertanyaan? Hubungi tim support kami di

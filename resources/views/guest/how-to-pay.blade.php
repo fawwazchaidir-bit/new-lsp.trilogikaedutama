@@ -206,15 +206,15 @@
         </div>
     </div>
 
-    <div class="bg-danger-subtle border border-danger-subtle rounded-3 p-4" data-aos="fade-up" data-aos-delay="200">
+    <div class="bg-primary-subtle border border-primary-subtle rounded-3 p-4" data-aos="fade-up" data-aos-delay="200">
         <div class="text-center">
             <div class="fw-semibold mb-2">Butuh Bantuan dengan Pembayaran?</div>
             <div class="text-muted mb-3">Tim customer service kami siap membantu Anda 24/7</div>
             <div class="d-flex flex-column flex-md-row justify-content-center gap-2">
-                <a class="btn btn-danger" href="https://wa.me/6285701246319" target="_blank">
+                <a class="btn btn-primary" href="https://wa.me/6285701246319" target="_blank">
                     <i class="bi bi-whatsapp me-1"></i> WhatsApp: +62 857-0124-6319
                 </a>
-                <a class="btn btn-outline-danger" href="mailto:superadmin@trilogikaedutama.id">
+                <a class="btn btn-outline-primary" href="mailto:superadmin@trilogikaedutama.id">
                     <i class="bi bi-envelope me-1"></i> Email: superadmin@trilogikaedutama.id
                 </a>
             </div>
