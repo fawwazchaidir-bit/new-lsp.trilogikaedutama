@@ -48,6 +48,7 @@ Route::get('/visi-misi', [PageController::class, 'visiMisi'])->name('page.visi-m
 Route::get('/history', [PageController::class, 'history'])->name('page.history');
 Route::get('/cara-daftar', [PageController::class, 'howToRegister'])->name('page.how.to.register');
 Route::get('/cara-bayar', [PageController::class, 'howToPay'])->name('page.how.to.pay');
+Route::get('/profil-pimpinan', [PageController::class, 'profilPimpinan'])->name('page.profil-pimpinan');
 
 // route meta
 Route::get('/meta/{link}', [PageController::class, 'meta'])->name('page.meta');

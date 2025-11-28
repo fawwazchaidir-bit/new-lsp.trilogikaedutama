@@ -121,7 +121,7 @@
 <style>
 
 .join-btn {
-    background-color: #E41E63; /* warna tombol sesuai contoh */
+    background-color: #E41E63; 
     border: none;
     transition: 0.3s;
 }

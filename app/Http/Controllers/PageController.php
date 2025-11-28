@@ -290,6 +290,11 @@ class PageController extends Controller
         return view('guest.history');
     }
 
+    public function profilPimpinan()
+    {
+        return view('guest.profil-pimpinan');
+    }
+
     public function howToRegister()
     {
         return view('guest.how-to-register');

@@ -55,13 +55,13 @@
 
                         <ul class="list-unstyled fs-6">
                             <li class="mb-3">
-                                <strong>a.</strong> Menyelenggarakan berbagai studi, pelatihan (bimtek), vokasi dan pemagangan dalam bidang sumber daya manusia dan produktivitas.
+                                <strong>1.</strong> Menyelenggarakan berbagai studi, pelatihan (bimtek), vokasi dan pemagangan dalam bidang sumber daya manusia dan produktivitas.
                             </li>
                             <li class="mb-3">
-                                <strong>b.</strong> Merencanakan, memasarkan, menyelenggarakan, hingga mengevaluasi program pengembangan sumber daya manusia.
+                                <strong>2.</strong> Merencanakan, memasarkan, menyelenggarakan, hingga mengevaluasi program pengembangan sumber daya manusia.
                             </li>
                             <li class="mb-3">
-                                <strong>c.</strong> Memberikan layanan terbaik dengan fokus pada pemecahan masalah sumber daya manusia.
+                                <strong>3.</strong> Memberikan layanan terbaik dengan fokus pada pemecahan masalah sumber daya manusia.
                             </li>
                         </ul>
 
