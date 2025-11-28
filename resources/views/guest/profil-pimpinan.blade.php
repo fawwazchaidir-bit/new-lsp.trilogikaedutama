@@ -1,6 +1,20 @@
 @extends('layouts.front.main')
 
 @section('content')
+
+<style>
+    .leader-card {
+        height: 100%;
+    }
+    .leader-image {
+        height: 320px;
+        object-fit: cover;
+        width: 100%;
+    }
+</style>
+
+
+
 <main class="main">
 
     <!-- Page Title -->
@@ -25,13 +39,14 @@
             </div>
 
             <div class="row gy-5 justify-content-center">
+                
 
                 <!-- CARD 1 -->
-                <div class="col-md-6 col-xl-4" data-aos="fade-up" data-aos-delay="100">
+                     <div class="col-6 col-md-6 col-lg-4 mb-4" data-aos="fade-up" data-aos-delay="100">
                     <div class="leader-card shadow-sm rounded-4 overflow-hidden bg-white">
 
                         <div class="leader-img">
-                            <img src="{{ asset('image/profilpimpinan/hazwan-iskandar-jaya.png') }}" class="img-fluid w-100" alt="">
+                        <img src="{{ asset('image/profilpimpinan/hazwan-iskandar-jaya.png') }}" class="leader-image" alt="">
                         </div>
 
                         <div class="p-4">
@@ -45,11 +60,11 @@
                 </div>
 
                 <!-- CARD 2 -->
-                <div class="col-md-6 col-xl-4" data-aos="fade-up" data-aos-delay="200">
+                    <div class="col-6 col-md-6 col-lg-4 mb-4" data-aos="fade-up" data-aos-delay="200">
                     <div class="leader-card shadow-sm rounded-4 overflow-hidden bg-white">
 
                         <div class="leader-img">
-                            <img src="{{ asset('image/profilpimpinan/fawwaz-chaidir.png') }}" class="img-fluid w-100" alt="">
+                            <img src="{{ asset('image/profilpimpinan/fawwaz-chaidir.png') }}" class="leader-image" alt="">
                         </div>
 
                         <div class="p-4">
