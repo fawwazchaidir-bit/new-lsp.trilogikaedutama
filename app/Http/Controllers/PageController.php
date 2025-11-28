@@ -295,6 +295,11 @@ class PageController extends Controller
         return view('guest.how-to-register');
     }
 
+    public function howToPay()
+    {
+        return view('guest.how-to-pay');
+    }
+
     public function edit($id)
     {
         $data = PesanProgram::find($id);
@@ -327,7 +332,7 @@ class PageController extends Controller
 
     public function privacy_policy()
     {
-        return view('guest.privacy-policy'); 
+        return view('guest.privacy-policy');
     }
 
     public function delivery_policy()

@@ -39,7 +39,7 @@
                     <ul>
                         <li><a href="{{ route('page.privacy_policy') }}">Kebijakan Privasi</a></li>
                         <li><a href="{{ route('page.how.to.register') }}">Cara Daftar</a></li>
-                        <li><a href="#">Cara Bayar</a></li>
+                        <li><a href="{{ route('page.how.to.pay') }}">Cara Bayar</a></li>
                         <!-- <li><a href="#">Bantuan 3</a></li> -->
                     </ul>
                 </li>

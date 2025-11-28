@@ -44,9 +44,10 @@ Route::get('/privacy-policy', [PageController::class, 'privacy_policy'])->name('
 Route::get('/programs', [PageController::class, 'programs'])->name('page.programs');
 Route::get('/category-program/{category}',[PageController::class,'categoryProgram'])->name('page.category.program');
 Route::get('/articles', [PageController::class, 'articles'])->name('page.articles');
-Route::get('/visi-misi', [PageController::class, 'visiMisi'])->name('page.visi-misi'); 
+Route::get('/visi-misi', [PageController::class, 'visiMisi'])->name('page.visi-misi');
 Route::get('/history', [PageController::class, 'history'])->name('page.history');
 Route::get('/cara-daftar', [PageController::class, 'howToRegister'])->name('page.how.to.register');
+Route::get('/cara-bayar', [PageController::class, 'howToPay'])->name('page.how.to.pay');
 
 // route meta
 Route::get('/meta/{link}', [PageController::class, 'meta'])->name('page.meta');

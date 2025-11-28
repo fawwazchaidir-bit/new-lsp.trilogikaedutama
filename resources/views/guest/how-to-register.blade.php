@@ -50,7 +50,7 @@
                                     <div class="flex-grow-1">
                                         <div class="d-flex justify-content-between align-items-center mb-2">
                                             <h5 class="mb-0">Langkah 1</h5>
-                                            <span class="badge bg-primary">Buat Akun</span>
+                                            <span class="badge bg-danger">Buat Akun</span>
                                         </div>
                                         <p class="text-muted mb-0">Daftar dengan mengisi formulir pendaftaran. Anda hanya perlu email dan password untuk memulai.</p>
                                     </div>
@@ -75,7 +75,7 @@
                                     <div class="flex-grow-1">
                                         <div class="d-flex justify-content-between align-items-center mb-2">
                                             <h5 class="mb-0">Langkah 2</h5>
-                                            <span class="badge bg-success">Pilih Program</span>
+                                            <span class="badge bg-danger">Pilih Program</span>
                                         </div>
                                         <p class="text-muted mb-0">Jelajahi berbagai program pelatihan kami dan pilih yang sesuai dengan kebutuhan Anda.</p>
                                     </div>
@@ -100,7 +100,7 @@
                                     <div class="flex-grow-1">
                                         <div class="d-flex justify-content-between align-items-center mb-2">
                                             <h5 class="mb-0">Langkah 3</h5>
-                                            <span class="badge bg-warning">Lakukan Pembayaran</span>
+                                            <span class="badge bg-danger">Lakukan Pembayaran</span>
                                         </div>
                                         <p class="text-muted mb-0">Pilih metode pembayaran yang tersedia dan selesaikan transaksi dengan aman.</p>
                                     </div>
@@ -144,19 +144,19 @@
                                 <p class="mb-3">Pastikan Anda memiliki dokumen dan informasi berikut sebelum mendaftar:</p>
                                 <ul class="list-unstyled">
                                     <li class="mb-2">
-                                        <i class="bi bi-check-circle-fill text-primary me-2"></i>
+                                        <i class="bi bi-check-circle-fill text-danger me-2"></i>
                                         Email aktif yang valid
                                     </li>
                                     <li class="mb-2">
-                                        <i class="bi bi-check-circle-fill text-primary me-2"></i>
+                                        <i class="bi bi-check-circle-fill text-danger me-2"></i>
                                         Nomor telepon/WhatsApp
                                     </li>
                                     <li class="mb-2">
-                                        <i class="bi bi-check-circle-fill text-primary me-2"></i>
+                                        <i class="bi bi-check-circle-fill text-danger me-2"></i>
                                         Identitas diri (KTP/Paspor)
                                     </li>
                                     <li class="mb-2">
-                                        <i class="bi bi-check-circle-fill text-primary me-2"></i>
+                                        <i class="bi bi-check-circle-fill text-danger me-2"></i>
                                         Metode pembayaran (Transfer Bank, E-wallet, atau Kartu Kredit)
                                     </li>
                                 </ul>
@@ -168,7 +168,7 @@
                 <!-- CTA Button -->
                 <div class="row mb-5" data-aos="fade-up">
                     <div class="col-12 text-center">
-                        <a href="{{ route('register') }}" class="btn btn-primary btn-lg px-5 py-3">
+                        <a href="{{ route('register') }}" class="btn btn-danger btn-lg px-5 py-3">
                             <i class="bi bi-person-plus me-2"></i>Daftar Sekarang
                         </a>
                     </div>
@@ -228,7 +228,7 @@
                 <!-- Contact Support -->
                 <div class="row mt-5" data-aos="fade-up">
                     <div class="col-12">
-                        <div class="alert alert-info d-flex align-items-center" role="alert">
+                        <div class="alert alert-danger d-flex align-items-center" role="alert">
                             <i class="bi bi-info-circle-fill me-3 fs-4"></i>
                             <div>
                                 Masih ada pertanyaan? Hubungi tim support kami di
