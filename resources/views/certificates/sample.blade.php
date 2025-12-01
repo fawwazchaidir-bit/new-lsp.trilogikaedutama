@@ -117,8 +117,8 @@
         .accreditation-box {
             position: absolute;
             bottom: 25px;
-            left: 0;
-            width: 100px;
+            left: 50px;
+            width: 150px;
             text-align: center;
         }
 
@@ -222,7 +222,7 @@
 
             <div class="footer">
                 <div class="accreditation-box">
-                    <img src="{{ asset('image/qr-logo.png') }}" alt="Akreditasi" class="accreditation-badge">
+                    <img src="{{ asset('image/qr-logo.png') }}" alt="Akreditasi" class="accreditation-badge" style="width: 100px; height: 130px;">
                     <div style="font-size: 9px; font-weight: bold; margin: 3px 0;">TERAKREDITASI</div>
                     <div style="font-size: 7px; line-height: 1.2;">LEMBAGA AKREDITASI<br>LEMBAGA PELATIHAN KERJA</div>
                     <div class="accreditation-line"></div>
