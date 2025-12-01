@@ -222,10 +222,8 @@
 
             <div class="footer">
                 <div class="accreditation-box">
-                    <img src="{{ asset('image/qr-logo.png') }}" alt="Akreditasi" class="accreditation-badge" style="width: 100px; height: 130px;">
-                    <div style="font-size: 9px; font-weight: bold; margin: 3px 0;">TERAKREDITASI</div>
-                    <div style="font-size: 7px; line-height: 1.2;">LEMBAGA AKREDITASI<br>LEMBAGA PELATIHAN KERJA</div>
-                    <div class="accreditation-line"></div>
+                    <img src="{{ asset('image/certif/lalpk.png') }}" alt="LALPK" class="accreditation-badge" style="width: 100px; height: auto; display: block; margin: 0 auto;">
+                    <img src="{{ asset('image/certif/qr.png') }}" alt="QR Code" style="width: 100px; height: auto; display: block; margin: 0 auto;">
                 </div>
 
                 <div class="location-date">Yogyakarta, 7 Oktober 2025</div>
