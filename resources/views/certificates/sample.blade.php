@@ -82,7 +82,7 @@
         }
 
         .training-title {
-            font-size: 16px;
+            font-size: 20px;
             font-weight: bold;
             font-style: italic;
             margin: 16px 0 14px;
@@ -95,7 +95,7 @@
         }
 
         .kompeten {
-            font-size: 18px;
+            font-size: 20px;
             font-weight: bold;
             margin: 8px 0 18px;
         }
