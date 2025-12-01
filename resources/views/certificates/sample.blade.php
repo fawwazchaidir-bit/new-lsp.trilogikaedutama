@@ -2,91 +2,208 @@
 <html lang="id">
 <head>
     <meta charset="UTF-8">
-    <title>Sertifikat Kompetensi (Dummy)</title>
+    <title>Sertifikat Pelatihan</title>
     <style>
-        @page { size: A4; margin: 20mm; }
-        body { font-family: 'DejaVu Sans', Arial, sans-serif; margin:0; padding:0; color:#222; }
-        .page-wrapper { width: 210mm; min-height: 297mm; position: relative; background: #fff url('{{ asset('image/img_default.jpg') }}') center/cover no-repeat; }
-        .inner { padding: 18mm 18mm 25mm; position: relative; z-index: 2; }
-        .border-frame { position:absolute; inset:8mm; border:4px double #b30000; border-radius:8px; }
-        h1.title { font-size: 30px; text-transform: uppercase; letter-spacing: 2px; margin:0 0 8px; color:#b30000; }
-        h2.subtitle { font-size:18px; font-weight:400; margin:0 0 24px; color:#444; }
-        .logo-block { display:flex; justify-content:space-between; align-items:center; margin-bottom:24px; }
-        .logo-block img { max-height:70px; }
-        .certificate-number { text-align:right; font-size:12px; font-style:italic; margin-top:-12px; }
-        .recipient-name { font-size:26px; font-weight:700; text-align:center; margin:18px 0 6px; }
-        .recipient-meta { text-align:center; font-size:14px; color:#555; margin-bottom:22px; }
-        .program-box { background:#f8f8f8; border-left:6px solid #b30000; padding:14px 18px; margin:0 auto 26px; width:80%; }
-        .program-box strong { display:block; font-size:16px; margin-bottom:6px; }
-        .description { font-size:13px; line-height:1.55; text-align:justify; margin:0 0 28px; }
-        .signatures { display:flex; justify-content:space-around; margin-top:40px; }
-        .sig { text-align:center; width:32%; }
-        .sig .line { margin:60px 0 6px; border-bottom:1px solid #555; }
-        .sig .name { font-weight:600; }
-        .qr-block { position:absolute; bottom:22mm; right:18mm; text-align:center; font-size:10px; }
-        .qr-placeholder { width:90px; height:90px; border:1px solid #ccc; display:flex; align-items:center; justify-content:center; font-size:10px; color:#777; }
-        footer { position:absolute; bottom:10mm; left:0; right:0; text-align:center; font-size:10px; color:#666; }
-        .watermark { position:absolute; inset:0; opacity:0.06; display:flex; align-items:center; justify-content:center; font-size:120px; font-weight:700; color:#b30000; pointer-events:none; }
-        /* Screen preview helpers */
-        @media screen { body { background:#e5e5e5; padding:20px; } .page-wrapper { box-shadow:0 0 10px rgba(0,0,0,.15); margin:0 auto; } }
+        @page { size: A4; margin: 0; }
+        body { 
+            font-family: 'Times New Roman', serif;
+            margin: 0; 
+            padding: 0; 
+            color: #222; 
+            background: #f0f0f0;
+        }
+        .page-wrapper { 
+            width: 210mm; 
+            height: 297mm; 
+            position: relative; 
+            background: #fff; 
+            margin: 0 auto;
+            box-sizing: border-box;
+            padding: 20mm;
+        }
+        
+        .border-frame { 
+            width: 100%;
+            height: 100%;
+            border: 4px double #b30000; 
+            border-radius: 8px; 
+            box-sizing: border-box;
+            padding: 10mm 15mm; /* Padding kiri kanan sedikit diperlebar */
+            display: flex;
+            flex-direction: column;
+            /* Menggunakan space-between agar header dan footer terpisah rapi */
+            justify-content: space-between; 
+            align-items: center;
+            text-align: center;
+        }
+
+        /* --- Bagian Atas (Header Content) --- */
+        .top-content {
+            width: 100%;
+            text-align: center;
+        }
+
+        .cert-number {
+            font-size: 14px;
+            font-family: Arial, sans-serif;
+            color: #555;
+            margin-bottom: 15px;
+            letter-spacing: 1px;
+        }
+
+        /* Style untuk Logo Baru */
+        .logo-container {
+            margin-bottom: 10px;
+        }
+        .cert-logo {
+            max-height: 80px; /* Atur ketinggian maksimum logo */
+            width: auto;
+            display: block;
+            margin: 0 auto;
+        }
+
+        /* Style untuk Header Baru "SERTIFIKAT PELATIHAN" */
+        .main-header {
+            font-family: Arial, sans-serif;
+            font-size: 24px;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            color: #333;
+            margin: 0 0 30px 0; /* Jarak ke Nama Peserta */
+        }
+
+        .recipient-name {
+            font-size: 34px;
+            font-weight: bold;
+            text-transform: uppercase;
+            border-bottom: 2px solid #b30000; /* Garis bawah sedikit lebih tebal */
+            display: inline-block;
+            padding-bottom: 8px;
+            margin-bottom: 35px;
+            color: #000;
+            min-width: 320px;
+        }
+
+        /* --- Bagian Tengah (Isi Utama) --- */
+        .middle-content {
+             width: 100%;
+             text-align: center;
+             flex-grow: 1; /* Mengisi ruang tengah yang tersedia */
+             display: flex;
+             flex-direction: column;
+             justify-content: center;
+        }
+
+        .cert-title {
+            font-size: 28px;
+            font-weight: bold;
+            color: #b30000;
+            margin: 0 0 20px 0;
+            text-transform: uppercase;
+        }
+
+        .result-block {
+            margin-bottom: 30px;
+        }
+
+        .result-label {
+            font-size: 16px;
+            margin-bottom: 5px;
+            color: #444;
+            font-style: italic;
+        }
+
+        .result-value {
+            font-size: 26px;
+            font-weight: 800;
+            letter-spacing: 3px;
+            color: #000;
+        }
+
+        .description {
+            font-size: 16px;
+            line-height: 1.6;
+            max-width: 85%;
+            margin: 0 auto;
+        }
+
+        /* --- Bagian Bawah (Footer / Tanda Tangan) --- */
+        .footer {
+            width: 100%;
+            margin-top: 30px;
+        }
+
+        .location-date {
+            font-size: 16px;
+            margin-bottom: 8px;
+            font-family: Arial, sans-serif;
+        }
+
+        .institute-name {
+            font-size: 18px;
+            font-weight: bold;
+            margin-bottom: 60px; /* Ruang lebih besar untuk tanda tangan basah/stempel */
+            color: #333;
+        }
+
+        .director-name {
+            font-size: 18px;
+            font-weight: bold;
+            text-decoration: underline;
+            margin-bottom: 5px;
+        }
+
+        .director-title {
+            font-size: 16px;
+            font-weight: normal;
+            font-family: Arial, sans-serif;
+        }
+
     </style>
 </head>
 <body>
-<div class="page-wrapper">
-    <div class="watermark">TRILOGIKA</div>
-    <div class="border-frame"></div>
-    <div class="inner">
-        <div class="logo-block">
-            <img src="{{ asset('newfront/assets/img/logo.png') }}" alt="Logo Utama">
-            <img src="{{ asset('newfront/assets/img/clients/client-1.png') }}" alt="Logo Mitra">
-        </div>
-        <div class="certificate-number">Nomor: T-E/DUMMY/2025-0001</div>
-        <h1 class="title">Sertifikat Kompetensi</h1>
-        <h2 class="subtitle">Diberikan sebagai pengakuan atas pencapaian dan kelulusan evaluasi kompetensi</h2>
 
-        <div class="recipient-name">[NAMA PESERTA]</div>
-        <div class="recipient-meta">NIK: [1234567890123456] &nbsp; | &nbsp; Email: [email@contoh.com]</div>
+    <div class="page-wrapper">
+        <div class="border-frame">
+            
+            <div class="top-content">
+                <div class="cert-number">Nomor: [Nomor Sertifikat]/BL/2023</div>
 
-        <div class="program-box">
-            <strong>Program / Skema:</strong>
-            <div>"[Judul Program Pelatihan atau Skema Sertifikasi]"</div>
-            <small>Tanggal Pelaksanaan: [01 - 03 Januari 2025] &middot; Lokasi: [Yogyakarta / Online]</small>
-        </div>
+                <div class="logo-container">
+                    <img src="{{ asset('newfront/assets/img/logo.png') }}" alt="Logo Trilogika" style="max-height:60px; margin-bottom:10px;">
+                </div>
 
-        <p class="description">
-            Peserta di atas telah mengikuti rangkaian kegiatan pelatihan / uji kompetensi sesuai dengan standar yang berlaku
-            dan dinyatakan <strong>LULUS</strong> berdasarkan hasil asesmen akhir. Sertifikat ini diterbitkan untuk
-            mendukung peningkatan kualitas sumber daya manusia dan dapat digunakan sebagaimana mestinya sesuai ketentuan.
-        </p>
+                <h2 class="main-header">SERTIFIKAT PELATIHAN</h2>
 
-        <div class="signatures">
-            <div class="sig">
-                <div class="line"></div>
-                <div class="name">[Nama Penanggung Jawab]</div>
-                <div class="role">Direktur</div>
+                <div class="recipient-name">[NAMA PESERTA]</div>
             </div>
-            <div class="sig">
-                <div class="line"></div>
-                <div class="name">[Nama Koordinator]</div>
-                <div class="role">Koordinator Program</div>
-            </div>
-            <div class="sig">
-                <div class="line"></div>
-                <div class="name">[Nama Asesor]</div>
-                <div class="role">Asesor Kompetensi</div>
-            </div>
-        </div>
 
-        <div class="qr-block">
-            <div class="qr-placeholder">QR VALIDASI</div>
-            <div>Scan untuk verifikasi keaslian</div>
-        </div>
 
-        <footer>
-            Dicetak otomatis oleh sistem Trilogika Edutama &mdash; Valid tanpa tanda tangan basah. <br>
-            Tanggal Terbit: [04 Januari 2025]
-        </footer>
+            <div class="middle-content">
+                <h1 class="cert-title">[JUDUL PELATIHAN / KOMPETENSI]</h1>
+
+                <div class="result-block">
+                    <div class="result-label">Dengan Hasil</div>
+                    <div class="result-value">KOMPETEN</div>
+                </div>
+
+                <div class="description">
+                    Sehingga kepadanya diberikan Gelar Non-Akademik <strong>[Sebutan Gelar/Sertifikat]</strong> beserta hak dan kewajiban yang melekat pada Sertifikat Kompetensi tersebut sesuai dengan peraturan yang berlaku.
+                </div>
+            </div>
+
+
+            <div class="footer">
+                <div class="location-date">[Tempat], [Tanggal Bulan Tahun]</div>
+                <div class="institute-name">Trilogika Edutama Training Institute</div>
+                
+                <div class="director-name">Fawwaz Chaidir, S.Psi.</div>
+                <div class="director-title">Direktur Utama</div>
+            </div>
+
+        </div>
     </div>
-</div>
+
 </body>
 </html>
