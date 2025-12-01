@@ -168,38 +168,76 @@
         <div class="border-frame">
             
             <div class="top-content">
-                <div class="cert-number">Nomor: [Nomor Sertifikat]/BL/2023</div>
-
                 <div class="logo-container">
                     <img src="{{ asset('newfront/assets/img/logo.png') }}" alt="Logo Trilogika" style="max-height:60px; margin-bottom:10px;">
                 </div>
 
                 <h2 class="main-header">SERTIFIKAT PELATIHAN</h2>
 
-                <div class="recipient-name">[NAMA PESERTA]</div>
+                <div style="font-size: 24px; font-style: italic; color: #333; margin: 15px 0;">X</div>
+
+                <div style="font-size: 14px; color: #555; margin-bottom: 20px;">Dengan ini menyatakan bahwa,</div>
+
+                <div style="font-size: 24px; font-weight: bold; color: #000; margin-bottom: 10px;">X</div>
+
+                <div class="cert-number">Nomor: [Nomor Sertifikat]/BL/2023</div>
             </div>
 
 
             <div class="middle-content">
-                <h1 class="cert-title">[JUDUL PELATIHAN / KOMPETENSI]</h1>
-
-                <div class="result-block">
-                    <div class="result-label">Dengan Hasil</div>
-                    <div class="result-value">KOMPETEN</div>
+                <div style="font-size: 16px; line-height: 1.8; margin-bottom: 25px;">
+                    Telah mengikuti Pelatihan Berbasis Kompetensi<br>
+                    pada Kejuruan,
                 </div>
 
-                <div class="description">
-                    Sehingga kepadanya diberikan Gelar Non-Akademik <strong>[Sebutan Gelar/Sertifikat]</strong> beserta hak dan kewajiban yang melekat pada Sertifikat Kompetensi tersebut sesuai dengan peraturan yang berlaku.
+                <div style="font-size: 20px; font-weight: bold; font-style: italic; margin-bottom: 25px;">
+                    Training of Trainers Metodologi Pelatihan<br>
+                    KKNI Level 4 - "Instruktur"
+                </div>
+
+                <div style="font-size: 16px; margin-bottom: 25px;">
+                    Dengan Hasil,
+                </div>
+
+                <div style="font-size: 28px; font-weight: bold; letter-spacing: 4px; margin-bottom: 30px;">
+                    KOMPETEN
+                </div>
+
+                <div style="font-size: 15px; line-height: 1.7; max-width: 90%; margin: 0 auto;">
+                    Sehingga kepadanya diberikan Gelar Non - Akademik<br>
+                    <strong>Certified Professional Trainer (CPT)</strong><br>
+                    beserta hak dan kewajiban yang melekat pada Sertifikat Kompetensi tersebut
                 </div>
             </div>
 
 
             <div class="footer">
-                <div class="location-date">[Tempat], [Tanggal Bulan Tahun]</div>
+                <div style="position: absolute; bottom: 20mm; left: 20mm;">
+                    <div style="width: 80px; height: 80px; border: 2px solid #333; display: flex; align-items: center; justify-content: center; font-size: 10px; color: #666;">
+                        <div style="text-align: center;">
+                            <div style="font-weight: bold; margin-bottom: 3px;">TERAKREDITASI</div>
+                            <div style="font-size: 9px;">LEMBAGA AKREDITASI</div>
+                            <div style="font-size: 9px;">LEMBAGA PELATIHAN KERJA</div>
+                            <div style="margin-top: 5px; width: 60px; height: 60px; background: #f0f0f0; margin: 5px auto;">QR</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="location-date">Yogyakarta, 7 Oktober 2025</div>
                 <div class="institute-name">Trilogika Edutama Training Institute</div>
+                
+                <div style="margin: 50px 0 10px;">
+                    <div style="width: 200px; border-top: 2px solid #000; margin: 0 auto;"></div>
+                </div>
                 
                 <div class="director-name">Fawwaz Chaidir, S.Psi.</div>
                 <div class="director-title">Direktur Utama</div>
+
+                <div style="margin-top: 15px; text-align: center;">
+                    <div style="display: inline-block; width: 60px; height: 2px; background: #b30000; margin: 0 5px;"></div>
+                    <div style="display: inline-block; width: 12px; height: 12px; border: 2px solid #b30000; transform: rotate(45deg); margin: 0 5px;"></div>
+                    <div style="display: inline-block; width: 60px; height: 2px; background: #b30000; margin: 0 5px;"></div>
+                </div>
             </div>
 
         </div>
