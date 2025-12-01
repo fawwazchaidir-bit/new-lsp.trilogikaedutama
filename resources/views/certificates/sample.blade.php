@@ -5,32 +5,32 @@
     <title>Sertifikat Pelatihan</title>
     <style>
         @page { size: A4; margin: 0; }
-        body { 
+        body {
             font-family: Arial, sans-serif;
-            margin: 0; 
-            padding: 0; 
-            color: #000; 
+            margin: 0;
+            padding: 0;
+            color: #000;
             background: #f5f5f5;
         }
-        .page-wrapper { 
-            width: 210mm; 
-            height: 297mm; 
-            position: relative; 
-            background: #fff; 
+        .page-wrapper {
+            width: 210mm;
+            height: 297mm;
+            position: relative;
+            background: #fff;
             margin: 0 auto;
             box-sizing: border-box;
+            overflow: hidden; /* prevent spill to second page */
             padding: 0;
         }
-        
-        .border-frame { 
+
+        .border-frame {
             width: 100%;
             height: 100%;
             box-sizing: border-box;
-            padding: 15mm 20mm 10mm 20mm;
+            padding: 12mm 18mm 8mm 18mm; /* tightened to fit single page */
             position: relative;
             display: flex;
             flex-direction: column;
-            justify-content: space-between;
         }
 
         .top-content {
@@ -43,79 +43,80 @@
         }
 
         .main-header {
-            font-size: 28px;
+            font-size: 26px;
             font-weight: bold;
             text-transform: uppercase;
             letter-spacing: 1px;
             color: #000;
-            margin: 15px 0 35px 0;
+            margin: 12px 0 26px 0;
         }
 
         .divider-x {
-            font-size: 13px;
+            font-size: 12px;
             color: #000;
-            margin: 50px 0;
+            margin: 32px 0;
         }
 
         .intro-text {
-            font-size: 15px;
+            font-size: 14px;
             color: #000;
-            margin-bottom: 20px;
+            margin-bottom: 14px;
         }
 
         .recipient-name {
-            font-size: 18px;
+            font-size: 20px;
             font-weight: bold;
             color: #000;
-            margin: 50px 0;
+            margin: 28px 0 24px;
         }
 
         .middle-content {
             text-align: center;
-            margin: 25px 0;
+            margin: 10px 0 12px;
         }
 
         .training-text {
-            font-size: 15px;
-            line-height: 1.6;
-            margin-bottom: 20px;
+            font-size: 14px;
+            line-height: 1.45;
+            margin-bottom: 14px;
         }
 
         .training-title {
-            font-size: 18px;
+            font-size: 16px;
             font-weight: bold;
             font-style: italic;
-            margin: 20px 0;
-            line-height: 1.5;
+            margin: 16px 0 14px;
+            line-height: 1.35;
         }
 
         .result-text {
-            font-size: 15px;
-            margin: 20px 0 10px;
+            font-size: 14px;
+            margin: 10px 0 6px;
         }
 
         .kompeten {
             font-size: 18px;
             font-weight: bold;
-            margin: 15px 0 25px;
+            margin: 8px 0 18px;
         }
 
         .credential-text {
-            font-size: 16px;
-            line-height: 1.7;
-            margin: 20px auto;
+            font-size: 14px;
+            line-height: 1.5;
+            margin: 6px auto 8px;
             max-width: 85%;
         }
 
         .footer {
             text-align: center;
             position: relative;
-            margin-top: auto;
+            margin-top: 80px;
+            padding-top: 12px;
         }
 
         .accreditation-box {
             position: absolute;
-            bottom: 0;
+            bottom: 25px;
             left: 0;
             width: 100px;
             text-align: center;
@@ -126,6 +127,7 @@
             margin: 0 auto 5px;
         }
 
+
         .qr-code {
             width: 80px;
             height: 80px;
@@ -135,53 +137,44 @@
         }
 
         .location-date {
-            font-size: 15px;
-            margin-bottom: 10px;
+            font-size: 14px;
+            margin-bottom: 6px;
         }
 
         .institute-name {
-            font-size: 17px;
+            font-size: 16px;
             font-weight: bold;
-            margin-bottom: 60px;
+            margin-bottom: 38px;
         }
 
         .signature-line {
-            width: 280px;
+            width: 260px;
             border-top: 2px solid #000;
-            margin: 0 auto 10px;
+            margin: 0 auto 8px;
         }
 
         .director-name {
-            font-size: 16px;
+            font-size: 15px;
             font-weight: bold;
             text-decoration: underline;
-            margin-bottom: 5px;
+            margin-bottom: 4px;
         }
 
         .director-title {
-            font-size: 15px;
+            font-size: 14px;
         }
+        .signature-image-wrapper { width:300px; margin:0 auto 10px; height:90px; display:flex; align-items:center; justify-content:center; }
+        .signature-image-wrapper img { max-height:90px; max-width:100%; object-fit:contain; }
 
-        .decorative-line {
-            margin-top: 20px;
+        .decorative-line-long {
+            margin-top: 12px;
             display: flex;
             align-items: center;
             justify-content: center;
+            gap: 12px;
         }
-
-        .line-left, .line-right {
-            width: 80px;
-            height: 2px;
-            background: #000;
-        }
-
-        .diamond {
-            width: 15px;
-            height: 15px;
-            border: 2px solid #000;
-            transform: rotate(45deg);
-            margin: 0 10px;
-        }
+        .decorative-line-long .line { flex:1; height:2px; background:#000; }
+        .decorative-line-long .diamond { width:16px; height:16px; border:2px solid #000; transform:rotate(45deg); }
 
         @media print {
             body { background: #fff; }
@@ -193,7 +186,7 @@
 
     <div class="page-wrapper">
         <div class="border-frame">
-            
+
             <div class="top-content">
                 <div class="logo-container">
                     <img src="{{ asset('newfront/assets/img/logo.png') }}" alt="Logo Trilogika" style="max-height:80px;">
@@ -229,26 +222,31 @@
 
             <div class="footer">
                 <div class="accreditation-box">
-                    <img src="{{ asset('newfront/assets/img/logo.png') }}" alt="Akreditasi" class="accreditation-badge">
+                    <img src="{{ asset('image/qr-logo.png') }}" alt="Akreditasi" class="accreditation-badge">
                     <div style="font-size: 9px; font-weight: bold; margin: 3px 0;">TERAKREDITASI</div>
                     <div style="font-size: 7px; line-height: 1.2;">LEMBAGA AKREDITASI<br>LEMBAGA PELATIHAN KERJA</div>
-                    <div class="qr-code"></div>
+                    <div class="accreditation-line"></div>
                 </div>
 
                 <div class="location-date">Yogyakarta, 7 Oktober 2025</div>
                 <div class="institute-name">Trilogika Edutama Training Institute</div>
-                
+
+                @php $signatureFile = file_exists(public_path('image/signature-fawwaz.png')) ? 'signature-fawwaz.png' : null; @endphp
+                <div class="signature-image-wrapper">
+                    @if($signatureFile)
+                        <img src="{{ asset('image/'.$signatureFile) }}" alt="Tanda Tangan Direktur">
+                    @endif
+                </div>
                 <div class="signature-line"></div>
-                
+
                 <div class="director-name">Fawwaz Chaidir, S.Psi.</div>
                 <div class="director-title">Direktur Utama</div>
 
-                <div class="decorative-line">
-                    <div class="line-left"></div>
+                <div class="decorative-line-long">
+                    <div class="line"></div>
                     <div class="diamond"></div>
-                    <div class="line-right"></div>
+                    <div class="line"></div>
                 </div>
-            </div>
 
         </div>
     </div>
