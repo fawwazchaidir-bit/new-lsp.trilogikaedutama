@@ -18,7 +18,7 @@
         <tr>
           <th scope="row">{{ $loop->iteration }}</th>
           <td>{{ $data->title }}</td>
-          <td><img src="{{ asset('storage/partner/' . $data->image) }}" alt="{{ $data->title }}" style="width: 100px;"></td>
+          <td><img src="{{ asset('image/partner/' . $data->image) }}" alt="{{ $data->title }}" style="width: 100px;"></td>
           <td>{{ $data->content }}</td>
           <td>
             <a href="{{ route('partner.edit', $data->id) }}">Edit</a>
