@@ -343,9 +343,9 @@
                 <div class="row gy-4">
                     @forelse($partners as $partner)
                         <div class="col-xl-2 col-md-3 col-4 client-logo">
-                            <img src="{{ asset('storage/partner/' . $partner->image) }}" class="img-fluid"
+                            <img src="{{ asset('image/partner/' . $partner->image) }}" class="img-fluid"
                                 alt="{{ $partner->title }}" title="{{ $partner->title }}">
-                        </div><!-- End Client Item -->
+                        </div>
                     @empty
                         <div class="col-12 text-center">
                             <p class="text-muted">Belum ada data partner</p>

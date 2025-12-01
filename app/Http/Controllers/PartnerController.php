@@ -30,27 +30,29 @@ class PartnerController extends Controller
      * Store a newly created resource in storage.
      */
     public function store(Request $request)
-{
-    $request->validate([
-        'title'   => 'required',
-        'image'   => 'required|image|mimes:jpeg,jpg,png,gif,svg|max:2048',
-        'slug'    => 'required',
-        'content' => 'required'
-    ]);
+    {
+        $request->validate([
+            'title'   => 'required',
+            'image'   => 'required|image|mimes:jpeg,jpg,png,gif,svg|max:2048',
+            'content' => 'required'
+        ]);
 
-    $image = $request->file('image');
-    $imagePath = $image->store('partner', 'public');
-    $imageName = basename($imagePath);
+        $image = $request->file('image');
+        $imageName = time().'_'.preg_replace('/\s+/', '-', $image->getClientOriginalName());
+        $destination = public_path('image/partner');
+        if (!is_dir($destination)) {
+            mkdir($destination, 0755, true);
+        }
+        $image->move($destination, $imageName);
 
-    Partner::create([
-        'title'   => $request->title,
-        'image'   => $imageName,
-        'slug'    => $request->slug,
-        'content' => $request->content,
-    ]);
+        Partner::create([
+            'title'   => $request->title,
+            'image'   => $imageName,
+            'content' => $request->content,
+        ]);
 
-    return redirect()->route('partner.index')->with('success', 'Partner berhasil ditambahkan');
-}
+        return redirect()->route('partner.index')->with('success', 'Partner berhasil ditambahkan');
+    }
 
     /**
      * Show the form for editing the specified resource.
@@ -68,21 +70,25 @@ class PartnerController extends Controller
         $request->validate([
             'title'   => 'required',
             'image'   => 'sometimes|image|mimes:jpeg,jpg,png,gif,svg|max:2048',
-            'slug'    => 'required',
             'content' => 'required'
         ]);
 
         if ($request->hasFile('image')) {
             if ($partner->image) {
-                Storage::disk('public')->delete('partner/' . $partner->image);
+                @unlink(public_path('image/partner/' . $partner->image));
             }
-            $imagePath = $request->file('image')->store('partner', 'public');
-            $partner->image = basename($imagePath);
+            $image = $request->file('image');
+            $imageName = time().'_'.preg_replace('/\s+/', '-', $image->getClientOriginalName());
+            $destination = public_path('image/partner');
+            if (!is_dir($destination)) {
+                mkdir($destination, 0755, true);
+            }
+            $image->move($destination, $imageName);
+            $partner->image = $imageName;
         }
 
         $partner->update([
             'title'   => $request->input('title'),
-            'slug'    => $request->input('slug'),
             'content' => $request->input('content'),
             'image'   => $partner->image ?? $partner->image
         ]);
@@ -96,7 +102,7 @@ class PartnerController extends Controller
     public function destroy(Partner $partner): RedirectResponse
     {
         if ($partner->image) {
-            Storage::disk('public')->delete('partner/' . $partner->image);
+            @unlink(public_path('image/partner/' . $partner->image));
         }
 
         $partner->delete();

@@ -2,7 +2,7 @@
 <html lang="id">
 <head>
     <meta charset="UTF-8">
-    <title>Sertifikat Kompetensi (Contoh)</title>
+    <title>Sertifikat Kompetensi (Dummy)</title>
     <style>
         @page { size: A4; margin: 20mm; }
         body { font-family: 'DejaVu Sans', Arial, sans-serif; margin:0; padding:0; color:#222; }

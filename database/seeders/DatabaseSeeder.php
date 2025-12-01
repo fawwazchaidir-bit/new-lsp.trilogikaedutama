@@ -29,6 +29,7 @@ class DatabaseSeeder extends Seeder
             UnitKompetensiSeeder::class,
             PortofolioSeeder::class,
             PesanProgramSeeder::class,
+            PartnerSeeder::class,
             // IndoRegionSeeder::class,
         ]);
     }

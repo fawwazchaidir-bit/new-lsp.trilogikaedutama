@@ -26,15 +26,6 @@
         </div>
         @enderror
       </div>
-      <div class="mb-3">
-        <label for="slug" class="form-label">Slug</label>
-        <input class="form-control" name="slug" type="text" id="slug" value="{{ $partner->slug }}">
-        @error('title')
-        <div class="alert alert-danger mt-2">
-          {{ $message }}
-        </div>
-        @enderror
-      </div>
     <div class="mb-3">
         <label for="content" class="form-label">Content</label>
         <input class="form-control" name="content" type="text" id="content" value="{{ $partner->content }}">
