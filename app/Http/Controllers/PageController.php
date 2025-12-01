@@ -312,6 +312,11 @@ class PageController extends Controller
         return view('certificates.sample');
     }
 
+    public function sertifDummy()
+    {
+        return view('certificates.sertif-dummy');
+    }
+
     public function edit($id)
     {
         $data = PesanProgram::find($id);

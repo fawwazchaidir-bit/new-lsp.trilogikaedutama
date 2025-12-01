@@ -49,6 +49,7 @@ Route::get('/history', [PageController::class, 'history'])->name('page.history')
 Route::get('/cara-daftar', [PageController::class, 'howToRegister'])->name('page.how.to.register');
 Route::get('/cara-bayar', [PageController::class, 'howToPay'])->name('page.how.to.pay');
 Route::get('/contoh-sertifikat', [PageController::class, 'sampleCertificate'])->name('certificate.sample');
+Route::get('/sertif-dummy', [PageController::class, 'sertifDummy'])->name('certificate.sertif-dummy');
 Route::get('/profil-pimpinan', [PageController::class, 'profilPimpinan'])->name('page.profil-pimpinan');
 
 // route meta
