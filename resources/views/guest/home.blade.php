@@ -95,7 +95,7 @@
         <!-- Features Section -->
         {{-- <section id="features" class="features section">
 
-        
+
             <div class="container section-title" data-aos="fade-up">
                 <h2 class="position-relative">Progam Pelatihan Baru</h2>
                 <p>Program pelatihan di bidang pengembangan diri, manajemen, hingga keterampilan teknis.</p>
@@ -114,7 +114,7 @@
                                         <div class="">
                                             <h4>{{ $program->title }}</h4>
                                             <p class="d-none d-lg-block">
-                            
+
                                             </p>
                                         </div>
                                     </a>
@@ -142,7 +142,7 @@
                                 </div>
                             @endforeach
 
-                          
+
 
 
 
@@ -341,71 +341,16 @@
             <div class="container" data-aos="fade-up">
 
                 <div class="row gy-4">
-
-                    <div class="col-xl-2 col-md-3 col-4 client-logo">
-                        <img src="{{ asset('newfront') }}/assets/img/clients/client-1.png" class="img-fluid"
-                            alt="">
-                    </div><!-- End Client Item -->
-
-                    <div class="col-xl-2 col-md-3 col-4 client-logo">
-                        <img src="{{ asset('newfront') }}/assets/img/clients/client-2.png" class="img-fluid"
-                            alt="">
-                    </div><!-- End Client Item -->
-
-                    <div class="col-xl-2 col-md-3 col-4 client-logo">
-                        <img src="{{ asset('newfront') }}/assets/img/clients/client-3.png" class="img-fluid"
-                            alt="">
-                    </div><!-- End Client Item -->
-
-                    <div class="col-xl-2 col-md-3 col-4 client-logo">
-                        <img src="{{ asset('newfront') }}/assets/img/clients/client-4.png" class="img-fluid"
-                            alt="">
-                    </div><!-- End Client Item -->
-
-                    <div class="col-xl-2 col-md-3 col-4 client-logo">
-                        <img src="{{ asset('newfront') }}/assets/img/clients/client-5.png" class="img-fluid"
-                            alt="">
-                    </div><!-- End Client Item -->
-
-                    <div class="col-xl-2 col-md-3 col-4 client-logo">
-                        <img src="{{ asset('newfront') }}/assets/img/clients/client-6.png" class="img-fluid"
-                            alt="">
-                    </div><!-- End Client Item -->
-
-                    <div class="col-xl-2 col-md-3 col-4 client-logo">
-                        <img src="{{ asset('newfront') }}/assets/img/clients/client-7.png" class="img-fluid"
-                            alt="">
-                    </div><!-- End Client Item -->
-
-                    <div class="col-xl-2 col-md-3 col-4 client-logo">
-                        <img src="{{ asset('newfront') }}/assets/img/clients/client-8.png" class="img-fluid"
-                            alt="">
-                    </div><!-- End Client Item -->
-
-                    <div class="col-xl-2 col-md-3 col-4 client-logo">
-                        <img src="{{ asset('newfront') }}/assets/img/clients/client-9.png" class="img-fluid"
-                            alt="">
-                    </div><!-- End Client Item -->
-                    <div class="col-xl-2 col-md-3 col-4 client-logo">
-                        <img src="{{ asset('newfront') }}/assets/img/clients/client-10.png" class="img-fluid"
-                            alt="">
-                    </div><!-- End Client Item -->
-                    <div class="col-xl-2 col-md-3 col-4 client-logo">
-                        <img src="{{ asset('newfront') }}/assets/img/clients/client-11.webp" class="img-fluid"
-                            alt="">
-                    </div><!-- End Client Item -->
-                    <div class="col-xl-2 col-md-3 col-4 client-logo">
-                        <img src="{{ asset('newfront') }}/assets/img/clients/client-12.png" class="img-fluid"
-                            alt="">
-                    </div><!-- End Client Item -->
-                    <div class="col-xl-2 col-md-3 col-4 client-logo">
-                        <img src="{{ asset('newfront') }}/assets/img/clients/client-13.png" class="img-fluid"
-                            alt="">
-                    </div><!-- End Client Item -->
-                    <div class="col-xl-2 col-md-3 col-4 client-logo">
-                        <img src="{{ asset('newfront') }}/assets/img/clients/client-14.png" class="img-fluid"
-                            alt="">
-                    </div><!-- End Client Item -->
+                    @forelse($partners as $partner)
+                        <div class="col-xl-2 col-md-3 col-4 client-logo">
+                            <img src="{{ asset('storage/partner/' . $partner->image) }}" class="img-fluid"
+                                alt="{{ $partner->title }}" title="{{ $partner->title }}">
+                        </div><!-- End Client Item -->
+                    @empty
+                        <div class="col-12 text-center">
+                            <p class="text-muted">Belum ada data partner</p>
+                        </div>
+                    @endforelse
                 </div>
 
             </div>

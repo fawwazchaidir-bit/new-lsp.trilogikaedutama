@@ -25,10 +25,11 @@ class PageController extends Controller
     {
         // $cards = Card::all();
         $programs = Program::orderBy('created_at', 'desc')->take(3)->get();
+        $partners = \App\Models\Partner::orderBy('created_at', 'desc')->get();
         // $articles = Article::orderBy('created_at', 'desc')->take(6)->get();
         // $portofolios = Portofolio::orderBy('created_at', 'desc')->take(3)->get();
 
-        return view('guest.home', compact(['programs']));
+        return view('guest.home', compact(['programs', 'partners']));
     }
 
     public function contact()
@@ -303,6 +304,12 @@ class PageController extends Controller
     public function howToPay()
     {
         return view('guest.how-to-pay');
+    }
+
+    // SAMPLE CERTIFICATE PREVIEW (A4 dummy template)
+    public function sampleCertificate()
+    {
+        return view('certificates.sample');
     }
 
     public function edit($id)
