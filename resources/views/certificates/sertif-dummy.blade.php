@@ -58,7 +58,7 @@
     .sertif-no {
         font-size: 12px;
         font-weight: 300;
-        margin-bottom: 40px;
+        margin-bottom: 30px;
         
     }
 
@@ -182,7 +182,7 @@
         top: 10mm;
         left: 10mm;
         right: 10mm;
-        bottom: 10mm;
+        bottom: 50px;
         border: 3px solid #444;
         border-bottom: none;
     }
@@ -192,14 +192,14 @@
         text-align: center;
         font-size: 20px;
         font-weight: 700;
-        margin-top: 80px;
+        margin-top: 100px;
         letter-spacing: 0.5px;
-        margin-bottom: 20px;
+        margin-bottom: 30px;
     }
 
     .subtitle {
         text-align: left;
-        font-size: 12px;
+        font-size: 14px;
         margin-top: 5px;
 
     }
@@ -231,9 +231,14 @@
       /* display: grid;
       grid-template-columns: 1fr 1fr; */
       width: 85%;
-      font-size: 12px;
+      font-size: 14px;
       line-height: 1.6;
+      letter-spacing: 0.5px;
 
+    }
+    .col-atas-blk {
+       float: left;
+      width: 60%;
     }
 
     .bawah-blk {
@@ -244,8 +249,21 @@
     }
     .col-kiri-blk {
       float: left;
-      width: 50%;
+      width: 20%;
       /* margin-left: 60px; */
+    }
+
+    .col-tengah-blk {
+      float: left;
+      width: 30%;
+      /* margin-left: 60px; */
+      margin-top: 135px;
+      
+    }
+    .nama-sertif-blk {
+        font-size: 16px;
+        font-weight: 700;
+      text-decoration: underline;
     }
 
     .col-kanan-blk {
@@ -255,47 +273,61 @@
       
     }
 
-    /* ===== TANGGAL ===== */
-    /* .date {
-        text-align: right;
-        margin-top: 8mm;
-        font-size: 12px;
-        font-weight: 700;
-        margin-right: 2mm;
-    } */
-
-    /* ===== FOTO 3x4 ===== */
-    /* .photo-box {
+    .photo-box {
         width: 30mm;
-        height: 30mm;
+        height: 40mm;
         border: 1px solid #000;
-
         text-align: center;
         font-size: 11px;
-        padding-top: 30mm;
-    } */
-
-    /* ===== SIGNATURES ===== */
-    /* .signature-section {
-        width: 100%;
-        margin-top: 15mm;
-        display: flex;
-        justify-content: space-between;
+        margin-top: 20px;
+        margin-left: 10px;
     }
 
-    .sign-box {
-        width: 45%;
-        text-align: center;
-        font-size: 12px;
-    }
-        
+    /* border bawah FIX depan */
+      .bottom-border-dpn {
+        width: 90%;
+          position: absolute;
+          bottom: 5mm;                /* jarak dari bawah */
 
-    .sign-line {
-        margin-top: 25mm;
-        border-top: 1px solid #000;
-        width: 100%;
-    } */
+          display: flex;
+          align-items: center;
+          z-index: 5;
+      }
 
+      .bottom-border-dpn .line {
+          flex: 1;
+          height: 3px;
+          background: #444;
+      }
+
+      .bottom-border-dpn .ornament {
+          height: 65px; /* sesuaikan */
+          /* margin: 0 5mm; */
+      }
+
+    /* bottom border */
+
+      /* border bawah FIX */
+      .bottom-border {
+        width: 90%;
+          position: absolute;
+          bottom: 5mm;                /* jarak dari bawah */
+
+          display: flex;
+          align-items: center;
+          z-index: 5;
+      }
+
+      .bottom-border .line {
+          flex: 1;
+          height: 3px;
+          background: #444;
+      }
+
+      .bottom-border .ornament {
+          height: 65px; /* sesuaikan */
+          /* margin: 0 5mm; */
+      }
     
 
     /* END BELAKANG CSS ================== */
@@ -362,7 +394,17 @@
             <div class="qr-side"><img src="{{ asset('image/certif/qr.png') }}" class="qr-img"></div>
           </div>
          
-      </div><img src="{{ asset('image/certif/bottom-line.png') }}" class="bot-line"></div>
+        </div>
+
+            <div class="bottom-border-dpn">
+              <div class="line"></div>
+
+              <img src="{{ asset('image/certif/ornamen.png') }}" class="ornament">
+
+              <div class="line"></div>
+
+            </div>
+        {{-- <img src="{{ asset('image/certif/bottom-line.png') }}" class="bot-line"></div> --}}
 
       </div>
   </div>
@@ -376,7 +418,7 @@
     <div class="title-blk">DAFTAR UNIT KOMPETENSI</div>
 
     <div class="atas-blk">
-      <div class="col-kiri-blk">Acuan : SKKNI Nomor 333 Tahun 2020 <br>
+      <div class="col-atas-blk">Acuan : SKKNI Nomor 333 Tahun 2020 <br>
       Durasi : 2-3 Oktober 2025 (16JPL)
       </div>
       <div class="col-kanan-blk"></div>
@@ -424,15 +466,30 @@
 
 
     <div class="bawah-blk">
-      <div class="col-kiri-blk">Konten Kolom Kiri
+      <div class="col-kiri-blk">
+          <div class="photo-box">
+            Pas Foto<br>3x4
+        </div>
+        
+      </div>
+      <div class="col-tengah-blk">
+          <div class="nama-sertif-blk">Ahmad Arief Harwoko</div>
+        <div class="">Tanda Tangan Pemilik</div>
+      </div>
+        <div class="col-kanan-blk">
+            <div class="tanggal-blk">Yogyakarta, 7 Oktober 2025</div>
+            <img src="{{ asset('image/certif/ttd.png') }}" class="sign-ttd">
+                <div class="sign">Fawwaz Chaidir, S.Psi.</div>
+                <div class="sign-sit-blk">Direktur Utama</div>
+        </div>
+      </div>
 
-      </div>
-      <div class="col-kanan-blk">
-          <div class="tanggal-blk">Yogyakarta, 7 Oktober 2025</div>
-          <img src="{{ asset('image/certif/ttd.png') }}" class="sign-ttd">
-              <div class="sign">Fawwaz Chaidir, S.Psi.</div>
-              <div class="sign-sit-blk">Direktur Utama</div></div>
-      </div>
+    <div class="bottom-border">
+      <div class="line"></div>
+
+      <img src="{{ asset('image/certif/ornamen.png') }}" class="ornament">
+
+      <div class="line"></div>
 
     </div>
 
@@ -458,7 +515,11 @@
 
     </div> --}}
 
+    
+</div>
+
   </div>
+  
 
 </body>
 </html>
