@@ -4,25 +4,22 @@
   <meta charset="utf-8">
   <link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@300;400;700;900&display=swap" rel="stylesheet">
 
-  <title>Sertifikat - NAMA</title>
+  <title>Sertifikat Dummy</title>
 
   <style>
     @page { size: A4 portrait; margin: 0; }
     body {
         margin: 0;
-        padding: 0;
+        padding: 40px 0;
         background: #1F1F1F;
         display: flex;
-        justify-content: center;      /* tetap center secara horizontal */
-        align-items: flex-start;       /* biar tidak terpotong saat zoom */
-        min-height: 100vh;             /* diganti dari height */
-        padding-top: 60px;             /* beri jarak sedikit */
-        padding-bottom: 30px; 
+        flex-direction: column;
+        align-items: center;
+        gap: 40px;
         font-family: 'Merriweather', serif;
-        /* font-family: 'Poppins', sans-serif; */
     }
 
-    .sertif-wrapper {
+    .page {
         width: 210mm;
         height: 297mm;
         background: url('{{ asset("image/certif/sertif-bg.png") }}') no-repeat center/cover;
@@ -178,13 +175,148 @@
       margin-top: -50px;
     }
 
+    /* HALAMAN BELAKANG CSS =======================================================================================================*/
+    /* ====== BORDER PINGGIR ====== */
+    .border-box {
+        position: absolute;
+        top: 10mm;
+        left: 10mm;
+        right: 10mm;
+        bottom: 10mm;
+        border: 3px solid #444;
+        border-bottom: none;
+    }
+
+    /* ====== TITLE ====== */
+    .title-blk {
+        text-align: center;
+        font-size: 20px;
+        font-weight: 700;
+        margin-top: 80px;
+        letter-spacing: 0.5px;
+        margin-bottom: 20px;
+    }
+
+    .subtitle {
+        text-align: left;
+        font-size: 12px;
+        margin-top: 5px;
+
+    }
+
+    /* ===== TABEL ===== */
+    table {
+        width: 85%;
+        border-collapse: collapse;
+        margin-top: 5mm;
+        font-size: 12px;
+    }
+
+    table th, table td {
+        border: 1px solid #000;
+        padding: 4px 6px;
+        vertical-align: top;
+        height: 25px;
+    }
+
+    table th {
+        text-align: center;
+        font-weight: 700;
+        background: #efefef;
+        height: 40px;
+    }
+
+
+    .atas-blk {
+      /* display: grid;
+      grid-template-columns: 1fr 1fr; */
+      width: 85%;
+      font-size: 12px;
+      line-height: 1.6;
+
+    }
+
+    .bawah-blk {
+      /* display: grid;
+      grid-template-columns: 1fr 1fr; */
+       width: 85%;
+
+    }
+    .col-kiri-blk {
+      float: left;
+      width: 50%;
+      /* margin-left: 60px; */
+    }
+
+    .col-kanan-blk {
+      float: right;
+      width: 35%;
+      text-align: center;
+      
+    }
+
+    /* ===== TANGGAL ===== */
+    /* .date {
+        text-align: right;
+        margin-top: 8mm;
+        font-size: 12px;
+        font-weight: 700;
+        margin-right: 2mm;
+    } */
+
+    /* ===== FOTO 3x4 ===== */
+    /* .photo-box {
+        width: 30mm;
+        height: 30mm;
+        border: 1px solid #000;
+
+        text-align: center;
+        font-size: 11px;
+        padding-top: 30mm;
+    } */
+
+    /* ===== SIGNATURES ===== */
+    /* .signature-section {
+        width: 100%;
+        margin-top: 15mm;
+        display: flex;
+        justify-content: space-between;
+    }
+
+    .sign-box {
+        width: 45%;
+        text-align: center;
+        font-size: 12px;
+    }
+        
+
+    .sign-line {
+        margin-top: 25mm;
+        border-top: 1px solid #000;
+        width: 100%;
+    } */
+
+    
+
+    /* END BELAKANG CSS ================== */
+    @media print {
+        body {
+            background: none;
+            padding: 0;
+        }
+        .page {
+            box-shadow: none;
+            page-break-after: always;
+        }
+    }
+
   </style>
 
 </head>
 
 <body>
-
-  <div class="sertif-wrapper">
+  {{-- HALAMAN DEPAN --}}
+  <div class="page">
 
       <div class="content">
 
@@ -233,6 +365,99 @@
       </div><img src="{{ asset('image/certif/bottom-line.png') }}" class="bot-line"></div>
 
       </div>
+  </div>
+
+
+  {{-- HALAMAN BELAKANG ================================================================================================================== --}}
+  <div class="page">
+
+    <div class="border-box"></div>
+
+    <div class="title-blk">DAFTAR UNIT KOMPETENSI</div>
+
+    <div class="atas-blk">
+      <div class="col-kiri-blk">Acuan : SKKNI Nomor 333 Tahun 2020 <br>
+      Durasi : 2-3 Oktober 2025 (16JPL)
+      </div>
+      <div class="col-kanan-blk"></div>
+    </div>
+
+    
+
+    <!-- TABEL STATIS -->
+    <table>
+        <thead>
+            <tr>
+                <th style="width:10mm;">NO</th>
+                <th style="width:40mm;">KODE UNIT <br>KOMPETENSI</th>
+                <th>JUDUL UNIT KOMPETENSI</th>
+                <th style="width:12mm;">(DURASI)<br>JPL</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            <tr><td style="text-align:center;">1</td><td>N.78SPS02.012.2</td><td>Menyusun Program Pelatihan Kerja</td><td style="text-align:center;">2</td></tr>
+            <tr><td style="text-align:center;">2</td><td>N.78SPS02.019.2</td><td>Merencanakan Penyajian Materi Pelatihan Kerja</td><td style="text-align:center;">2</td></tr>
+            <tr><td style="text-align:center;">3</td><td>N.78SPS02.022.1</td><td>Merencanakan Evaluasi Hasil Pembelajaran</td><td style="text-align:center;">1</td></tr>
+            <tr><td style="text-align:center;">4</td><td>N.78SPS02.028.2</td><td>Melaksanakan Pelatihan Tatap Muka Face to Face</td><td style="text-align:center;">1</td></tr>
+            <tr><td style="text-align:center;">5</td><td>N.78SPS02.035.1</td><td>Menerapkan K3 di Lembaga Pelatihan Kerja</td><td style="text-align:center;">1</td></tr>
+            <tr><td style="text-align:center;">6</td><td>N.78SPS02.038.1</td><td>Mengelola Pemenuhan Persyaratan Bahasa, Literasi, dan Berhitung</td><td style="text-align:center;">1</td></tr>
+            <tr><td style="text-align:center;">7</td><td>N.78SPS02.075.1</td><td>Menilai Kemajuan Kompetensi Peserta Pelatihan Secara Individu</td><td style="text-align:center;">1</td></tr>
+            <tr><td style="text-align:center;">8</td><td>N.78PS02.010.2</td><td>Menentukan Kebutuhan Pelatihan Individu</td><td style="text-align:center;">1</td></tr>
+            <tr><td style="text-align:center;">9</td><td>N.78SPS02.015.1</td><td>Merancang Strategi Pembelajaran</td><td style="text-align:center;">1</td></tr>
+            <tr><td style="text-align:center;">10</td><td>N.78SPS02.039.2</td><td>Mengelola Bahan Pelatihan Kerja</td><td style="text-align:center;">1</td></tr>
+            <tr><td style="text-align:center;">11</td><td>N.78SPS02.041.2</td><td>Mengelola Peralatan Pelatihan Kerja</td><td style="text-align:center;">1</td></tr>
+            <tr><td style="text-align:center;">12</td><td>N.78SPS02.063.1</td><td>Menyiapkan Pelaksanaan Pelatihan atau Asesmen Berbasis Kompetensi</td><td style="text-align:center;">1</td></tr>
+            <tr><td style="text-align:center;">13</td><td>N.78SPS02.064.1</td><td>Melaksanakan Pelatihan Berbasis Kompetensi (PBK)</td><td style="text-align:center;">1</td></tr>
+            <tr><td style="text-align:center;">14</td><td>N.78SPS02.068.1</td><td>Melakukan Asesmen Berbasis Kompetensi</td><td style="text-align:center;">1</td></tr>
+        </tbody>
+
+        <tfoot>
+            <tr>
+                <td colspan="3" style="text-align:center;font-weight:700;">TOTAL</td>
+                <td style="text-align:center;font-weight:700;">16</td>
+            </tr>
+        </tfoot>
+    </table>
+    <br>
+    
+
+
+    <div class="bawah-blk">
+      <div class="col-kiri-blk">Konten Kolom Kiri
+
+      </div>
+      <div class="col-kanan-blk">
+          <div class="tanggal-blk">Yogyakarta, 7 Oktober 2025</div>
+          <img src="{{ asset('image/certif/ttd.png') }}" class="sign-ttd">
+              <div class="sign">Fawwaz Chaidir, S.Psi.</div>
+              <div class="sign-sit-blk">Direktur Utama</div></div>
+      </div>
+
+    </div>
+
+    {{-- <div class="signature-section">
+
+        <div class="sign-box">
+          <div class="photo-box">
+              Pas Foto<br>3x4
+          </div>
+            <div class="sign-line"></div>
+            <strong>Tanda tangan Pemilik</strong>
+        </div>
+
+        <div class="sign-box">
+            
+            <div class="date">
+                Yogyakarta, 7 Oktober 2025
+            </div>
+            <img src="{{ asset('image/certif/ttd.png') }}" class="sign-ttd"><br>
+            <strong style="text-decoration: underline;">Fawwaz Chaidir, S.Psi.</strong><br>
+            <small>Direktur Utama</small>
+        </div>
+
+    </div> --}}
+
   </div>
 
 </body>
