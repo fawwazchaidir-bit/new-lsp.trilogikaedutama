@@ -139,12 +139,18 @@
 
     .bottom-side {
       width: 100%;
-      display: flex;
+      /* display: flex; */
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr; /* 3 kolom dengan lebar yang sama */
+      /* justify-content: center; */
+      /* margin-left: -10px; */
     }
-    
+
     .lalpk-side {
+      margin-top: 12px;
+      /* flex: 1;
       width: 20%;
-      padding: 15px;
+      padding: 15px; */
       
     }
 
@@ -154,13 +160,22 @@
     }
     
     .sign-side {
-      width: 60%;
+      /* width: 60%; */
       padding: 15px;
+    }
+
+    .qr-side {
+     
     }
 
     .qr-img {
       width: 100px;
       margin-top: 50px;
+    }
+
+    .bot-line {
+      height: 65px;
+      margin-top: -50px;
     }
 
   </style>
@@ -214,6 +229,8 @@
               <div class="sign-sit">Direktur Utama</div></div>
             <div class="qr-side"><img src="{{ asset('image/certif/qr.png') }}" class="qr-img"></div>
           </div>
+         
+      </div><img src="{{ asset('image/certif/bottom-line.png') }}" class="bot-line"></div>
 
       </div>
   </div>
