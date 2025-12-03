@@ -188,25 +188,24 @@ class SertifikatService
      */
     public function generatePDF($id)
     {
-        set_time_limit(120);
+        ini_set('max_execution_time', 300); // 5 minutes
+        set_time_limit(300);
 
         $data = $this->getSertifikatData($id);
-        $data['is_pdf'] = true; // Flag untuk PDF mode
-
-        // For DomPDF, use local file paths instead of base64
-        $data['logo_path'] = public_path('image/lpkk.png');
-        $data['lalpk_path'] = public_path('image/certif/lalpk-akre.png');
-        $data['ttd_path'] = public_path('image/certif/ttd.png');
-        $data['ornamen_path'] = public_path('image/certif/ornamen.png');
-        $data['qr_path'] = storage_path('app/public/' . $data['sertifikat']->qr_code_path);
+        $data['is_pdf'] = true;
 
         // Load view dengan data
         $pdf = Pdf::loadView('certificates.sertif-template', $data)
             ->setPaper('A4', 'portrait')
             ->setOptions([
                 'isHtml5ParserEnabled' => true,
-                'isRemoteEnabled' => true, // Enable to load local files
-                'defaultFont' => 'sans-serif',
+                'isRemoteEnabled' => true, // Enable agar bisa load gambar dari URL
+                'defaultFont' => 'DejaVu Sans',
+                'fontDir' => storage_path('fonts'),
+                'fontCache' => storage_path('fonts'),
+                'isFontSubsettingEnabled' => false,
+                'debugKeepTemp' => false,
+                'chroot' => public_path(), // Allow access to public directory
             ]);
 
         $filename = "Sertifikat_{$data['sertifikat']->no_sertifikat}_" . time() . ".pdf";
