@@ -10,7 +10,7 @@ class ESertif extends Model
     use HasFactory;
 
     protected $fillable = [
-        'user_id',
+        'peserta_id',
         'program_id',
         'schema_id',
         'no_sertifikat',
@@ -23,9 +23,9 @@ class ESertif extends Model
     ];
 
     // Relationships
-    public function user()
+    public function peserta()
     {
-        return $this->belongsTo(User::class);
+        return $this->belongsTo(Peserta::class);
     }
 
     public function program()

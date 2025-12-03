@@ -13,7 +13,7 @@ return new class extends Migration
     {
         Schema::create('e_sertifs', function (Blueprint $table) {
             $table->id();
-            $table->foreignId('user_id')->constrained('users')->onDelete('cascade');
+            $table->foreignId('peserta_id')->constrained('pesertas')->onDelete('cascade');
             $table->foreignId('program_id')->constrained('programs')->onDelete('cascade');
             $table->foreignId('schema_id')->constrained('schemas')->onDelete('cascade');
             $table->string('no_sertifikat')->unique();
