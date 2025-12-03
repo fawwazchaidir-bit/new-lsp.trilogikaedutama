@@ -162,6 +162,25 @@ class SertifikatService
     }
 
     /**
+     * Convert image to base64
+     */
+    private function imageToBase64($path)
+    {
+        if (!file_exists($path)) {
+            \Log::error("Image not found: {$path}");
+            return '';
+        }
+
+        $type = pathinfo($path, PATHINFO_EXTENSION);
+        $data = file_get_contents($path);
+        $base64 = 'data:image/' . $type . ';base64,' . base64_encode($data);
+
+        \Log::info("Image converted to base64: {$path}, length: " . strlen($base64));
+
+        return $base64;
+    }
+
+    /**
      * Generate PDF sertifikat
      *
      * @param int $id
@@ -169,14 +188,26 @@ class SertifikatService
      */
     public function generatePDF($id)
     {
+        set_time_limit(120);
+
         $data = $this->getSertifikatData($id);
         $data['is_pdf'] = true; // Flag untuk PDF mode
 
-        // Load view dengan data
-        $pdf = Pdf::loadView('certificates.sertif-template', $data);
+        // For DomPDF, use local file paths instead of base64
+        $data['logo_path'] = public_path('image/lpkk.png');
+        $data['lalpk_path'] = public_path('image/certif/lalpk-akre.png');
+        $data['ttd_path'] = public_path('image/certif/ttd.png');
+        $data['ornamen_path'] = public_path('image/certif/ornamen.png');
+        $data['qr_path'] = storage_path('app/public/' . $data['sertifikat']->qr_code_path);
 
-        // Set paper size A4 portrait
-        $pdf->setPaper('A4', 'portrait');
+        // Load view dengan data
+        $pdf = Pdf::loadView('certificates.sertif-template', $data)
+            ->setPaper('A4', 'portrait')
+            ->setOptions([
+                'isHtml5ParserEnabled' => true,
+                'isRemoteEnabled' => true, // Enable to load local files
+                'defaultFont' => 'sans-serif',
+            ]);
 
         $filename = "Sertifikat_{$data['sertifikat']->no_sertifikat}_" . time() . ".pdf";
 

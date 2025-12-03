@@ -10,29 +10,21 @@ class Schema extends Model
     use HasFactory;
 
     protected $fillable = [
-        // 'jenis',
-        // 'nomor',
-        // 'judul',
-        // 'tujuan',
-        // 'status',
-
-        'code',
-        'title',
-        'subtitle',
-        'description',
-        'reference',
-        'total_hours',
+        'jenis',
+        'nomor',
+        'judul',
+        'tujuan',
         'status',
-
     ];
 
-//  public function unitKompetensis()
-//     {
-//         return $this->hasMany(UnitKompetensi::class);
-//     }
-//     public function users(){
-//         return $this->belongsToMany(User::class,'data_sertifikasi');
-//     }
+    public function unitKompetensis()
+    {
+        return $this->hasMany(UnitKompetensi::class);
+    }
+
+    public function users(){
+        return $this->belongsToMany(User::class,'data_sertifikasi');
+    }
 
     public function units()
     {

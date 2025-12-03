@@ -2,8 +2,11 @@
 <html>
 <head>
   <meta charset="utf-8">
+  @if(!isset($is_pdf) || !$is_pdf)
+  <link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@300;400;700;900&display=swap" rel="stylesheet">
+  @endif
 
-  <title>Sertifikat Dummy</title>
+  <title>Sertifikat</title>
 
   <style>
     @page { size: A4 portrait; margin: 0; }
@@ -15,22 +18,23 @@
         flex-direction: column;
         align-items: center;
         gap: 40px;
-        font-family: 'Times New Roman', Times, serif;
+        font-family: {{ isset($is_pdf) && $is_pdf ? "'DejaVu Serif', serif" : "'Merriweather', serif" }};
     }
 
     .page {
         width: 210mm;
         height: 297mm;
-        background: url('{{ public_path("image/certif/sertif-bg.png") }}') no-repeat center/cover;
-        /* background: white; */
-        /* box-shadow: 0 0 30px rgba(0,0,0,0.4); */
+        @if(!isset($is_pdf) || !$is_pdf)
+        background: url('{{ asset("image/certif/sertif-bg.png") }}') no-repeat center/cover;
+        @else
+        background: white;
+        border: 1px solid #ddd;
+        @endif
         position: relative;
         overflow: hidden;
-        /* utak-atik */
         display: flex;
         flex-direction: column;
         align-items: center;
-
     }
 
     .content {
@@ -351,7 +355,7 @@
 
       <div class="content">
 
-          <img src="{{ isset($is_pdf) && $is_pdf ? public_path('image/lpkk.png') : asset('image/lpkk.png') }}" class="logo">
+          <img src="{{ isset($is_pdf) && $is_pdf ? $logo_path : asset('image/lpkk.png') }}" class="logo">
 
           <h2 class="title">SERTIFIKAT PELATIHAN</h2>
 
@@ -384,12 +388,12 @@
 
 
           <div class="bottom-side">
-            <div class="lalpk-side"><img src="{{ isset($is_pdf) && $is_pdf ? public_path('image/certif/lalpk-akre.png') : asset('image/certif/lalpk-akre.png') }}" class="lalpk-img"></div>
+            <div class="lalpk-side"><img src="{{ isset($is_pdf) && $is_pdf ? $lalpk_path : asset('image/certif/lalpk-akre.png') }}" class="lalpk-img"></div>
             <div class="sign-side">
-              <img src="{{ isset($is_pdf) && $is_pdf ? public_path('image/certif/ttd.png') : asset('image/certif/ttd.png') }}" class="sign-ttd">
+              <img src="{{ isset($is_pdf) && $is_pdf ? $ttd_path : asset('image/certif/ttd.png') }}" class="sign-ttd">
               <div class="sign">{{ $direktur_nama }}</div>
               <div class="sign-sit">Direktur Utama</div></div>
-            <div class="qr-side"><img src="{{ isset($is_pdf) && $is_pdf ? storage_path('app/public/' . $esertif->qr_code_path) : asset('storage/' . $esertif->qr_code_path) }}" class="qr-img"></div>
+            <div class="qr-side"><img src="{{ isset($is_pdf) && $is_pdf ? $qr_path : asset('storage/' . $esertif->qr_code_path) }}" class="qr-img"></div>
           </div>
 
         </div>
@@ -397,7 +401,7 @@
             <div class="bottom-border-dpn">
               <div class="line"></div>
 
-              <img src="{{ isset($is_pdf) && $is_pdf ? public_path('image/certif/ornamen.png') : asset('image/certif/ornamen.png') }}" class="ornament">
+              <img src="{{ isset($is_pdf) && $is_pdf ? $ornamen_path : asset('image/certif/ornamen.png') }}" class="ornament">
 
               <div class="line"></div>
 
@@ -470,7 +474,7 @@
       </div>
         <div class="col-kanan-blk">
             <div class="tanggal-blk">Yogyakarta, {{ \Carbon\Carbon::parse($esertif->tanggal_terbit)->translatedFormat('d F Y') }}</div>
-            <img src="{{ isset($is_pdf) && $is_pdf ? public_path('image/certif/ttd.png') : asset('image/certif/ttd.png') }}" class="sign-ttd">
+            <img src="{{ isset($is_pdf) && $is_pdf ? $ttd_path : asset('image/certif/ttd.png') }}" class="sign-ttd">
                 <div class="sign">{{ $direktur_nama }}</div>
                 <div class="sign-sit-blk">Direktur Utama</div>
         </div>
@@ -479,10 +483,9 @@
     <div class="bottom-border">
       <div class="line"></div>
 
-      <img src="{{ isset($is_pdf) && $is_pdf ? public_path('image/certif/ornamen.png') : asset('image/certif/ornamen.png') }}" class="ornament">
+      <img src="{{ isset($is_pdf) && $is_pdf ? $ornamen_path : asset('image/certif/ornamen.png') }}" class="ornament">
 
       <div class="line"></div>
-
     </div>
 
     {{-- <div class="signature-section">
