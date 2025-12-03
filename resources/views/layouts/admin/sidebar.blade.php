@@ -138,6 +138,13 @@
                             <span>Manajemen Peserta</span>
                         </a>
                     </li>
+
+                    <li class="sidebar-item">
+                        <a href="{{ route('esertif.index') }}" class='sidebar-link'>
+                            <i class="bi bi-award-fill"></i>
+                            <span>E-Sertifikat</span>
+                        </a>
+                    </li>
                 @endrole
                 <li class="sidebar-item  ">
                     <form action="{{ route('logout') }}" method="post">

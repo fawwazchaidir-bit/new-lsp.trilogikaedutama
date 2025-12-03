@@ -20,6 +20,8 @@ use App\Http\Controllers\FbAdsController;
 use App\Http\Controllers\SchemaController;
 use App\Http\Controllers\UnitKompetensiController;
 use App\Http\Controllers\UserController;
+use App\Http\Controllers\ESertifController;
+use App\Http\Controllers\SertifikatPublicController;
 use App\Models\FbMessage;
 use App\Models\Partner;
 use Illuminate\Support\Facades\Route;
@@ -149,7 +151,20 @@ Route::middleware(['auth', 'role:admin'])->group(function () {
 
     // Peserta Management
     Route::resource('/admin/peserta', PesertaController::class);
+
+    // E-Sertifikat Management
+    Route::resource('/admin/esertif', ESertifController::class);
+    Route::get('/admin/esertif/{id}/preview', [ESertifController::class, 'preview'])->name('esertif.preview');
+    Route::get('/admin/esertif/{id}/download', [ESertifController::class, 'download'])->name('esertif.download');
+    Route::get('/admin/esertif/bulk/create', [ESertifController::class, 'bulkCreate'])->name('esertif.bulk.create');
+    Route::post('/admin/esertif/bulk/store', [ESertifController::class, 'bulkStore'])->name('esertif.bulk.store');
 });
+
+// Public Certificate Routes (no auth required)
+Route::get('/sertifikat/search', [SertifikatPublicController::class, 'search'])->name('sertifikat.search');
+Route::get('/sertifikat/validasi/{uuid}', [SertifikatPublicController::class, 'validasi'])->name('sertifikat.validasi');
+Route::get('/sertifikat/scanner', [SertifikatPublicController::class, 'scanner'])->name('sertifikat.scanner');
+Route::get('/api/sertifikat/validate/{uuid}', [SertifikatPublicController::class, 'validateApi'])->name('sertifikat.validate.api');
 
 Route::get('/program/{slug}', [PageController::class, 'programSlug'])->name('program.slug');
 Route::get('/article/{slug}', [PageController::class, 'articleSlug'])->name('article.slug');

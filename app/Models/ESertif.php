@@ -16,6 +16,7 @@ class ESertif extends Model
         'no_sertifikat',
         'tanggal_terbit',
         'uuid',
+        'qr_code_path',
     ];
 
     protected $casts = [

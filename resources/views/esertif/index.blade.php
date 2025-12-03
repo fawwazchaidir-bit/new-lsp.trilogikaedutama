@@ -1,0 +1,120 @@
+@extends('layouts.admin.main')
+
+@section('title', 'Manajemen E-Sertifikat')
+
+@section('content')
+<div class="page-heading">
+    <div class="page-title">
+        <div class="row">
+            <div class="col-12 col-md-6 order-md-1 order-last">
+                <h3>Manajemen E-Sertifikat</h3>
+                <p class="text-subtitle text-muted">Kelola sertifikat digital peserta</p>
+            </div>
+        </div>
+    </div>
+
+    <section class="section">
+        <div class="card">
+            <div class="card-header">
+                <div class="d-flex justify-content-between align-items-center">
+                    <h5 class="card-title">Daftar Sertifikat</h5>
+                    <div>
+                        <a href="{{ route('esertif.bulk.create') }}" class="btn btn-success">
+                            <i class="bi bi-plus-circle"></i> Buat Batch
+                        </a>
+                        <a href="{{ route('esertif.create') }}" class="btn btn-primary">
+                            <i class="bi bi-plus-circle"></i> Buat Sertifikat
+                        </a>
+                    </div>
+                </div>
+            </div>
+            <div class="card-body">
+                @if(session('success'))
+                    <div class="alert alert-success alert-dismissible fade show" role="alert">
+                        {{ session('success') }}
+                        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                    </div>
+                @endif
+
+                @if(session('error'))
+                    <div class="alert alert-danger alert-dismissible fade show" role="alert">
+                        {{ session('error') }}
+                        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                    </div>
+                @endif
+
+                <div class="table-responsive">
+                    <table class="table table-hover">
+                        <thead>
+                            <tr>
+                                <th>No. Sertifikat</th>
+                                <th>Nama Peserta</th>
+                                <th>Program</th>
+                                <th>Schema</th>
+                                <th>Tanggal Terbit</th>
+                                <th>Aksi</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @forelse($sertifikats as $sertifikat)
+                                <tr>
+                                    <td>{{ $sertifikat->no_sertifikat }}</td>
+                                    <td>{{ $sertifikat->peserta->nama }}</td>
+                                    <td>{{ $sertifikat->program->nama }}</td>
+                                    <td>{{ $sertifikat->schema->nama }}</td>
+                                    <td>{{ $sertifikat->tanggal_terbit->format('d/m/Y') }}</td>
+                                    <td>
+                                        <div class="btn-group" role="group">
+                                            <a href="{{ route('esertif.show', $sertifikat->id) }}"
+                                               class="btn btn-sm btn-info"
+                                               title="Detail">
+                                                <i class="bi bi-eye"></i>
+                                            </a>
+                                            <a href="{{ route('esertif.preview', $sertifikat->id) }}"
+                                               class="btn btn-sm btn-success"
+                                               title="Preview"
+                                               target="_blank">
+                                                <i class="bi bi-file-earmark-text"></i>
+                                            </a>
+                                            <a href="{{ route('esertif.download', $sertifikat->id) }}"
+                                               class="btn btn-sm btn-primary"
+                                               title="Download PDF">
+                                                <i class="bi bi-download"></i>
+                                            </a>
+                                            <a href="{{ route('esertif.edit', $sertifikat->id) }}"
+                                               class="btn btn-sm btn-warning"
+                                               title="Edit">
+                                                <i class="bi bi-pencil"></i>
+                                            </a>
+                                            <form action="{{ route('esertif.destroy', $sertifikat->id) }}"
+                                                  method="POST"
+                                                  class="d-inline"
+                                                  onsubmit="return confirm('Yakin ingin menghapus sertifikat ini?')">
+                                                @csrf
+                                                @method('DELETE')
+                                                <button type="submit"
+                                                        class="btn btn-sm btn-danger"
+                                                        title="Hapus">
+                                                    <i class="bi bi-trash"></i>
+                                                </button>
+                                            </form>
+                                        </div>
+                                    </td>
+                                </tr>
+                            @empty
+                                <tr>
+                                    <td colspan="6" class="text-center">Belum ada data sertifikat</td>
+                                </tr>
+                            @endforelse
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="mt-3">
+                    {{ $sertifikats->links() }}
+                </div>
+            </div>
+        </div>
+    </section>
+</div>
+@endsection

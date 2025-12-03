@@ -1,0 +1,281 @@
+<?php
+
+namespace App\Services;
+
+use App\Models\ESertif;
+use App\Models\Peserta;
+use App\Models\Program;
+use App\Models\Schema;
+use Illuminate\Support\Str;
+use Illuminate\Support\Facades\Storage;
+use SimpleSoftwareIO\QrCode\Facades\QrCode;
+use Barryvdh\DomPDF\Facade\Pdf;
+use Carbon\Carbon;
+
+class SertifikatService
+{
+    /**
+     * Generate nomor sertifikat otomatis
+     * Format: SERTIF-YYYY-XXXXX
+     */
+    public function generateNomorSertifikat()
+    {
+        $year = Carbon::now()->format('Y');
+        $prefix = "SERTIF-{$year}-";
+
+        // Ambil nomor terakhir di tahun ini
+        $lastSertif = ESertif::where('no_sertifikat', 'LIKE', "{$prefix}%")
+            ->orderBy('no_sertifikat', 'desc')
+            ->first();
+
+        if ($lastSertif) {
+            // Extract nomor urut dari format SERTIF-YYYY-XXXXX
+            $lastNumber = (int) substr($lastSertif->no_sertifikat, -5);
+            $newNumber = $lastNumber + 1;
+        } else {
+            $newNumber = 1;
+        }
+
+        // Format dengan leading zeros (5 digit)
+        return $prefix . str_pad($newNumber, 5, '0', STR_PAD_LEFT);
+    }
+
+    /**
+     * Generate UUID unik untuk validasi
+     */
+    public function generateUUID()
+    {
+        return (string) Str::uuid();
+    }
+
+    /**
+     * Generate QR Code dan simpan sebagai file
+     *
+     * @param string $uuid
+     * @return string Path file QR code
+     */
+    public function generateQRCode($uuid)
+    {
+        // URL validasi publik
+        $validationUrl = url("/sertifikat/validasi/{$uuid}");
+
+        // Generate QR code
+        $qrCode = QrCode::format('png')
+            ->size(300)
+            ->margin(1)
+            ->generate($validationUrl);
+
+        // Simpan ke storage/app/public/qrcodes
+        $filename = "{$uuid}.png";
+        $path = "qrcodes/{$filename}";
+
+        Storage::disk('public')->put($path, $qrCode);
+
+        return $path;
+    }
+
+    /**
+     * Buat sertifikat baru
+     *
+     * @param array $data
+     * @return ESertif
+     */
+    public function createSertifikat(array $data)
+    {
+        // Validasi peserta, program, schema exist
+        $peserta = Peserta::findOrFail($data['peserta_id']);
+        $program = Program::findOrFail($data['program_id']);
+        $schema = Schema::findOrFail($data['schema_id']);
+
+        // Generate data otomatis
+        $nomorSertifikat = $this->generateNomorSertifikat();
+        $uuid = $this->generateUUID();
+
+        // Generate QR Code
+        $qrCodePath = $this->generateQRCode($uuid);
+
+        // Buat sertifikat
+        $sertifikat = ESertif::create([
+            'peserta_id' => $peserta->id,
+            'program_id' => $program->id,
+            'schema_id' => $schema->id,
+            'no_sertifikat' => $nomorSertifikat,
+            'tanggal_terbit' => $data['tanggal_terbit'] ?? Carbon::now(),
+            'uuid' => $uuid,
+            'qr_code_path' => $qrCodePath,
+        ]);
+
+        return $sertifikat;
+    }
+
+    /**
+     * Validasi sertifikat berdasarkan UUID
+     *
+     * @param string $uuid
+     * @return ESertif|null
+     */
+    public function validateSertifikat($uuid)
+    {
+        return ESertif::where('uuid', $uuid)
+            ->with(['peserta', 'program', 'schema'])
+            ->first();
+    }
+
+    /**
+     * Ambil data lengkap sertifikat untuk tampilan
+     *
+     * @param int $id
+     * @return array
+     */
+    public function getSertifikatData($id)
+    {
+        $sertifikat = ESertif::with([
+            'peserta',
+            'program',
+            'schema.unitKompetensis'
+        ])->findOrFail($id);
+
+        // Data hardcoded untuk MVP
+        $data = [
+            'sertifikat' => $sertifikat,
+            'peserta' => $sertifikat->peserta,
+            'program' => $sertifikat->program,
+            'schema' => $sertifikat->schema,
+            'unit_kompetensis' => $sertifikat->schema->unitKompetensis,
+
+            // Data hardcoded
+            'lembaga' => 'TRILOGIKA EDUTAMA',
+            'direktur_nama' => 'Susanto, S.Kom',
+            'direktur_nip' => '123456789',
+            'hasil' => 'KOMPETEN',
+            'gelar_non_akademik' => 'Junior Web Developer',
+            'acuan_skkni' => 'SKKNI Nomor 299 Tahun 2014',
+
+            // Data calculated
+            'total_jpl' => $sertifikat->schema->unitKompetensis->count() * 8, // Asumsi 8 JPL per unit
+            'qr_code_url' => Storage::url($sertifikat->qr_code_path),
+            'validation_url' => url("/sertifikat/validasi/{$sertifikat->uuid}"),
+        ];
+
+        return $data;
+    }
+
+    /**
+     * Generate PDF sertifikat
+     *
+     * @param int $id
+     * @return \Illuminate\Http\Response
+     */
+    public function generatePDF($id)
+    {
+        $data = $this->getSertifikatData($id);
+
+        // Load view dengan data
+        $pdf = Pdf::loadView('certificates.sertif-template', $data);
+
+        // Set paper size A4 portrait
+        $pdf->setPaper('A4', 'portrait');
+
+        $filename = "Sertifikat_{$data['sertifikat']->no_sertifikat}.pdf";
+
+        return $pdf->download($filename);
+    }
+
+    /**
+     * Preview sertifikat di browser (HTML)
+     *
+     * @param int $id
+     * @return \Illuminate\View\View
+     */
+    public function previewSertifikat($id)
+    {
+        $data = $this->getSertifikatData($id);
+
+        return view('certificates.sertif-template', $data);
+    }
+
+    /**
+     * Bulk create sertifikat untuk multiple peserta
+     *
+     * @param array $pesertaIds
+     * @param int $programId
+     * @param int $schemaId
+     * @return array
+     */
+    public function bulkCreateSertifikat(array $pesertaIds, $programId, $schemaId)
+    {
+        $created = [];
+        $errors = [];
+
+        foreach ($pesertaIds as $pesertaId) {
+            try {
+                $sertifikat = $this->createSertifikat([
+                    'peserta_id' => $pesertaId,
+                    'program_id' => $programId,
+                    'schema_id' => $schemaId,
+                    'tanggal_terbit' => Carbon::now(),
+                ]);
+
+                $created[] = $sertifikat;
+            } catch (\Exception $e) {
+                $errors[] = [
+                    'peserta_id' => $pesertaId,
+                    'error' => $e->getMessage()
+                ];
+            }
+        }
+
+        return [
+            'created' => $created,
+            'errors' => $errors,
+            'total' => count($created),
+            'failed' => count($errors),
+        ];
+    }
+
+    /**
+     * Search sertifikat (untuk publik)
+     *
+     * @param array $params
+     * @return \Illuminate\Pagination\LengthAwarePaginator
+     */
+    public function searchSertifikat(array $params)
+    {
+        $query = ESertif::with(['peserta', 'program', 'schema']);
+
+        // Search by nomor sertifikat
+        if (!empty($params['no_sertifikat'])) {
+            $query->where('no_sertifikat', 'LIKE', "%{$params['no_sertifikat']}%");
+        }
+
+        // Search by nama peserta
+        if (!empty($params['nama_peserta'])) {
+            $query->whereHas('peserta', function ($q) use ($params) {
+                $q->where('nama', 'LIKE', "%{$params['nama_peserta']}%");
+            });
+        }
+
+        // Search by NIK
+        if (!empty($params['nik'])) {
+            $query->whereHas('peserta', function ($q) use ($params) {
+                $q->where('nik', $params['nik']);
+            });
+        }
+
+        // Filter by program
+        if (!empty($params['program_id'])) {
+            $query->where('program_id', $params['program_id']);
+        }
+
+        // Filter by tanggal terbit
+        if (!empty($params['tanggal_dari'])) {
+            $query->whereDate('tanggal_terbit', '>=', $params['tanggal_dari']);
+        }
+
+        if (!empty($params['tanggal_sampai'])) {
+            $query->whereDate('tanggal_terbit', '<=', $params['tanggal_sampai']);
+        }
+
+        return $query->orderBy('tanggal_terbit', 'desc')->paginate(10);
+    }
+}

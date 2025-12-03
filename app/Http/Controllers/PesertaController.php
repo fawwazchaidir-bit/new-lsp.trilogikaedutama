@@ -26,14 +26,17 @@ class PesertaController extends Controller
     {
         $validated = $request->validate([
             'nama' => 'required|string|max:255',
-            'nik' => 'required|string|max:20|unique:pesertas',
-            'email' => 'required|email|unique:pesertas',
-            'telepon' => 'required|string|max:20',
-            'tanggal_lahir' => 'required|date',
-            'jenis_kelamin' => 'required|in:Laki-laki,Perempuan',
-            'alamat' => 'required|string',
-            'pendidikan_terakhir' => 'required|string|max:50',
-            'pekerjaan' => 'required|string|max:100',
+            'nik' => 'nullable|string|max:20|unique:pesertas',
+            'email' => 'nullable|email|unique:pesertas',
+            'telepon' => 'nullable|string|max:20',
+            'tempat_lahir' => 'nullable|string|max:255',
+            'tanggal_lahir' => 'nullable|date',
+            'jenis_kelamin' => 'nullable|in:L,P',
+            'warga_negara' => 'nullable|string|max:50',
+            'pendidikan' => 'nullable|string|max:50',
+            'alamat' => 'nullable|string',
+            'kode_pos' => 'nullable|string|max:10',
+            'nama_sekolah' => 'nullable|string|max:255',
         ]);
 
         Peserta::create($validated);
@@ -49,6 +52,15 @@ class PesertaController extends Controller
 
     public function edit(Peserta $pesertum)
     {
+        // Jika request AJAX, return JSON untuk modal edit
+        if (request()->ajax() || request()->wantsJson()) {
+            return response()->json([
+                'success' => true,
+                'data' => $pesertum
+            ]);
+        }
+
+        // Jika bukan AJAX, return view
         return view('peserta.edit', compact('pesertum'));
     }
 
@@ -56,14 +68,17 @@ class PesertaController extends Controller
     {
         $validated = $request->validate([
             'nama' => 'required|string|max:255',
-            'nik' => 'required|string|max:20|unique:pesertas,nik,' . $pesertum->id,
-            'email' => 'required|email|unique:pesertas,email,' . $pesertum->id,
-            'telepon' => 'required|string|max:20',
-            'tanggal_lahir' => 'required|date',
-            'jenis_kelamin' => 'required|in:Laki-laki,Perempuan',
-            'alamat' => 'required|string',
-            'pendidikan_terakhir' => 'required|string|max:50',
-            'pekerjaan' => 'required|string|max:100',
+            'nik' => 'nullable|string|max:20|unique:pesertas,nik,' . $pesertum->id,
+            'email' => 'nullable|email|unique:pesertas,email,' . $pesertum->id,
+            'telepon' => 'nullable|string|max:20',
+            'tempat_lahir' => 'nullable|string|max:255',
+            'tanggal_lahir' => 'nullable|date',
+            'jenis_kelamin' => 'nullable|in:L,P',
+            'warga_negara' => 'nullable|string|max:50',
+            'pendidikan' => 'nullable|string|max:50',
+            'alamat' => 'nullable|string',
+            'kode_pos' => 'nullable|string|max:10',
+            'nama_sekolah' => 'nullable|string|max:255',
         ]);
 
         $pesertum->update($validated);
