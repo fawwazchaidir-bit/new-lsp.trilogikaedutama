@@ -61,7 +61,7 @@
                                     @foreach($programs as $program)
                                         <option value="{{ $program->id }}"
                                                 {{ old('program_id', $esertif->program_id) == $program->id ? 'selected' : '' }}>
-                                            {{ $program->nama }}
+                                            {{ $program->title }}
                                         </option>
                                     @endforeach
                                 </select>
@@ -83,7 +83,7 @@
                                     @foreach($schemas as $schema)
                                         <option value="{{ $schema->id }}"
                                                 {{ old('schema_id', $esertif->schema_id) == $schema->id ? 'selected' : '' }}>
-                                            {{ $schema->nama }}
+                                            {{ $schema->judul }}
                                         </option>
                                     @endforeach
                                 </select>

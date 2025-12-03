@@ -92,11 +92,11 @@
                         <table class="table table-borderless">
                             <tr>
                                 <td width="200"><strong>Program</strong></td>
-                                <td>: {{ $program->nama }}</td>
+                                <td>: {{ $program->title }}</td>
                             </tr>
                             <tr>
                                 <td><strong>Schema</strong></td>
-                                <td>: {{ $schema->nama }}</td>
+                                <td>: {{ $schema->judul }}</td>
                             </tr>
                             <tr>
                                 <td><strong>Jumlah Unit</strong></td>

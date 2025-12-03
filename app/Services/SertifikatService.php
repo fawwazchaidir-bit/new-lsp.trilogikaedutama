@@ -59,14 +59,14 @@ class SertifikatService
         // URL validasi publik
         $validationUrl = url("/sertifikat/validasi/{$uuid}");
 
-        // Generate QR code
-        $qrCode = QrCode::format('png')
+        // Generate QR code sebagai SVG (tidak perlu imagick/gd)
+        $qrCode = QrCode::format('svg')
             ->size(300)
             ->margin(1)
             ->generate($validationUrl);
 
         // Simpan ke storage/app/public/qrcodes
-        $filename = "{$uuid}.png";
+        $filename = "{$uuid}.svg";
         $path = "qrcodes/{$filename}";
 
         Storage::disk('public')->put($path, $qrCode);
@@ -138,6 +138,7 @@ class SertifikatService
         // Data hardcoded untuk MVP
         $data = [
             'sertifikat' => $sertifikat,
+            'esertif' => $sertifikat, // Alias untuk template compatibility
             'peserta' => $sertifikat->peserta,
             'program' => $sertifikat->program,
             'schema' => $sertifikat->schema,
@@ -169,6 +170,7 @@ class SertifikatService
     public function generatePDF($id)
     {
         $data = $this->getSertifikatData($id);
+        $data['is_pdf'] = true; // Flag untuk PDF mode
 
         // Load view dengan data
         $pdf = Pdf::loadView('certificates.sertif-template', $data);
@@ -176,7 +178,7 @@ class SertifikatService
         // Set paper size A4 portrait
         $pdf->setPaper('A4', 'portrait');
 
-        $filename = "Sertifikat_{$data['sertifikat']->no_sertifikat}.pdf";
+        $filename = "Sertifikat_{$data['sertifikat']->no_sertifikat}_" . time() . ".pdf";
 
         return $pdf->download($filename);
     }
@@ -190,6 +192,7 @@ class SertifikatService
     public function previewSertifikat($id)
     {
         $data = $this->getSertifikatData($id);
+        $data['is_pdf'] = false; // Flag untuk preview mode (browser)
 
         return view('certificates.sertif-template', $data);
     }

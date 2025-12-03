@@ -84,8 +84,8 @@ class ESertifController extends Controller
     public function edit(ESertif $esertif)
     {
         $pesertas = Peserta::orderBy('nama')->get();
-        $programs = Program::orderBy('nama')->get();
-        $schemas = Schema::orderBy('nama')->get();
+        $programs = Program::orderBy('title')->get();
+        $schemas = Schema::orderBy('judul')->get();
 
         return view('esertif.edit', compact('esertif', 'pesertas', 'programs', 'schemas'));
     }

@@ -2,7 +2,6 @@
 <html>
 <head>
   <meta charset="utf-8">
-  <link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@300;400;700;900&display=swap" rel="stylesheet">
 
   <title>Sertifikat Dummy</title>
 
@@ -16,13 +15,13 @@
         flex-direction: column;
         align-items: center;
         gap: 40px;
-        font-family: 'Merriweather', serif;
+        font-family: 'Times New Roman', Times, serif;
     }
 
     .page {
         width: 210mm;
         height: 297mm;
-        background: url('{{ asset("image/certif/sertif-bg.png") }}') no-repeat center/cover;
+        background: url('{{ public_path("image/certif/sertif-bg.png") }}') no-repeat center/cover;
         /* background: white; */
         /* box-shadow: 0 0 30px rgba(0,0,0,0.4); */
         position: relative;
@@ -63,7 +62,7 @@
     }
 
     h1, h2, h3 {
-    font-family: 'Merriweather', serif;
+    font-family: 'Times New Roman', Times, serif;
     font-weight: 700; /* bold */
     }
 
@@ -352,7 +351,7 @@
 
       <div class="content">
 
-          <img src="{{ asset('image/lpkk.png') }}" class="logo">
+          <img src="{{ isset($is_pdf) && $is_pdf ? public_path('image/lpkk.png') : asset('image/lpkk.png') }}" class="logo">
 
           <h2 class="title">SERTIFIKAT PELATIHAN</h2>
 
@@ -385,12 +384,12 @@
 
 
           <div class="bottom-side">
-            <div class="lalpk-side"><img src="{{ asset('image/certif/lalpk-akre.png') }}" class="lalpk-img"></div>
+            <div class="lalpk-side"><img src="{{ isset($is_pdf) && $is_pdf ? public_path('image/certif/lalpk-akre.png') : asset('image/certif/lalpk-akre.png') }}" class="lalpk-img"></div>
             <div class="sign-side">
-              <img src="{{ asset('image/certif/ttd.png') }}" class="sign-ttd">
+              <img src="{{ isset($is_pdf) && $is_pdf ? public_path('image/certif/ttd.png') : asset('image/certif/ttd.png') }}" class="sign-ttd">
               <div class="sign">{{ $direktur_nama }}</div>
               <div class="sign-sit">Direktur Utama</div></div>
-            <div class="qr-side"><img src="{{ asset('storage/' . $esertif->qr_code_path) }}" class="qr-img"></div>
+            <div class="qr-side"><img src="{{ isset($is_pdf) && $is_pdf ? storage_path('app/public/' . $esertif->qr_code_path) : asset('storage/' . $esertif->qr_code_path) }}" class="qr-img"></div>
           </div>
 
         </div>
@@ -398,7 +397,7 @@
             <div class="bottom-border-dpn">
               <div class="line"></div>
 
-              <img src="{{ asset('image/certif/ornamen.png') }}" class="ornament">
+              <img src="{{ isset($is_pdf) && $is_pdf ? public_path('image/certif/ornamen.png') : asset('image/certif/ornamen.png') }}" class="ornament">
 
               <div class="line"></div>
 
@@ -471,7 +470,7 @@
       </div>
         <div class="col-kanan-blk">
             <div class="tanggal-blk">Yogyakarta, {{ \Carbon\Carbon::parse($esertif->tanggal_terbit)->translatedFormat('d F Y') }}</div>
-            <img src="{{ asset('image/certif/ttd.png') }}" class="sign-ttd">
+            <img src="{{ isset($is_pdf) && $is_pdf ? public_path('image/certif/ttd.png') : asset('image/certif/ttd.png') }}" class="sign-ttd">
                 <div class="sign">{{ $direktur_nama }}</div>
                 <div class="sign-sit-blk">Direktur Utama</div>
         </div>
@@ -480,7 +479,7 @@
     <div class="bottom-border">
       <div class="line"></div>
 
-      <img src="{{ asset('image/certif/ornamen.png') }}" class="ornament">
+      <img src="{{ isset($is_pdf) && $is_pdf ? public_path('image/certif/ornamen.png') : asset('image/certif/ornamen.png') }}" class="ornament">
 
       <div class="line"></div>
 
