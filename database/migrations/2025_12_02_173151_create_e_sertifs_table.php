@@ -15,6 +15,7 @@ return new class extends Migration
             $table->id();
             $table->foreignId('user_id')->constrained('users')->onDelete('cascade');
             $table->foreignId('program_id')->constrained('programs')->onDelete('cascade');
+            $table->foreignId('schema_id')->constrained('schemas')->onDelete('cascade');
             $table->string('no_sertifikat')->unique();
             $table->date('tanggal_terbit');
             $table->string('uuid')->unique();
