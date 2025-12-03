@@ -11,6 +11,7 @@ use App\Http\Controllers\IndoRegionController;
 use App\Http\Controllers\PageController;
 use App\Http\Controllers\PartnerController;
 use App\Http\Controllers\PesanProgramController;
+use App\Http\Controllers\PesertaController;
 use App\Http\Controllers\PortofolioController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\ProgramController;
@@ -145,6 +146,9 @@ Route::middleware(['auth', 'role:admin'])->group(function () {
     Route::patch('/admin/pesan-program/update-status/{pesanProgram}', [PesanProgramController::class, 'updateStatus'])->name('pesan-program.update-status');
 
     Route::resource('admin/partner', PartnerController::class);
+
+    // Peserta Management
+    Route::resource('/admin/peserta', PesertaController::class);
 });
 
 Route::get('/program/{slug}', [PageController::class, 'programSlug'])->name('program.slug');

@@ -131,6 +131,13 @@
                             </li>
                         </ul>
                     </li>
+
+                    <li class="sidebar-item">
+                        <a href="{{ route('peserta.index') }}" class='sidebar-link'>
+                            <i class="bi bi-people-fill"></i>
+                            <span>Manajemen Peserta</span>
+                        </a>
+                    </li>
                 @endrole
                 <li class="sidebar-item  ">
                     <form action="{{ route('logout') }}" method="post">

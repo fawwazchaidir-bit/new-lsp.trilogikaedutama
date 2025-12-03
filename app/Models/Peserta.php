@@ -10,7 +10,6 @@ class Peserta extends Model
     use HasFactory;
 
     protected $fillable = [
-        'user_id',
         'nama',
         'nik',
         'email',
@@ -29,8 +28,5 @@ class Peserta extends Model
         'tanggal_lahir' => 'date',
     ];
 
-    public function user()
-    {
-        return $this->belongsTo(User::class);
-    }
+    // Standalone for MVP, no relation to User
 }
