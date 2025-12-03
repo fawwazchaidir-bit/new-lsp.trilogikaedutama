@@ -356,23 +356,22 @@
 
           <h2 class="title">SERTIFIKAT PELATIHAN</h2>
 
-          <div class="sertif-no">TE-KKNI4/1976/1225</div>
+          <div class="sertif-no">{{ $cert->certificate_number }}</div>
 
           <p>Dengan ini menyatakan bahwa,</p>
 
-          <div class="name">AHMAD ARIEF HARWOKO</div>
+          <div class="name">{{ $cert->participant->name }}</div>
 
           <p>
               Telah mengikuti Pelatihan Berbasis Kompetensi<br>
               pada Kejuruan,
           </p>
 
-          <div class="program"><strong>Training of Trainers Metodologi Pelatihan<br>
-          KKNI Level 4 - “Instruktur”</strong></div>
+          <div class="program"><strong>{{ $cert->schema->title }}<br>{{ $cert->schema->subtitle }}</strong></div>
 
           <p>Dengan Hasil,</p>
 
-          <div class="hasil">KOMPETEN</div>
+          <div class="hasil">{{ $cert->result }}</div>
 
           <p>
               Sehingga kepadanya diberikan Gelar Non - Akademik<br>
@@ -380,7 +379,8 @@
               beserta hak dan kewajiban yang melekat pada Sertifikat Kompetensi tersebut
           </p>
 
-          <div class="tanggal">Yogyakarta, 7 Oktober 2025</div>
+          {{-- <div class="tanggal">{{ $cert->issue_date->translatedFormat('d F Y') }}</div> --}}
+          <div class="tanggal">{{ $cert->city }}, {{ $cert->issue_date }}</div>
           <div class="lembaga">Trilogika Edutama Training Institute</div>
 
           
@@ -418,7 +418,7 @@
     <div class="title-blk">DAFTAR UNIT KOMPETENSI</div>
 
     <div class="atas-blk">
-      <div class="col-atas-blk">Acuan : SKKNI Nomor 333 Tahun 2020 <br>
+      <div class="col-atas-blk">Acuan : {{ $cert->schema->reference }} <br>
       Durasi : 2-3 Oktober 2025 (16JPL)
       </div>
       <div class="col-kanan-blk"></div>
@@ -427,7 +427,7 @@
     
 
     <!-- TABEL STATIS -->
-    <table>
+    {{-- <table>
         <thead>
             <tr>
                 <th style="width:10mm;">NO</th>
@@ -460,7 +460,39 @@
                 <td style="text-align:center;font-weight:700;">16</td>
             </tr>
         </tfoot>
-    </table>
+    </table> --}}
+
+    <table>
+            <thead>
+                <tr>
+                    <th style="width:10mm;">No</th>
+                    <th style="width:40mm;">Kode Unit</th>
+                    <th>Judul Unit Kompetensi</th>
+                    <th style="width:12mm;">JPL</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                @php $totalJPL = 0; @endphp
+                @foreach($cert->units as $i => $unit)
+                    @php $totalJPL += (int) $unit->hours; @endphp
+                    <tr>
+                        <td style="text-align:center;">{{ $i+1 }}</td>
+                        <td>{{ $unit->code }}</td>
+                        <td>{{ $unit->title }}</td>
+                        <td style="text-align:center;">{{ $unit->hours }}</td>
+                    </tr>
+                @endforeach
+            </tbody>
+
+            <tfoot>
+                <tr>
+                    <td colspan="3" style="text-align:right;font-weight:700;">TOTAL</td>
+                    <td style="text-align:center;font-weight:700;">{{ $totalJPL }}</td>
+                </tr>
+            </tfoot>
+        </table>
+
     <br>
     
 
@@ -473,7 +505,7 @@
         
       </div>
       <div class="col-tengah-blk">
-          <div class="nama-sertif-blk">Ahmad Arief Harwoko</div>
+          <div class="nama-sertif-blk">{{ $cert->participant->name }}</div>
         <div class="">Tanda Tangan Pemilik</div>
       </div>
         <div class="col-kanan-blk">
@@ -492,29 +524,6 @@
       <div class="line"></div>
 
     </div>
-
-    {{-- <div class="signature-section">
-
-        <div class="sign-box">
-          <div class="photo-box">
-              Pas Foto<br>3x4
-          </div>
-            <div class="sign-line"></div>
-            <strong>Tanda tangan Pemilik</strong>
-        </div>
-
-        <div class="sign-box">
-            
-            <div class="date">
-                Yogyakarta, 7 Oktober 2025
-            </div>
-            <img src="{{ asset('image/certif/ttd.png') }}" class="sign-ttd"><br>
-            <strong style="text-decoration: underline;">Fawwaz Chaidir, S.Psi.</strong><br>
-            <small>Direktur Utama</small>
-        </div>
-
-    </div> --}}
-
     
 </div>
 
