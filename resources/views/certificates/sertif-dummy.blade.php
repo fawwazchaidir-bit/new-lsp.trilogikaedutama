@@ -4,7 +4,32 @@
   <meta charset="utf-8">
   <link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@300;400;700;900&display=swap" rel="stylesheet">
 
-  <title>Sertifikat Dummy</title>
+  <title>Sertifikat // {{ $esertif->peserta->nama }}</title>
+
+  @php
+      $isPdfView = isset($is_pdf) && $is_pdf;
+
+      function imgPath($path, $isPdfView) {
+          if ($isPdfView) {
+              // --- LOGIKA BARU: CONVERT KE BASE64 ---
+              // Pastikan path menggunakan public_path yang benar
+              $realPath = public_path($path);
+
+              if (file_exists($realPath)) {
+                  $type = pathinfo($realPath, PATHINFO_EXTENSION);
+                  $data = file_get_contents($realPath);
+                  $base64 = 'data:image/' . $type . ';base64,' . base64_encode($data);
+                  return $base64;
+              } else {
+                  // Jika file tidak ditemukan, return string kosong atau placeholder
+                  // Ini mencegah munculnya kotak X besar error
+                  return '';
+              }
+          }
+          // Jika tampilan web biasa, pakai URL asset()
+          return asset($path);
+      }
+  @endphp
 
   <style>
     @page { size: A4 portrait; margin: 0; }
@@ -356,32 +381,32 @@
 
           <h2 class="title">SERTIFIKAT PELATIHAN</h2>
 
-          <div class="sertif-no">{{ $cert->certificate_number }}</div>
+          <div class="sertif-no">{{ $esertif->no_sertifikat }}</div>
 
           <p>Dengan ini menyatakan bahwa,</p>
 
-          <div class="name">{{ $cert->participant->name }}</div>
+          <div class="name">{{ $esertif->peserta->nama }}</div>
 
           <p>
               Telah mengikuti Pelatihan Berbasis Kompetensi<br>
               pada Kejuruan,
           </p>
 
-          <div class="program"><strong>{{ $cert->schema->title }}<br>{{ $cert->schema->subtitle }}</strong></div>
+          <div class="program"><strong>{{ $esertif->program->title }}<br></strong></div>
 
           <p>Dengan Hasil,</p>
 
-          <div class="hasil">{{ $cert->result }}</div>
+          <div class="hasil">{{ $hasil }}</div>
 
           <p>
               Sehingga kepadanya diberikan Gelar Non - Akademik<br>
-              <strong class="jenis-sertif">Certified Professional Trainer (CPT)</strong><br>
+              <strong class="jenis-sertif">{{ $gelar_non_akademik }}</strong><br>
               beserta hak dan kewajiban yang melekat pada Sertifikat Kompetensi tersebut
           </p>
 
           {{-- <div class="tanggal">{{ $cert->issue_date->translatedFormat('d F Y') }}</div> --}}
-          <div class="tanggal">{{ $cert->city }}, {{ $cert->issue_date }}</div>
-          <div class="lembaga">Trilogika Edutama Training Institute</div>
+          <div class="tanggal">Yogyakarta, {{ \Carbon\Carbon::parse($esertif->tanggal_terbit)->translatedFormat('d F Y') }}</div>
+          <div class="lembaga">{{ $lembaga }}</div>
 
           
 
@@ -391,7 +416,7 @@
               <img src="{{ asset('image/certif/ttd.png') }}" class="sign-ttd">
               <div class="sign">Fawwaz Chaidir, S.Psi.</div>
               <div class="sign-sit">Direktur Utama</div></div>
-            <div class="qr-side"><img src="{{ asset('image/certif/qr.png') }}" class="qr-img"></div>
+            <div class="qr-side"><img src="{{ imgPath('storage/' . $esertif->qr_code_path, $isPdfView) }}" class="qr-img"></div>
           </div>
          
         </div>
@@ -418,8 +443,8 @@
     <div class="title-blk">DAFTAR UNIT KOMPETENSI</div>
 
     <div class="atas-blk">
-      <div class="col-atas-blk">Acuan : {{ $cert->schema->reference }} <br>
-      Durasi : 2-3 Oktober 2025 (16JPL)
+      <div class="col-atas-blk">Acuan : {{ $acuan_skkni }}  <br>
+      Durasi : {{ \Carbon\Carbon::parse($esertif->program->start_date)->translatedFormat('d') }} - {{ \Carbon\Carbon::parse($esertif->program->end_date)->translatedFormat('d F Y') }} ( {{ $total_jpl }} JPL)
       </div>
       <div class="col-kanan-blk"></div>
     </div>
@@ -462,7 +487,7 @@
         </tfoot>
     </table> --}}
 
-    <table>
+    {{-- <table>
             <thead>
                 <tr>
                     <th style="width:10mm;">No</th>
@@ -491,6 +516,33 @@
                     <td style="text-align:center;font-weight:700;">{{ $totalJPL }}</td>
                 </tr>
             </tfoot>
+        </table> --}}
+
+      <table class="table-kompetensi">
+            <thead>
+                <tr>
+                    <th width="8%">NO</th>
+                    <th width="30%">KODE UNIT</th>
+                    <th>JUDUL UNIT KOMPETENSI</th>
+                    <th width="15%">JPL</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach($unit_kompetensis as $index => $unit)
+                <tr>
+                    <td style="text-align:center;">{{ $index + 1 }}</td>
+                    <td>{{ $unit->kode }}</td>
+                    <td>{{ $unit->judul }}</td>
+                    <td style="text-align:center;">8</td>
+                </tr>
+                @endforeach
+            </tbody>
+            <tfoot>
+                <tr>
+                    <td colspan="3" style="text-align:center; font-weight:700;">TOTAL</td>
+                    <td style="text-align:center; font-weight:700;">{{ $total_jpl }}</td>
+                </tr>
+            </tfoot>
         </table>
 
     <br>
@@ -505,11 +557,11 @@
         
       </div>
       <div class="col-tengah-blk">
-          <div class="nama-sertif-blk">{{ $cert->participant->name }}</div>
+          <div class="nama-sertif-blk">{{ $esertif->peserta->nama }}</div>
         <div class="">Tanda Tangan Pemilik</div>
       </div>
         <div class="col-kanan-blk">
-            <div class="tanggal-blk">Yogyakarta, 7 Oktober 2025</div>
+            <div class="tanggal-blk">Yogyakarta,  {{ \Carbon\Carbon::parse($esertif->tanggal_terbit)->translatedFormat('d F Y') }}</div>
             <img src="{{ asset('image/certif/ttd.png') }}" class="sign-ttd">
                 <div class="sign">Fawwaz Chaidir, S.Psi.</div>
                 <div class="sign-sit-blk">Direktur Utama</div>

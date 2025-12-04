@@ -2,6 +2,8 @@
 <html>
 <head>
   <meta charset="utf-8">
+  <link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@300;400;700;900&display=swap" rel="stylesheet">
+
   <title>Sertifikat</title>
 
   {{--
@@ -42,7 +44,8 @@
         margin: 0; padding: 0;
         /* Hapus background gelap untuk PDF agar tidak muncul blok hitam jika ada celah */
         background: {{ $isPdfView ? '#ffffff' : '#1F1F1F' }};
-        font-family: 'Times New Roman', serif; /* Gunakan font standar yang aman untuk PDF */
+        /* font-family: 'Times New Roman', serif;  */
+        font-family: 'Merriweather', serif; /* Gunakan font standar yang aman untuk PDF */
         text-align: center;
         color: #000;
     }
@@ -122,7 +125,10 @@
     .table-kompetensi th, .table-kompetensi td { border: 1px solid #000; padding: 4px; text-align: left; }
     .table-kompetensi th { background: #efefef; text-align: center; font-weight: 700; }
     .photo-placeholder { width: 30mm; height: 40mm; border: 1px solid #000; padding-top: 15mm; box-sizing: border-box; font-size: 11px; margin: auto;}
-  </style>
+  
+</style>
+
+
 </head>
 
 <body>

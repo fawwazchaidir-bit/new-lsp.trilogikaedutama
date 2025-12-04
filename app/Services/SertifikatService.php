@@ -157,7 +157,9 @@ class SertifikatService
             'direktur_nama' => 'Susanto, S.Kom',
             'direktur_nip' => '123456789',
             'hasil' => 'KOMPETEN',
+
             'gelar_non_akademik' => $gelar_non_akademik,
+
             'acuan_skkni' => 'SKKNI Nomor 299 Tahun 2014',
 
             // Data calculated
@@ -203,17 +205,18 @@ class SertifikatService
         $data['is_pdf'] = true;
 
         // Load view dengan data
-        $pdf = Pdf::loadView('certificates.sertif-template', $data)
+        $pdf = Pdf::loadView('certificates.sertif-pdf', $data)
             ->setPaper('A4', 'portrait')
             ->setOptions([
-                'isHtml5ParserEnabled' => true,
-                'isRemoteEnabled' => true, // Enable agar bisa load gambar dari URL
-                'defaultFont' => 'DejaVu Sans',
-                'fontDir' => storage_path('fonts'),
-                'fontCache' => storage_path('fonts'),
-                'isFontSubsettingEnabled' => false,
-                'debugKeepTemp' => false,
-                'chroot' => public_path(), // Allow access to public directory
+                // 'isHtml5ParserEnabled' => true,
+                // 'isRemoteEnabled' => true, // Enable agar bisa load gambar dari URL
+                'isRemoteEnabled' => false, // Enable agar bisa load gambar dari URL
+                // 'defaultFont' => 'DejaVu Sans',
+                // 'fontDir' => storage_path('fonts'),
+                // 'fontCache' => storage_path('fonts'),
+                // 'isFontSubsettingEnabled' => false,
+                // 'debugKeepTemp' => false,
+                'chroot' => base_path(), // Allow access to public directory
             ]);
 
         $filename = "Sertifikat_{$data['sertifikat']->no_sertifikat}_" . time() . ".pdf";
@@ -232,7 +235,8 @@ class SertifikatService
         $data = $this->getSertifikatData($id);
         $data['is_pdf'] = false; // Flag untuk preview mode (browser)
 
-        return view('certificates.sertif-template', $data);
+        // return view('certificates.sertif-template', $data);
+        return view('certificates.sertif-dummy', $data);
     }
 
     /**
