@@ -14,10 +14,10 @@ return new class extends Migration
         Schema::create('certificate_unit', function (Blueprint $table) {
             $table->id();
 
-            $table->foreignId('certificate_id')->constrained()->cascadeOnDelete();
-            $table->foreignId('unit_id')->constrained()->cascadeOnDelete();
+            // $table->foreignId('certificate_id')->constrained()->cascadeOnDelete();
+            // $table->foreignId('unit_id')->constrained()->cascadeOnDelete();
 
-            $table->integer('order_number')->default(0);
+            // $table->integer('order_number')->default(0);
 
             $table->timestamps();
         });

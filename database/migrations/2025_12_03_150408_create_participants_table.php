@@ -13,16 +13,16 @@ return new class extends Migration
     {
         Schema::create('participants', function (Blueprint $table) {
             $table->id();
-            $table->string('name');
-            $table->string('nik')->nullable();
-            $table->string('place_of_birth')->nullable();
-            $table->date('date_of_birth')->nullable();
-            $table->enum('gender', ['L','P'])->nullable();
-            $table->string('email')->nullable();
-            $table->string('phone')->nullable();
-            $table->text('address')->nullable();
-            $table->string('photo_path')->nullable();
-            $table->string('signature_path')->nullable();
+            // $table->string('name');
+            // $table->string('nik')->nullable();
+            // $table->string('place_of_birth')->nullable();
+            // $table->date('date_of_birth')->nullable();
+            // $table->enum('gender', ['L','P'])->nullable();
+            // $table->string('email')->nullable();
+            // $table->string('phone')->nullable();
+            // $table->text('address')->nullable();
+            // $table->string('photo_path')->nullable();
+            // $table->string('signature_path')->nullable();
             $table->timestamps();
         });
     }

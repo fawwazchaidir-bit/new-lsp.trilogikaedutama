@@ -14,22 +14,22 @@ return new class extends Migration
         Schema::create('certificates', function (Blueprint $table) {
             $table->id();
 
-            $table->string('certificate_number')->unique();
+            // $table->string('certificate_number')->unique();
 
-            $table->foreignId('participant_id')->constrained()->cascadeOnDelete();
-            $table->foreignId('schema_id')->constrained()->cascadeOnDelete();
+            // $table->foreignId('participant_id')->constrained()->cascadeOnDelete();
+            // $table->foreignId('schema_id')->constrained()->cascadeOnDelete();
 
-            $table->string('result')->default('KOMPETEN');
-            $table->date('issue_date');
-            $table->string('city')->nullable()->default('Yogyakarta');
+            // $table->string('result')->default('KOMPETEN');
+            // $table->date('issue_date');
+            // $table->string('city')->nullable()->default('Yogyakarta');
 
-            $table->string('qr_code_path')->nullable();
-            $table->string('signed_by')->nullable();      // nama direktur
-            $table->string('signer_title')->nullable();  // jabatan
-            $table->string('signer_signature_path')->nullable();
+            // $table->string('qr_code_path')->nullable();
+            // $table->string('signed_by')->nullable();      // nama direktur
+            // $table->string('signer_title')->nullable();  // jabatan
+            // $table->string('signer_signature_path')->nullable();
 
-            $table->string('batch')->nullable();
-            $table->text('notes')->nullable();
+            // $table->string('batch')->nullable();
+            // $table->text('notes')->nullable();
             
             $table->timestamps();
         });

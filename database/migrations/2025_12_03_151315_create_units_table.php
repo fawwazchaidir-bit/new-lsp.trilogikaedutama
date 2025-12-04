@@ -13,11 +13,11 @@ return new class extends Migration
     {
         Schema::create('units', function (Blueprint $table) {
             $table->id();
-            $table->foreignId('schema_id')->constrained()->cascadeOnDelete();
-            $table->string('code');     // kode unit
-            $table->string('title');    // judul unit
-            $table->integer('hours')->nullable(); // JPL per unit
-            $table->integer('order_number')->default(0);
+            // $table->foreignId('schema_id')->constrained()->cascadeOnDelete();
+            // $table->string('code');     // kode unit
+            // $table->string('title');    // judul unit
+            // $table->integer('hours')->nullable(); // JPL per unit
+            // $table->integer('order_number')->default(0);
             $table->timestamps();
         });
     }
