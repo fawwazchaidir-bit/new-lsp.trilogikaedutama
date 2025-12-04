@@ -135,12 +135,20 @@ class SertifikatService
             'schema.unitKompetensis'
         ])->findOrFail($id);
 
-        // Data hardcoded untuk MVP
+        // Ambil judul program dari schema->judul
+        $program = $sertifikat->program;
+        if ($sertifikat->schema && $sertifikat->schema->judul) {
+            $program->title = $sertifikat->schema->judul;
+        }
+
+        // Ambil gelar_non_akademik dari schema
+        $gelar_non_akademik = $sertifikat->schema->gelar_non_akademik ?? null;
+
         $data = [
             'sertifikat' => $sertifikat,
             'esertif' => $sertifikat, // Alias untuk template compatibility
             'peserta' => $sertifikat->peserta,
-            'program' => $sertifikat->program,
+            'program' => $program,
             'schema' => $sertifikat->schema,
             'unit_kompetensis' => $sertifikat->schema->unitKompetensis,
 
@@ -149,7 +157,7 @@ class SertifikatService
             'direktur_nama' => 'Susanto, S.Kom',
             'direktur_nip' => '123456789',
             'hasil' => 'KOMPETEN',
-            'gelar_non_akademik' => 'Junior Web Developer',
+            'gelar_non_akademik' => $gelar_non_akademik,
             'acuan_skkni' => 'SKKNI Nomor 299 Tahun 2014',
 
             // Data calculated
