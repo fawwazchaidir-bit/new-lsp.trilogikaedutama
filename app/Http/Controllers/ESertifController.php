@@ -38,7 +38,7 @@ class ESertifController extends Controller
     {
         $pesertas = Peserta::orderBy('nama')->get();
         $programs = Program::orderBy('title')->get();
-        $schemas = Schema::orderBy('judul')->get();
+        $schemas = Schema::orderBy('title')->get();
 
         return view('esertif.create', compact('pesertas', 'programs', 'schemas'));
     }

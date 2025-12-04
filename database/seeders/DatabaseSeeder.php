@@ -25,8 +25,8 @@ class DatabaseSeeder extends Seeder
             // CardSeeder::class,
             ProgramSeeder::class,
             ArticleSeeder::class,
-            // SchemaSeeder::class,
-            // UnitKompetensiSeeder::class,
+            SchemaSeeder::class,
+            UnitKompetensiSeeder::class,
             PortofolioSeeder::class,
             PesanProgramSeeder::class,
             PartnerSeeder::class,
@@ -35,10 +35,10 @@ class DatabaseSeeder extends Seeder
             
             // seeder sertif
             ParticipantSeeder::class,
-            SchemaSeeder::class,
-            UnitSeeder::class,
-            CertificateSeeder::class,
-            CertificateUnitSeeder::class,
+            // SchemaSeeder::class,
+            // UnitSeeder::class,
+            // CertificateSeeder::class,
+            // CertificateUnitSeeder::class,
 
         ]);
     }

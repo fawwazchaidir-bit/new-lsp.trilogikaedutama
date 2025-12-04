@@ -21,7 +21,7 @@ use App\Http\Controllers\SchemaController;
 use App\Http\Controllers\UnitKompetensiController;
 use App\Http\Controllers\UserController;
 
-use App\Http\Controllers\CertificateController;
+// use App\Http\Controllers\CertificateController;
 
 use App\Http\Controllers\ESertifController;
 use App\Http\Controllers\SertifikatPublicController;
@@ -81,14 +81,14 @@ Route::get('/gallery',[PageController::class,'gallery'])->name('page.gallery');
 // Route::get('/pesan-program/{slug}', [PageController::class, 'pesanProgram'])->name('pesan.program');
 
 // certificate start
-Route::get('/certificate/{id}/preview', [CertificateController::class, 'preview'])
-    ->name('certificate.preview');
+// Route::get('/certificate/{id}/preview', [CertificateController::class, 'preview'])
+//     ->name('certificate.preview');
 
-Route::get('/certificate/{id}/pdf', [CertificateController::class, 'pdf'])
-    ->name('certificate.pdf');
+// Route::get('/certificate/{id}/pdf', [CertificateController::class, 'pdf'])
+//     ->name('certificate.pdf');
 
-Route::get('/certificate/{id}/verify', [CertificateController::class, 'verify'])
-    ->name('certificate.verify');
+// Route::get('/certificate/{id}/verify', [CertificateController::class, 'verify'])
+//     ->name('certificate.verify');
 // certificate end
 
 // socialite auth
