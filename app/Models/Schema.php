@@ -13,9 +13,20 @@ class Schema extends Model
         'jenis',
         'nomor',
         'judul',
-        'tujuan',
+        'deskripsi',
         'status',
     ];
+
+    // Backwards compatibility: some code expects `tujuan` field
+    public function getTujuanAttribute()
+    {
+        return $this->attributes['deskripsi'] ?? null;
+    }
+
+    public function setTujuanAttribute($value)
+    {
+        $this->attributes['deskripsi'] = $value;
+    }
 
     public function unitKompetensis()
     {

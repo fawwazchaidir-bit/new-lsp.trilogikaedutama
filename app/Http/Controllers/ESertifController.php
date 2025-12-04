@@ -38,7 +38,8 @@ class ESertifController extends Controller
     {
         $pesertas = Peserta::orderBy('nama')->get();
         $programs = Program::orderBy('title')->get();
-        $schemas = Schema::orderBy('title')->get();
+        // schemas table uses 'judul' column
+        $schemas = Schema::orderBy('judul')->get();
 
         return view('esertif.create', compact('pesertas', 'programs', 'schemas'));
     }
@@ -159,8 +160,9 @@ class ESertifController extends Controller
     public function bulkCreate()
     {
         $pesertas = Peserta::orderBy('nama')->get();
-        $programs = Program::orderBy('nama')->get();
-        $schemas = Schema::orderBy('nama')->get();
+        // program uses 'title', schema uses 'judul'
+        $programs = Program::orderBy('title')->get();
+        $schemas = Schema::orderBy('judul')->get();
 
         return view('esertif.bulk-create', compact('pesertas', 'programs', 'schemas'));
     }
