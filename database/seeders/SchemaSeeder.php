@@ -2,40 +2,64 @@
 
 namespace Database\Seeders;
 
-use App\Models\Schema;
-use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
-use Illuminate\Support\Facades\File;
+use Illuminate\Support\Facades\DB;
 
 class SchemaSeeder extends Seeder
 {
-    
-    public function run(): void
+    public function run()
     {
-        $json = File::get(database_path('seeders/backup/schema.json'));
-        $schemas = json_decode($json, true);
-
-        foreach ($schemas as $schema) {
-            
-            Schema::create($schema);
-        }
+        DB::table('schemas')->insert([
+            [
+                'jenis' => 'Pelatihan',
+                'nomor' => 'SCM-001',
+                'judul' => 'Junior Web Developer',
+                'deskripsi' => 'Pelatihan pengembangan aplikasi web dasar.',
+                'gelar_non_akademik' => 'Junior Web Developer',
+                'status' => 'active',
+                'created_at' => now(),
+                'updated_at' => now(),
+            ],
+            [
+                'jenis' => 'Pelatihan',
+                'nomor' => 'SCM-002',
+                'judul' => 'Digital Marketing Specialist',
+                'deskripsi' => 'Pelatihan pemasaran digital dan strategi media sosial.',
+                'gelar_non_akademik' => 'Digital Marketing Specialist',
+                'status' => 'active',
+                'created_at' => now(),
+                'updated_at' => now(),
+            ],
+            [
+                'jenis' => 'Sertifikasi',
+                'nomor' => 'SCM-003',
+                'judul' => 'Network Administrator',
+                'deskripsi' => 'Sertifikasi administrasi jaringan komputer.',
+                'gelar_non_akademik' => 'Network Administrator',
+                'status' => 'inactive',
+                'created_at' => now(),
+                'updated_at' => now(),
+            ],
+            [
+                'jenis' => 'Sertifikasi',
+                'nomor' => 'SCM-004',
+                'judul' => 'Graphic Designer',
+                'deskripsi' => 'Sertifikasi desain grafis dan multimedia.',
+                'gelar_non_akademik' => null,
+                'status' => 'active',
+                'created_at' => now(),
+                'updated_at' => now(),
+            ],
+            [
+                'jenis' => 'Pelatihan',
+                'nomor' => 'SCM-005',
+                'judul' => 'Mobile App Developer',
+                'deskripsi' => 'Pelatihan pembuatan aplikasi mobile Android/iOS.',
+                'gelar_non_akademik' => 'Mobile App Developer',
+                'status' => 'active',
+                'created_at' => now(),
+                'updated_at' => now(),
+            ],
+        ]);
     }
 }
-
-// use Illuminate\Database\Seeder;
-// use App\Models\Schema;
-
-//     class SchemaSeeder extends Seeder
-//     {
-//         public function run()
-//         {
-//             Schema::create([
-//                 'code' => 'TOT-LV4',
-//                 'title' => 'Training of Trainers Metodologi Pelatihan',
-//                 'subtitle' => 'KKNI Level 4 – Instruktur',
-//                 'description' => 'Pelatihan berbasis kompetensi untuk calon instruktur profesional.',
-//                 'reference' => 'SKKNI Nomor 333 Tahun 2020',
-//                 'total_hours' => 16,
-//             ]);
-//         }
-//     }
