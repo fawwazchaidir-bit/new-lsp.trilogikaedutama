@@ -34,7 +34,7 @@ class DatabaseSeeder extends Seeder
             // IndoRegionSeeder::class,
             
             // seeder sertif
-            ParticipantSeeder::class,
+            // ParticipantSeeder::class,
             // SchemaSeeder::class,
             // UnitSeeder::class,
             // CertificateSeeder::class,
