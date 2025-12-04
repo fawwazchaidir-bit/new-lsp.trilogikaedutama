@@ -8,6 +8,7 @@
         "php": "^8.1",
         "azishapidin/indoregion": "^3.0",
         "barryvdh/laravel-dompdf": "^2.1",
+        "barryvdh/laravel-snappy": "^1.0",
         "cviebrock/eloquent-sluggable": "^10.0",
         "guzzlehttp/guzzle": "^7.2",
         "laravel/breeze": "^1.23",
@@ -42,7 +43,11 @@
             "App\\": "app/",
             "Database\\Factories\\": "database/factories/",
             "Database\\Seeders\\": "database/seeders/"
-        }
+        },
+        "files": [
+        "app/helpers.php"
+    ]
+        
     },
     "autoload-dev": {
         "psr-4": {

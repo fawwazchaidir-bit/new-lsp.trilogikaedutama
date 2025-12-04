@@ -1,192 +1,294 @@
 <!doctype html>
 <html>
 <head>
-    <meta charset="utf-8">
+<meta charset="utf-8">
+{{-- <style>
+@page { size: A4 portrait; margin: 0; }
 
-    @php
-        $isPdf = isset($is_pdf) && $is_pdf;
+body {
+    margin: 0;
+    padding: 0;
+    font-family: "DejaVu Serif", serif;
+}
 
-        // Helper universal
-        function pdf_asset($path, $isPdf) {
-            return $isPdf ? 'file://' . public_path($path) : asset($path);
-        }
-    @endphp
+.page {
+    width: 210mm;
+    height: 297mm;
+    position: relative;
+    background: url('{{ pdf_path("image/certif/sertif-bg.png") }}') no-repeat center center;
+    background-size: 100% 100%;
+    overflow: hidden;
+}
 
-    {{-- Google Fonts hanya dipakai di web --}}
-    @if(!$isPdf)
-    <link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@300;400;700;900&display=swap" rel="stylesheet">
-    @endif
+.content {
+    text-align: center;
+    padding-top: 20mm;
+}
 
-    <style>
-        @page { size: A4 portrait; margin: 0; }
+/* Logo */
+.logo {
+    width: 35mm;
+}
 
-        body {
-            margin: 0;
-            padding: 0;
-            font-family: {{ $isPdf ? "'DejaVu Sans'" : "'Merriweather', serif" }};
-        }
+/* Teks Judul */
+.title {
+    font-size: 22pt;
+    font-weight: bold;
+    margin-top: 5mm;
+}
 
-        .page {
-            width: 210mm;
-            height: 297mm;
-            position: relative;
-            background: url('{{ pdf_asset("image/certif/sertif-bg.png", $isPdf) }}') no-repeat center center;
-            background-size: cover;
-            padding: 30mm 20mm;
-        }
+/* Nomor sertif */
+.sertif-no {
+    font-size: 10pt;
+    margin-top: 2mm;
+    margin-bottom: 5mm;
+}
 
-        /* WEB VERSION = FLEX */
-        @if(!$isPdf)
-        .bottom-side {
-            display: flex;
-            justify-content: space-between;
-            margin-top: 20px;
-        }
-        @endif
+/* Nama */
+.name {
+    font-size: 22pt;
+    font-weight: bold;
+    margin-top: 4mm;
+    margin-bottom: 4mm;
+}
 
-        /* PDF VERSION = TABLE (AMAN) */
-        @if($isPdf)
-        .pdf-table {
-            width: 100%;
-            margin-top: 20px;
-        }
-        @endif
-    </style>
+.program {
+    font-size: 18pt;
+    font-weight: bold;
+    margin-top: 4mm;
+    margin-bottom: 4mm;
+}
+
+.hasil {
+    font-size: 18pt;
+    font-weight: bold;
+    margin-top: 4mm;
+    margin-bottom: 4mm;
+}
+
+.bottom-table {
+    width: 100%;
+    position: absolute;
+    bottom: 30mm;
+    left: 0;
+}
+
+.bottom-table td {
+    text-align: center;
+    vertical-align: top;
+}
+
+.lalpk-img { width: 30mm; }
+.sign-ttd { width: 45mm; }
+.qr-img { width: 28mm; }
+
+.bottom-border-dpn {
+    width: 90%;
+    display: table;
+    position: absolute;
+    bottom: 5mm;
+    left: 5%;
+    height: 10mm;
+}
+
+.bottom-border-dpn .line {
+    display: table-cell;
+    width: 45%;
+    background: #444;
+    height: 2px;
+    vertical-align: middle;
+}
+
+.bottom-border-dpn .ornament {
+    display: table-cell;
+    width: 10%;
+    vertical-align: middle;
+    height: 12mm;
+}
+</style> --}}
+
+<style>
+@page { size: A4 portrait; margin: 0; }
+html, body {
+    margin: 0;
+    padding: 0;
+    /* width: 794px; */
+    height: 100%;
+    font-family: "DejaVu Serif", serif;
+}
+
+/* Halaman A4 penuh */
+.page {
+    /* width: 595px;
+    height: 842px; */
+    width: 210mm;
+    height: 297mm;
+    /* position: absolute; */
+    position: relative;
+    overflow: hidden;
+    /* gunakan path absolut file untuk wkhtmltopdf */
+    background: url('{{ pdf_path("image/certif/sertif-bg-compressed.png") }}') no-repeat center center;
+    background-size: 100% 100%;
+    /* jangan beri padding besar pada page — kita atur ruang lewat konten dan posisi absolut */
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Konten utama: atur area yang pasti berada di tengah atas dan tidak terlalu kecil */
+.content {
+    position: relative;
+    width: 180mm;            /* memberikan side gutters 15mm kiri/kanan */
+    margin: 24mm auto 0;     /* 24mm dari atas, auto center horisontal */
+    text-align: center;
+    box-sizing: border-box;
+    top: 10mm;
+}
+
+/* Tipografi */
+.logo { width: 32mm; display:block; margin: 0 auto 3mm; }
+.title { font-size: 24pt; font-weight: 700; margin: 2mm 0; }
+.sertif-no { font-size: 10pt; margin-bottom: 3mm; }
+.name { font-size: 18pt; font-weight: 700; margin: 6mm 0 4mm; }
+.program { font-size: 14pt; font-weight: 700; margin-bottom: 4mm; }
+.hasil { font-size: 14pt; font-weight: 700; margin-bottom: 4mm; }
+.tanggal { font-size: 10pt; margin-top: 6mm; }
+.lembaga { font-size: 10pt; font-weight: 700; }
+
+/* FOOTER AREA - gunakan posisi absolut untuk stabilitas */
+.footer-wrapper {
+    position: absolute;
+    left: 15mm;                             /* sama dengan side gutter */
+    right: 15mm;
+    bottom: 18mm;                           /* jarak dari bawah media */
+    height: 50mm;                           /* ruang footer fixed */
+    box-sizing: border-box;
+    display: block;
+}
+
+/* Footer internal as table untuk wkhtmltopdf safety */
+.footer-table { width: 100%; border-collapse: collapse; }
+.footer-table td { vertical-align: top; text-align: center; }
+
+/* Ukuran gambar footer konsisten dalam mm */
+.lalpk-img { width: 28mm; display:block; margin: 0 auto; }
+.sign-ttd { width: 45mm; display:block; margin: 0 auto 2mm; }
+.qr-img { width: 30mm; display:block; margin: 0 auto; }
+
+/* Garis bawah ornament */
+.bottom-border-dpn {
+    position: absolute;
+    left: 15mm;
+    right: 15mm;
+    bottom: 8mm;
+    height: 3mm;
+    display: table;
+    width: calc(100% - 30mm);
+}
+.bottom-border-dpn .line {
+    display: table-cell;
+    width: 45%;
+    vertical-align: middle;
+    height: 2px;
+    background: #444;
+}
+.bottom-border-dpn .ornament {
+    display: table-cell;
+    width: 10%;
+    text-align: center;
+    vertical-align: middle;
+}
+
+/* safe styling untuk tabel halaman belakang */
+.table-kompetensi { width: 180mm; margin: 8mm auto 0; border-collapse: collapse; font-size: 9pt; }
+.table-kompetensi th, .table-kompetensi td { border: 1px solid #000; padding: 4px 6px; }
+.table-kompetensi th { background: #efefef; font-weight: 700; }
+</style>
+
 </head>
 
 <body>
 
-    {{-- ================= HALAMAN DEPAN ================= --}}
-    <div class="page">
+<div class="page">
 
-        <div style="text-align:center;">
-            <img src="{{ pdf_asset('image/lpkk.png', $isPdf) }}" width="120">
+    <div class="content">
+        <img src="{{ pdf_path('image/lpkk.png') }}" class="logo">
 
-            <h2 style="font-size:28px; font-weight:700; margin:10px 0;">
-                SERTIFIKAT PELATIHAN
-            </h2>
+        <div class="title">SERTIFIKAT PELATIHAN</div>
 
-            <div style="font-size:12px; margin-bottom:20px;">
-                {{ $esertif->no_sertifikat }}
-            </div>
+        <div class="sertif-no">{{ $esertif->no_sertifikat }}</div>
 
-            <p>Dengan ini menyatakan bahwa,</p>
+        <p>Dengan ini menyatakan bahwa,</p>
 
-            <div style="font-size:28px; font-weight:900; margin:20px 0;">
-                {{ $esertif->peserta->nama }}
-            </div>
+        <div class="name">{{ $esertif->peserta->nama }}</div>
 
-            <p>Telah mengikuti Pelatihan Berbasis Kompetensi<br>pada Kejuruan:</p>
+        <p>Telah mengikuti Pelatihan Berbasis Kompetensi<br>pada Kejuruan,</p>
 
-            <div style="font-size:22px; font-weight:700; margin:20px 0;">
-                {{ $esertif->program->title }}
-            </div>
+        <div class="program">{{ $esertif->program->title }}</div>
 
-            <p>Dengan Hasil:</p>
+        <p>Dengan Hasil,</p>
 
-            <div style="font-size:24px; font-weight:900; margin:20px 0;">
-                {{ $hasil }}
-            </div>
+        <div class="hasil">{{ $hasil }}</div>
 
-            <p>
-                Mendapatkan Gelar Non - Akademik<br>
-                <span style="font-size:18px; font-weight:900;">
-                    {{ $gelar_non_akademik }}
-                </span>
-            </p>
+        <p>Sehingga kepadanya diberikan Gelar Non - Akademik<br>
+        <strong>{{ $gelar_non_akademik }}</strong></p>
 
-            <div style="margin-top:30px; font-size:16px;">
-                Yogyakarta, {{ \Carbon\Carbon::parse($esertif->tanggal_terbit)->translatedFormat('d F Y') }}
-            </div>
-
-            <div style="font-size:18px; font-weight:900;">
-                {{ $lembaga }}
-            </div>
-        </div>
-
-        {{-- ============ BAGIAN 3 KOLOM =============== --}}
-
-        {{-- WEB (FLEX) --}}
-        @if(!$isPdf)
-        <div class="bottom-side">
-            <div>
-                <img src="{{ asset('image/certif/lalpk-akre.png') }}" width="90">
-            </div>
-
-            <div style="text-align:center;">
-                <img src="{{ asset('image/certif/ttd.png') }}" width="180"><br>
-                <div style="font-weight:900;">Fawwaz Chaidir, S.Psi.</div>
-                <div>Direktur Utama</div>
-            </div>
-
-            <div>
-                <img src="{{ asset('storage/' . $esertif->qr_code_path) }}" width="90">
-            </div>
-        </div>
-        @endif
-
-        {{-- PDF (TABLE SAFE) --}}
-        @if($isPdf)
-        <table class="pdf-table">
-            <tr>
-                <td width="33%" style="text-align:left;">
-                    <img src="{{ pdf_asset('image/certif/lalpk-akre.png', $isPdf) }}" width="90">
-                </td>
-
-                <td width="33%" style="text-align:center;">
-                    <img src="{{ pdf_asset('image/certif/ttd.png', $isPdf) }}" width="180"><br>
-                    <div style="font-weight:900;">Fawwaz Chaidir, S.Psi.</div>
-                    <div>Direktur Utama</div>
-                </td>
-
-                <td width="33%" style="text-align:right;">
-                    <img src="{{ pdf_asset('storage/' . $esertif->qr_code_path, $isPdf) }}" width="90">
-                </td>
-            </tr>
-        </table>
-        @endif
-
+        <div class="tanggal">Yogyakarta, {{ \Carbon\Carbon::parse($esertif->tanggal_terbit)->translatedFormat('d F Y') }}</div>
+        <div class="lembaga">{{ $lembaga }}</div>
     </div>
 
 
+    {{-- <table class="bottom-table">
+        <tr>
+            <td width="33%">
+                <img src="{{ pdf_path('image/certif/lalpk-akre.png') }}" class="lalpk-img">
+            </td>
+            <td width="33%">
+                <img src="{{ pdf_path('image/certif/ttd.png') }}" class="sign-ttd"><br>
+                <strong>Fawwaz Chaidir, S.Psi.</strong><br>
+                Direktur Utama
+            </td>
+            <td width="33%">
+                <img src="{{ pdf_path('storage/'.$esertif->qr_code_path) }}" class="qr-img">
+            </td>
+        </tr>
+    </table>
 
-    {{-- ================= HALAMAN BELAKANG ================= --}}
-    <div class="page">
+    <div class="bottom-border-dpn">
+        <div class="line"></div>
+        <img src="{{ pdf_path('image/certif/ornamen.png') }}" class="ornament">
+        <div class="line"></div>
+    </div> --}}
 
-        <h2 style="text-align:center; font-size:20px; font-weight:700; margin-bottom:10mm;">
-            DAFTAR UNIT KOMPETENSI
-        </h2>
+    <!-- footer wrapper -->
+<div class="footer-wrapper">
+    <table class="footer-table">
+        <tr>
+            <td width="33%" style="text-align:left;">
+                <img src="{{ pdf_path('image/certif/lalpk-akre.png') }}" class="lalpk-img">
+            </td>
 
-        <table width="100%" border="1" cellspacing="0" cellpadding="5" style="font-size:12px; border-collapse: collapse;">
-            <thead>
-                <tr style="background:#efefef; font-weight:700;">
-                    <td width="8%" align="center">NO</td>
-                    <td width="30%" align="center">KODE UNIT</td>
-                    <td align="center">JUDUL UNIT KOMPETENSI</td>
-                    <td width="12%" align="center">JPL</td>
-                </tr>
-            </thead>
+            <td width="34%" style="text-align:center;">
+                <img src="{{ pdf_path('image/certif/ttd.png') }}" class="sign-ttd">
+                <div style="font-weight:700; font-size:10pt;">Fawwaz Chaidir, S.Psi.</div>
+                <div style="font-size:9pt;">Direktur Utama</div>
+            </td>
 
-            <tbody>
-                @foreach($unit_kompetensis as $i => $unit)
-                <tr>
-                    <td align="center">{{ $i + 1 }}</td>
-                    <td>{{ $unit->kode }}</td>
-                    <td>{{ $unit->judul }}</td>
-                    <td align="center">8</td>
-                </tr>
-                @endforeach
-            </tbody>
+            <td width="33%" style="text-align:right;">
+                <img src="{{ pdf_path('storage/'.$esertif->qr_code_path) }}" class="qr-img">
+            </td>
+        </tr>
+    </table>
+</div>
 
-            <tfoot>
-                <tr>
-                    <td colspan="3" align="center" style="font-weight:700;">TOTAL</td>
-                    <td align="center" style="font-weight:700;">{{ $total_jpl }}</td>
-                </tr>
-            </tfoot>
-        </table>
-
+<div class="bottom-border-dpn">
+    <div class="line"></div>
+    <div class="ornament">
+        <img src="{{ pdf_path('image/certif/ornamen.png') }}" style="height:12mm;">
     </div>
+    <div class="line"></div>
+</div>
+
+</div>
 
 </body>
 </html>

@@ -11,6 +11,9 @@ use Illuminate\Support\Facades\Storage;
 use SimpleSoftwareIO\QrCode\Facades\QrCode;
 use Barryvdh\DomPDF\Facade\Pdf;
 use Carbon\Carbon;
+use Barryvdh\Snappy\Facades\SnappyPdf as SnappyPDF;
+// use Spatie\Browsershot\Browsershot;
+
 
 class SertifikatService
 {
@@ -198,30 +201,74 @@ class SertifikatService
      */
     public function generatePDF($id)
     {
-        ini_set('max_execution_time', 300); // 5 minutes
-        set_time_limit(300);
+        // ini_set('max_execution_time', 300); // 5 minutes
+        // set_time_limit(300);
 
+        // $data = $this->getSertifikatData($id);
+        // $data['is_pdf'] = true;
+
+        // // Load view dengan data
+        // $pdf = Pdf::loadView('certificates.sertif-pdf', $data)
+        //     ->setPaper('A4', 'portrait')
+        //     ->setOptions([
+        //         // 'isHtml5ParserEnabled' => true,
+        //         // 'isRemoteEnabled' => true, // Enable agar bisa load gambar dari URL
+        //         'isRemoteEnabled' => false, // Enable agar bisa load gambar dari URL
+        //         // 'defaultFont' => 'DejaVu Sans',
+        //         // 'fontDir' => storage_path('fonts'),
+        //         // 'fontCache' => storage_path('fonts'),
+        //         // 'isFontSubsettingEnabled' => false,
+        //         // 'debugKeepTemp' => false,
+        //         'chroot' => base_path(), // Allow access to public directory
+        //     ]);
+
+        // $filename = "Sertifikat_{$data['sertifikat']->no_sertifikat}_" . time() . ".pdf";
+
+        // return $pdf->download($filename);
+        
+        // wkhtmltopdf start
         $data = $this->getSertifikatData($id);
         $data['is_pdf'] = true;
 
-        // Load view dengan data
-        $pdf = Pdf::loadView('certificates.sertif-pdf', $data)
-            ->setPaper('A4', 'portrait')
-            ->setOptions([
-                // 'isHtml5ParserEnabled' => true,
-                // 'isRemoteEnabled' => true, // Enable agar bisa load gambar dari URL
-                'isRemoteEnabled' => false, // Enable agar bisa load gambar dari URL
-                // 'defaultFont' => 'DejaVu Sans',
-                // 'fontDir' => storage_path('fonts'),
-                // 'fontCache' => storage_path('fonts'),
-                // 'isFontSubsettingEnabled' => false,
-                // 'debugKeepTemp' => false,
-                'chroot' => base_path(), // Allow access to public directory
-            ]);
+        $pdf = SnappyPDF::loadView('certificates.sertif-pdf', $data)
+            ->setPaper('a4')
+            ->setOption('enable-local-file-access', true)
+            ->setOption('javascript-delay', 300)
+            ->setOption('no-stop-slow-scripts', true)
+            ->setOption('disable-smart-shrinking', true)
+        // ->setOption('page-width', '2480')
+        // ->setOption('page-height', '3508')
+            ->setOption('dpi', 300)
+            // ->setOption('zoom', 1)
+            ->setOption('margin-top', 0)
+            ->setOption('margin-bottom', 0)
+            ->setOption('margin-left', 0)
+            ->setOption('margin-right', 0);
 
-        $filename = "Sertifikat_{$data['sertifikat']->no_sertifikat}_" . time() . ".pdf";
+        return $pdf->download("Sertifikat_{$data['sertifikat']->no_sertifikat}.pdf");
+        // wkhtmltopdf end
 
-        return $pdf->download($filename);
+        // $data = $this->getSertifikatData($id);
+        // $data['isPdf'] = true;
+
+        // // Render HTML Blade
+        // $html = view('certificates.sertif-dummy', $data)->render();
+
+        // // Temp PDF
+        // $fileName = "Sertifikat_{$data['sertifikat']->no_sertifikat}.pdf";
+        // $filePath = storage_path("app/certificates/{$fileName}");
+
+        // Browsershot::html($html)
+        //     ->setChromePath(config('browsershot.chrome_path'))
+        //     ->showBackground()
+        //     ->margins(0, 0, 0, 0)
+        //     ->emulateMedia('screen')
+        //     ->format('A4')
+        //     ->waitUntilNetworkIdle()
+        //     ->save($filePath);
+
+        // return response()->download($filePath)->deleteFileAfterSend();
+
     }
 
     /**
