@@ -6,6 +6,7 @@ use App\Exports\PesanProgramExport;
 use App\Models\PesanProgram;
 use App\Models\Program;
 use App\Models\Tag;
+use App\Models\Peserta;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
 use Illuminate\Support\HtmlString;
@@ -68,12 +69,13 @@ class PesanProgramController extends Controller
 
                 ->addColumn('action', function ($row) {
                     $button = '
-                    <a href="' . route('pesan-program.show', $row->id) . '" class="btn icon btn-primary"><i class="bi bi-eye"></i></a>
-                    <a href="' . route('pesan-program.edit', $row->id) . '" class="btn icon btn-success"><i class="bi bi-pencil"></i></a>
-                    <a href="#" class="btn icon btn-danger" onclick="deletePost(' . $row->id . ')"><i class="bi bi-trash"></i></a>
+                    <div class="btn-group" role="group" aria-label="Actions">
+                        <a href="' . route('pesan-program.show', $row->id) . '" class="btn icon btn-primary"><i class="bi bi-eye"></i></a>
+                        <a href="' . route('pesan-program.edit', $row->id) . '" class="btn icon btn-success"><i class="bi bi-pencil"></i></a>
+                        <a href="#" class="btn icon btn-danger" onclick="deletePost(' . $row->id . ')"><i class="bi bi-trash"></i></a>
+                        <a href="#" class="btn icon btn-info export-to-peserta" data-id="' . $row->id . '" title="Export to Peserta"><i class="bi bi-person-plus"></i></a>
+                    </div>
                     ';
-                    // <a href="#" onclick="updateStatus(' . $row->id . ')" class="btn icon ' . ($row->status == 'paid' ? 'btn-success' : 'btn-secondary') . ' updateStatusBtn" data-id="' . $row->id . '"><i class="bi ' . ($row->status == 'paid' ? 'bi-check-square' : 'bi-square') . '"></i></a>
-                    //    <a href="#" class="btn icon btn-primary" data-bs-toggle="modal" data-bs-target="#modalShow"><i class="bi bi-people"></i></a>
                     return new HtmlString($button);
                 })
                 ->make(true);
@@ -195,4 +197,65 @@ class PesanProgramController extends Controller
 
         return Excel::download(new PesanProgramExport($startDate, $endDate), 'pesan_program'.$date.'.xlsx');
     }
+
+    /**
+     * Export a single pendaftar (PesanProgram) to Peserta table.
+     */
+    public function exportToPeserta(PesanProgram $pesanProgram)
+    {
+        try {
+            // Map jenis_kelamin to enum values 'L' or 'P'
+            $jkRaw = strtolower(trim((string) $pesanProgram->jenis_kelamin));
+            $jk = null;
+            if (in_array($jkRaw, ['l', 'laki', 'laki-laki', 'male', 'm'])) {
+                $jk = 'L';
+            } elseif (in_array($jkRaw, ['p', 'perempuan', 'perempuan', 'female', 'f'])) {
+                $jk = 'P';
+            }
+
+            // Normalize tanggal_lahir to Y-m-d or null
+            $tanggal = null;
+            if (!empty($pesanProgram->tgl_lahir)) {
+                try {
+                    $tanggal = \Carbon\Carbon::parse($pesanProgram->tgl_lahir)->toDateString();
+                } catch (\Exception $e) {
+                    $tanggal = null;
+                }
+            }
+
+            $data = [
+                'nama' => $pesanProgram->nama,
+                'email' => $pesanProgram->email,
+                'telepon' => $pesanProgram->no_hp,
+                'tanggal_lahir' => $tanggal,
+                'tempat_lahir' => $pesanProgram->tempat_lahir,
+                'jenis_kelamin' => $jk,
+                'pendidikan' => $pesanProgram->pendidikan,
+                'nama_sekolah' => $pesanProgram->nama_sekolah,
+                'alamat' => $pesanProgram->alamat_domisili ?? $pesanProgram->alamat_ktp ?? '',
+            ];
+
+            // Prevent duplicate peserta by email or telepon
+            $existsQuery = Peserta::query();
+            if (!empty($data['email'])) {
+                $existsQuery->orWhere('email', $data['email']);
+            }
+            if (!empty($data['telepon'])) {
+                $existsQuery->orWhere('telepon', $data['telepon']);
+            }
+
+            $existing = $existsQuery->first();
+            if ($existing) {
+                return response()->json(["success" => false, "message" => "Peserta sudah ada dengan email/telepon yang sama.", "peserta" => $existing], 409);
+            }
+
+            $peserta = Peserta::create($data);
+
+            return response()->json(["success" => true, "message" => "Data berhasil diexport ke peserta", "peserta" => $peserta]);
+        } catch (\Exception $e) {
+            return response()->json(["success" => false, "message" => "Gagal export: " . $e->getMessage()], 500);
+        }
+    }
+
+    
 }

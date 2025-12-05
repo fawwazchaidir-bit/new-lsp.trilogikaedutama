@@ -136,6 +136,7 @@ Route::middleware(['auth', 'role:admin'])->group(function () {
     Route::resource('/admin/portofolio', PortofolioController::class);
     Route::post('/admin/pesan-program/export', [PesanProgramController::class, 'export'])->name('pesan.program.export');
     Route::resource('/admin/pesan-program', PesanProgramController::class);
+    Route::post('/admin/pesan-program/export-to-peserta/{pesanProgram}', [PesanProgramController::class, 'exportToPeserta'])->name('pesan-program.export-to-peserta');
 
     Route::resource('/admin/fbAds', FbAdsController::class);
     Route::resource('/admin/fbMessage', FbMessageController::class);

@@ -107,7 +107,7 @@ aria-labelledby="myModalLabel1" aria-hidden="true">
 <script src="{{asset('mazer')}}/assets/extensions/datatables.net-bs5/js/dataTables.bootstrap5.min.js"></script>
 <script>
     $(document).ready(function() {
-        $('#tbl_list').DataTable({
+        var table = $('#tbl_list').DataTable({
             processing: true,
             // serverSide: true,
             ordering: true,
@@ -138,6 +138,34 @@ aria-labelledby="myModalLabel1" aria-hidden="true">
             ],
 
             paging: true,
+        });
+
+        // Handler untuk tombol export ke peserta
+        $('#tbl_list tbody').on('click', '.export-to-peserta', function(e) {
+            e.preventDefault();
+            var id = $(this).data('id');
+            if (!confirm('Export data pendaftar ini ke tabel peserta?')) return;
+
+            $.ajax({
+                url: '{{ route("pesan-program.export-to-peserta", [":id"]) }}'.replace(':id', id),
+                type: 'POST',
+                headers: {
+                    'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+                },
+                success: function(response) {
+                    if (response.success) {
+                        Toastify({ text: response.message, duration: 3000, close: true, gravity: "top", position: "right" }).showToast();
+                        table.ajax.reload(null, false);
+                    } else {
+                        Toastify({ text: response.message || 'Gagal export', duration: 3000, close: true, gravity: "top", position: "right" }).showToast();
+                    }
+                },
+                error: function(xhr) {
+                    var msg = 'Terjadi kesalahan saat mengekspor.';
+                    if (xhr.responseJSON && xhr.responseJSON.message) msg = xhr.responseJSON.message;
+                    Toastify({ text: msg, duration: 4000, close: true, gravity: "top", position: "right" }).showToast();
+                }
+            });
         });
 
         // Event listener untuk tombol konfirmasi
