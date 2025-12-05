@@ -2,119 +2,21 @@
 <html>
 <head>
 <meta charset="utf-8">
-{{-- <style>
-@page { size: A4 portrait; margin: 0; }
 
-body {
-    margin: 0;
-    padding: 0;
-    font-family: "DejaVu Serif", serif;
-}
-
-.page {
-    width: 210mm;
-    height: 297mm;
-    position: relative;
-    background: url('{{ pdf_path("image/certif/sertif-bg.png") }}') no-repeat center center;
-    background-size: 100% 100%;
-    overflow: hidden;
-}
-
-.content {
-    text-align: center;
-    padding-top: 20mm;
-}
-
-/* Logo */
-.logo {
-    width: 35mm;
-}
-
-/* Teks Judul */
-.title {
-    font-size: 22pt;
-    font-weight: bold;
-    margin-top: 5mm;
-}
-
-/* Nomor sertif */
-.sertif-no {
-    font-size: 10pt;
-    margin-top: 2mm;
-    margin-bottom: 5mm;
-}
-
-/* Nama */
-.name {
-    font-size: 22pt;
-    font-weight: bold;
-    margin-top: 4mm;
-    margin-bottom: 4mm;
-}
-
-.program {
-    font-size: 18pt;
-    font-weight: bold;
-    margin-top: 4mm;
-    margin-bottom: 4mm;
-}
-
-.hasil {
-    font-size: 18pt;
-    font-weight: bold;
-    margin-top: 4mm;
-    margin-bottom: 4mm;
-}
-
-.bottom-table {
-    width: 100%;
-    position: absolute;
-    bottom: 30mm;
-    left: 0;
-}
-
-.bottom-table td {
-    text-align: center;
-    vertical-align: top;
-}
-
-.lalpk-img { width: 30mm; }
-.sign-ttd { width: 45mm; }
-.qr-img { width: 28mm; }
-
-.bottom-border-dpn {
-    width: 90%;
-    display: table;
-    position: absolute;
-    bottom: 5mm;
-    left: 5%;
-    height: 10mm;
-}
-
-.bottom-border-dpn .line {
-    display: table-cell;
-    width: 45%;
-    background: #444;
-    height: 2px;
-    vertical-align: middle;
-}
-
-.bottom-border-dpn .ornament {
-    display: table-cell;
-    width: 10%;
-    vertical-align: middle;
-    height: 12mm;
-}
-</style> --}}
 
 <style>
+
+
+
 @page { size: A4 portrait; margin: 0; }
 html, body {
     margin: 0;
     padding: 0;
     /* width: 794px; */
     height: 100%;
-    font-family: "DejaVu Serif", serif;
+    /* font-family: "DejaVu Serif", serif; */
+    /* font-family: 'Merriweather', serif; */
+    font-family: "Georgia", serif;
 }
 
 /* Halaman A4 penuh */
@@ -127,7 +29,8 @@ html, body {
     position: relative;
     overflow: hidden;
     /* gunakan path absolut file untuk wkhtmltopdf */
-    background: url('{{ pdf_path("image/certif/sertif-bg-compressed.png") }}') no-repeat center center;
+    background: url('{{ pdf_path("image/certif/bg-sertifikat.png") }}') no-repeat center center;
+    /* background: url('{{ pdf_path("image/certif/sertif-bg-compressed.png") }}') no-repeat center center; */
     background-size: 100% 100%;
     /* jangan beri padding besar pada page — kita atur ruang lewat konten dan posisi absolut */
     padding: 0;
@@ -145,14 +48,66 @@ html, body {
 }
 
 /* Tipografi */
-.logo { width: 32mm; display:block; margin: 0 auto 3mm; }
-.title { font-size: 24pt; font-weight: 700; margin: 2mm 0; }
-.sertif-no { font-size: 10pt; margin-bottom: 3mm; }
-.name { font-size: 18pt; font-weight: 700; margin: 6mm 0 4mm; }
-.program { font-size: 14pt; font-weight: 700; margin-bottom: 4mm; }
-.hasil { font-size: 14pt; font-weight: 700; margin-bottom: 4mm; }
-.tanggal { font-size: 10pt; margin-top: 6mm; }
-.lembaga { font-size: 10pt; font-weight: 700; }
+
+p {
+    font-weight: 300; /* lighter */
+    line-height: 1.6;
+}
+
+.logo { 
+    width: 125px; 
+    display:block; 
+    margin: 0 auto 3mm; 
+    margin-bottom: 30px;
+}
+
+.title { 
+    font-size: 28px; 
+    font-weight: 700; 
+    margin: 2mm 0;
+    margin-bottom: 20px;
+}
+
+.sertif-no { 
+    font-size: 12px; 
+    font-weight: 300; 
+    margin-bottom: 30px; 
+}
+
+.name { 
+    font-size: 28px; 
+    font-weight: 900; 
+    margin: 6mm 0 4mm; 
+    margin-bottom: 30px; 
+}
+
+.program { 
+    font-size: 24px; 
+    font-weight: 700; 
+    margin-bottom: 4mm; 
+}
+
+.hasil { 
+    font-size: 24px; 
+    font-weight: 900; 
+    margin-bottom: 4mm; 
+}
+
+.gelar { 
+    font-size: 18px; 
+    font-weight: 700; 
+    /* margin-bottom: 4mm;  */
+}
+
+.tanggal { 
+    font-size: 16px; 
+    margin-top: 100px; 
+}
+
+.lembaga { 
+    font-size: 18px; 
+    font-weight: 700; 
+}
 
 /* FOOTER AREA - gunakan posisi absolut untuk stabilitas */
 .footer-wrapper {
@@ -230,7 +185,8 @@ html, body {
         <div class="hasil">{{ $hasil }}</div>
 
         <p>Sehingga kepadanya diberikan Gelar Non - Akademik<br>
-        <strong>{{ $gelar_non_akademik }}</strong></p>
+        <div class="gelar"><strong>{{ $gelar_non_akademik }}</strong></p></div>
+        <p>beserta hak dan kewajiban yang melekat pada Sertifikat Kompetensi tersebut</p>
 
         <div class="tanggal">Yogyakarta, {{ \Carbon\Carbon::parse($esertif->tanggal_terbit)->translatedFormat('d F Y') }}</div>
         <div class="lembaga">{{ $lembaga }}</div>
@@ -268,6 +224,8 @@ html, body {
             </td>
 
             <td width="34%" style="text-align:center;">
+                {{-- <div class="tanggal">Yogyakarta, {{ \Carbon\Carbon::parse($esertif->tanggal_terbit)->translatedFormat('d F Y') }}</div> --}}
+                {{-- <div class="lembaga">{{ $lembaga }}</div> --}}
                 <img src="{{ pdf_path('image/certif/ttd.png') }}" class="sign-ttd">
                 <div style="font-weight:700; font-size:10pt;">Fawwaz Chaidir, S.Psi.</div>
                 <div style="font-size:9pt;">Direktur Utama</div>
@@ -280,13 +238,13 @@ html, body {
     </table>
 </div>
 
-<div class="bottom-border-dpn">
+{{-- <div class="bottom-border-dpn">
     <div class="line"></div>
     <div class="ornament">
         <img src="{{ pdf_path('image/certif/ornamen.png') }}" style="height:12mm;">
     </div>
     <div class="line"></div>
-</div>
+</div> --}}
 
 </div>
 
