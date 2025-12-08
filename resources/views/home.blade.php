@@ -109,6 +109,14 @@
         overflow: hidden;
     }
 
+    /* Force partner logos to display in full color (override any grayscale rules) */
+    .customer-logos .slide,
+    .customer-logos .slide img {
+        filter: none !important;
+        -webkit-filter: none !important;
+        opacity: 1 !important;
+    }
+
     .slick-slide {
         margin: 0 20px;
     }
