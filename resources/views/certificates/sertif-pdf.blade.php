@@ -52,6 +52,7 @@ html, body {
 p {
     font-weight: 300; /* lighter */
     line-height: 1.6;
+    font-size: 18px;
 }
 
 .logo { 
@@ -94,7 +95,7 @@ p {
 }
 
 .gelar { 
-    font-size: 18px; 
+    font-size: 22px; 
     font-weight: 700; 
     /* margin-bottom: 4mm;  */
 }
@@ -114,7 +115,7 @@ p {
     position: absolute;
     left: 15mm;                             /* sama dengan side gutter */
     right: 15mm;
-    bottom: 18mm;                           /* jarak dari bawah media */
+    bottom: 35mm;                           /* jarak dari bawah media */
     height: 50mm;                           /* ruang footer fixed */
     box-sizing: border-box;
     display: block;
@@ -125,38 +126,107 @@ p {
 .footer-table td { vertical-align: top; text-align: center; }
 
 /* Ukuran gambar footer konsisten dalam mm */
-.lalpk-img { width: 28mm; display:block; margin: 0 auto; }
-.sign-ttd { width: 45mm; display:block; margin: 0 auto 2mm; }
-.qr-img { width: 30mm; display:block; margin: 0 auto; }
+.lalpk-img { 
+    width: 150px; 
+    display:block; 
+    margin: 0 auto; 
+    margin-top: 40px;
 
-/* Garis bawah ornament */
-.bottom-border-dpn {
-    position: absolute;
-    left: 15mm;
-    right: 15mm;
-    bottom: 8mm;
-    height: 3mm;
-    display: table;
-    width: calc(100% - 30mm);
 }
-.bottom-border-dpn .line {
-    display: table-cell;
-    width: 45%;
-    vertical-align: middle;
-    height: 2px;
-    background: #444;
+.sign-ttd { 
+    width: 45mm; 
+    display:block; 
+    margin: 0 auto 2mm; 
 }
-.bottom-border-dpn .ornament {
-    display: table-cell;
-    width: 10%;
+
+.qr-img { 
+    width: 30mm; 
+    display:block; 
+    margin: 0 auto; 
+    margin-bottom: 10px;
+}
+
+
+/* ========== HALAMAN BELAKANG ========== */
+.back-page {
+    background: url('{{ pdf_path("image/certif/bg-sertifikat-back.png") }}') no-repeat center center;
+    background-size: 100% 100%;
+    page-break-before: always;
+}
+
+
+/* Wrapper content */
+.back-content {
+    /* width: 180mm; */
+    /* margin: 0 auto; */
+    position: relative;
+    width: 180mm;            /* memberikan side gutters 15mm kiri/kanan */
+    margin: 24mm auto 0;     /* 24mm dari atas, auto center horisontal */
     text-align: center;
-    vertical-align: middle;
+    box-sizing: border-box;
+    top: 25mm;
+}
+
+/* Judul halaman belakang */
+.back-title {
+    text-align: center;
+    font-size: 22px;
+    font-weight: 700;
+    letter-spacing: 0.3px;
+    margin-top: 100px;
+    margin-bottom: 30px;
+    
+}
+
+.acuan {
+    font-size: 12px;
+    font-weight: 300;
+    letter-spacing: 0.3px;
+    text-align: left;
+   
 }
 
 /* safe styling untuk tabel halaman belakang */
-.table-kompetensi { width: 180mm; margin: 8mm auto 0; border-collapse: collapse; font-size: 9pt; }
-.table-kompetensi th, .table-kompetensi td { border: 1px solid #000; padding: 4px 6px; }
-.table-kompetensi th { background: #efefef; font-weight: 700; }
+.table-kompetensi { 
+    width: 180mm; 
+    margin: 8mm auto 0; 
+    border-collapse: collapse; 
+    font-size: 9pt; 
+    margin-top: 20px;
+}
+
+.table-kompetensi th, 
+.table-kompetensi td { 
+    border: 1px solid #000; 
+    padding: 4px 6px; 
+    height: 25px;
+
+}
+
+.table-kompetensi th { 
+    background: #efefef; 
+    font-weight: 700; 
+    height: 40px;
+}
+
+.photo-box {
+        width: 30mm;
+        height: 40mm;
+        border: 1px solid #000;
+        text-align: center;
+        font-size: 11px;
+        margin-top: 20px;
+        margin-left: 10px;
+}
+
+.nama-sertif-blk {
+        font-size: 16px;
+        font-weight: 700;
+        text-decoration: underline;
+        margin-top: 135px;
+    }
+
+
 </style>
 
 </head>
@@ -188,65 +258,109 @@ p {
         <div class="gelar"><strong>{{ $gelar_non_akademik }}</strong></p></div>
         <p>beserta hak dan kewajiban yang melekat pada Sertifikat Kompetensi tersebut</p>
 
-        <div class="tanggal">Yogyakarta, {{ \Carbon\Carbon::parse($esertif->tanggal_terbit)->translatedFormat('d F Y') }}</div>
-        <div class="lembaga">{{ $lembaga }}</div>
+        {{-- <div class="tanggal">Yogyakarta, {{ \Carbon\Carbon::parse($esertif->tanggal_terbit)->translatedFormat('d F Y') }}</div>
+        <div class="lembaga">{{ $lembaga }}</div> --}}
     </div>
 
-
-    {{-- <table class="bottom-table">
-        <tr>
-            <td width="33%">
-                <img src="{{ pdf_path('image/certif/lalpk-akre.png') }}" class="lalpk-img">
-            </td>
-            <td width="33%">
-                <img src="{{ pdf_path('image/certif/ttd.png') }}" class="sign-ttd"><br>
-                <strong>Fawwaz Chaidir, S.Psi.</strong><br>
-                Direktur Utama
-            </td>
-            <td width="33%">
-                <img src="{{ pdf_path('storage/'.$esertif->qr_code_path) }}" class="qr-img">
-            </td>
-        </tr>
-    </table>
-
-    <div class="bottom-border-dpn">
-        <div class="line"></div>
-        <img src="{{ pdf_path('image/certif/ornamen.png') }}" class="ornament">
-        <div class="line"></div>
-    </div> --}}
 
     <!-- footer wrapper -->
-<div class="footer-wrapper">
-    <table class="footer-table">
-        <tr>
-            <td width="33%" style="text-align:left;">
-                <img src="{{ pdf_path('image/certif/lalpk-akre.png') }}" class="lalpk-img">
-            </td>
+    <div class="footer-wrapper">
+        <table class="footer-table">
+            <tr>
+                <td width="33%" style="text-align:left;">
+                    <img src="{{ pdf_path('image/certif/lalpk-akre.png') }}" class="lalpk-img">
+                </td>
 
-            <td width="34%" style="text-align:center;">
-                {{-- <div class="tanggal">Yogyakarta, {{ \Carbon\Carbon::parse($esertif->tanggal_terbit)->translatedFormat('d F Y') }}</div> --}}
-                {{-- <div class="lembaga">{{ $lembaga }}</div> --}}
-                <img src="{{ pdf_path('image/certif/ttd.png') }}" class="sign-ttd">
-                <div style="font-weight:700; font-size:10pt;">Fawwaz Chaidir, S.Psi.</div>
-                <div style="font-size:9pt;">Direktur Utama</div>
-            </td>
+                <td width="34%" style="text-align:center;">
+                    {{-- <div class="">Yogyakarta, {{ \Carbon\Carbon::parse($esertif->tanggal_terbit)->translatedFormat('d F Y') }}</div> --}}
+                    {{-- <div class="">{{ $lembaga }}</div> --}}
 
-            <td width="33%" style="text-align:right;">
-                <img src="{{ pdf_path('storage/'.$esertif->qr_code_path) }}" class="qr-img">
-            </td>
-        </tr>
-    </table>
-</div>
+                    <div style="font-size:16px; ">Yogyakarta, {{ \Carbon\Carbon::parse($esertif->tanggal_terbit)->translatedFormat('d F Y') }}</div>
+                    <div style="font-weight:700; font-size:18px; margin-bottom:10px;">{{ $lembaga }}</div>
 
-{{-- <div class="bottom-border-dpn">
-    <div class="line"></div>
-    <div class="ornament">
-        <img src="{{ pdf_path('image/certif/ornamen.png') }}" style="height:12mm;">
+                    <img src="{{ pdf_path('storage/'.$esertif->qr_code_path) }}" class="qr-img">
+                    {{-- <img src="{{ pdf_path('image/certif/ttd.png') }}" class="sign-ttd"> --}}
+                    <div style="font-weight:700; font-size:10pt;">Fawwaz Chaidir, S.Psi.</div>
+                    <div style="font-size:9pt;">Direktur Utama</div>
+                </td>
+
+                <td width="33%" style="text-align:right;">
+                    {{-- <img src="{{ pdf_path('storage/'.$esertif->qr_code_path) }}" class="qr-img"> --}}
+                </td>
+            </tr>
+        </table>
     </div>
-    <div class="line"></div>
-</div> --}}
+
 
 </div>
+
+{{-- HALAMAN BELAKANG ================================================================================================================== --}}
+    <div class="page back-page">
+
+        <div class="back-content">
+
+            <div class="back-title">
+                DAFTAR UNIT KOMPETENSI
+            </div>
+
+            <div class="acuan">Acuan : {{ $acuan_skkni }}  <br>
+                Durasi : {{ \Carbon\Carbon::parse($esertif->program->start_date)->translatedFormat('d') }} - {{ \Carbon\Carbon::parse($esertif->program->end_date)->translatedFormat('d F Y') }} ( {{ $total_jpl }} JPL)
+            </div>
+            <div class="back-table">
+                <table class="table-kompetensi">
+                    <thead>
+                        <tr>
+                            <th width="8%">NO</th>
+                            <th width="30%">KODE UNIT</th>
+                            <th>JUDUL UNIT KOMPETENSI</th>
+                            <th width="15%">JPL</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach($unit_kompetensis as $index => $unit)
+                        <tr>
+                            <td style="text-align:center;">{{ $index + 1 }}</td>
+                            <td>{{ $unit->kode }}</td>
+                            <td>{{ $unit->judul }}</td>
+                            <td style="text-align:center;">8</td>
+                        </tr>
+                        @endforeach
+                    </tbody>
+                    <tfoot>
+                        <tr>
+                            <td colspan="3" style="text-align:center; font-weight:700;">TOTAL</td>
+                            <td style="text-align:center; font-weight:700;">{{ $total_jpl }}</td>
+                        </tr>
+                    </tfoot>
+                </table>
+            </div>
+
+
+        <div class="back-peserta" style="margin-top: 20px;">
+            <table class="2kolom">
+                <tr>
+                    <td width="20%" style="text-align:left;"> 
+                        <div class="photo-box">
+                            Pas Foto<br>3x4
+                        </div>
+                    </td>
+                    <td width="30%" style="text-align:left;"> 
+                        <div class="nama-sertif-blk">{{ $esertif->peserta->nama }}</div>
+                        <div class="">Tanda Tangan Pemilik</div>
+                    </td>
+                    <td width="50%" style="text-align:left;"> 
+                        
+                    </td>
+
+                </tr>
+            </table>
+        </div>
+
+        
+            
+        </div>
+
+    </div>
 
 </body>
 </html>

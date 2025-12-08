@@ -161,6 +161,7 @@
 
     .bottom-side {
       width: 100%;
+      /* margin-bottom: 220px; */
       /* display: flex; */
       display: grid;
       grid-template-columns: 1fr 1fr 1fr; /* 3 kolom dengan lebar yang sama */
@@ -177,13 +178,13 @@
     }
 
     .lalpk-img {
-      width: 100px;
-      margin-top: 40px;
+      width: 150px;
+      /* margin-top: 40px; */
     }
     
     .sign-side {
       /* width: 60%; */
-      padding: 15px;
+      /* padding: 15px; */
     }
 
     .qr-side {
@@ -192,7 +193,8 @@
 
     .qr-img {
       width: 100px;
-      margin-top: 50px;
+      margin-top: 10px;
+      margin-bottom: 10px;
     }
 
     .bot-line {
@@ -408,15 +410,16 @@
           <div class="tanggal">Yogyakarta, {{ \Carbon\Carbon::parse($esertif->tanggal_terbit)->translatedFormat('d F Y') }}</div>
           <div class="lembaga">{{ $lembaga }}</div>
 
-          
 
           <div class="bottom-side">
             <div class="lalpk-side"><img src="{{ asset('image/certif/lalpk-akre.png') }}" class="lalpk-img"></div>
             <div class="sign-side">
-              <img src="{{ asset('image/certif/ttd.png') }}" class="sign-ttd">
+              <div class="qr-side"><img src="{{ imgPath('storage/' . $esertif->qr_code_path, $isPdfView) }}" class="qr-img"></div>
+              {{-- <img src="{{ asset('image/certif/ttd.png') }}" class="sign-ttd"> --}}
               <div class="sign">Fawwaz Chaidir, S.Psi.</div>
               <div class="sign-sit">Direktur Utama</div></div>
-            <div class="qr-side"><img src="{{ imgPath('storage/' . $esertif->qr_code_path, $isPdfView) }}" class="qr-img"></div>
+            
+            {{-- <div class="qr-side"><img src="{{ imgPath('storage/' . $esertif->qr_code_path, $isPdfView) }}" class="qr-img"></div> --}}
           </div>
          
         </div>
@@ -448,75 +451,6 @@
       </div>
       <div class="col-kanan-blk"></div>
     </div>
-
-    
-
-    <!-- TABEL STATIS -->
-    {{-- <table>
-        <thead>
-            <tr>
-                <th style="width:10mm;">NO</th>
-                <th style="width:40mm;">KODE UNIT <br>KOMPETENSI</th>
-                <th>JUDUL UNIT KOMPETENSI</th>
-                <th style="width:12mm;">(DURASI)<br>JPL</th>
-            </tr>
-        </thead>
-
-        <tbody>
-            <tr><td style="text-align:center;">1</td><td>N.78SPS02.012.2</td><td>Menyusun Program Pelatihan Kerja</td><td style="text-align:center;">2</td></tr>
-            <tr><td style="text-align:center;">2</td><td>N.78SPS02.019.2</td><td>Merencanakan Penyajian Materi Pelatihan Kerja</td><td style="text-align:center;">2</td></tr>
-            <tr><td style="text-align:center;">3</td><td>N.78SPS02.022.1</td><td>Merencanakan Evaluasi Hasil Pembelajaran</td><td style="text-align:center;">1</td></tr>
-            <tr><td style="text-align:center;">4</td><td>N.78SPS02.028.2</td><td>Melaksanakan Pelatihan Tatap Muka Face to Face</td><td style="text-align:center;">1</td></tr>
-            <tr><td style="text-align:center;">5</td><td>N.78SPS02.035.1</td><td>Menerapkan K3 di Lembaga Pelatihan Kerja</td><td style="text-align:center;">1</td></tr>
-            <tr><td style="text-align:center;">6</td><td>N.78SPS02.038.1</td><td>Mengelola Pemenuhan Persyaratan Bahasa, Literasi, dan Berhitung</td><td style="text-align:center;">1</td></tr>
-            <tr><td style="text-align:center;">7</td><td>N.78SPS02.075.1</td><td>Menilai Kemajuan Kompetensi Peserta Pelatihan Secara Individu</td><td style="text-align:center;">1</td></tr>
-            <tr><td style="text-align:center;">8</td><td>N.78PS02.010.2</td><td>Menentukan Kebutuhan Pelatihan Individu</td><td style="text-align:center;">1</td></tr>
-            <tr><td style="text-align:center;">9</td><td>N.78SPS02.015.1</td><td>Merancang Strategi Pembelajaran</td><td style="text-align:center;">1</td></tr>
-            <tr><td style="text-align:center;">10</td><td>N.78SPS02.039.2</td><td>Mengelola Bahan Pelatihan Kerja</td><td style="text-align:center;">1</td></tr>
-            <tr><td style="text-align:center;">11</td><td>N.78SPS02.041.2</td><td>Mengelola Peralatan Pelatihan Kerja</td><td style="text-align:center;">1</td></tr>
-            <tr><td style="text-align:center;">12</td><td>N.78SPS02.063.1</td><td>Menyiapkan Pelaksanaan Pelatihan atau Asesmen Berbasis Kompetensi</td><td style="text-align:center;">1</td></tr>
-            <tr><td style="text-align:center;">13</td><td>N.78SPS02.064.1</td><td>Melaksanakan Pelatihan Berbasis Kompetensi (PBK)</td><td style="text-align:center;">1</td></tr>
-            <tr><td style="text-align:center;">14</td><td>N.78SPS02.068.1</td><td>Melakukan Asesmen Berbasis Kompetensi</td><td style="text-align:center;">1</td></tr>
-        </tbody>
-
-        <tfoot>
-            <tr>
-                <td colspan="3" style="text-align:center;font-weight:700;">TOTAL</td>
-                <td style="text-align:center;font-weight:700;">16</td>
-            </tr>
-        </tfoot>
-    </table> --}}
-
-    {{-- <table>
-            <thead>
-                <tr>
-                    <th style="width:10mm;">No</th>
-                    <th style="width:40mm;">Kode Unit</th>
-                    <th>Judul Unit Kompetensi</th>
-                    <th style="width:12mm;">JPL</th>
-                </tr>
-            </thead>
-
-            <tbody>
-                @php $totalJPL = 0; @endphp
-                @foreach($cert->units as $i => $unit)
-                    @php $totalJPL += (int) $unit->hours; @endphp
-                    <tr>
-                        <td style="text-align:center;">{{ $i+1 }}</td>
-                        <td>{{ $unit->code }}</td>
-                        <td>{{ $unit->title }}</td>
-                        <td style="text-align:center;">{{ $unit->hours }}</td>
-                    </tr>
-                @endforeach
-            </tbody>
-
-            <tfoot>
-                <tr>
-                    <td colspan="3" style="text-align:right;font-weight:700;">TOTAL</td>
-                    <td style="text-align:center;font-weight:700;">{{ $totalJPL }}</td>
-                </tr>
-            </tfoot>
-        </table> --}}
 
       <table class="table-kompetensi">
             <thead>
@@ -553,7 +487,7 @@
       <div class="col-kiri-blk">
           <div class="photo-box">
             Pas Foto<br>3x4
-        </div>
+          </div>
         
       </div>
       <div class="col-tengah-blk">
@@ -561,10 +495,10 @@
         <div class="">Tanda Tangan Pemilik</div>
       </div>
         <div class="col-kanan-blk">
-            <div class="tanggal-blk">Yogyakarta,  {{ \Carbon\Carbon::parse($esertif->tanggal_terbit)->translatedFormat('d F Y') }}</div>
+            {{-- <div class="tanggal-blk">Yogyakarta,  {{ \Carbon\Carbon::parse($esertif->tanggal_terbit)->translatedFormat('d F Y') }}</div>
             <img src="{{ asset('image/certif/ttd.png') }}" class="sign-ttd">
                 <div class="sign">Fawwaz Chaidir, S.Psi.</div>
-                <div class="sign-sit-blk">Direktur Utama</div>
+                <div class="sign-sit-blk">Direktur Utama</div> --}}
         </div>
       </div>
 

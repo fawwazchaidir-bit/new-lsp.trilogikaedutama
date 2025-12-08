@@ -201,30 +201,7 @@ class SertifikatService
      */
     public function generatePDF($id)
     {
-        // ini_set('max_execution_time', 300); // 5 minutes
-        // set_time_limit(300);
-
-        // $data = $this->getSertifikatData($id);
-        // $data['is_pdf'] = true;
-
-        // // Load view dengan data
-        // $pdf = Pdf::loadView('certificates.sertif-pdf', $data)
-        //     ->setPaper('A4', 'portrait')
-        //     ->setOptions([
-        //         // 'isHtml5ParserEnabled' => true,
-        //         // 'isRemoteEnabled' => true, // Enable agar bisa load gambar dari URL
-        //         'isRemoteEnabled' => false, // Enable agar bisa load gambar dari URL
-        //         // 'defaultFont' => 'DejaVu Sans',
-        //         // 'fontDir' => storage_path('fonts'),
-        //         // 'fontCache' => storage_path('fonts'),
-        //         // 'isFontSubsettingEnabled' => false,
-        //         // 'debugKeepTemp' => false,
-        //         'chroot' => base_path(), // Allow access to public directory
-        //     ]);
-
-        // $filename = "Sertifikat_{$data['sertifikat']->no_sertifikat}_" . time() . ".pdf";
-
-        // return $pdf->download($filename);
+       
         
         // wkhtmltopdf start
         $data = $this->getSertifikatData($id);
