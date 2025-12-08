@@ -280,8 +280,8 @@ p {
 
                     <img src="{{ pdf_path('storage/'.$esertif->qr_code_path) }}" class="qr-img">
                     {{-- <img src="{{ pdf_path('image/certif/ttd.png') }}" class="sign-ttd"> --}}
-                    <div style="font-weight:700; font-size:10pt;">Fawwaz Chaidir, S.Psi.</div>
-                    <div style="font-size:9pt;">Direktur Utama</div>
+                    <div style="font-weight:700; font-size:16px; text-decoration: underline;">Fawwaz Chaidir, S.Psi.</div>
+                    <div style="font-size:16px;">Direktur Utama</div>
                 </td>
 
                 <td width="33%" style="text-align:right;">
@@ -304,7 +304,7 @@ p {
             </div>
 
             <div class="acuan">Acuan : {{ $acuan_skkni }}  <br>
-                Durasi : {{ \Carbon\Carbon::parse($esertif->program->start_date)->translatedFormat('d') }} - {{ \Carbon\Carbon::parse($esertif->program->end_date)->translatedFormat('d F Y') }} ( {{ $total_jpl }} JPL)
+                Durasi : {{ \Carbon\Carbon::parse($esertif->program->start_date)->translatedFormat('d') }} - {{ \Carbon\Carbon::parse($esertif->program->end_date)->translatedFormat('d F Y') }} ( {{ $total_jpl }} JPL )
             </div>
             <div class="back-table">
                 <table class="table-kompetensi">
