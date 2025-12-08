@@ -60,8 +60,8 @@
                                 <tr>
                                     <td>{{ $sertifikat->no_sertifikat }}</td>
                                     <td>{{ $sertifikat->peserta->nama }}</td>
-                                    <td>{{ $sertifikat->program->nama }}</td>
-                                    <td>{{ $sertifikat->schema->nama }}</td>
+                                    <td>{{ $sertifikat->program->title ?? ($sertifikat->program->nama ?? '-') }}</td>
+                                    <td>{{ $sertifikat->schema->judul ?? ($sertifikat->schema->nama ?? '-') }}</td>
                                     <td>{{ $sertifikat->tanggal_terbit->format('d/m/Y') }}</td>
                                     <td>
                                         <div class="btn-group" role="group">

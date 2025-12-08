@@ -61,11 +61,11 @@
                                     </tr>
                                     <tr>
                                         <td><strong>Program</strong></td>
-                                        <td>: {{ $program->nama }}</td>
+                                        <td>: {{ $program->title ?? ($program->nama ?? '-') }}</td>
                                     </tr>
                                     <tr>
                                         <td><strong>Schema Sertifikasi</strong></td>
-                                        <td>: {{ $schema->nama }}</td>
+                                        <td>: {{ $schema->judul ?? ($schema->nama ?? '-') }}</td>
                                     </tr>
                                     <tr>
                                         <td><strong>Tanggal Terbit</strong></td>

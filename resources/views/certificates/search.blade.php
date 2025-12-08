@@ -91,7 +91,7 @@
                                             <tr>
                                                 <td><strong>{{ $sertifikat->no_sertifikat }}</strong></td>
                                                 <td>{{ $sertifikat->peserta->nama }}</td>
-                                                <td>{{ $sertifikat->program->nama }}</td>
+                                                <td>{{ $sertifikat->program->title ?? ($sertifikat->program->nama ?? '-') }}</td>
                                                 <td>{{ $sertifikat->tanggal_terbit->format('d/m/Y') }}</td>
                                                 <td>
                                                     <a href="{{ route('sertifikat.validasi', $sertifikat->uuid) }}"
