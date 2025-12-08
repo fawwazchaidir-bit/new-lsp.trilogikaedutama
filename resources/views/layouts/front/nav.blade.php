@@ -24,10 +24,9 @@
                         <li><a href="{{ route('page.category.program', 'pelatihan_berbasis_kompetensi') }}">Pelatihan
                                 berbasis kompetensi</a></li>
                         <li><a href="{{ route('page.category.program', 'webinar') }}">Webinar</a></li>
-                        <li><a href="{{ route('page.category.program', 'kelas_internasional') }}">Kelas
-                                Internasional</a>
+                        <li><a href="{{ route('page.category.program', 'kelas_alumni') }}">Kelas Alumni</a>
                         </li>
-                        <li><a href="{{ route('page.category.program', 'kelas_reguler') }}">Kelas Reguler</a></li>
+                        <li><a href="{{ route('page.category.program', 'kerja_sama') }}">Kerja Sama</a></li>
                     </ul>
                 </li>
                 <li><a href="{{ route('page.gallery') }}">Galeri</a></li>

@@ -397,11 +397,14 @@
 @section('script')
 <script>
     $(document).ready(function() {
+        // Ensure partner logos are displayed in full color
+        $('.customer-logos .slide img').css({ 'filter': 'none', 'opacity': 1 });
+
         $('.customer-logos').slick({
             slidesToShow: 6,
             slidesToScroll: 1,
             autoplay: true,
-            autoplaySpeed: 1500,
+            autoplaySpeed: 3000, // swipe berjalan 3 detik sekali
             arrows: false,
             dots: false,
             pauseOnHover: false,

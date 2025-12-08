@@ -29,6 +29,7 @@
                     <li><a href="#">Artikel</a></li>
                     <li><a href="#">Profile</a></li>
                     <li><a href="#">Visi & Misi</a></li>
+                    <li><a href="{{ route('page.list.portofolio') }}">Portofolio</a></li>
                     <!-- <li><a href="#">FAQ</a></li> -->
                     <li><a href="#">Privacy policy</a></li>
                 </ul>
@@ -39,8 +40,8 @@
                 <ul>
                     <li><a href="#">Pelatihan Berbasis Kompetensi</a></li>
                     <li><a href="#">Webinar</a></li>
-                    <li><a href="#">Kelas Internasional</a></li>
-                    <li><a href="#">Kelas Reguler</a></li>
+                    <li><a href="#">Kelas Alumni</a></li>
+                    <li><a href="#">Kerja Sama</a></li>
                 </ul>
             </div>
 
@@ -115,7 +116,7 @@
     </div>
 
     <div class="container copyright text-center mt-4">
-        <p><strong class="px-1 sitename">LPK Trilogika Edutama</strong><span> 2025</span></p>
+        <p><strong class="px-1 sitename">Trilogika Edutama</strong><span> 2025</span></p>
         <div class="credits">
             Designed by <a href="https://bootstrapmade.com/">BootstrapMade</a> Dist <a
                 href="https://themewagon.com">ThemeWagon
