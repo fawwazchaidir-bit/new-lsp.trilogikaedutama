@@ -61,5 +61,45 @@ class SchemaSeeder extends Seeder
                 'updated_at' => now(),
             ],
         ]);
+
+        // Tambahkan data dari backup JSON (jika ada)
+        $jsonPath = database_path('seeders/backup/jsondata.json');
+        if (file_exists($jsonPath)) {
+            $content = file_get_contents($jsonPath);
+
+            // Cari semua nilai dari kunci "Skema Pelatihan" dalam file
+            $matches = [];
+            preg_match_all('/"Skema Pelatihan"\s*:\s*"([^"]*)"/i', $content, $matches);
+
+            if (!empty($matches[1])) {
+                $titles = array_unique(array_map('trim', $matches[1]));
+
+                // Start numbering after the current number of records to avoid NULL for 'nomor'
+                $next = DB::table('schemas')->count();
+
+                foreach ($titles as $title) {
+                    if ($title === '') continue; // lompat jika kosong
+
+                    // Cek apakah sudah ada di tabel
+                    $exists = DB::table('schemas')->where('judul', $title)->exists();
+                    if ($exists) continue;
+
+                    // Generate a non-null nomor in format SCM-###
+                    $next++;
+                    $nomor = 'SCM-'.str_pad($next, 3, '0', STR_PAD_LEFT);
+
+                    DB::table('schemas')->insert([
+                        'jenis' => 'Pelatihan',
+                        'nomor' => $nomor,
+                        'judul' => $title,
+                        'deskripsi' => null,
+                        'gelar_non_akademik' => null,
+                        'status' => 'active',
+                        'created_at' => now(),
+                        'updated_at' => now(),
+                    ]);
+                }
+            }
+        }
     }
 }
