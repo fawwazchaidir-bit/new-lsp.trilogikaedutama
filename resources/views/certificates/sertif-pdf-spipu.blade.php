@@ -111,7 +111,11 @@
 
         <div class="bottom-side">
 
-            <img src="{{ imgBase64('storage/' . $esertif->qr_code_path) }}" style="width:90px;height:90px">
+            @if(!empty($qr_code_base64))
+                <img src="{{ $qr_code_base64 }}" style="width:90px;height:90px">
+            @else
+                <img src="{{ imgBase64('storage/' . $esertif->qr_code_path) }}" style="width:90px;height:90px">
+            @endif
 
             {{-- <img src="{{ public_path('storage/' . $esertif->qr_code_path, true) }}" style="width:90px"><br> --}}
             <strong>Fawwaz Chaidir, S.Psi.</strong><br>

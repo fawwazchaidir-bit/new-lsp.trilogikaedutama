@@ -187,6 +187,8 @@ Route::get('/article/{slug}', [PageController::class, 'articleSlug'])->name('art
 Route::get('/portofolio/{slug}', [PageController::class, 'portofolioSlug'])->name('portofolio.slug');
 // Route::get('/data/create', 'DataController@create')->name('data.create');
 
-
+Route::get('/cek-imagick', function () {
+    return extension_loaded('imagick') ? 'Imagick Aktif!' : 'Imagick TIDAK Aktif';
+});
 
 require __DIR__ . '/auth.php';
