@@ -62,24 +62,24 @@ class SertifikatService
         // dd('SERVICE QR DIPANGGIL');
         // coba start
         $url = url("/sertifikat/validasi/{$uuid}");
-
         $filename = $uuid . '.png';
-        $fullPath = storage_path('app/public/qrcodes/' . $filename);
+        $path = 'qrcodes/' . $filename;
 
-        // pastikan folder ada
-        if (!file_exists(dirname($fullPath))) {
-            mkdir(dirname($fullPath), 0755, true);
-        }
+        // ensure directory exists on the public disk
+        Storage::disk('public')->makeDirectory('qrcodes');
 
-        // paksa PNG + GD
-        QrCode::format('png')
+        // Generate PNG binary using simplesoftwareio/simple-qrcode (no Imagick needed)
+        $png = QrCode::format('png')
             ->size(250)
             ->margin(1)
             ->errorCorrection('M')
-            ->generate($url, $fullPath);
+            ->generate($url);
 
-        // kembalikan path untuk DB
-        return 'qrcodes/' . $filename;
+        // Save to storage/app/public/qrcodes/{filename}
+        Storage::disk('public')->put($path, $png);
+
+        // return relative storage path for DB
+        return $path;
         // coba end
 
 
