@@ -9,10 +9,10 @@ use App\Models\Schema;
 use Illuminate\Support\Str;
 use Illuminate\Support\Facades\Storage;
 use SimpleSoftwareIO\QrCode\Facades\QrCode;
-use Barryvdh\DomPDF\Facade\Pdf;
+// use Barryvdh\DomPDF\Facade\Pdf;
 use Carbon\Carbon;
-use Barryvdh\Snappy\Facades\SnappyPdf as SnappyPDF;
-// use Spatie\Browsershot\Browsershot;
+// use Barryvdh\Snappy\Facades\SnappyPdf as SnappyPDF;
+use Spipu\Html2Pdf\Html2Pdf;
 
 
 class SertifikatService
@@ -59,22 +59,71 @@ class SertifikatService
      */
     public function generateQRCode($uuid)
     {
-        // URL validasi publik
-        $validationUrl = url("/sertifikat/validasi/{$uuid}");
+        // dd('SERVICE QR DIPANGGIL');
+        // coba start
+        $url = url("/sertifikat/validasi/{$uuid}");
 
-        // Generate QR code sebagai SVG (tidak perlu imagick/gd)
-        $qrCode = QrCode::format('svg')
-            ->size(300)
+        $filename = $uuid . '.png';
+        $fullPath = storage_path('app/public/qrcodes/' . $filename);
+
+        // pastikan folder ada
+        if (!file_exists(dirname($fullPath))) {
+            mkdir(dirname($fullPath), 0755, true);
+        }
+
+        // paksa PNG + GD
+        QrCode::format('png')
+            ->size(250)
             ->margin(1)
-            ->generate($validationUrl);
+            ->errorCorrection('M')
+            ->generate($url, $fullPath);
 
-        // Simpan ke storage/app/public/qrcodes
-        $filename = "{$uuid}.svg";
-        $path = "qrcodes/{$filename}";
+        // kembalikan path untuk DB
+        return 'qrcodes/' . $filename;
+        // coba end
 
-        Storage::disk('public')->put($path, $qrCode);
 
-        return $path;
+        // generate tanpa imagick start
+        // $validationUrl = url("/sertifikat/validasi/{$uuid}");
+
+        // $filename = "{$uuid}.png";
+        // $path = "qrcodes/{$filename}";
+
+        // // pastikan folder ada
+        // Storage::disk('public')->makeDirectory('qrcodes');
+
+        // // Generate QR => PNG + GD (tanpa Imagick)
+        // $qrCode = QrCode::format('png')
+        //     ->size(250)
+        //     ->margin(1)
+        //     ->errorCorrection('M')
+        //     ->generate($validationUrl);
+
+        // Storage::disk('public')->put($path, $qrCode);
+
+        // return $path;
+        //end========================================================= 
+
+        //start
+        // URL validasi publik
+        // $validationUrl = url("/sertifikat/validasi/{$uuid}");
+
+        // // Generate QR code sebagai SVG (tidak perlu imagick/gd)
+        // $qrCode = QrCode::format('png')
+        // // $qrCode = QrCode::format('svg')
+        //     ->size(300)
+        //     ->margin(1)
+        //     ->generate($validationUrl);
+
+        // // Simpan ke storage/app/public/qrcodes
+        // $filename = "{$uuid}.png";
+        // // $filename = "{$uuid}.svg";
+        // $path = "qrcodes/{$filename}";
+
+        // Storage::disk('public')->put($path, $qrCode);
+
+        // return $path;
+        //end
     }
 
     /**
@@ -201,28 +250,43 @@ class SertifikatService
      */
     public function generatePDF($id)
     {
-       
-        
-        // wkhtmltopdf start
+    //    spipu start
         $data = $this->getSertifikatData($id);
         $data['is_pdf'] = true;
 
-        $pdf = SnappyPDF::loadView('certificates.sertif-pdf', $data)
-            ->setPaper('a4')
-            ->setOption('enable-local-file-access', true)
-            ->setOption('javascript-delay', 300)
-            ->setOption('no-stop-slow-scripts', true)
-            ->setOption('disable-smart-shrinking', true)
-        // ->setOption('page-width', '2480')
-        // ->setOption('page-height', '3508')
-            ->setOption('dpi', 300)
-            // ->setOption('zoom', 1)
-            ->setOption('margin-top', 0)
-            ->setOption('margin-bottom', 0)
-            ->setOption('margin-left', 0)
-            ->setOption('margin-right', 0);
+        $html = view('certificates.sertif-pdf-spipu', $data)->render();
 
-        return $pdf->download("Sertifikat_{$data['sertifikat']->no_sertifikat}.pdf");
+        // Buat PDF
+        $pdf = new Html2Pdf('P', 'A4', 'en');
+        $pdf->setDefaultFont('Arial'); // Default font agar stabil
+        
+        $pdf->writeHTML($html);
+
+        return response($pdf->output('sertifikat.pdf', 'S'))
+            ->header('Content-Type', 'application/pdf')
+            ->header('Content-Disposition', 'attachment; filename="sertifikat.pdf"');
+
+    // spipu end
+        
+        // wkhtmltopdf start
+        // $data = $this->getSertifikatData($id);
+        // $data['is_pdf'] = true;
+
+        // $pdf = SnappyPDF::loadView('certificates.sertif-pdf', $data)
+        //     ->setPaper('a4')
+        //     ->setOption('enable-local-file-access', true)
+        //     ->setOption('javascript-delay', 300)
+        //     ->setOption('no-stop-slow-scripts', true)
+        //     ->setOption('disable-smart-shrinking', true)
+        
+        //     ->setOption('dpi', 300)
+          
+        //     ->setOption('margin-top', 0)
+        //     ->setOption('margin-bottom', 0)
+        //     ->setOption('margin-left', 0)
+        //     ->setOption('margin-right', 0);
+
+        // return $pdf->download("Sertifikat_{$data['sertifikat']->no_sertifikat}.pdf");
         // wkhtmltopdf end
 
         // $data = $this->getSertifikatData($id);
@@ -235,16 +299,6 @@ class SertifikatService
         // $fileName = "Sertifikat_{$data['sertifikat']->no_sertifikat}.pdf";
         // $filePath = storage_path("app/certificates/{$fileName}");
 
-        // Browsershot::html($html)
-        //     ->setChromePath(config('browsershot.chrome_path'))
-        //     ->showBackground()
-        //     ->margins(0, 0, 0, 0)
-        //     ->emulateMedia('screen')
-        //     ->format('A4')
-        //     ->waitUntilNetworkIdle()
-        //     ->save($filePath);
-
-        // return response()->download($filePath)->deleteFileAfterSend();
 
     }
 
