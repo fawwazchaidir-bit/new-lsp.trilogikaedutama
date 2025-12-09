@@ -219,7 +219,7 @@
         text-align: center;
         font-size: 20px;
         font-weight: 700;
-        margin-top: 100px;
+        margin-top: 80px;
         letter-spacing: 0.5px;
         margin-bottom: 30px;
     }
@@ -243,14 +243,14 @@
         border: 1px solid #000;
         padding: 4px 6px;
         vertical-align: top;
-        height: 25px;
+        /* height: 25px; */
     }
 
     table th {
         text-align: center;
         font-weight: 700;
         background: #efefef;
-        height: 40px;
+        height: 25px;
     }
 
 
@@ -284,7 +284,7 @@
       float: left;
       width: 30%;
       /* margin-left: 60px; */
-      margin-top: 135px;
+      margin-top: 100px;
       
     }
     .nama-sertif-blk {
@@ -306,7 +306,7 @@
         border: 1px solid #000;
         text-align: center;
         font-size: 11px;
-        margin-top: 20px;
+        margin-top: 10px;
         margin-left: 10px;
     }
 

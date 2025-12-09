@@ -12,7 +12,7 @@
                 <li class="dropdown"><a href="#features"><span>Profil</span>
                         <i class="bi bi-chevron-down toggle-dropdown"> </i></a>
                     <ul>
-                        <li><a href="#">Stuktur Organisasi</a></li>
+                        {{-- <li><a href="#">Stuktur Organisasi</a></li> --}}
                         <li><a href="{{ route('page.profil-pimpinan') }}">Profil Pimpinan</a></li>
                         <li><a href="{{ route('page.visi-misi') }}">Visi dan Misi</a></li>
                         <li><a href="{{ route('page.history') }}">Sejarah Singkat</a></li>

@@ -199,14 +199,14 @@ p {
 .table-kompetensi td { 
     border: 1px solid #000; 
     padding: 4px 6px; 
-    height: 25px;
+    /* height: 25px; */
 
 }
 
 .table-kompetensi th { 
     background: #efefef; 
     font-weight: 700; 
-    height: 40px;
+    height: 25px;
 }
 
 .photo-box {
@@ -223,7 +223,7 @@ p {
         font-size: 16px;
         font-weight: 700;
         text-decoration: underline;
-        margin-top: 135px;
+        margin-top: 100px;
     }
 
 
@@ -336,7 +336,7 @@ p {
             </div>
 
 
-        <div class="back-peserta" style="margin-top: 20px;">
+        <div class="back-peserta" style="margin-top: 5px;">
             <table class="2kolom">
                 <tr>
                     <td width="20%" style="text-align:left;"> 

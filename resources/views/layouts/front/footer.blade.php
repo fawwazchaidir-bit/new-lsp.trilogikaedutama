@@ -36,7 +36,7 @@
             </div>
 
             <div class="col-lg-2 col-md-3 footer-links">
-                <h4>Program Poluler</h4>
+                <h4>Program Populer</h4>
                 <ul>
                     <li><a href="#">Pelatihan Berbasis Kompetensi</a></li>
                     <li><a href="#">Webinar</a></li>

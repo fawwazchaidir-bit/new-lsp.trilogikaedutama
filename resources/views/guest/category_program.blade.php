@@ -39,10 +39,10 @@
                                         class="bi bi-arrow-right-circle"></i><span>Webinar</span></a>
                                 <a href="{{ route('page.category.program', 'kelas_internasional') }}"
                                     class="{{ request()->segment(2) == 'kelas_internasional' ? 'active' : '' }}"><i
-                                        class="bi bi-arrow-right-circle"></i><span>Kelas Internasional</span></a>
+                                        class="bi bi-arrow-right-circle"></i><span>Kelas Kerjasama</span></a>
                                 <a href="{{ route('page.category.program', 'kelas_reguler') }}"
                                     class="{{ request()->segment(2) == 'kelas_reguler' ? 'active' : '' }}"><i
-                                        class="bi bi-arrow-right-circle"></i><span>Kelas Reguler</span></a>
+                                        class="bi bi-arrow-right-circle"></i><span>Kelas Alumni</span></a>
                             </div>
                         </div><!-- End Services List -->
 
