@@ -1,4 +1,4 @@
-@extends('layouts.main')
+@extends('layouts.front.main')
 @php
 setlocale(LC_TIME, 'id_ID');
 App::setLocale('id');

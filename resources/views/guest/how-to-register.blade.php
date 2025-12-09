@@ -276,7 +276,7 @@
                             <i class="bi bi-info-circle-fill me-3 fs-4"></i>
                             <div>
                                 Masih ada pertanyaan? Hubungi tim support kami di
-                                <a href="mailto:superadmin@trilogikaedutama.id" class="alert-link">superadmin@trilogikaedutama.id</a>
+                                <a href="mailto:info@trilogikaedutama.id" class="alert-link">superadmin@trilogikaedutama.id</a>
                                 atau melalui WhatsApp di
                                 <a href="https://wa.me/6285701246319" class="alert-link">+62 857 0124 6319</a>
                             </div>
