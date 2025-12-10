@@ -80,12 +80,23 @@ class SertifikatService
             }
         }
 
-        // Fallback: PNG binary via simple-qrcode (GD)
-        $png = QrCode::format('png')
+        // Fallback: PNG via simple-qrcode. Prefer explicit GD writer when supported.
+        $qrBuilder = QrCode::format('png')
             ->size(250)
             ->margin(1)
-            ->errorCorrection('M')
-            ->generate($url);
+            ->errorCorrection('M');
+
+        // If the facade supports selecting a writer, request GD explicitly.
+        if (method_exists(QrCode::class, 'writer')) {
+            try {
+                $qrBuilder = $qrBuilder->writer('gd');
+            } catch (\Throwable $e) {
+                // ignore and fallback to default writer
+                \Log::info('QrCode writer(gd) not available or failed: ' . $e->getMessage());
+            }
+        }
+
+        $png = $qrBuilder->generate($url);
 
         Storage::disk('public')->put($path, $png);
         return $path;
@@ -179,7 +190,17 @@ class SertifikatService
         $data = Storage::disk('public')->get($storagePath);
         $ext = strtolower(pathinfo($storagePath, PATHINFO_EXTENSION));
 
-        if ($ext === 'svg' || $ext === 'svgz') {
+        // Detect SVG content either by extension or by inspecting the file bytes
+        $isSvg = in_array($ext, ['svg', 'svgz']);
+        if (! $isSvg) {
+            $trim = ltrim($data);
+            if (stripos($trim, '<svg') === 0 || (stripos($trim, '<?xml') === 0 && stripos($trim, '<svg') !== false)) {
+                $isSvg = true;
+            }
+        }
+
+        if ($isSvg) {
+            // Prefer Imagick rasterization if available
             if (extension_loaded('imagick') && class_exists('\\Imagick')) {
                 try {
                     $imagick = new \Imagick();
@@ -192,6 +213,52 @@ class SertifikatService
                     \Log::warning('Imagick failed converting SVG: ' . $e->getMessage());
                 }
             }
+
+            // If Imagick is not available, try regenerating the QR as PNG using the QR library (prefer GD writer)
+            try {
+                $uuid = pathinfo($storagePath, PATHINFO_FILENAME);
+                $url = url("/sertifikat/validasi/{$uuid}");
+
+                $qrBuilder = QrCode::format('png')
+                    ->size(250)
+                    ->margin(1)
+                    ->errorCorrection('M');
+
+                if (method_exists(QrCode::class, 'writer')) {
+                    try {
+                        $qrBuilder = $qrBuilder->writer('gd');
+                    } catch (\Throwable $e) {
+                        \Log::info('QrCode writer(gd) not available or failed during regen: ' . $e->getMessage());
+                    }
+                }
+
+                $png = $qrBuilder->generate($url);
+
+                // If GD is available, re-encode via GD to ensure a valid PNG raster
+                if (extension_loaded('gd')) {
+                    try {
+                        $im = @imagecreatefromstring($png);
+                        if ($im !== false) {
+                            ob_start();
+                            // preserve alpha
+                            imagesavealpha($im, true);
+                            imagepng($im);
+                            $pngBlob = ob_get_clean();
+                            imagedestroy($im);
+                            return 'data:image/png;base64,' . base64_encode($pngBlob);
+                        }
+                    } catch (\Throwable $e) {
+                        \Log::warning('GD re-encoding of regenerated QR failed: ' . $e->getMessage());
+                    }
+                }
+
+                // Fallback: use raw generated PNG bytes
+                return 'data:image/png;base64,' . base64_encode($png);
+            } catch (\Throwable $e) {
+                \Log::warning('Failed regenerating QR PNG from SVG storage: ' . $e->getMessage());
+            }
+
+            // Fallback: return raw SVG data URI
             return 'data:image/svg+xml;base64,' . base64_encode($data);
         }
 
