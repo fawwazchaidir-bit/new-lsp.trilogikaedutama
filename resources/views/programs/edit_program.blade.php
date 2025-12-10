@@ -95,9 +95,62 @@
                             <label for="basicInput">Harga DP</label>
                             <input type="text" value="{{ $program->harga_dp }}" name="harga_dp" class="form-control">
                         </div>
-                    </div>
-                    <div class="row">
-                        <div class="d-flex justify-content-end mt-3">
+
+                        <div class="col-12">
+                            <div class="d-flex align-items-center justify-content-between mt-4 mb-2">
+                                <h5>Jadwal</h5>
+                                <button type="button" class="btn btn-success btn-sm" onclick="addScheduleBlock()">+ Tambah Jadwal</button>
+                            </div>
+                        </div>
+
+                        <!-- Existing Schedules -->
+                        <div class="col-12">
+                            <div id="existingSchedules">
+                                @foreach($program->schedules as $schedule)
+                                    <div class="card mb-3 border border-1 schedule-item">
+                                        <div class="card-header d-flex justify-content-between align-items-center">
+                                            <span>Jadwal Existing - {{ optional($schedule->event_start)->format('d M Y') }}</span>
+                                            <button type="button" class="btn btn-sm btn-danger" onclick="deleteExistingSchedule({{ $schedule->id }})" form="deleteScheduleForm{{ $schedule->id }}">Hapus</button>
+                                            <form id="deleteScheduleForm{{ $schedule->id }}" action="{{ route('program-schedule.destroy', $schedule->id) }}" method="POST" style="display:none;">
+                                                @csrf
+                                                @method('DELETE')
+                                            </form>
+                                        </div>
+                                        <div class="card-body row g-3">
+                                            <div class="col-md-6">
+                                                <label class="form-label">Registrasi Dibuka</label>
+                                                <input type="date" value="{{ $schedule->registration_start }}" class="form-control" disabled>
+                                            </div>
+                                            <div class="col-md-6">
+                                                <label class="form-label">Registrasi Ditutup</label>
+                                                <input type="date" value="{{ $schedule->registration_end }}" class="form-control" disabled>
+                                            </div>
+                                            <div class="col-md-6">
+                                                <label class="form-label">Event Mulai</label>
+                                                <input type="date" value="{{ $schedule->event_start }}" class="form-control" disabled>
+                                            </div>
+                                            <div class="col-md-6">
+                                                <label class="form-label">Event Selesai</label>
+                                                <input type="date" value="{{ $schedule->event_end }}" class="form-control" disabled>
+                                            </div>
+                                            <div class="col-md-6">
+                                                <label class="form-label">Quota</label>
+                                                <input type="number" value="{{ $schedule->quota }}" class="form-control" disabled>
+                                            </div>
+                                            <div class="col-md-6">
+                                                <label class="form-label">Status</label>
+                                                <input type="text" value="{{ $schedule->status }}" class="form-control" disabled>
+                                            </div>
+                                        </div>
+                                    </div>
+                                @endforeach
+                            </div>
+                        </div>
+
+                        <!-- New Schedules Container -->
+                        <div class="col-12">
+                            <div id="scheduleContainer"></div>
+                        </div>
                             <button class="btn btn-primary me-2" id="submit-button" type="submit">Simpan</button>
                             <a class="btn btn-primary" href="{{ route('program.index') }}" type="submit">Kembali</a>
                         </div>
@@ -164,6 +217,65 @@
         document.querySelector('#form').addEventListener('submit', function() {
             var quillContent = document.querySelector('#editor .ql-editor').innerHTML;
             document.querySelector('#quill-content').value = quillContent;
+        });
+
+        let scheduleCount = 0;
+
+        function addScheduleBlock() {
+            scheduleCount++;
+            const container = document.getElementById('scheduleContainer');
+
+            const block = document.createElement('div');
+            block.classList.add('card', 'mb-3', 'border', 'border-1');
+            block.innerHTML = `
+                <div class="card-header d-flex justify-content-between align-items-center">
+                    <span>Jadwal Baru ${scheduleCount}</span>
+                    <button type="button" class="btn btn-sm btn-danger" onclick="this.closest('.card').remove()">Hapus</button>
+                </div>
+                <div class="card-body row g-3">
+                    <div class="col-md-6">
+                        <label class="form-label">Registrasi Dibuka</label>
+                        <input type="date" name="schedule_registration_start[]" class="form-control">
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label">Registrasi Ditutup</label>
+                        <input type="date" name="schedule_registration_end[]" class="form-control">
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label">Event Mulai *</label>
+                        <input type="date" name="schedule_event_start[]" class="form-control" required>
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label">Event Selesai *</label>
+                        <input type="date" name="schedule_event_end[]" class="form-control" required>
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label">Quota *</label>
+                        <input type="number" min="1" name="schedule_quota[]" class="form-control" value="1" required>
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label">Status Jadwal</label>
+                        <select name="schedule_status[]" class="form-select">
+                            <option value="open" selected>Open</option>
+                            <option value="draft">Draft</option>
+                            <option value="closed">Closed</option>
+                            <option value="done">Done</option>
+                        </select>
+                    </div>
+                </div>
+            `;
+            container.appendChild(block);
+        }
+
+        function deleteExistingSchedule(scheduleId) {
+            if (confirm('Yakin hapus jadwal ini?')) {
+                document.getElementById('deleteScheduleForm' + scheduleId).submit();
+            }
+        }
+
+        // init schedules if editing
+        document.addEventListener('DOMContentLoaded', () => {
+            // optional: pre-fill if needed
         });
     </script>
 @endsection

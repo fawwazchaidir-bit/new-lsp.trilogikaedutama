@@ -15,6 +15,7 @@ use App\Http\Controllers\PesertaController;
 use App\Http\Controllers\PortofolioController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\ProgramController;
+use App\Http\Controllers\ProgramScheduleController;
 use App\Http\Controllers\FbAdsController;
 
 use App\Http\Controllers\SchemaController;
@@ -131,6 +132,7 @@ Route::middleware('auth')->group(function () {
 Route::middleware(['auth', 'role:admin'])->group(function () {
     Route::resource('/admin/card', CardController::class);
     Route::resource('/admin/program', ProgramController::class);
+    Route::delete('/admin/program-schedule/{programSchedule}', [ProgramScheduleController::class, 'destroy'])->name('program-schedule.destroy');
     Route::resource('/admin/article', ArticleController::class);
 
     Route::resource('/admin/portofolio', PortofolioController::class);

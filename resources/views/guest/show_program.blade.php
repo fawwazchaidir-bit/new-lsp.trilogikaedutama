@@ -57,13 +57,18 @@
                             <div class="col-12 py-2">
                                 <div class="d-flex gap-1 flex-column">
                                     <div>
-                                        <i class="bi bi-award"></i> Sertifikasi BNSP
+                                        <i class="bi bi-award"></i> {{ strtoupper($program->setifikasi ?? 'pelatihan') }}
                                     </div>
                                     <div>
-                                        <i class="bi bi-calendar3"></i> 12 -14 Januari 2025
+                                        <i class="bi bi-calendar3"></i>
+                                        @if($nextSchedule)
+                                            {{ optional($nextSchedule->event_start)->format('d M Y') }} - {{ optional($nextSchedule->event_end)->format('d M Y') }}
+                                        @else
+                                            Jadwal belum tersedia
+                                        @endif
                                     </div>
                                     <div>
-                                        <i class="bi bi-people"></i> 10 Quota
+                                        <i class="bi bi-people"></i> {{ $nextSchedule->quota ?? $program->quota }} Quota
                                     </div>
                                     <div>
                                         <i class="bi bi-camera-video"></i> full online
@@ -105,7 +110,7 @@
                                         Daftarkan dirimu sekarang dan dapatkan harga spesial
                                     </p>
                                     <a href="{{ route('mendaftar.program', $program->link) }}"
-                                        class="btn btn-primary-2 w-100 align-self-end">Daftar Sekarang</a>
+                                        class="btn btn-primary-2 w-100 align-self-end">Pilih Jadwal & Daftar</a>
                                 </div>
                             </div>
                         </div>
@@ -245,6 +250,37 @@
                                     </div>
                                 </div>
                             </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="jadwal" class="section mt-4">
+                <div class="container">
+                    <div class="row">
+                        <div class="col-12 col-lg-10 mx-auto">
+                            <h2>Jadwal Tersedia</h2>
+                            @if($program->activeSchedules->isEmpty())
+                                <p class="text-muted">Belum ada jadwal aktif.</p>
+                            @else
+                                <div class="row g-3">
+                                    @foreach($program->activeSchedules as $schedule)
+                                        <div class="col-md-6">
+                                            <div class="card h-100 shadow-sm">
+                                                <div class="card-body">
+                                                    <div class="d-flex justify-content-between align-items-center mb-2">
+                                                        <span class="badge bg-primary text-uppercase">{{ $schedule->status }}</span>
+                                                        <small class="text-muted">Quota: {{ $schedule->quota }}</small>
+                                                    </div>
+                                                    <p class="mb-1"><i class="bi bi-calendar2-plus"></i> Registrasi: {{ optional($schedule->registration_start)->format('d M Y') }} - {{ optional($schedule->registration_end)->format('d M Y') }}</p>
+                                                    <p class="mb-2"><i class="bi bi-calendar3"></i> Event: {{ optional($schedule->event_start)->format('d M Y') }} - {{ optional($schedule->event_end)->format('d M Y') }}</p>
+                                                    <a class="btn btn-outline-primary w-100" href="{{ route('mendaftar.program', $program->link) }}?schedule_id={{ $schedule->id }}">Pilih Jadwal Ini</a>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    @endforeach
+                                </div>
+                            @endif
                         </div>
                     </div>
                 </div>

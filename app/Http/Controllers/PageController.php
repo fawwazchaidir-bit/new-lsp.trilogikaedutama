@@ -69,11 +69,17 @@ class PageController extends Controller
     }
     public function programSlug($slug)
     {
-        $program = Program::where('slug', $slug)->first();
+        $program = Program::where('slug', $slug)
+            ->with(['activeSchedules' => function ($q) {
+                $q->orderBy('event_start');
+            }])
+            ->first();
         if (!$program) {
             abort(404);
         }
-        return view('guest.show_program', compact('program'));
+        $nextSchedule = $program->activeSchedules->first();
+
+        return view('guest.show_program', compact('program', 'nextSchedule'));
     }
 
     public function articles(Request $request)
@@ -142,12 +148,19 @@ class PageController extends Controller
     public function mendaftarProgram($link)
     {
         $program = Program::where('link', $link)->first();
-        if ($program->status == 'active') {
-            return view('guest.form_daftar_program', compact('program'));
-            // return view('pesan_program', compact('program'));
-        } else {
-            return abort(404);
+        $program = Program::where('link', $link)
+            ->with(['activeSchedules' => function ($q) {
+                $q->orderBy('event_start');
+            }])
+            ->first();
+
+        if (!$program || $program->status !== 'active') {
+            abort(404);
         }
+
+        $schedules = $program->activeSchedules;
+
+        return view('guest.form_daftar_program', compact('program', 'schedules'));
     }
 
     public function pesanProgram($slug)
@@ -158,7 +171,7 @@ class PageController extends Controller
     public function pesanProgramStore(Request $request)
     {
 
-        // dd($request->all());
+
         $validate = $request->validate([
             'nama' => 'required',
             'email' => 'required|email',
@@ -172,14 +185,21 @@ class PageController extends Controller
             'alamat_domisili' => 'required',
             'pendidikan' => 'required',
             'nama_sekolah' => 'required',
-            'id_program' => 'required',
+            'id_program' => 'required|exists:programs,id',
+            'program_schedule_id' => 'required|exists:program_schedules,id',
             'harga' => 'required|in:DP,FULL',
         ]);
-        $program = Program::where('id', $validate['id_program'])->first();
+
+        $program = Program::with('schedules')->find($validate['id_program']);
+        $schedule = $program?->schedules->firstWhere('id', $validate['program_schedule_id']);
+
+        if (!$program || !$schedule || $schedule->status !== 'open') {
+            abort(404);
+        }
 
         $harga = 0;
         $status = '';
-        if ($request->input('harga') == 'DP') {
+        if ($request->input('harga') === 'DP') {
             if ($program->harga_dp > 100) {
                 $harga = $program->harga_dp;
                 $status = 'process_dp';
@@ -187,7 +207,7 @@ class PageController extends Controller
                 $harga = $program->harga;
                 $status = 'process_full';
             }
-        } else if ($request->input('harga') == 'FULL') {
+        } else {
             $harga = $program->harga;
             $status = 'process_full';
         }
@@ -211,43 +231,44 @@ class PageController extends Controller
             'pendidikan' => $validate['pendidikan'],
             'nama_sekolah' => $validate['nama_sekolah'],
             'id_program' => $validate['id_program'],
+            'program_schedule_id' => $schedule->id,
             'harga' => $harga,
         ]);
 
-        $params = array(
-            'transaction_details' => array(
+        $params = [
+            'transaction_details' => [
                 'order_id' => $pesanProgram->uuid,
                 'gross_amount' => $harga,
-            ),
-            'customer_details' => array(
+            ],
+            'customer_details' => [
                 'first_name' => $validate['nama'],
                 'phone' => $validate['no_hp'],
                 'email' => $validate['email'],
-                'billing_address' => array(
+                'billing_address' => [
                     'first_name' => $validate['nama'],
                     'phone' => $validate['no_hp'],
                     'address' => $validate['alamat_ktp'],
-                )
-            ),
-            'item_details' => array(
-                array(
+                ],
+            ],
+            'item_details' => [
+                [
                     'id' => $validate['id_program'],
                     'price' => $harga,
                     'quantity' => 1,
-                    'name' => $program->title,
-                )
-            ),
-        );
+                    'name' => $program->title . ' - ' . ($schedule->event_start?->format('d M Y') ?? 'Jadwal'),
+                ],
+            ],
+        ];
+
         $snapToken = Snap::getSnapToken($params);
         $pesanProgram->harga = $harga;
-
         $pesanProgram->snap_token = $snapToken;
         $pesanProgram->status = $status;
         $pesanProgram->order_id = $params['transaction_details']['order_id'];
         $pesanProgram->save();
 
         return redirect()->route('pay.program', $pesanProgram->uuid)->with([
-            'success' => 'pendaftaran program ' . $request->program . ' berhasil dikirim',
+            'status' => 'success',
         ]);
     }
 

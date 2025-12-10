@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Program;
+use App\Models\ProgramSchedule;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\HtmlString;
@@ -19,14 +20,20 @@ class ProgramController extends Controller
         //datatable
         if (request()->ajax()) {
             $this->index = 0; // Initialize the index counter
-            $data = Program::orderBy('created_at', 'desc')->get();
+            $data = Program::with('schedules')->orderBy('created_at', 'desc')->get();
             return datatables()->of($data)
-                ->rawColumns(['status'])
+                ->rawColumns(['status', 'jadwal_info'])
                 ->addColumn('DT_RowIndex', function ($row) {
                     return ++$this->index; // Increment the index
                 })
                 ->addColumn('created_at', function ($data) {
                     return date('d-m-Y', strtotime($data->created_at));
+                })
+                ->addColumn('jadwal_info', function ($data) {
+                    $count = $data->schedules->count();
+                    $nextSchedule = $data->schedules->where('status', 'open')->sortBy('event_start')->first();
+                    $nextDate = $nextSchedule ? optional($nextSchedule->event_start)->format('d M Y') : 'Belum ada';
+                    return '<span class="badge bg-info">' . $count . ' Jadwal</span><br><small>' . $nextDate . '</small>';
                 })
                 ->addColumn('status', function ($data) {
                     if ($data->status == 'active') {
@@ -64,7 +71,7 @@ class ProgramController extends Controller
      */
     public function store(Request $request)
     {
-        
+
         $date = str_replace([' ', '-', ':'], '', date('Y-m-d H:i:s', time()));
         // dd($date);
         $validatedData = $request->validate([
@@ -72,15 +79,24 @@ class ProgramController extends Controller
             'harga' => 'required',
             'harga_dp' => 'required',
             'content' => 'required',
-            'start_date' => 'required',
+            'start_date' => 'nullable',
             'image' => 'required|image|mimes:jpeg,png,jpg,gif|max:2048',
             'rundown' => 'image|mimes:jpeg,png,jpg,gif|max:2048',
             'link' => 'string|max:255',
+            'schedule_registration_start.*' => 'nullable|date',
+            'schedule_registration_end.*' => 'nullable|date|after_or_equal:schedule_registration_start.*',
+            'schedule_event_start.*' => 'required|date',
+            'schedule_event_end.*' => 'required|date|after_or_equal:schedule_event_start.*',
+            'schedule_quota.*' => 'required|integer|min:1',
+            'schedule_status.*' => 'required|in:draft,open,closed,done',
         ]);
 
         // $newFileName = $date . '_' . $request->file('image')->getClientOriginalName();
         // $request->file('image')->storeAs('public/images', $newFileName);
         // dd($request->all());
+
+        $fileName = null;
+        $fileNameRundown = null;
 
         if ($request->hasFile('image')) {
             $file = $request->file('image');
@@ -95,17 +111,33 @@ class ProgramController extends Controller
             $fileRundown->move($filePathRundown, $fileNameRundown);
         }
 
-        Program::create([
+        $program = Program::create([
             'title' => $validatedData['title'],
             'harga' => $validatedData['harga'],
             'content' => $validatedData['content'],
-            'start_date' => $validatedData['start_date'],
+            'start_date' => $validatedData['start_date'] ?? null,
             'end_date' => $request['end_date'],
             'link' => $validatedData['link'],
             'image' => $fileName,
             'rundown' => $fileNameRundown,
             'harga_dp' => $validatedData['harga_dp'],
         ]);
+
+        $scheduleStarts = $request->input('schedule_event_start', []);
+        foreach ($scheduleStarts as $idx => $eventStart) {
+            if (!$eventStart) {
+                continue;
+            }
+            ProgramSchedule::create([
+                'program_id' => $program->id,
+                'registration_start' => $request->input('schedule_registration_start.' . $idx),
+                'registration_end' => $request->input('schedule_registration_end.' . $idx),
+                'event_start' => $eventStart,
+                'event_end' => $request->input('schedule_event_end.' . $idx),
+                'quota' => $request->input('schedule_quota.' . $idx, 1),
+                'status' => $request->input('schedule_status.' . $idx, 'open'),
+            ]);
+        }
 
         return redirect()->route('program.index')->with('success', 'Program berhasil ditambahkan');
     }
@@ -147,6 +179,12 @@ class ProgramController extends Controller
             'link' => 'string|max:255',
             'status' => 'required',
             'harga_dp' => 'required',
+            'schedule_registration_start.*' => 'date',
+            'schedule_registration_end.*' => 'date',
+            'schedule_event_start.*' => 'date',
+            'schedule_event_end.*' => 'date',
+            'schedule_quota.*' => 'integer|min:1',
+            'schedule_status.*' => 'in:draft,open,closed,done',
         ]);
 
         if ($request->hasFile('image')) {
@@ -175,10 +213,40 @@ class ProgramController extends Controller
             $validatedData['rundown'] = $program->rundown;
         }
 
-        // $program->slug = null;
+        // Update program basic info
         $program->update($validatedData);
         $program->update(['end_date' => $request['end_date']]);
-        return redirect()->route('program.index')->with('success', 'Program berhasil diperbarui');
+
+        // Handle new schedules if provided
+        if ($request->has('schedule_registration_start')) {
+            $registrationStarts = $request->input('schedule_registration_start', []);
+            $registrationEnds = $request->input('schedule_registration_end', []);
+            $eventStarts = $request->input('schedule_event_start', []);
+            $eventEnds = $request->input('schedule_event_end', []);
+            $quotas = $request->input('schedule_quota', []);
+            $statuses = $request->input('schedule_status', []);
+
+            // Filter out empty rows
+            $schedules = [];
+            foreach ($registrationStarts as $index => $regStart) {
+                if ($regStart && isset($registrationEnds[$index]) && isset($eventStarts[$index]) &&
+                    isset($eventEnds[$index]) && isset($quotas[$index])) {
+                    $schedules[] = [
+                        'registration_start' => $regStart,
+                        'registration_end' => $registrationEnds[$index],
+                        'event_start' => $eventStarts[$index],
+                        'event_end' => $eventEnds[$index],
+                        'quota' => $quotas[$index],
+                        'status' => $statuses[$index] ?? 'draft',
+                    ];
+                }
+            }
+
+            // Create new schedules
+            foreach ($schedules as $schedule) {
+                $program->schedules()->create($schedule);
+            }
+        }        return redirect()->route('program.index')->with('success', 'Program berhasil diperbarui');
     }
 
     /**

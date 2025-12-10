@@ -273,7 +273,7 @@ class SertifikatService
 
         // ambil nomor sertifikat
         $noSertifikat = $data['sertifikat']->no_sertifikat ?? 'unknown';
-        
+
         // buat nama file dinamis
         $filename = 'sertifikat-' . $noSertifikat . '.pdf';
 

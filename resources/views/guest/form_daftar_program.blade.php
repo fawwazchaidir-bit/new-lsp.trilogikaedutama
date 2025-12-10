@@ -41,6 +41,21 @@
                                     </div>
                                 @endif
                                 <input type="hidden" name="id_program" value="{{ $program->id }}">
+
+                                <div class="mb-3">
+                                    <label for="schedule" class="form-label">Pilih Jadwal *</label>
+                                    <select name="program_schedule_id" id="schedule" class="form-select" required>
+                                        <option value="" disabled {{ request('schedule_id') ? '' : 'selected' }}>Pilih jadwal</option>
+                                        @foreach(($schedules ?? []) as $schedule)
+                                            <option value="{{ $schedule->id }}" {{ request('schedule_id') == $schedule->id ? 'selected' : '' }}>
+                                                {{ optional($schedule->event_start)->format('d M Y') }} - {{ optional($schedule->event_end)->format('d M Y') }} (Registrasi: {{ optional($schedule->registration_start)->format('d M Y') }} - {{ optional($schedule->registration_end)->format('d M Y') }})
+                                            </option>
+                                        @endforeach
+                                    </select>
+                                    @if(empty($schedules) || count($schedules) === 0)
+                                        <div class="form-text text-danger">Belum ada jadwal aktif untuk program ini.</div>
+                                    @endif
+                                </div>
                                 <div class="card-body p-4">
                                     <div class="mb-3">
                                         <label for="email" class="form-label">Alamat email *</label>

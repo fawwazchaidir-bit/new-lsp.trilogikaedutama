@@ -26,6 +26,11 @@ class PesanProgram extends Model
         return $this->belongsTo(Program::class, 'id_program');
     }
 
+    public function schedule()
+    {
+        return $this->belongsTo(ProgramSchedule::class, 'program_schedule_id');
+    }
+
     public function tags()
     {
         return $this->belongsToMany(Tag::class, 'pesan_program_tag', 'pesan_program_id', 'tag_id');

@@ -37,16 +37,12 @@
                             </div>
                         </div>
                         <div class="col-12">
-                            <div class="form-group">
-                                <label for="basicInput">Dimulai</label>
-                                <input type="date" name="start_date" class="form-control">
+                            <div class="d-flex align-items-center justify-content-between mb-2">
+                                <h5>Jadwal</h5>
+                                <button type="button" class="btn btn-success btn-sm" onclick="addScheduleBlock()">+ Tambah Jadwal</button>
                             </div>
-                        </div>
-                        <div class="col-12">
-                            <div class="form-group">
-                                <label for="basicInput">selesai</label>
-                                <input type="date" name="end_date" class="form-control">
-                            </div>
+                            <div id="scheduleContainer"></div>
+                            <small class="text-muted">Wajib minimal satu jadwal.</small>
                         </div>
                         <div class="col-12">
                             <div class="form-group">
@@ -149,6 +145,7 @@
 
 
         let accordionCount = 0;
+        let scheduleCount = 0;
 
         function addAccordion() {
             accordionCount++;
@@ -192,6 +189,57 @@
         function removeMateri(button) {
             button.closest('.row').remove();
         }
+
+        function addScheduleBlock() {
+            scheduleCount++;
+            const container = document.getElementById('scheduleContainer');
+
+            const block = document.createElement('div');
+            block.classList.add('card', 'mb-3', 'border', 'border-1');
+            block.innerHTML = `
+                <div class="card-header d-flex justify-content-between align-items-center">
+                    <span>Jadwal ${scheduleCount}</span>
+                    <button type="button" class="btn btn-sm btn-danger" onclick="this.closest('.card').remove()">Hapus</button>
+                </div>
+                <div class="card-body row g-3">
+                    <div class="col-md-6">
+                        <label class="form-label">Registrasi Dibuka</label>
+                        <input type="date" name="schedule_registration_start[]" class="form-control">
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label">Registrasi Ditutup</label>
+                        <input type="date" name="schedule_registration_end[]" class="form-control">
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label">Event Mulai *</label>
+                        <input type="date" name="schedule_event_start[]" class="form-control" required>
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label">Event Selesai *</label>
+                        <input type="date" name="schedule_event_end[]" class="form-control" required>
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label">Quota *</label>
+                        <input type="number" min="1" name="schedule_quota[]" class="form-control" value="1" required>
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label">Status Jadwal</label>
+                        <select name="schedule_status[]" class="form-select">
+                            <option value="open" selected>Open</option>
+                            <option value="draft">Draft</option>
+                            <option value="closed">Closed</option>
+                            <option value="done">Done</option>
+                        </select>
+                    </div>
+                </div>
+            `;
+            container.appendChild(block);
+        }
+
+        // init one schedule block
+        document.addEventListener('DOMContentLoaded', () => {
+            addScheduleBlock();
+        });
 
         // Auto-generate JSON before submit
         document.getElementById('courseForm').addEventListener('submit', function(e) {

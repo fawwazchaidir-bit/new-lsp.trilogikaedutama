@@ -29,6 +29,7 @@
                             <th>No</th>
                             <th>Nama</th>
                             <th>Tanggal</th>
+                            <th>Jadwal Info</th>
                             <th>Status</th>
                             <th>Gambar</th>
                             <th>Aksi</th>
@@ -67,6 +68,12 @@
                 {
                     data: 'created_at',
                     name: 'created_at',
+                },
+                {
+                    data: 'jadwal_info',
+                    name: 'jadwal_info',
+                    orderable: false,
+                    searchable: false
                 },
                 {
                     data: 'status',
