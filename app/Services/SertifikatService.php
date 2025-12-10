@@ -265,18 +265,41 @@ class SertifikatService
      */
     public function generatePDF($id)
     {
+
         $data = $this->getSertifikatData($id);
         $data['is_pdf'] = true;
 
         $html = view('certificates.sertif-pdf-spipu', $data)->render();
 
+        // ambil nomor sertifikat
+        $noSertifikat = $data['sertifikat']->no_sertifikat ?? 'unknown';
+        
+        // buat nama file dinamis
+        $filename = 'sertifikat-' . $noSertifikat . '.pdf';
+
         $pdf = new Html2Pdf('P', 'A4', 'en');
         $pdf->setDefaultFont('Arial');
         $pdf->writeHTML($html);
 
-        return response($pdf->output('sertifikat.pdf', 'S'))
+        // output sebagai string (S)
+        $fileContent = $pdf->output($filename, 'S');
+
+        return response($fileContent)
             ->header('Content-Type', 'application/pdf')
-            ->header('Content-Disposition', 'attachment; filename="sertifikat.pdf"');
+            ->header('Content-Disposition', 'attachment; filename="'.$filename.'"');
+
+        // $data = $this->getSertifikatData($id);
+        // $data['is_pdf'] = true;
+
+        // $html = view('certificates.sertif-pdf-spipu', $data)->render();
+
+        // $pdf = new Html2Pdf('P', 'A4', 'en');
+        // $pdf->setDefaultFont('Arial');
+        // $pdf->writeHTML($html);
+
+        // return response($pdf->output('sertifikat.pdf', 'S'))
+        //     ->header('Content-Type', 'application/pdf')
+        //     ->header('Content-Disposition', 'attachment; filename="sertifikat.pdf"');
     }
 
     /**
