@@ -57,41 +57,18 @@ class SertifikatService
 
         Storage::disk('public')->makeDirectory('qrcodes');
 
-        // If Imagick available, attempt SVG->PNG rasterization
-        if (extension_loaded('imagick') && class_exists('\\Imagick')) {
-            try {
-                $svg = QrCode::format('svg')
-                    ->size(250)
-                    ->margin(1)
-                    ->errorCorrection('M')
-                    ->generate($url);
-
-                $imagick = new \Imagick();
-                try { $imagick->setResolution(300, 300); } catch (\Throwable $e) {}
-                $imagick->setBackgroundColor(new \ImagickPixel('transparent'));
-                $imagick->readImageBlob($svg);
-                $imagick->setImageFormat('png24');
-                $imagick->resizeImage(250, 250, \Imagick::FILTER_LANCZOS, 1);
-                $png = $imagick->getImagesBlob();
-                Storage::disk('public')->put($path, $png);
-                return $path;
-            } catch (\Throwable $e) {
-                \Log::warning('Imagick QR generation failed: ' . $e->getMessage());
-            }
-        }
-
-        // Fallback: PNG via simple-qrcode. Prefer explicit GD writer when supported.
+        // Prefer explicit PNG generation using the QR library (GD writer).
+        // This avoids relying on ImageMagick/SVG rasterization and keeps behavior
+        // consistent across environments that have GD available.
         $qrBuilder = QrCode::format('png')
             ->size(250)
             ->margin(1)
             ->errorCorrection('M');
 
-        // If the facade supports selecting a writer, request GD explicitly.
         if (method_exists(QrCode::class, 'writer')) {
             try {
                 $qrBuilder = $qrBuilder->writer('gd');
             } catch (\Throwable $e) {
-                // ignore and fallback to default writer
                 \Log::info('QrCode writer(gd) not available or failed: ' . $e->getMessage());
             }
         }
