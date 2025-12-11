@@ -8,23 +8,27 @@ use Illuminate\Database\Eloquent\Model;
 class ProgramSchedule extends Model
 {
     use HasFactory;
+    protected $table = 'program_schedules';
 
-    protected $guarded = ['id'];
+    protected $fillable = [
+        'program_id',
+        'batch',
+        'registration_start',
+        'registration_end',
+        'start_date',
+        'end_date',
+        'quota',
+    ];
 
     protected $casts = [
         'registration_start' => 'date',
         'registration_end' => 'date',
-        'event_start' => 'date',
-        'event_end' => 'date',
+        'start_date' => 'date',
+        'end_date' => 'date',
     ];
 
     public function program()
     {
-        return $this->belongsTo(Program::class);
-    }
-
-    public function scopeActive($query)
-    {
-        return $query->where('status', 'open');
+        return $this->belongsTo(Program::class, 'program_id');
     }
 }

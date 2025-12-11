@@ -2,6 +2,10 @@
 @section('meta')
 <meta name="csrf-token" content="{{ csrf_token() }}">
 @endsection
+@section('meta')
+<meta name="csrf-token" content="{{ csrf_token() }}">
+@endsection
+
 @section('style')
 <link rel="stylesheet" href="{{asset('mazer')}}/assets/extensions/datatables.net-bs5/css/dataTables.bootstrap5.min.css">
 <link rel="stylesheet" href="{{asset('mazer')}}/assets/compiled/css/table-datatable-jquery.css">
@@ -28,6 +32,7 @@
                         <tr>
                             <th>No</th>
                             <th>Nama</th>
+                            <th># Jadwal</th>
                             <th>Tanggal</th>
                             <th>Jadwal Info</th>
                             <th>Status</th>
@@ -56,7 +61,7 @@
             processing: true,
             // serverSide: true,
             ajax: "{{route('program.index')}}",
-            columns: [{
+                columns: [{
                     data: 'DT_RowIndex',
                     name: 'DT_RowIndex'
                 },
@@ -64,6 +69,11 @@
                     data: 'title',
                     name: 'title',
                     width: "30vw"
+                },
+                {
+                    data: 'schedules_count',
+                    name: 'schedules_count',
+                    className: 'text-center'
                 },
                 {
                     data: 'created_at',
@@ -110,31 +120,36 @@
     });
 
     function deleteProgram(postId) {
-        var data = {};
-        if (confirm('Apakah Anda yakin ingin menghapus program ini?')) {
-            // Menggunakan Fetch API untuk mengirim permintaan DELETE
-            fetch('/admin/program/' + postId, {
-                    method: 'DELETE',
-                    headers: {
-                        'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').getAttribute('content'),
-                    },
-                })
-                .then(response => {
-                    if (response.ok) {
-                        // Handle respons dari server jika diperlukan
-                        console.log(response);
-
-                    } else {
-                        // Handle kesalahan jika diperlukan
-                        console.error('Terjadi kesalahan:', response.statusText);
-                    }
-                })
-                .catch(error => {
-                    // Handle kesalahan jika diperlukan
-                    console.error(error);
-                });
-        }
-        location.reload();
+        if (!confirm('Apakah Anda yakin ingin menghapus program ini?')) return;
+        const token = '{{ csrf_token() }}';
+        fetch('/admin/program/' + postId, {
+            method: 'DELETE',
+            headers: {
+                'X-CSRF-TOKEN': token,
+                'Accept': 'application/json',
+                'Content-Type': 'application/json'
+            },
+        })
+        .then(async response => {
+            if (!response.ok) {
+                const text = await response.text();
+                throw new Error(text || response.statusText);
+            }
+            return response.json().catch(() => ({}));
+        })
+        .then(data => {
+            Toastify({ text: data.message || 'Program berhasil dihapus', duration: 3000, close: true, gravity: "top", position: "right" }).showToast();
+            // reload datatable if present
+            if (window.$ && $.fn.dataTable && $('#dataTable').length) {
+                $('#dataTable').DataTable().ajax.reload(null, false);
+            } else {
+                location.reload();
+            }
+        })
+        .catch(error => {
+            console.error('Delete error', error);
+            Toastify({ text: 'Gagal menghapus program', duration: 3000, close: true, gravity: "top", position: "right" }).showToast();
+        });
     }
 </script>
 @endsection

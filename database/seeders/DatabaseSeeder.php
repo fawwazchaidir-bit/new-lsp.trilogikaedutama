@@ -24,6 +24,7 @@ class DatabaseSeeder extends Seeder
             UserSeeder::class,
             // CardSeeder::class,
             ProgramSeeder::class,
+            ProgramScheduleSeeder::class,
             ArticleSeeder::class,
             SchemaSeeder::class,
             UnitKompetensiSeeder::class,

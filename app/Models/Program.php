@@ -10,29 +10,10 @@ use Cviebrock\EloquentSluggable\Sluggable;
 class Program extends Model
 {
     use HasFactory, Sluggable;
+    protected $fillable = ['title', 'content', 'image', 'slug', 'status', 'harga', 'link', 'rundown','harga_dp'];
 
-    protected $fillable = [
-        'title',
-        'content',
-        'image',
-        'slug',
-        'status',
-        'start_date',
-        'end_date',
-        'harga',
-        'harga_dp',
-        'harga_diskon',
-        'link',
-        'rundown',
-        'category',
-        'kurikulum',
-        'setifikasi',
-        'quota',
-        'registration_start',
-        'registration_end',
-        'event_start',
-        'event_end',
-    ];
+    // Derived attributes from schedules
+    protected $appends = ['earliest_schedule_start', 'latest_schedule_end'];
 
     public function pesanProgram()
     {
@@ -41,12 +22,20 @@ class Program extends Model
 
     public function schedules()
     {
-        return $this->hasMany(ProgramSchedule::class);
+        return $this->hasMany(ProgramSchedule::class, 'program_id');
     }
 
-    public function activeSchedules()
+    public function getEarliestScheduleStartAttribute()
     {
-        return $this->schedules()->where('status', 'open');
+        $d = $this->schedules()->min('start_date');
+        return $d ? $d : null;
+    }
+
+    public function getLatestScheduleEndAttribute()
+    {
+        $d = $this->schedules()->max('end_date');
+        return $d ? $d : null;
+    }
     }
 
     public function sluggable(): array

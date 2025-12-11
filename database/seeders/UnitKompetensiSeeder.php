@@ -16,10 +16,7 @@ class UnitKompetensiSeeder extends Seeder
      */
     public function run(): void
     {
-        // Simple, easy-to-read seeder:
-        // 1) load the backup file, 2) split it into JSON arrays, 3) iterate rows,
-        //    track the last non-empty "Skema Pelatihan" as parent, 4) find-or-create Schema,
-        //    5) insert UnitKompetensi with non-null `jenis_standar`.
+        
 
         $path = database_path('seeders/backup/jsondata.json');
         if (!File::exists($path)) {
@@ -44,9 +41,10 @@ class UnitKompetensiSeeder extends Seeder
         $this->command?->info('UnitKompetensiSeeder: found ' . count($arrays) . ' array(s) in backup file.');
 
         // Build lookup of existing schemas keyed by normalized title
+        // Keep values as model instances (do not convert to array) so we can access properties later
         $schemaLookup = SchemaModel::all()->keyBy(function ($s) {
             return $this->normalizeTitle($s->judul);
-        })->toArray();
+        });
 
         $inserted = 0;
         $created = 0;
