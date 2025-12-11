@@ -94,7 +94,8 @@ class UnitKompetensiSeeder extends Seeder
                     'kode' => $kode ?: null,
                     'judul' => $judul ?: null,
                     'jenis_standar' => $this->detectJenisStandard($kode),
-                    'schema_id' => $schema->id,
+                    // 'schema_id' => $schema->id,
+                    'schema_id' => is_array($schema) ? $schema['id'] : $schema->id,
                 ]);
                 $inserted++;
             }

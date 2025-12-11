@@ -11,23 +11,26 @@ table td {
 
 table.kompetensi
 {
-    /* border:        dashed 1px #444444; */
+    table-layout: fixed;
+    border-collapse:collapse; 
+    font-size:12px;
 }
+
 
 table.kompetensi th
 {
     border:solid 1px #000000;
-    padding-top: 2px;
-    padding-bottom: 2px;
-    padding-left: 5px;
-    padding-right: 5px;
+    padding: 5px;
+    
     text-align:center;
-    height:20px;
+    height:10px;
 }
 
 table.kompetensi td
 {
     border:solid 1px #000000;
+    padding: 5px;
+    
     
 }
 
@@ -133,38 +136,48 @@ table.kompetensi td
     backimgh="297mm"
     
 >
+<div style="padding:5mm">
+    <table align="center" style="margin-top: 30px;">
+            <tr>
+                <td style="text-align:center; font-size:20px; font-weight:bold;">
+            DAFTAR UNIT KOMPETENSI</td>
+            </tr>
+    </table>
+    <br>
 
-    <div style="padding:20mm;">
-
-        <div style="text-align:center; font-size:20px; font-weight:bold; margin-bottom:8mm">
-            DAFTAR UNIT KOMPETENSI
-        </div>
-
-        <div style="font-size:14px; margin-bottom:5mm;">
-            Acuan: {{ $acuan_skkni }}<br>
-            Durasi:
+    <table align="left" style="font-size:14px; margin-left:10mm;">
+        <tr>
+            <td >
+            Acuan: {{ $acuan_skkni }}</td>
+        </tr>
+        <tr>
+            <td align="left">Durasi:
             {{ \Carbon\Carbon::parse($esertif->program->start_date)->translatedFormat('d') }} -
             {{ \Carbon\Carbon::parse($esertif->program->end_date)->translatedFormat('d F Y') }}
             ({{ $total_jpl }} JPL)
-        </div>
+            </td>
+        </tr>
+    </table>
+    
+    <br>
 
-        <table class="kompetensi" style="width:100%; border-collapse:collapse; font-size:12px;">
+    <table align="left" class="kompetensi" style="margin-left: 10mm">
             <thead>
                 <tr>
-                    <th width="20px">NO</th>
-                    <th width="60px">KODE UNIT</th>
-                    <th width="50%">JUDUL UNIT KOMPETENSI</th>
-                    <th width="20%">JPL</th>
+                    <th >NO</th>
+                    <th >KODE UNIT</th>
+                    <th >JUDUL UNIT KOMPETENSI</th>
+                    <th >JPL</th>
                 </tr>
             </thead>
 
             <tbody>
             @foreach ($unit_kompetensis as $i => $unit)
                 <tr>
-                    <td align="center">{{ $i + 1 }}</td>
-                    <td>{{ $unit->kode }}</td>
-                    <td align="left">{{ $unit->judul }}</td>
-                    <td align="center">8</td>
+                    <td align="center" width="20mm">{{ $i + 1 }}</td>
+                    <td width="20mm" >{{ $unit->kode }}</td>
+                    <td align="left" width="20mm" >{{ $unit->judul }}</td>
+                    <td align="center" width="20mm">8</td>
                 </tr>
             @endforeach
             </tbody>
@@ -175,36 +188,24 @@ table.kompetensi td
                     <td align="center"><strong>{{ $total_jpl }}</strong></td>
                 </tr>
             </tfoot>
-        </table>
-        <br>
+    </table>
 
-        <table>
+        <br>
+        
+    <table align="left" style="margin-left: 10mm; ">
             <tr>
                 <td style="width:28mm; height:38mm; border:1px solid #000; text-align:center; font-size:11px; padding-top:8px;">
                 Pas Foto<br>3x4
                 </td>
-                <td style="font-weight:bold; text-decoration:underline;">
-                    {{ $esertif->peserta->nama }}
+                <td style="font-weight:bold; text-decoration:underline; vertical-align: bottom;  padding-left: 10px; ">
+                    {{ $esertif->peserta->nama }} <br>
                 </td>
             </tr>
             <tr>
                 <td></td>
-                <td>Tanda Tangan Pemilik</td>
+                <td align="left" style="padding-left: 10px;">Tanda Tangan Pemilik</td>
             </tr>
-        </table>
-
-        {{-- <div style="margin-top:20mm; display:flex; justify-content:space-between;">
-            <div style="width:28mm; height:38mm; border:1px solid #000; text-align:center; font-size:11px; padding-top:8px;">
-                Pas Foto<br>3x4
-            </div>
-
-            <div style="text-align:center;">
-                <div style="font-weight:bold; text-decoration:underline;">
-                    {{ $esertif->peserta->nama }}
-                </div>
-                <div>Tanda Tangan Pemilik</div>
-            </div>
-        </div> --}}
+    </table>
 
     </div>
 
