@@ -29,7 +29,7 @@
                         <li><a href="{{ route('page.category.program', 'kerja_sama') }}">Kerja Sama</a></li>
                     </ul>
                 </li>
-                <li><a href="{{ route('page.gallery') }}">Galeri</a></li>
+                <li><a href="{{ route('page.gallery') }}">Portofolio</a></li>
                 <li><a href="{{ route('page.articles') }}">Artikel</a></li>
                 <li><a href="{{ route('page.contact') }}">Kontak</a></li>
 
@@ -39,7 +39,7 @@
                         <li><a href="{{ route('page.privacy_policy') }}">Kebijakan Privasi</a></li>
                         <li><a href="{{ route('page.how.to.register') }}">Cara Daftar</a></li>
                         <li><a href="{{ route('page.how.to.pay') }}">Cara Bayar</a></li>
-                        <!-- <li><a href="#">Bantuan 3</a></li> -->
+                        
                     </ul>
                 </li>
             </ul>
