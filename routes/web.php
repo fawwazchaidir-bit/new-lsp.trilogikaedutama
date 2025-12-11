@@ -131,7 +131,7 @@ Route::middleware('auth')->group(function () {
 
 Route::middleware(['auth', 'role:admin'])->group(function () {
     Route::resource('/admin/card', CardController::class);
-    Route::resource('/admin/program', ProgramController::class);
+    Route::resource('/admin/program', ProgramController::class)->names('admin.program');
     Route::delete('/admin/program-schedule/{programSchedule}', [ProgramScheduleController::class, 'destroy'])->name('program-schedule.destroy');
     Route::resource('/admin/article', ArticleController::class);
 

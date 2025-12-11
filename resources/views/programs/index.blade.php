@@ -19,7 +19,7 @@
         <div class="card">
             <div class="card-header">
                 <h3>Data Program</h3>
-                <a href="{{route('program.create')}}" class="btn btn-success mt-2">Tambah</a>
+                <a href="{{ route('admin.program.create') }}" class="btn btn-success mt-2">Tambah</a>
             </div>
 
             <div class="card-body">
@@ -55,7 +55,7 @@
         $('#dataTable').DataTable({
             processing: true,
             // serverSide: true,
-            ajax: "{{route('program.index')}}",
+            ajax: "{{ route('admin.program.index') }}",
             columns: [{
                     data: 'DT_RowIndex',
                     name: 'DT_RowIndex'

@@ -17,8 +17,6 @@ class Program extends Model
         'image',
         'slug',
         'status',
-        'start_date',
-        'end_date',
         'harga',
         'harga_dp',
         'harga_diskon',
@@ -27,11 +25,9 @@ class Program extends Model
         'category',
         'kurikulum',
         'setifikasi',
-        'quota',
-        'registration_start',
-        'registration_end',
-        'event_start',
-        'event_end',
+        'meta_title',
+        'meta_description',
+        'meta_keywords',
     ];
 
     public function pesanProgram()
@@ -56,5 +52,16 @@ class Program extends Model
                 'source' => 'title',
             ],
         ];
+    }
+
+    // Fallback attributes to keep legacy views working after schedule fields moved
+    public function getStartDateAttribute($value)
+    {
+        return $value ?? optional($this->schedules->first())->event_start;
+    }
+
+    public function getEndDateAttribute($value)
+    {
+        return $value ?? optional($this->schedules->first())->event_end;
     }
 }

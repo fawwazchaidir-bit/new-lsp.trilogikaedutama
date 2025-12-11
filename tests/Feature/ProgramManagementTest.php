@@ -28,8 +28,6 @@ test('admin can create program with schedules', function () {
             'harga' => 500000,
             'harga_dp' => 100000,
             'content' => 'Deskripsi program test',
-            'start_date' => '2025-01-01', // Legacy field, still required/nullable
-            'end_date' => '2025-12-31',
             'link' => 'http://example.com',
             'image' => $image,
             'rundown' => $rundown,
@@ -100,8 +98,6 @@ test('admin can add new schedules when updating program', function () {
             'harga' => 600000,
             'harga_dp' => 150000,
             'content' => 'Updated Content',
-            'start_date' => '2025-01-01',
-            'end_date' => '2025-12-31',
             'link' => 'http://updated.com',
             'status' => 'active',
             // 'image' => $newImage, // Optional in update
