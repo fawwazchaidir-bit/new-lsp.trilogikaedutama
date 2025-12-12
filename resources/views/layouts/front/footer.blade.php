@@ -40,8 +40,8 @@
                 <ul>
                     <li><a href="#">Pelatihan Berbasis Kompetensi</a></li>
                     <li><a href="#">Webinar</a></li>
-                    <li><a href="#">Kelas Alumni</a></li>
-                    <li><a href="#">Kerja Sama</a></li>
+                    <li><a href="#">Kerjasama</a></li>
+                    <li><a href="#">Alumni</a></li>
                 </ul>
             </div>
 
