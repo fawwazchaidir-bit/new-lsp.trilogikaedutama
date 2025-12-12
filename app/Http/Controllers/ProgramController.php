@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Program;
 use App\Models\ProgramSchedule;
+use App\Models\Category;
 use Illuminate\Http\Request;
 // use Illuminate\Support\Facades\Log;
 use Illuminate\Support\HtmlString;
@@ -59,7 +60,8 @@ class ProgramController extends Controller
 	 */
 	public function create()
 	{
-		return view('programs.add_program');
+		$categories = Category::with('children')->whereNull('parent_id')->get();
+		return view('programs.add_program', compact('categories'));
 	}
 
 	/**
@@ -78,6 +80,7 @@ class ProgramController extends Controller
 			'link' => 'nullable|string|max:255',
 			'status' => 'required',
 			'harga_dp' => 'required',
+			'category_id' => 'nullable|exists:categories,id',
 			'curriculum' => 'nullable|json',
 			'meta_title' => 'nullable|string|max:255',
 			'meta_description' => 'nullable|string',
@@ -113,6 +116,7 @@ class ProgramController extends Controller
 			'link' => $validatedData['link'] ?? null,
 			'status' => $validatedData['status'],
 			'harga_dp' => $validatedData['harga_dp'],
+			'category_id' => $validatedData['category_id'] ?? null,
 			'kurikulum' => $validatedData['curriculum'] ?? null,
 			'meta_title' => $validatedData['meta_title'] ?? null,
 			'meta_description' => $validatedData['meta_description'] ?? null,
@@ -152,7 +156,8 @@ class ProgramController extends Controller
 	 */
 	public function edit(Program $program)
 	{
-		return view('programs.edit_program', compact('program'));
+		$categories = Category::with('children')->whereNull('parent_id')->get();
+		return view('programs.edit_program', compact('program', 'categories'));
 	}
 
 	/**
@@ -171,6 +176,7 @@ class ProgramController extends Controller
 			'link' => 'nullable|string|max:255',
 			'status' => 'required',
 			'harga_dp' => 'required',
+			'category_id' => 'nullable|exists:categories,id',
 			'curriculum' => 'nullable|json',
 			'meta_title' => 'nullable|string|max:255',
 			'meta_description' => 'nullable|string',
@@ -218,6 +224,7 @@ class ProgramController extends Controller
 			'link' => $validatedData['link'] ?? null,
 			'status' => $validatedData['status'],
 			'harga_dp' => $validatedData['harga_dp'],
+			'category_id' => $validatedData['category_id'] ?? null,
 			'kurikulum' => $validatedData['curriculum'] ?? null,
 			'meta_title' => $validatedData['meta_title'] ?? null,
 			'meta_description' => $validatedData['meta_description'] ?? null,

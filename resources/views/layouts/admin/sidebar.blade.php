@@ -87,6 +87,9 @@
                                 <a href="{{ route('admin.program.index') }}">Programs</a>
                             </li>
                             <li class="submenu-item ">
+                                <a href="{{ route('admin.categories.index') }}">Kategori</a>
+                            </li>
+                            <li class="submenu-item ">
                                 <a href="{{ route('article.index') }}">Article</a>
                             </li>
                             <li class="submenu-item ">

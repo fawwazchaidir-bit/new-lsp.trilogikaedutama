@@ -56,6 +56,21 @@
                         </div>
                         <div class="col-12">
                             <div class="form-group">
+                                <label for="category_id">Kategori & Subkategori</label>
+                                <select name="category_id" id="category_id" class="form-select">
+                                    <option value="">Pilih subkategori (opsional)</option>
+                                    @foreach(($categories ?? []) as $parent)
+                                        <optgroup label="{{ $parent->name }}">
+                                            @foreach($parent->children as $child)
+                                                <option value="{{ $child->id }}">{{ $child->name }}</option>
+                                            @endforeach
+                                        </optgroup>
+                                    @endforeach
+                                </select>
+                            </div>
+                        </div>
+                        <div class="col-12">
+                            <div class="form-group">
                                 <label for="basicInput">harga</label>
                                 <input type="text" name="harga" class="form-control">
                             </div>

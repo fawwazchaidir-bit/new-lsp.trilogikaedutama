@@ -22,7 +22,8 @@ return new class extends Migration {
             $table->string('link')->unique()->nullable();
             $table->string('rundown')->nullable();
             // new =====================================================
-            $table->string('category')->default('pelatihan_berbasis_kompetensi');
+            // Replace legacy string category with relation to categories table
+            $table->unsignedBigInteger('category_id')->nullable();
             $table->decimal('harga_diskon',14,2)->nullable();
             $table->json('kurikulum')->nullable(); //menggantikan rundown
             $table->enum('setifikasi',['pelatihan','bnsp'])->default('pelatihan');

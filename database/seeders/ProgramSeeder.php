@@ -30,7 +30,7 @@ class ProgramSeeder extends Seeder
                 'harga_diskon',
                 'link',
                 'rundown',
-                'category',
+                // legacy category removed, will map to category_id
                 'kurikulum',
                 'setifikasi',
                 'meta_title',
@@ -39,8 +39,29 @@ class ProgramSeeder extends Seeder
             ]);
 
             // Ensure defaults for new schema fields
-            $programData['category'] = $programData['category'] ?? 'pelatihan_berbasis_kompetensi';
             $programData['setifikasi'] = $programData['setifikasi'] ?? 'pelatihan';
+
+            // Map legacy category string to a subcategory id if available
+            $legacyCategory = $program['category'] ?? null;
+            $categoryId = null;
+            if ($legacyCategory) {
+                // Try match by slug on child categories; fallback to parent Pelatihan berbasis Kompetensi
+                $cat = \App\Models\Category::where('slug', str($legacyCategory)->slug())
+                    ->orWhere(function($q) use ($legacyCategory) {
+                        $q->whereNull('parent_id')->where('slug', str($legacyCategory)->slug());
+                    })->first();
+                if ($cat) {
+                    // If it's a parent, keep null (subcategory selection optional); else set id
+                    $categoryId = $cat->parent_id ? $cat->id : null;
+                }
+            }
+            // Default to any existing subcategory under Pelatihan berbasis Kompetensi if found
+            if (!$categoryId) {
+                $parent = \App\Models\Category::where('slug', 'pelatihan-berbasis-kompetensi')->first();
+                $firstChild = $parent ? $parent->children()->first() : null;
+                $categoryId = $firstChild ? $firstChild->id : null;
+            }
+            $programData['category_id'] = $categoryId;
 
             $programModel = Program::create($programData);
 

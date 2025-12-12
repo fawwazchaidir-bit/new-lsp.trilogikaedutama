@@ -22,13 +22,18 @@ class Program extends Model
         'harga_diskon',
         'link',
         'rundown',
-        'category',
+            'category_id',
         'kurikulum',
         'setifikasi',
         'meta_title',
         'meta_description',
         'meta_keywords',
     ];
+
+        public function category()
+        {
+            return $this->belongsTo(\App\Models\Category::class, 'category_id');
+        }
 
     public function pesanProgram()
     {

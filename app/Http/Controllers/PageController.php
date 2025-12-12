@@ -59,13 +59,36 @@ class PageController extends Controller
     public function programs()
     {
         $programs = Program::orderByDesc('created_at')->paginate(6);
-        // $ads = Program::inRandomOrder()->first();
-        return view('guest.category_program', compact(['programs']));
+        $parents = \App\Models\Category::with('children')->whereNull('parent_id')->orderBy('name')->get();
+        return view('guest.category_program', compact('programs','parents'));
     }
-    public function categoryProgram($category){
-        $programs = Program::where('category', $category)->orderBy('created_at', 'desc')->paginate(6);
-        return view ('guest.category_program', compact('programs'));
-        // dd($programs);
+    public function categoryProgram($slug)
+    {
+        // Normalize route segment: accept underscores and spaces, convert to hyphen slug
+        $normalized = str($slug)->replace('_','-')->slug();
+        // Determine if slug refers to a parent category or a subcategory
+        $parent = \App\Models\Category::whereNull('parent_id')->where('slug', $normalized)->first();
+        if ($parent) {
+            $childIds = $parent->children()->pluck('id');
+            $programs = Program::whereIn('category_id', $childIds)->orderBy('created_at', 'desc')->paginate(6);
+            $subcategories = $parent->children()->orderBy('name')->get();
+            $parents = \App\Models\Category::with('children')->whereNull('parent_id')->orderBy('name')->get();
+            return view('guest.category_program', compact('programs', 'subcategories', 'parent','parents'));
+        }
+
+        $child = \App\Models\Category::whereNotNull('parent_id')->where('slug', $normalized)->first();
+        if ($child) {
+            $programs = Program::where('category_id', $child->id)->orderBy('created_at', 'desc')->paginate(6);
+            $parent = $child->parent;
+            $subcategories = $parent ? $parent->children()->orderBy('name')->get() : collect();
+            $parents = \App\Models\Category::with('children')->whereNull('parent_id')->orderBy('name')->get();
+            return view('guest.category_program', compact('programs', 'subcategories', 'parent', 'child','parents'));
+        }
+
+        // Fallback: no category match, show latest programs
+        $programs = Program::orderBy('created_at', 'desc')->paginate(6);
+        $parents = \App\Models\Category::with('children')->whereNull('parent_id')->orderBy('name')->get();
+        return view('guest.category_program', compact('programs','parents'));
     }
     public function programSlug($slug)
     {

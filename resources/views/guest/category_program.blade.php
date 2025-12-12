@@ -26,29 +26,49 @@
                         <div class="service-box">
                             <h4>Kategori</h4>
                             <div class="services-list">
-                                <a href="{{ route('page.programs', ['category' => 'all']) }}"
-                                    class="{{ request('category') == 'all' ? 'active' : '' }}"><i
-                                        class="bi bi-arrow-right-circle"></i>All
-                                    Program</a>
-                                <a href="{{ route('page.category.program', 'pelatihan_berbasis_kompetensi') }}"
-                                    class="{{ request()->segment(2) == 'pelatihan_berbasis_kompetensi' ? 'active' : '' }}"><i
-                                        class="bi bi-arrow-right-circle"></i><span>Pelatihan berbasis
-                                        Kompetensi</span></a>
-                                <a href="{{ route('page.category.program', 'webinar') }}"
-                                    class="{{ request()->segment(2) == 'webinar' ? 'active' : '' }}"><i
-                                        class="bi bi-arrow-right-circle"></i><span>Webinar</span></a>
-                                <a href="{{ route('page.category.program', 'kelas_internasional') }}"
-                                    class="{{ request()->segment(2) == 'kelas_internasional' ? 'active' : '' }}"><i
-                                        class="bi bi-arrow-right-circle"></i><span>Kelas Kerjasama</span></a>
-                                <a href="{{ route('page.category.program', 'kelas_reguler') }}"
-                                    class="{{ request()->segment(2) == 'kelas_reguler' ? 'active' : '' }}"><i
-                                        class="bi bi-arrow-right-circle"></i><span>Kelas Alumni</span></a>
+                                <a href="{{ route('page.programs') }}" class="{{ request()->routeIs('page.programs') ? 'active' : '' }}">
+                                    <i class="bi bi-arrow-right-circle"></i>All Program
+                                </a>
+                                @foreach(($parents ?? []) as $p)
+                                    <a href="{{ route('page.category.program', $p->slug) }}" class="{{ request()->segment(2) == $p->slug ? 'active' : '' }}">
+                                        <i class="bi bi-arrow-right-circle"></i><span>{{ $p->name }}</span>
+                                    </a>
+                                    @if($p->children->count())
+                                        <div class="ms-4 my-2">
+                                            @foreach($p->children as $c)
+                                                <a href="{{ route('page.category.program', $c->slug) }}" class="d-block {{ request()->segment(2) == $c->slug ? 'active' : '' }}">
+                                                    <i class="bi bi-dot"></i>{{ $c->name }}
+                                                </a>
+                                            @endforeach
+                                        </div>
+                                    @endif
+                                @endforeach
                             </div>
                         </div><!-- End Services List -->
 
                     </div>
 
                     <div class="col-lg-9 ps-lg-3" data-aos="fade-up" data-aos-delay="200">
+                        @if(isset($parent) && !isset($child) && isset($subcategories) && $subcategories->count())
+                            <div class="mb-4">
+                                <h5 class="mb-3">Sub Kategori {{ $parent->name }}</h5>
+                                <div class="row row-cols-1 row-cols-md-3 g-3">
+                                    @foreach($subcategories as $sub)
+                                        <div class="col">
+                                            <a href="{{ route('page.category.program', $sub->slug) }}" class="text-decoration-none">
+                                                <div class="card shadow h-100">
+                                                    <img src="{{ asset('image/templateimgcategory.jpg') }}" alt="{{ $sub->name }}" class="img-fluid rounded-top">
+                                                    <div class="card-body">
+                                                        <h6 class="fw-bold mb-0">{{ $sub->name }}</h6>
+                                                    </div>
+                                                </div>
+                                            </a>
+                                        </div>
+                                    @endforeach
+                                </div>
+                            </div>
+                        @endif
+                        @if(isset($child) || !isset($parent))
                         <div class="row row-cols-1 row-cols-lg-3 g-4">
                             @forelse ($programs as $program)
                                 <div class="col">
@@ -66,12 +86,14 @@
                                 <h4 class="text-center">Program tidak ditemukan</h4>
                             @endforelse
 
-                        </div>
+                        @endif
 
                     </div>
                     <div class="row mt-5">
                         <div class="col-8 mx-auto">
-                            {{ $programs->links() }}
+                            @if(isset($child) || !isset($parent))
+                                {{ $programs->links() }}
+                            @endif
                         </div>
                     </div>
                 </div>
