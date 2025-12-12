@@ -2,9 +2,11 @@
 
 namespace Database\Seeders;
 
-use Illuminate\Database\Seeder;
 use App\Models\Program;
-use Illuminate\Support\Str;
+use Illuminate\Support\Arr;
+use Illuminate\Database\Console\Seeds\WithoutModelEvents;
+use Illuminate\Database\Seeder;
+use Illuminate\Support\Facades\File;
 
 class ProgramSeeder extends Seeder
 {
@@ -13,56 +15,65 @@ class ProgramSeeder extends Seeder
      */
     public function run(): void
     {
-        $programs = [
-            [
-                'title' => 'Pelatihan Instruktur',
-                'content' => 'Pelatihan untuk mengembangkan kemampuan instruktur di bidang pendidikan dan training.',
-                'image' => null,
-                'rundown' => null,
-                'status' => 'active',
-                'harga' => '1500000',
-                'harga_dp' => '500000',
-                'link' => null,
-            ],
-            [
-                'title' => 'Demi Chief',
-                'content' => 'Program Demi Chief: pengembangan kepemimpinan dan manajemen untuk posisi menengah.',
-                'image' => null,
-                'rundown' => null,
-                'status' => 'active',
-                'harga' => '2500000',
-                'harga_dp' => '750000',
-                'link' => null,
-            ],
-            [
-                'title' => 'Desa Wisata',
-                'content' => 'Pelatihan pengembangan desa wisata: pengelolaan destinasi, homestay, dan pemasaran lokal.',
-                'image' => null,
-                'rundown' => null,
-                'status' => 'inactive',
-                'harga' => '1200000',
-                'harga_dp' => '300000',
-                'link' => null,
-            ],
-            [
-                'title' => 'Pelatihan Dasar Kepelatihan',
-                'content' => 'Program dasar untuk calon pelatih dan fasilitator.',
-                'image' => null,
-                'rundown' => null,
-                'status' => 'active',
-                'harga' => '900000',
-                'harga_dp' => '300000',
-                'link' => null,
-            ],
-        ];
+        $json = File::get(database_path('seeders/backup/programs.json'));
+        $programs = json_decode($json, true);
 
-        foreach ($programs as $p) {
-            $program = Program::create(array_merge($p, [
-                'slug' => Str::slug($p['title']) . '-' . Str::random(5),
-            ]));
+        foreach ($programs as $program) {
+            $programData = Arr::only($program, [
+                'title',
+                'content',
+                'image',
+                'slug',
+                'status',
+                'harga',
+                'harga_dp',
+                'harga_diskon',
+                'link',
+                'rundown',
+                // legacy category removed, will map to category_id
+                'kurikulum',
+                'setifikasi',
+                'meta_title',
+                'meta_description',
+                'meta_keywords',
+            ]);
 
-            // Keep programs for schedule seeder or seeder below
+            // Ensure defaults for new schema fields
+            $programData['setifikasi'] = $programData['setifikasi'] ?? 'pelatihan';
+
+            // Map legacy category string to a subcategory id if available
+            $legacyCategory = $program['category'] ?? null;
+            $categoryId = null;
+            if ($legacyCategory) {
+                // Try match by slug on child categories; fallback to parent Pelatihan berbasis Kompetensi
+                $cat = \App\Models\Category::where('slug', str($legacyCategory)->slug())
+                    ->orWhere(function($q) use ($legacyCategory) {
+                        $q->whereNull('parent_id')->where('slug', str($legacyCategory)->slug());
+                    })->first();
+                if ($cat) {
+                    // If it's a parent, keep null (subcategory selection optional); else set id
+                    $categoryId = $cat->parent_id ? $cat->id : null;
+                }
+            }
+            // Default to any existing subcategory under Pelatihan berbasis Kompetensi if found
+            if (!$categoryId) {
+                $parent = \App\Models\Category::where('slug', 'pelatihan-berbasis-kompetensi')->first();
+                $firstChild = $parent ? $parent->children()->first() : null;
+                $categoryId = $firstChild ? $firstChild->id : null;
+            }
+            $programData['category_id'] = $categoryId;
+
+            $programModel = Program::create($programData);
+
+            // Map legacy start/end dates into schedule records
+            $programModel->schedules()->create([
+                'registration_start' => $program['start_date'] ?? null,
+                'registration_end' => $program['end_date'] ?? null,
+                'event_start' => $program['start_date'] ?? null,
+                'event_end' => $program['end_date'] ?? null,
+                'quota' => isset($program['quota']) ? (int) $program['quota'] : 1,
+                'status' => ($program['status'] ?? 'inactive') === 'active' ? 'open' : 'draft',
+            ]);
         }
     }
 }
-

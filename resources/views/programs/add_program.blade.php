@@ -10,7 +10,6 @@
 @endsection
 @section('content')
     <section class="section">
-        <meta name="csrf-token" content="{{ csrf_token() }}">
         <div class="card">
             <div class="card-header">
                 <h4 class="card-title">New Program</h4>
@@ -27,7 +26,7 @@
                         </div>
                     @endif
                 </div>
-                <form id="form" action="{{ route('program.store') }}" method="post" enctype="multipart/form-data">
+                <form id="form" action="{{ route('admin.program.store') }}" method="post" enctype="multipart/form-data">
                     @csrf
                     @method('POST')
                     <div class="row">
@@ -37,7 +36,39 @@
                                 <input type="text" name="title" class="form-control">
                             </div>
                         </div>
-                        <!-- Program-level start/end removed: use schedules (batches) to define dates -->
+                        <div class="col-4">
+                            <label for="basicInput">Status</label>
+                            <div class="d-flex">
+                                <input type="radio" class="btn-check" name="status" id="status-active" value="active" autocomplete="off" checked>
+                                <label class="btn btn-outline-success me-2" for="status-active">Active</label>
+
+                                <input type="radio" class="btn-check" name="status" id="status-inactive" value="inactive" autocomplete="off">
+                                <label class="btn btn-outline-secondary" for="status-inactive">Inactive</label>
+                            </div>
+                        </div>
+                        <div class="col-12">
+                            <div class="d-flex align-items-center justify-content-between mb-2">
+                                <h5>Jadwal</h5>
+                                <button type="button" class="btn btn-success btn-sm" onclick="addScheduleBlock()">+ Tambah Jadwal</button>
+                            </div>
+                            <div id="scheduleContainer"></div>
+                            <small class="text-muted">Wajib minimal satu jadwal.</small>
+                        </div>
+                        <div class="col-12">
+                            <div class="form-group">
+                                <label for="category_id">Kategori & Subkategori</label>
+                                <select name="category_id" id="category_id" class="form-select">
+                                    <option value="">Pilih subkategori (opsional)</option>
+                                    @foreach(($categories ?? []) as $parent)
+                                        <optgroup label="{{ $parent->name }}">
+                                            @foreach($parent->children as $child)
+                                                <option value="{{ $child->id }}">{{ $child->name }}</option>
+                                            @endforeach
+                                        </optgroup>
+                                    @endforeach
+                                </select>
+                            </div>
+                        </div>
                         <div class="col-12">
                             <div class="form-group">
                                 <label for="basicInput">harga</label>
@@ -77,27 +108,6 @@
                             </div>
                         </div>
                         <div class="col-12">
-                            <h5>Jadwal / Batch</h5>
-                            <div class="mb-2">
-                                <div class="row gx-2 align-items-center fw-bold small text-muted">
-                                    <div class="col-md-2">Batch</div>
-                                    <div class="col-md-2">Reg Start</div>
-                                    <div class="col-md-2">Reg End</div>
-                                    <div class="col-md-2">Start</div>
-                                    <div class="col-md-2">End</div>
-                                    <div class="col-md-1">Quota</div>
-                                    <div class="col-md-1">Aksi</div>
-                                </div>
-                            </div>
-
-                            <div id="schedulesContainer"></div>
-
-                            <button type="button" class="btn btn-success my-3" onclick="addSchedule()">+ Tambah
-                                Jadwal</button>
-
-                            <small class="text-muted">Isi beberapa jadwal untuk batch yang berbeda.</small>
-                            <hr>
-
                             <h5>Kurikulum</h5>
                             <div id="accordionContainer"></div>
 
@@ -125,7 +135,7 @@
     <script>
         var toolbarOptions = [
             ['bold', 'italic', 'underline', 'strike'], // toggled buttons
-            ['blockquote', 'link'],
+            ['blockquote', 'link', 'image', 'video'],
             [{
                 'list': 'ordered'
             }, {
@@ -141,47 +151,49 @@
             }],
 
         ];
-        // custom image handler for uploading images to server
-        function quillImageHandler() {
-            // First, allow embedding by URL
-            const urlInput = prompt('Masukkan URL gambar (atau kosongkan untuk memilih file dari komputer):');
-            if (urlInput && urlInput.trim() !== '') {
-                const range = quill.getSelection(true);
-                quill.insertEmbed(range.index, 'image', urlInput.trim());
-                quill.setSelection(range.index + 1);
-                return;
-            }
 
-            // If no URL provided, fall back to file upload
-            const input = document.createElement('input');
-            input.setAttribute('type', 'file');
-            input.setAttribute('accept', 'image/*');
-            input.click();
-            input.onchange = async () => {
-                const file = input.files[0];
-                if (!file) return;
-                const formData = new FormData();
-                formData.append('image', file);
-                const token = document.querySelector('meta[name="csrf-token"]').getAttribute('content');
-                try {
-                    const res = await fetch("{{ route('program.upload_content_image') }}", {
-                        method: 'POST',
-                        headers: { 'X-CSRF-TOKEN': token },
-                        body: formData
-                    });
-                    const data = await res.json();
-                    if (data && data.url) {
-                        const range = quill.getSelection(true);
-                        quill.insertEmbed(range.index, 'image', data.url);
-                        quill.setSelection(range.index + 1);
-                    } else {
-                        alert('Gagal upload gambar.');
-                    }
-                } catch (err) {
-                    console.error(err);
-                    alert('Gagal upload gambar.');
-                }
-            };
+        // Fungsi untuk resize gambar otomatis (max 1080px seperti Instagram)
+        function resizeImage(file, maxWidth = 1080, maxHeight = 1080, quality = 0.9) {
+            return new Promise((resolve, reject) => {
+                var reader = new FileReader();
+                reader.onload = function(e) {
+                    var img = new Image();
+                    img.onload = function() {
+                        var canvas = document.createElement('canvas');
+                        var ctx = canvas.getContext('2d');
+
+                        var width = img.width;
+                        var height = img.height;
+
+                        // Hitung dimensi baru dengan mempertahankan aspect ratio
+                        if (width > height) {
+                            if (width > maxWidth) {
+                                height = Math.round((height * maxWidth) / width);
+                                width = maxWidth;
+                            }
+                        } else {
+                            if (height > maxHeight) {
+                                width = Math.round((width * maxHeight) / height);
+                                height = maxHeight;
+                            }
+                        }
+
+                        canvas.width = width;
+                        canvas.height = height;
+
+                        // Draw image ke canvas dengan ukuran baru
+                        ctx.drawImage(img, 0, 0, width, height);
+
+                        // Convert canvas ke base64 dengan kompresi
+                        var resizedBase64 = canvas.toDataURL('image/jpeg', quality);
+                        resolve(resizedBase64);
+                    };
+                    img.onerror = reject;
+                    img.src = e.target.result;
+                };
+                reader.onerror = reject;
+                reader.readAsDataURL(file);
+            });
         }
 
         var quill = new Quill('#editor', {
@@ -189,77 +201,84 @@
             modules: {
                 toolbar: {
                     container: toolbarOptions,
-                    handlers: { 'image': quillImageHandler }
+                    handlers: {
+                        image: function() {
+                            var choice = prompt('Pilih:\n1 = Upload gambar dari komputer\n2 = Embed dari URL/link gambar\n\nMasukkan 1 atau 2:');
+
+                            if (choice === '1') {
+                                var input = document.createElement('input');
+                                input.setAttribute('type', 'file');
+                                input.setAttribute('accept', 'image/*');
+                                input.click();
+
+                                input.onchange = async function() {
+                                    var file = input.files[0];
+                                    if (file) {
+                                        try {
+                                            // Resize gambar sebelum insert
+                                            var resizedBase64 = await resizeImage(file);
+                                            var range = quill.getSelection();
+                                            quill.insertEmbed(range.index, 'image', resizedBase64);
+                                        } catch (error) {
+                                            console.error('Error resizing image:', error);
+                                            alert('Gagal memproses gambar');
+                                        }
+                                    }
+                                };
+                            } else if (choice === '2') {
+                                var imageUrl = prompt('Masukkan URL gambar:');
+                                if (imageUrl) {
+                                    var range = quill.getSelection();
+                                    quill.insertEmbed(range.index, 'image', imageUrl);
+                                }
+                            }
+                        },
+                        video: function() {
+                            var url = prompt('Masukkan URL embed (YouTube, Vimeo, atau iframe html):');
+                            if (url) {
+                                // Jika input adalah URL YouTube atau Vimeo, konversi ke embed format
+                                if (url.includes('youtube.com') || url.includes('youtu.be')) {
+                                    var videoId = url.split('v=')[1] || url.split('youtu.be/')[1];
+                                    if (videoId) {
+                                        videoId = videoId.split('&')[0];
+                                        var range = quill.getSelection();
+                                        quill.insertEmbed(range.index, 'video', 'https://www.youtube.com/embed/' + videoId);
+                                    }
+                                } else if (url.includes('vimeo.com')) {
+                                    var videoId = url.split('vimeo.com/')[1];
+                                    if (videoId) {
+                                        var range = quill.getSelection();
+                                        quill.insertEmbed(range.index, 'video', 'https://player.vimeo.com/video/' + videoId);
+                                    }
+                                } else {
+                                    // Jika URL custom, anggap sudah dalam format embed
+                                    var range = quill.getSelection();
+                                    quill.insertEmbed(range.index, 'video', url);
+                                }
+                            }
+                        }
+                    }
                 }
             }
         });
 
-        // Helper to detect image URLs (more robust, allows query strings and encoded chars)
-        function isImageUrl(url) {
-            if (!url || typeof url !== 'string') return false;
-            // match URLs ending with image extensions (allow query params and encoded chars)
-            return /https?:\/\/[^\s]+\.(?:png|jpe?g|gif|svg|webp)(?:[\?&][^\s]*)?$/i.test(url.trim());
-        }
-
-        // Replace a found URL range with an image embed
-        function replaceUrlWithImage(url, indexStart, urlLength) {
-            try {
-                quill.deleteText(indexStart, urlLength);
-                quill.insertEmbed(indexStart, 'image', url.trim());
-                quill.setSelection(indexStart + 1);
-            } catch (err) {
-                console.error('replaceUrlWithImage error', err);
-            }
-        }
-
-        // Paste handler: try to extract plain text or fallback to html, convert image URLs
-        quill.root.addEventListener('paste', function(e) {
-            const clipboard = (e.clipboardData || window.clipboardData);
-            const text = clipboard.getData('text') || '';
-            const html = clipboard.getData('text/html') || '';
-
-            // prefer plain text if it looks like a single image URL
-            if (text && isImageUrl(text)) {
-                e.preventDefault();
-                const range = quill.getSelection(true) || { index: quill.getLength() };
-                quill.insertEmbed(range.index, 'image', text.trim());
-                quill.setSelection(range.index + 1);
-                return;
-            }
-
-            // if html contains an <img> tag, let Quill handle it (it will embed)
-            if (html && /<img[^>]+src=["']([^"']+)["']/i.test(html)) {
-                // do nothing special; allow default behavior
-                return;
-            }
-
-            // Otherwise let Quill handle paste normally; the text-change handler below will catch typed/pasted URLs
-        });
-
-        // Text-change handler: convert typed or pasted URLs followed by whitespace/newline into images
-        quill.on('text-change', function(delta, oldDelta, source) {
-            // handle both user typing and paste (Quill may use 'api' for some paste flows)
-            try {
-                const sel = quill.getSelection(true);
-                if (!sel) return;
-                const index = sel.index;
-                if (index === 0) return;
-
-                // Check a window of text before the cursor for a URL
-                const windowSize = 400; // reasonable limit
-                const start = Math.max(0, index - windowSize);
-                const textBefore = quill.getText(start, index - start);
-                // find last URL in the window
-                const urlMatch = textBefore.match(/(https?:\/\/[^\s\)\"']+\.(?:png|jpe?g|gif|svg|webp)(?:\?[^\s\)]*)?)(?:\s|$|\)|\"|')/i);
-                if (urlMatch) {
-                    const url = urlMatch[1];
-                    const matchIndexInWindow = textBefore.lastIndexOf(url);
-                    const absoluteIndex = start + matchIndexInWindow;
-                    // replace only if it's not already an embed at that position
-                    replaceUrlWithImage(url, absoluteIndex, url.length);
+        // Handle paste image dari clipboard
+        document.querySelector('#editor').addEventListener('paste', async function(e) {
+            var items = (e.clipboardData || e.originalEvent.clipboardData).items;
+            for (var i = 0; i < items.length; i++) {
+                if (items[i].kind === 'file' && items[i].type.indexOf('image') !== -1) {
+                    e.preventDefault();
+                    var file = items[i].getAsFile();
+                    try {
+                        // Resize gambar sebelum insert
+                        var resizedBase64 = await resizeImage(file);
+                        var range = quill.getSelection();
+                        quill.insertEmbed(range.index, 'image', resizedBase64);
+                    } catch (error) {
+                        console.error('Error resizing pasted image:', error);
+                        alert('Gagal memproses gambar yang dipaste');
+                    }
                 }
-            } catch (err) {
-                console.error('text-change handler error', err);
             }
         });
 
@@ -276,55 +295,6 @@
 
         let accordionCount = 0;
         let scheduleCount = 0;
-
-        function addSchedule(data = {}) {
-            const container = document.getElementById('schedulesContainer');
-            const idx = scheduleCount++;
-            const row = document.createElement('div');
-            row.classList.add('card', 'p-3', 'mb-2');
-            row.innerHTML = `
-                <div class="row gx-2 gy-2 align-items-center">
-                    <div class="col-md-2">
-                        <input type="text" name="schedules[${idx}][batch]" class="form-control form-control-sm" placeholder="Batch"
-                            value="${data.batch ?? ''}">
-                    </div>
-                    <div class="col-md-2">
-                        <input type="date" name="schedules[${idx}][registration_start]" class="form-control form-control-sm"
-                            value="${data.registration_start ?? ''}">
-                    </div>
-                    <div class="col-md-2">
-                        <input type="date" name="schedules[${idx}][registration_end]" class="form-control form-control-sm"
-                            value="${data.registration_end ?? ''}">
-                    </div>
-                    <div class="col-md-2">
-                        <input type="date" name="schedules[${idx}][start_date]" class="form-control form-control-sm"
-                            value="${data.start_date ?? ''}">
-                    </div>
-                    <div class="col-md-2">
-                        <input type="date" name="schedules[${idx}][end_date]" class="form-control form-control-sm"
-                            value="${data.end_date ?? ''}">
-                    </div>
-                    <div class="col-md-1">
-                        <input type="number" min="0" name="schedules[${idx}][quota]" class="form-control form-control-sm"
-                            value="${data.quota ?? ''}" placeholder="Quota">
-                    </div>
-                    <div class="col-md-1 d-flex">
-                        <button type="button" class="btn btn-danger btn-sm" onclick="this.closest('.card').remove()">Hapus</button>
-                    </div>
-                </div>
-            `;
-            container.appendChild(row);
-        }
-
-        // Auto-add one empty schedule on create page for better UX
-        document.addEventListener('DOMContentLoaded', function() {
-            // Only auto-add if container is empty and we're on the add page (form with method POST)
-            const createForm = document.querySelector('form#form');
-            if (createForm && createForm.method.toLowerCase() === 'post') {
-                // if no existing schedule rows, add one
-                if (!document.getElementById('schedulesContainer').hasChildNodes()) addSchedule();
-            }
-        });
 
         function addAccordion() {
             accordionCount++;
@@ -369,10 +339,59 @@
             button.closest('.row').remove();
         }
 
-        // (removed legacy scheduleBlock functions in favor of schedules[] inputs)
+        function addScheduleBlock() {
+            scheduleCount++;
+            const container = document.getElementById('scheduleContainer');
+
+            const block = document.createElement('div');
+            block.classList.add('card', 'mb-3', 'border', 'border-1');
+            block.innerHTML = `
+                <div class="card-header d-flex justify-content-between align-items-center">
+                    <span>Jadwal ${scheduleCount}</span>
+                    <button type="button" class="btn btn-sm btn-danger" onclick="this.closest('.card').remove()">Hapus</button>
+                </div>
+                <div class="card-body row g-3">
+                    <div class="col-md-6">
+                        <label class="form-label">Registrasi Dibuka</label>
+                        <input type="date" name="schedule_registration_start[]" class="form-control">
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label">Registrasi Ditutup</label>
+                        <input type="date" name="schedule_registration_end[]" class="form-control">
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label">Event Mulai *</label>
+                        <input type="date" name="schedule_event_start[]" class="form-control" required>
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label">Event Selesai *</label>
+                        <input type="date" name="schedule_event_end[]" class="form-control" required>
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label">Quota *</label>
+                        <input type="number" min="1" name="schedule_quota[]" class="form-control" value="1" required>
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label">Status Jadwal</label>
+                        <select name="schedule_status[]" class="form-select">
+                            <option value="open" selected>Open</option>
+                            <option value="draft">Draft</option>
+                            <option value="closed">Closed</option>
+                            <option value="done">Done</option>
+                        </select>
+                    </div>
+                </div>
+            `;
+            container.appendChild(block);
+        }
+
+        // init one schedule block
+        document.addEventListener('DOMContentLoaded', () => {
+            addScheduleBlock();
+        });
 
         // Auto-generate JSON before submit
-        document.getElementById('courseForm').addEventListener('submit', function(e) {
+        document.getElementById('form').addEventListener('submit', function(e) {
             const curriculum = [];
             document.querySelectorAll('#accordionContainer > .card').forEach(section => {
                 const sectionTitle = section.querySelector('[data-section-title]').value.trim();
@@ -399,8 +418,8 @@
                 }
             });
 
-            document.getElementById('curriculumJson').value = JSON.stringify(curriculum, null, 2);
-            // console.log(JSON.stringify(curriculum, null, 2)); // Debug JSON result
+            const jsonString = JSON.stringify(curriculum, null, 2);
+            document.getElementById('curriculumJson').value = jsonString;
         });
     </script>
 @endsection

@@ -16,6 +16,7 @@ use App\Http\Controllers\PortofolioController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\ProgramController;
 use App\Http\Controllers\ProgramScheduleController;
+use App\Http\Controllers\CategoryController;
 use App\Http\Controllers\FbAdsController;
 
 use App\Http\Controllers\SchemaController;
@@ -131,11 +132,11 @@ Route::middleware('auth')->group(function () {
 
 Route::middleware(['auth', 'role:admin'])->group(function () {
     Route::resource('/admin/card', CardController::class);
-    Route::resource('/admin/program', ProgramController::class);
-    // delete single program schedule (if using a schedule controller)
+    Route::resource('/admin/program', ProgramController::class)->names('admin.program');
+
+    // Categories Management
+    Route::resource('/admin/categories', CategoryController::class)->names('admin.categories');
     Route::delete('/admin/program-schedule/{programSchedule}', [ProgramScheduleController::class, 'destroy'])->name('program-schedule.destroy');
-    // upload image endpoint used by Quill editor
-    Route::post('/admin/program/upload-content-image', [ProgramController::class, 'uploadContentImage'])->name('program.upload_content_image');
     Route::resource('/admin/article', ArticleController::class);
 
     Route::resource('/admin/portofolio', PortofolioController::class);

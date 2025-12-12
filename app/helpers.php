@@ -1,5 +1,8 @@
 <?php
 
-function pdf_path($path) {
-    return 'file://'.public_path($path);
+if (!function_exists('pdf_path')) {
+    function pdf_path($path)
+    {
+        return 'file://' . public_path($path);
+    }
 }

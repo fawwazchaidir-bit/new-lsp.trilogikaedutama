@@ -10,10 +10,30 @@ use Cviebrock\EloquentSluggable\Sluggable;
 class Program extends Model
 {
     use HasFactory, Sluggable;
-    protected $fillable = ['title', 'content', 'image', 'slug', 'status', 'harga', 'link', 'rundown','harga_dp'];
 
-    // Derived attributes from schedules
-    protected $appends = ['earliest_schedule_start', 'latest_schedule_end'];
+    protected $fillable = [
+        'title',
+        'content',
+        'image',
+        'slug',
+        'status',
+        'harga',
+        'harga_dp',
+        'harga_diskon',
+        'link',
+        'rundown',
+            'category_id',
+        'kurikulum',
+        'setifikasi',
+        'meta_title',
+        'meta_description',
+        'meta_keywords',
+    ];
+
+        public function category()
+        {
+            return $this->belongsTo(\App\Models\Category::class, 'category_id');
+        }
 
     public function pesanProgram()
     {
@@ -22,20 +42,12 @@ class Program extends Model
 
     public function schedules()
     {
-        return $this->hasMany(ProgramSchedule::class, 'program_id');
+        return $this->hasMany(ProgramSchedule::class);
     }
 
-    public function getEarliestScheduleStartAttribute()
+    public function activeSchedules()
     {
-        $d = $this->schedules()->min('start_date');
-        return $d ? $d : null;
-    }
-
-    public function getLatestScheduleEndAttribute()
-    {
-        $d = $this->schedules()->max('end_date');
-        return $d ? $d : null;
-    }
+        return $this->schedules()->where('status', 'open');
     }
 
     public function sluggable(): array
@@ -45,5 +57,16 @@ class Program extends Model
                 'source' => 'title',
             ],
         ];
+    }
+
+    // Fallback attributes to keep legacy views working after schedule fields moved
+    public function getStartDateAttribute($value)
+    {
+        return $value ?? optional($this->schedules->first())->event_start;
+    }
+
+    public function getEndDateAttribute($value)
+    {
+        return $value ?? optional($this->schedules->first())->event_end;
     }
 }

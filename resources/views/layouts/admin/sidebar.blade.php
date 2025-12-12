@@ -84,7 +84,10 @@
                                 <a href="{{ route('card.index') }}">Cards</a>
                             </li>
                             <li class="submenu-item ">
-                                <a href="{{ route('program.index') }}">Programs</a>
+                                <a href="{{ route('admin.program.index') }}">Programs</a>
+                            </li>
+                            <li class="submenu-item ">
+                                <a href="{{ route('admin.categories.index') }}">Kategori</a>
                             </li>
                             <li class="submenu-item ">
                                 <a href="{{ route('article.index') }}">Article</a>

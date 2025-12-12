@@ -24,6 +24,129 @@
             font-size: 1.2rem;
             /* Ukuran ikon */
         }
+
+        /* Styling konten seperti Blogspot */
+        .program-content {
+            font-size: 16px;
+            line-height: 1.8;
+            color: #333;
+            word-wrap: break-word;
+        }
+
+        /* Styling untuk gambar dalam konten */
+        .program-content img {
+            max-width: 100% !important;
+            height: auto !important;
+            display: block;
+            margin: 20px auto;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        /* Styling paragraf */
+        .program-content p {
+            margin-bottom: 1.2em;
+            text-align: justify;
+        }
+
+        /* Styling heading */
+        .program-content h1,
+        .program-content h2,
+        .program-content h3,
+        .program-content h4,
+        .program-content h5,
+        .program-content h6 {
+            margin-top: 1.5em;
+            margin-bottom: 0.8em;
+            font-weight: 600;
+            line-height: 1.3;
+            color: #222;
+        }
+
+        /* Styling list */
+        .program-content ul,
+        .program-content ol {
+            margin: 1em 0;
+            padding-left: 2em;
+        }
+
+        .program-content li {
+            margin-bottom: 0.5em;
+        }
+
+        /* Styling blockquote */
+        .program-content blockquote {
+            border-left: 4px solid #0d6efd;
+            padding-left: 1em;
+            margin: 1.5em 0;
+            font-style: italic;
+            color: #555;
+        }
+
+        /* Styling link */
+        .program-content a {
+            color: #0d6efd;
+            text-decoration: none;
+        }
+
+        .program-content a:hover {
+            text-decoration: underline;
+        }
+
+        /* Styling video embed */
+        .program-content iframe {
+            max-width: 100%;
+            display: block;
+            margin: 20px auto;
+            border-radius: 8px;
+        }
+
+        /* Styling code */
+        .program-content code {
+            background-color: #f5f5f5;
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9em;
+        }
+
+        .program-content pre {
+            background-color: #f5f5f5;
+            padding: 15px;
+            border-radius: 5px;
+            overflow-x: auto;
+            margin: 1.5em 0;
+        }
+
+        /* Styling table jika ada */
+        .program-content table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1.5em 0;
+        }
+
+        .program-content table th,
+        .program-content table td {
+            border: 1px solid #ddd;
+            padding: 8px 12px;
+            text-align: left;
+        }
+
+        .program-content table th {
+            background-color: #f8f9fa;
+            font-weight: 600;
+        }
+
+        /* Responsive untuk mobile */
+        @media (max-width: 768px) {
+            .program-content {
+                font-size: 15px;
+            }
+
+            .program-content img {
+                margin: 15px auto;
+            }
+        }
     </style>
 @endsection
 @section('content')
@@ -127,7 +250,7 @@
                     <div class="row">
                         <div class="col-10 col-lg-10 mx-auto">
                             <h2>Informasi</h2>
-                            <div class="">
+                            <div class="program-content">
                                 {!! $program->content !!}
                             </div>
                             {{-- <b>Lorem ipsum dolor sit amet: </b>
@@ -149,107 +272,51 @@
                         <div class="col-12 col-lg-10 mx-auto">
                             <h2>Kurikulum</h2>
 
-                            <div class="accordion" id="accordionPanelsStayOpenExample">
-                                <div class="accordion-item">
-                                    <h2 class="accordion-header">
-                                        <button class="accordion-button" type="button" data-bs-toggle="collapse"
-                                            data-bs-target="#panelsStayOpen-collapseOne" aria-expanded="true"
-                                            aria-controls="panelsStayOpen-collapseOne">
-                                            Accordion Item #1
-                                        </button>
-                                    </h2>
-                                    <div id="panelsStayOpen-collapseOne" class="accordion-collapse collapse show">
-                                        <div class="accordion-body">
-                                            <ol>
-                                                <li class="border-bottom mb-3">
-                                                    <div class="d-flex justify-content-between">
-                                                        <div>Lorem ipsum dolor sit amet</div>
-                                                        <div class="">4 JP</div>
-                                                    </div>
-                                                </li>
-                                                <li class="border-bottom mb-3">
-                                                    <div class="d-flex justify-content-between">
-                                                        <div>Lorem ipsum dolor sit amet</div>
-                                                        <div class="">4 JP</div>
-                                                    </div>
-                                                </li>
-                                                <li class="border-bottom mb-3">
-                                                    <div class="d-flex justify-content-between">
-                                                        <div>Lorem ipsum dolor sit amet</div>
-                                                        <div class="">4 JP</div>
-                                                    </div>
-                                                </li>
-                                            </ol>
+                            @php
+                                $kurikulum = json_decode($program->kurikulum, true);
+                            @endphp
+
+                            @if($kurikulum && is_array($kurikulum) && count($kurikulum) > 0)
+                                <div class="accordion" id="accordionKurikulum">
+                                    @foreach($kurikulum as $index => $section)
+                                        <div class="accordion-item">
+                                            <h2 class="accordion-header">
+                                                <button class="accordion-button {{ $index > 0 ? 'collapsed' : '' }}" type="button"
+                                                    data-bs-toggle="collapse"
+                                                    data-bs-target="#kurikulum-{{ $index }}"
+                                                    aria-expanded="{{ $index === 0 ? 'true' : 'false' }}"
+                                                    aria-controls="kurikulum-{{ $index }}">
+                                                    {{ $section['title'] ?? 'Section ' . ($index + 1) }}
+                                                </button>
+                                            </h2>
+                                            <div id="kurikulum-{{ $index }}"
+                                                class="accordion-collapse collapse {{ $index === 0 ? 'show' : '' }}"
+                                                data-bs-parent="#accordionKurikulum">
+                                                <div class="accordion-body">
+                                                    @if(isset($section['materi']) && is_array($section['materi']) && count($section['materi']) > 0)
+                                                        <ol>
+                                                            @foreach($section['materi'] as $materi)
+                                                                <li class="border-bottom mb-3">
+                                                                    <div class="d-flex justify-content-between">
+                                                                        <div>{{ $materi['name'] ?? 'Materi' }}</div>
+                                                                        <div class="">{{ $materi['jp'] ?? '0' }} JP</div>
+                                                                    </div>
+                                                                </li>
+                                                            @endforeach
+                                                        </ol>
+                                                    @else
+                                                        <p class="text-muted">Belum ada materi untuk section ini.</p>
+                                                    @endif
+                                                </div>
+                                            </div>
                                         </div>
-                                    </div>
+                                    @endforeach
                                 </div>
-                                <div class="accordion-item">
-                                    <h2 class="accordion-header">
-                                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
-                                            data-bs-target="#panelsStayOpen-collapseTwo" aria-expanded="false"
-                                            aria-controls="panelsStayOpen-collapseTwo">
-                                            Accordion Item #2
-                                        </button>
-                                    </h2>
-                                    <div id="panelsStayOpen-collapseTwo" class="accordion-collapse collapse">
-                                        <div class="accordion-body">
-                                            <ol>
-                                                <li class="border-bottom mb-3">
-                                                    <div class="d-flex justify-content-between">
-                                                        <div>Lorem ipsum dolor sit amet</div>
-                                                        <div class="">4 JP</div>
-                                                    </div>
-                                                </li>
-                                                <li class="border-bottom mb-3">
-                                                    <div class="d-flex justify-content-between">
-                                                        <div>Lorem ipsum dolor sit amet</div>
-                                                        <div class="">4 JP</div>
-                                                    </div>
-                                                </li>
-                                                <li class="border-bottom mb-3">
-                                                    <div class="d-flex justify-content-between">
-                                                        <div>Lorem ipsum dolor sit amet</div>
-                                                        <div class="">4 JP</div>
-                                                    </div>
-                                                </li>
-                                            </ol>
-                                        </div>
-                                    </div>
+                            @else
+                                <div class="alert alert-info">
+                                    <i class="bi bi-info-circle"></i> Kurikulum untuk program ini sedang dalam proses penyusunan.
                                 </div>
-                                <div class="accordion-item">
-                                    <h2 class="accordion-header">
-                                        <button class="accordion-button collapsed" type="button"
-                                            data-bs-toggle="collapse" data-bs-target="#panelsStayOpen-collapseThree"
-                                            aria-expanded="false" aria-controls="panelsStayOpen-collapseThree">
-                                            Accordion Item #3
-                                        </button>
-                                    </h2>
-                                    <div id="panelsStayOpen-collapseThree" class="accordion-collapse collapse">
-                                        <div class="accordion-body">
-                                            <ol>
-                                                <li class="border-bottom mb-3">
-                                                    <div class="d-flex justify-content-between">
-                                                        <div>Lorem ipsum dolor sit amet</div>
-                                                        <div class="">4 JP</div>
-                                                    </div>
-                                                </li>
-                                                <li class="border-bottom mb-3">
-                                                    <div class="d-flex justify-content-between">
-                                                        <div>Lorem ipsum dolor sit amet</div>
-                                                        <div class="">4 JP</div>
-                                                    </div>
-                                                </li>
-                                                <li class="border-bottom mb-3">
-                                                    <div class="d-flex justify-content-between">
-                                                        <div>Lorem ipsum dolor sit amet</div>
-                                                        <div class="">4 JP</div>
-                                                    </div>
-                                                </li>
-                                            </ol>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
+                            @endif
                         </div>
                     </div>
                 </div>
