@@ -194,7 +194,7 @@ table.kompetensi td
         
     <table align="left" style="margin-left: 10mm; ">
             <tr>
-                <td style="width:28mm; height:38mm; border:1px solid #000; text-align:center; font-size:11px; padding-top:8px;">
+                <td align="left" style="width:28mm; height:38mm;  border:1px solid #000; font-size:11px; padding-top:8px;">
                 Pas Foto<br>3x4
                 </td>
                 <td style="font-weight:bold; text-decoration:underline; vertical-align: bottom;  padding-left: 10px; ">

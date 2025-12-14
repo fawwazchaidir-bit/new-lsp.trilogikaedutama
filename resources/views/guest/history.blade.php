@@ -1,6 +1,70 @@
 @extends('layouts.front.main')
 
+
+
 @section('content')
+
+<!-- Custom CSS -->
+<style>
+.timeline-line {
+    position: absolute;
+    left: 50%;
+    width: 4px;
+    background: #d9d9d9;
+    top: 0;
+    bottom: 0;
+    transform: translateX(-50%);
+    border-radius: 2px;
+}
+.timeline-item {
+    position: relative;
+    width: 50%;
+    padding: 30px 20px;
+}
+.timeline-item.left {
+    float: left;
+    text-align: right;
+}
+.timeline-item.right {
+    float: right;
+    text-align: left;
+}
+.timeline-content {
+    background: #fff;
+    padding: 25px;
+    border-radius: 12px;
+    border: 1px solid #eee;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+}
+.timeline-content img {
+    margin-top: 15px;
+    width: 100%;
+    height: 230px;
+    object-fit: cover;
+    border-radius: 8px;
+}
+.year {
+    font-size: 40px;
+    font-weight: 700;
+    color: #c5161d;
+}
+
+.clearfix::after {
+    content: "";
+    display: block;
+    clear: both;
+}
+
+@media(max-width: 992px){
+    .timeline-line { left: 8px; }
+    .timeline-item {
+        width: 100%;
+        float: none;
+        text-align: left !important;
+    }
+}
+</style>
+
 <main class="main">
 
     <!-- Page Title -->
@@ -21,7 +85,7 @@
     <!-- Section Title -->
     <div class="container section-title" data-aos="fade-up">
             <h2 class="fw-bold">Sejarah Perusahaan</h2>
-        </div>
+    </div>
 
     <!-- Quote -->
     <div class="container">
@@ -43,7 +107,7 @@
     </div>
 
     <!-- Vertical Timeline -->
-    <div class="container position-relative">
+    <div class="container position-relative clearfix">
 
         <!-- Vertical line -->
         <div class="timeline-line"></div>
@@ -105,84 +169,9 @@
 
     </div>
 
-    <!-- JOIN US -->
-    <div class="container text-center my-5" data-aos="fade-up">
-        
-        <a href="{{ route('page.category.program', 'pelatihan_berbasis_kompetensi') }}" class="btn join-btn px-5 py-3 rounded-pill fs-4 text-white">
-            Join Us ↗<i class="fas fa-arrow-right ms-2"></i>
-        </a>
-
-
-    </div>
-
 </section>
-
-<!-- Custom CSS -->
-<style>
-
-.join-btn {
-    background-color: #E41E63; 
-    border: none;
-    transition: 0.3s;
-}
-
-.join-btn:hover {
-    background-color: #c51452; 
-    transform: translateY(-2px);
-}
-
-.timeline-line {
-    position: absolute;
-    left: 50%;
-    width: 4px;
-    background: #d9d9d9;
-    top: 0;
-    bottom: 0;
-    transform: translateX(-50%);
-    border-radius: 2px;
-}
-.timeline-item {
-    position: relative;
-    width: 50%;
-    padding: 30px 20px;
-}
-.timeline-item.left {
-    float: left;
-    text-align: right;
-}
-.timeline-item.right {
-    float: right;
-    text-align: left;
-}
-.timeline-content {
-    background: #fff;
-    padding: 25px;
-    border-radius: 12px;
-    border: 1px solid #eee;
-    box-shadow: 0 4px 12px rgba(0,0,0,0.05);
-}
-.timeline-content img {
-    margin-top: 15px;
-    width: 100%;
-    height: 230px;
-    object-fit: cover;
-    border-radius: 8px;
-}
-.year {
-    font-size: 40px;
-    font-weight: 700;
-    color: #c5161d;
-}
-@media(max-width: 992px){
-    .timeline-line { left: 8px; }
-    .timeline-item {
-        width: 100%;
-        float: none;
-        text-align: left !important;
-    }
-}
-</style>
 
 
 </main>
+
 @endsection

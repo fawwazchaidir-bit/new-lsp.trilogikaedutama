@@ -66,7 +66,7 @@
                             <div class="icon flex-shrink-0"><i class="bi bi-mortarboard"></i></div>
                             <div>
                                 <h4 class="title"><a href="{{ route('page.category.program', 'kelas_internasional') }}"
-                                        class="stretched-link">Kelas Kerjasama</a>
+                                        class="stretched-link">Kerjasama</a>
                                 </h4>
                                 <p class="description">Lorem ipsum dolor sit amet consectetur adipisicing elit. Inventore,
                                     dicta!</p>
@@ -78,7 +78,7 @@
                             <div class="icon flex-shrink-0"><i class="bi bi-house"></i></div>
                             <div>
                                 <h4 class="title"><a href="{{ route('page.category.program', 'kelas_reguler') }}"
-                                        class="stretched-link">Kelas Alumni</a>
+                                        class="stretched-link">Alumni</a>
                                 </h4>
                                 <p class="description">Lorem ipsum dolor sit amet consectetur, adipisicing elit. Similique,
                                     nulla?</p>

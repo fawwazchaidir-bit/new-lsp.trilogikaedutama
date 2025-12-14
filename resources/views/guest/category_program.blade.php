@@ -57,7 +57,28 @@
                                         <div class="col">
                                             <a href="{{ route('page.category.program', $sub->slug) }}" class="text-decoration-none">
                                                 <div class="card shadow h-100">
-                                                    <img src="{{ asset('public\image\templageimgcategory.jpg') }}" alt="{{ $sub->name }}" class="img-fluid rounded-top">
+                                                    @php
+                                                        $catImage = $sub->image ?? null;
+                                                        $isUrl = $catImage && (str_starts_with($catImage, 'http://') || str_starts_with($catImage, 'https://'));
+                                                        $paths = [];
+                                                        if ($catImage) {
+                                                            $paths[] = public_path('image/category/' . $catImage);
+                                                            $paths[] = public_path('image/program/' . $catImage);
+                                                            $paths[] = public_path('image/' . $catImage);
+                                                        }
+                                                        $found = null;
+                                                        foreach ($paths as $p) {
+                                                            if ($p && file_exists($p)) { $found = $p; break; }
+                                                        }
+                                                    @endphp
+                                                    @if($isUrl)
+                                                        <img src="{{ $catImage }}" alt="{{ $sub->name }}" class="img-fluid rounded-top">
+                                                    @elseif($found)
+                                                        @php $rel = str_replace(public_path(), '', $found); $rel = ltrim(str_replace('\\', '/', $rel), '/'); @endphp
+                                                        <img src="{{ asset($rel) }}" alt="{{ $sub->name }}" class="img-fluid rounded-top">
+                                                    @else
+                                                        <img src="{{ asset('image/templageimgcategory.jpg') }}" alt="{{ $sub->name }}" class="img-fluid rounded-top">
+                                                    @endif
                                                     <div class="card-body">
                                                         <h6 class="fw-bold mb-0">{{ $sub->name }}</h6>
                                                     </div>
