@@ -57,7 +57,7 @@
                                         <div class="col">
                                             <a href="{{ route('page.category.program', $sub->slug) }}" class="text-decoration-none">
                                                 <div class="card shadow h-100">
-                                                    <img src="{{ asset('image/templateimgcategory.jpg') }}" alt="{{ $sub->name }}" class="img-fluid rounded-top">
+                                                    <img src="{{ asset('public\image\templageimgcategory.jpg') }}" alt="{{ $sub->name }}" class="img-fluid rounded-top">
                                                     <div class="card-body">
                                                         <h6 class="fw-bold mb-0">{{ $sub->name }}</h6>
                                                     </div>
