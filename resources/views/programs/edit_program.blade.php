@@ -318,16 +318,6 @@
             quill.root.innerHTML = oldContent;
         }
 
-        // Sebelum submit, pastikan content terisi di textarea
-        document.querySelector('#form').addEventListener('submit', function(e) {
-            var quillContent = quill.root.innerHTML;
-            if (!quillContent || quillContent.trim() === '<p><br></p>') {
-                // Jika kosong, gunakan konten lama
-                quillContent = oldContent;
-            }
-            document.querySelector('#quill-content').value = quillContent;
-        });
-
         // Handle paste image dari clipboard
         document.querySelector('#editor').addEventListener('paste', async function(e) {
             var items = (e.clipboardData || e.originalEvent.clipboardData).items;
@@ -535,8 +525,13 @@
             loadExistingKurikulum();
         });
 
-        // Auto-generate JSON before submit
+        // Auto-generate JSON and content before submit
         document.getElementById('form').addEventListener('submit', function(e) {
+            // 1. Capture Quill content first
+            var quillContent = quill.root.innerHTML;
+            document.querySelector('#quill-content').value = quillContent;
+
+            // 2. Generate curriculum JSON
             const curriculum = [];
 
             document.querySelectorAll('#accordionContainer > .card').forEach(section => {
