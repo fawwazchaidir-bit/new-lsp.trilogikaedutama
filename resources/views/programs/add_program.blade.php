@@ -10,22 +10,8 @@
 @endsection
 @section('content')
     <section class="section">
-        <div class="card">
-            <div class="card-header">
-                <h4 class="card-title">New Program</h4>
-            </div>
-            <div class="card-body">
-                <div class="row mb-3">
-                    @if ($errors->any())
-                        <div class="alert alert-danger">
-                            <ul>
-                                @foreach ($errors->all() as $error)
-                                    <li>{{ $error }}</li>
-                                @endforeach
-                            </ul>
-                        </div>
-                    @endif
-                </div>
+        <div class="row">
+            <div class="col-12">
                 <form id="form" action="{{ route('admin.program.store') }}" method="post" enctype="multipart/form-data">
                     @csrf
                     @method('POST')
@@ -46,14 +32,7 @@
                                 <label class="btn btn-outline-secondary" for="status-inactive">Inactive</label>
                             </div>
                         </div>
-                        <div class="col-12">
-                            <div class="d-flex align-items-center justify-content-between mb-2">
-                                <h5>Jadwal</h5>
-                                <button type="button" class="btn btn-success btn-sm" onclick="addScheduleBlock()">+ Tambah Jadwal</button>
-                            </div>
-                            <div id="scheduleContainer"></div>
-                            <small class="text-muted">Wajib minimal satu jadwal.</small>
-                        </div>
+
                         <div class="col-12">
                             <div class="form-group">
                                 <label for="category_id">Kategori & Subkategori</label>
@@ -67,6 +46,18 @@
                                         </optgroup>
                                     @endforeach
                                 </select>
+                            </div>
+                        </div>
+                        <div class="col-6">
+                            <div class="form-group">
+                                <label for="start_date">Tanggal Mulai</label>
+                                <input type="date" name="start_date" id="start_date" class="form-control">
+                            </div>
+                        </div>
+                        <div class="col-6">
+                            <div class="form-group">
+                                <label for="end_date">Tanggal Selesai</label>
+                                <input type="date" name="end_date" id="end_date" class="form-control">
                             </div>
                         </div>
                         <div class="col-12">
@@ -339,56 +330,9 @@
             button.closest('.row').remove();
         }
 
-        function addScheduleBlock() {
-            scheduleCount++;
-            const container = document.getElementById('scheduleContainer');
+        // Jadwal dikelola terpisah pada halaman manajemen jadwal.
 
-            const block = document.createElement('div');
-            block.classList.add('card', 'mb-3', 'border', 'border-1');
-            block.innerHTML = `
-                <div class="card-header d-flex justify-content-between align-items-center">
-                    <span>Jadwal ${scheduleCount}</span>
-                    <button type="button" class="btn btn-sm btn-danger" onclick="this.closest('.card').remove()">Hapus</button>
-                </div>
-                <div class="card-body row g-3">
-                    <div class="col-md-6">
-                        <label class="form-label">Registrasi Dibuka</label>
-                        <input type="date" name="schedule_registration_start[]" class="form-control">
-                    </div>
-                    <div class="col-md-6">
-                        <label class="form-label">Registrasi Ditutup</label>
-                        <input type="date" name="schedule_registration_end[]" class="form-control">
-                    </div>
-                    <div class="col-md-6">
-                        <label class="form-label">Event Mulai *</label>
-                        <input type="date" name="schedule_event_start[]" class="form-control" required>
-                    </div>
-                    <div class="col-md-6">
-                        <label class="form-label">Event Selesai *</label>
-                        <input type="date" name="schedule_event_end[]" class="form-control" required>
-                    </div>
-                    <div class="col-md-6">
-                        <label class="form-label">Quota *</label>
-                        <input type="number" min="1" name="schedule_quota[]" class="form-control" value="1" required>
-                    </div>
-                    <div class="col-md-6">
-                        <label class="form-label">Status Jadwal</label>
-                        <select name="schedule_status[]" class="form-select">
-                            <option value="open" selected>Open</option>
-                            <option value="draft">Draft</option>
-                            <option value="closed">Closed</option>
-                            <option value="done">Done</option>
-                        </select>
-                    </div>
-                </div>
-            `;
-            container.appendChild(block);
-        }
-
-        // init one schedule block
-        document.addEventListener('DOMContentLoaded', () => {
-            addScheduleBlock();
-        });
+        // Tidak ada inisialisasi jadwal di form program.
 
         // Auto-generate JSON before submit
         document.getElementById('form').addEventListener('submit', function(e) {

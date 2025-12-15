@@ -82,15 +82,11 @@ class ProgramController extends Controller
 			'harga_dp' => 'required',
 			'category_id' => 'nullable|exists:categories,id',
 			'curriculum' => 'nullable|json',
+			'start_date' => 'nullable|date',
+			'end_date' => 'nullable|date|after_or_equal:start_date',
 			'meta_title' => 'nullable|string|max:255',
 			'meta_description' => 'nullable|string',
 			'meta_keywords' => 'nullable|string',
-			'schedule_registration_start.*' => 'date',
-			'schedule_registration_end.*' => 'date',
-			'schedule_event_start.*' => 'date',
-			'schedule_event_end.*' => 'date',
-			'schedule_quota.*' => 'integer|min:1',
-			'schedule_status.*' => 'in:draft,open,closed,done',
 		]);
 
 		if ($request->hasFile('image')) {
@@ -118,27 +114,14 @@ class ProgramController extends Controller
 			'harga_dp' => $validatedData['harga_dp'],
 			'category_id' => $validatedData['category_id'] ?? null,
 			'kurikulum' => $validatedData['curriculum'] ?? null,
+			'start_date' => $validatedData['start_date'] ?? null,
+			'end_date' => $validatedData['end_date'] ?? null,
 			'meta_title' => $validatedData['meta_title'] ?? null,
 			'meta_description' => $validatedData['meta_description'] ?? null,
 			'meta_keywords' => $validatedData['meta_keywords'] ?? null,
 		]);
 
-		$scheduleStarts = $request->input('schedule_event_start', []);
-		foreach ($scheduleStarts as $idx => $eventStart) {
-			if (!$eventStart) {
-				continue;
-			}
-
-			ProgramSchedule::create([
-				'program_id' => $program->id,
-				'registration_start' => $request->input('schedule_registration_start.' . $idx),
-				'registration_end' => $request->input('schedule_registration_end.' . $idx),
-				'event_start' => $eventStart,
-				'event_end' => $request->input('schedule_event_end.' . $idx),
-				'quota' => $request->input('schedule_quota.' . $idx, 1),
-				'status' => $request->input('schedule_status.' . $idx, 'open'),
-			]);
-		}
+		// Jadwal dikelola di halaman terpisah.
 
 		return redirect()->route('admin.program.index')->with('success', 'Program berhasil ditambahkan');
 	}
@@ -178,13 +161,13 @@ class ProgramController extends Controller
 			'harga_dp' => 'required',
 			'category_id' => 'nullable|exists:categories,id',
 			'curriculum' => 'nullable|json',
+			'start_date' => 'nullable|date',
+			'end_date' => 'nullable|date|after_or_equal:start_date',
 			'meta_title' => 'nullable|string|max:255',
 			'meta_description' => 'nullable|string',
 			'meta_keywords' => 'nullable|string',
-			'schedule_registration_start.*' => 'date|nullable',
-			'schedule_registration_end.*' => 'date|nullable',
-			'schedule_event_start.*' => 'date|nullable',
-			'schedule_event_end.*' => 'date|nullable',
+			'schedule_start_time.*' => 'datetime|nullable',
+			'schedule_end_time.*' => 'datetime|nullable',
 			'schedule_quota.*' => 'integer|min:1|nullable',
 			'schedule_status.*' => 'in:draft,open,closed,done|nullable',
 		]);
@@ -214,7 +197,6 @@ class ProgramController extends Controller
 		}
 
 		// Update program termasuk kurikulum
-		// Debug logging removed
 		$program->update([
 			'title' => $validatedData['title'],
 			'harga' => $validatedData['harga'],
@@ -226,49 +208,14 @@ class ProgramController extends Controller
 			'harga_dp' => $validatedData['harga_dp'],
 			'category_id' => $validatedData['category_id'] ?? null,
 			'kurikulum' => $validatedData['curriculum'] ?? null,
+			'start_date' => $validatedData['start_date'] ?? null,
+			'end_date' => $validatedData['end_date'] ?? null,
 			'meta_title' => $validatedData['meta_title'] ?? null,
 			'meta_description' => $validatedData['meta_description'] ?? null,
 			'meta_keywords' => $validatedData['meta_keywords'] ?? null,
 		]);
 
-		$eventStarts = $request->input('schedule_event_start', []);
-		$scheduleIds = $request->input('schedule_id', []);
-		$registrationStarts = $request->input('schedule_registration_start', []);
-		$registrationEnds = $request->input('schedule_registration_end', []);
-		$eventEnds = $request->input('schedule_event_end', []);
-		$quotas = $request->input('schedule_quota', []);
-		$statuses = $request->input('schedule_status', []);
-
-		$keepIds = [];
-
-		foreach ($eventStarts as $index => $eventStart) {
-			if (!$eventStart) {
-				continue;
-			}
-
-			$payload = [
-				'registration_start' => $registrationStarts[$index] ?? null,
-				'registration_end' => $registrationEnds[$index] ?? null,
-				'event_start' => $eventStart,
-				'event_end' => $eventEnds[$index] ?? null,
-				'quota' => $quotas[$index] ?? 1,
-				'status' => $statuses[$index] ?? 'draft',
-			];
-
-			$scheduleId = $scheduleIds[$index] ?? null;
-
-			if ($scheduleId) {
-				$program->schedules()->where('id', $scheduleId)->update($payload);
-				$keepIds[] = $scheduleId;
-			} else {
-				$new = $program->schedules()->create($payload);
-				$keepIds[] = $new->id;
-			}
-		}
-
-		if (!empty($keepIds)) {
-			$program->schedules()->whereNotIn('id', $keepIds)->delete();
-		}
+		// Jadwal dikelola di halaman terpisah.
 
 		return redirect()->route('admin.program.index')->with('success', 'Program berhasil diperbarui');
 	}

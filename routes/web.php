@@ -136,7 +136,13 @@ Route::middleware(['auth', 'role:admin'])->group(function () {
 
     // Categories Management
     Route::resource('/admin/categories', CategoryController::class)->names('admin.categories');
-    Route::delete('/admin/program-schedule/{programSchedule}', [ProgramScheduleController::class, 'destroy'])->name('program-schedule.destroy');
+    // Program Schedules Management (separated UI)
+    Route::get('/admin/program/{program}/schedules', [ProgramScheduleController::class, 'index'])->name('admin.program.schedules.index');
+    Route::get('/admin/program/{program}/schedules/create', [ProgramScheduleController::class, 'create'])->name('admin.program.schedules.create');
+    Route::post('/admin/program/{program}/schedules', [ProgramScheduleController::class, 'store'])->name('admin.program.schedules.store');
+    Route::get('/admin/program-schedules/{schedule}/edit', [ProgramScheduleController::class, 'edit'])->name('admin.program.schedules.edit');
+    Route::patch('/admin/program-schedules/{schedule}', [ProgramScheduleController::class, 'update'])->name('admin.program.schedules.update');
+    Route::delete('/admin/program-schedules/{programSchedule}', [ProgramScheduleController::class, 'destroy'])->name('admin.program.schedules.destroy');
     Route::resource('/admin/article', ArticleController::class);
 
     Route::resource('/admin/portofolio', PortofolioController::class);
@@ -198,3 +204,27 @@ Route::get('/cek-imagick', function () {
 });
 
 require __DIR__ . '/auth.php';
+
+// Local debug route to inspect program data quickly
+if (app()->environment('local')) {
+    Route::get('/debug/program/{program}', function (\App\Models\Program $program) {
+        $program->load('schedules');
+        return response()->json([
+            'id' => $program->id,
+            'title' => $program->title,
+            'start_date_attr' => $program->getAttributes()['start_date'] ?? null,
+            'end_date_attr' => $program->getAttributes()['end_date'] ?? null,
+            'start_date_accessor' => optional($program->start_date) instanceof \Carbon\Carbon ? $program->start_date->toDateTimeString() : (string) $program->start_date,
+            'end_date_accessor' => optional($program->end_date) instanceof \Carbon\Carbon ? $program->end_date->toDateTimeString() : (string) $program->end_date,
+            'kurikulum' => $program->kurikulum,
+            'schedules' => $program->schedules->map(function ($s) {
+                return [
+                    'id' => $s->id,
+                    'start_time' => optional($s->start_time)->toDateTimeString(),
+                    'end_time' => optional($s->end_time)->toDateTimeString(),
+                    'status' => $s->status,
+                ];
+            })->values(),
+        ]);
+    })->name('debug.program');
+}
