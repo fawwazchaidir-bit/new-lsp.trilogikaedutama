@@ -23,7 +23,7 @@
                     <ul>
                         <li><a href="{{ route('page.category.program', 'pelatihan_berbasis_kompetensi') }}">Pelatihan
                                 Berbasis Kompetensi</a></li>
-                        <li><a href="{{ route('page.category.program', 'webinar') }}">Webinar</a></li>
+                        <li><a href="{{ route('page.category.program', 'seminar') }}">Seminar</a></li>
                         <li><a href="{{ route('page.category.program', 'kelas_alumni') }}">Kelas Alumni</a>
                         </li>
                         <li><a href="{{ route('page.category.program', 'kerja_sama') }}">Kerja Sama</a></li>

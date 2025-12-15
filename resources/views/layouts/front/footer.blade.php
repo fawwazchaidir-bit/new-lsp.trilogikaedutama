@@ -39,7 +39,7 @@
                 <h4>Program Populer</h4>
                 <ul>
                     <li><a href="#">Pelatihan Berbasis Kompetensi</a></li>
-                    <li><a href="#">Webinar</a></li>
+                    <li><a href="#">Seminar</a></li>
                     <li><a href="#">Kerjasama</a></li>
                     <li><a href="#">Alumni</a></li>
                 </ul>

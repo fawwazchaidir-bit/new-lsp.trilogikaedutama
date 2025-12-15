@@ -53,8 +53,8 @@
                         <div class="service-item d-flex">
                             <div class="icon flex-shrink-0"><i class="bi bi-camera-video"></i></div>
                             <div>
-                                <h4 class="title"><a href="{{ route('page.category.program', 'webinar') }}"
-                                        class="stretched-link">Webinar</a></h4>
+                                <h4 class="title"><a href="{{ route('page.category.program', 'seminar') }}"
+                                        class="stretched-link">Seminar</a></h4>
                                 <p class="description">Lorem ipsum dolor, sit amet consectetur adipisicing elit. Quos, ea.
                                 </p>
                             </div>
@@ -66,7 +66,7 @@
                             <div class="icon flex-shrink-0"><i class="bi bi-mortarboard"></i></div>
                             <div>
                                 <h4 class="title"><a href="{{ route('page.category.program', 'kelas_internasional') }}"
-                                        class="stretched-link">Kerjasama</a>
+                                        class="stretched-link">Kerja Sama</a>
                                 </h4>
                                 <p class="description">Lorem ipsum dolor sit amet consectetur adipisicing elit. Inventore,
                                     dicta!</p>
