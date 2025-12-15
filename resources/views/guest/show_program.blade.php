@@ -206,8 +206,9 @@
                                 <div class="d-flex gap-2">
                                     <!-- <a href="" class="btn btn-primary-2 px-4">Daftar Sekarang</a> -->
                                     <a href="#informasi" class="btn btn-outline-primary-2">Informasi</a>
-                                    <a href="#peluangKarir" class="btn btn-outline-primary-2">Peluang Karir</a>
+                                    {{-- <a href="#peluangKarir" class="btn btn-outline-primary-2">Peluang Karir</a> --}}
                                     <a href="#kurikulum" class="btn btn-outline-primary-2">Kurikulum</a>
+                                    <a href="#jadwal" class="btn btn-outline-primary-2">Jadwal</a>
                                     <a href="#instruktur" class="btn btn-outline-primary-2">Instruktur</a>
                                 </div>
                             </div>
@@ -232,7 +233,8 @@
                                     <p class="text-center text-secondary">
                                         Daftarkan dirimu sekarang dan dapatkan harga spesial
                                     </p>
-                                    <a href="{{ route('mendaftar.program', $program->link) }}"
+                                    {{-- <a href="{{ route('mendaftar.program', $program->link) }}" --}}
+                                    <a href="#jadwal"
                                         class="btn btn-primary-2 w-100 align-self-end">Pilih Jadwal & Daftar</a>
                                 </div>
                             </div>
@@ -341,7 +343,24 @@
                                                     </div>
                                                     <p class="mb-1"><i class="bi bi-calendar2-plus"></i> Registrasi: {{ optional($schedule->registration_start)->format('d M Y') }} - {{ optional($schedule->registration_end)->format('d M Y') }}</p>
                                                     <p class="mb-2"><i class="bi bi-calendar3"></i> Event: {{ optional($schedule->event_start)->format('d M Y') }} - {{ optional($schedule->event_end)->format('d M Y') }}</p>
-                                                    <a class="btn btn-outline-primary w-100" href="{{ route('mendaftar.program', $program->link) }}?schedule_id={{ $schedule->id }}">Pilih Jadwal Ini</a>
+                                                    {{-- <a class="btn btn-outline-primary w-100" href="{{ route('mendaftar.program', $program->link) }}?schedule_id={{ $schedule->id }}">Pilih Jadwal Ini</a> --}}
+                                                    {{-- coba start --}}
+                                                        @php
+                                                            $today = \Carbon\Carbon::today();
+                                                        @endphp
+
+                                                        @if($schedule->registration_end && $today->lte($schedule->registration_end))
+                                                            <a class="btn btn-outline-primary w-100"
+                                                            href="{{ route('mendaftar.program', $program->link) }}?schedule_id={{ $schedule->id }}">
+                                                                Pilih Jadwal Ini
+                                                            </a>
+                                                        @else
+                                                            <button class="btn btn-secondary w-100" disabled>
+                                                                Maaf, Pendaftaran Ditutup
+                                                            </button>
+                                                        @endif
+                                                    {{-- coba end --}}
+                                                
                                                 </div>
                                             </div>
                                         </div>
