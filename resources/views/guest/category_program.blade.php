@@ -1,25 +1,63 @@
 @extends('layouts.front.main')
 @section('content')
+
+<style>
+.card-img-wrapper {
+    aspect-ratio: 16 / 9;
+    height: auto;
+    /* height: 250px;  */
+    /* overflow: hidden; */
+}
+
+.card-img-wrapper img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;          /* crop rapi */
+}
+
+/* Judul max 2 baris */
+.card-title,
+.card-body h6 {
+    display: "-webkit-box;";
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    min-height: 3em;
+}
+
+/* Dorong tombol ke bawah */
+.card-body {
+    display: flex;
+    flex-direction: column;
+}
+
+.card-body a {
+    margin-top: auto;
+}
+</style>
+
     <main class="main">
-        <!-- Page Title -->
-        <div class="page-title" data-aos="fade" style="margin-top: 100px">
-            <div class="container d-lg-flex justify-content-between align-items-center">
-                <h1 class="mb-2 mb-lg-0">Service Details</h1>
-                <nav class="breadcrumbs">
-                    <ol>
-                        <li><a href="index.html">Home</a></li>
-                        <li class="current">Service Details</li>
-                    </ol>
-                </nav>
-            </div>
-        </div><!-- End Page Title -->
+
+    <!-- Page Title -->
+    <div class="page-title" data-aos="fade">
+        <div class="container d-lg-flex justify-content-between align-items-center">
+            <nav class="breadcrumbs">
+                <ol>
+                    <li><a href="{{ route('page.home') }}">Home</a></li>
+                    <li class="current">Program</li>
+                </ol>
+            </nav>
+        </div>
+    </div>
+        <!-- End Page Title -->
 
         <!-- Service Details Section -->
         <section id="service-details" class="service-details section">
 
             <div class="container-fluid">
 
-                <div class="row gy-5 px-5">
+                {{-- <div class="row gy-5 px-5"> --}}
+                <div class="row gy-5 px-1 px-md-5">
 
                     <div class="col-lg-3" data-aos="fade-up" data-aos-delay="100">
 
@@ -44,7 +82,8 @@
                                     @endif
                                 @endforeach
                             </div>
-                        </div><!-- End Services List -->
+                        </div>
+                        <!-- End Services List -->
 
                     </div>
 
@@ -93,13 +132,26 @@
                         <div class="row row-cols-1 row-cols-lg-3 g-4">
                             @forelse ($programs as $program)
                                 <div class="col">
-                                    <div class="card shadow">
-                                        <img src="{{ asset('image/program/' . $program->image) }}" alt=""
-                                            class="img-fluid rounded-top">
+                                    <div class="card shadow h-100 d-flex flex-column">
+                                        {{-- <img src="{{ asset('image/program/' . $program->image) }}" alt=""
+                                            class="img-fluid rounded-top"> --}}
+                                            <div class="card-img-wrapper">
+                                                <img src="{{ asset('image/program/' . $program->image) }}"
+                                                    alt="{{ $program->title }}"
+                                                    class="card-img-top">
+                                            </div>
                                         <div class="card-body">
-                                            <h6 class="fw-bold mb-3">{{ $program->title }}</h6>
+                                            {{-- <h6 class="fw-bold mb-3">{{ $program->title }}</h6>
                                             <a href="{{ route('program.slug', $program->slug) }}"
-                                                class="btn btn-primary-2">Daftar Sekarang</a>
+                                                class="btn btn-primary-2">Selengkapnya</a> --}}
+                                            <h6 class="fw-bold card-title mb-3">
+                                                {{ $program->title }}
+                                            </h6>
+
+                                            <a href="{{ route('program.slug', $program->slug) }}"
+                                            class="btn btn-primary-2">
+                                            Selengkapnya
+                                            </a>
                                         </div>
                                     </div>
                                 </div>

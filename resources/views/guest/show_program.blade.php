@@ -153,7 +153,20 @@
     <main class="main">
 
         <!-- Page Title -->
-        <div class="page-title" data-aos="fade">
+    <div class="page-title" data-aos="fade">
+        <div class="container d-lg-flex justify-content-between align-items-center">
+            <nav class="breadcrumbs">
+                <ol>
+                    <li><a href="{{ route('page.home') }}">Home</a></li>
+                    <li><a href="{{ route('page.programs') }}">Program</a></li>
+                    <li class="current">Program Details</li>
+                </ol>
+            </nav>
+        </div>
+    </div>
+
+        <!-- Page Title -->
+        {{-- <div class="page-title" data-aos="fade">
             <div class="container d-lg-flex justify-content-between align-items-center">
                 <!-- <h1 class="mb-2 mb-lg-0">Starter Page</h1> -->
                 <nav class="breadcrumbs">
@@ -163,11 +176,13 @@
                     </ol>
                 </nav>
             </div>
-        </div><!-- End Page Title -->
+        </div> --}}
+        <!-- End Page Title -->
 
         <!-- Starter Section Section -->
         <section id="starter-section" class="starter-section section ">
             <div class="container-fluid">
+
                 @if($program->status !== 'active')
                     <div class="row px-4 mb-4">
                         <div class="col-12 col-lg-9 mx-auto">
@@ -182,8 +197,9 @@
                     </div>
                 @endif
                 <div class="row gy-3 px-4">
-                    <div class="col-12 col-lg-3">
-                        <img src="{{ asset('image/program/' . $program->image) }}" class="img-fluid rounded" alt="">
+
+                {{-- <div class="row gy-3 px-4"> --}}
+                    <div class="row gy-3 px-1 px-md-4">
                     </div>
                     <div class="col-12 col-lg-6 mb-4 ps-3 d-flex flex-column justify-content-between">
                         <div class="row">
@@ -216,18 +232,22 @@
                         <div class="row">
                             <div class="col-12 g-2">
 
-                                <div class="d-flex gap-2">
+                                
+                                {{-- <div class="d-flex gap-2"> --}}
+                                <div class="d-flex flex-wrap gap-2">
                                     <!-- <a href="" class="btn btn-primary-2 px-4">Daftar Sekarang</a> -->
-                                    <a href="#informasi" class="btn btn-outline-primary-2">Informasi</a>
+                                    <a href="#informasi" class="btn btn-outline-primary-2 flex-fill flex-md-grow-0">Informasi</a>
+                                    {{-- <a href="#informasi" class="btn btn-outline-primary-2">Informasi</a> --}}
                                     {{-- <a href="#peluangKarir" class="btn btn-outline-primary-2">Peluang Karir</a> --}}
-                                    <a href="#kurikulum" class="btn btn-outline-primary-2">Kurikulum</a>
-                                    <a href="#jadwal" class="btn btn-outline-primary-2">Jadwal</a>
-                                    <a href="#instruktur" class="btn btn-outline-primary-2">Instruktur</a>
+                                    <a href="#kurikulum" class="btn btn-outline-primary-2 flex-fill flex-md-grow-0">Kurikulum</a>
+                                    <a href="#jadwal" class="btn btn-outline-primary-2 flex-fill flex-md-grow-0">Jadwal</a>
+                                    <a href="#instruktur" class="btn btn-outline-primary-2 flex-fill flex-md-grow-0">Instruktur</a>
                                 </div>
                             </div>
                         </div>
                     </div>
-                    <div class="col-12 col-lg-3 d-flex justify-content-center align-items-baseline">
+                    {{-- <div class="col-12 col-lg-3 d-flex justify-content-center align-items-baseline"> --}}
+                        <div class="col-12 col-lg-3 d-flex justify-content-center justify-content-lg-start align-items-start">
                         <div class="card p-2 shadow">
                             <div class="card-body">
                                 {{-- <div class="d-flex justify-content-between ">
@@ -269,7 +289,8 @@
             <section id="informasi" class="informasi section ">
                 <div class="container">
                     <div class="row">
-                        <div class="col-10 col-lg-10 mx-auto">
+                        {{-- <div class="col-10 col-lg-10 mx-auto"> --}}
+                        <div class="col-12 col-lg-10 mx-auto">
                             <h2>Informasi</h2>
                             <div class="program-content">
                                 {!! $program->content !!}
@@ -391,32 +412,40 @@
 
             <section id="instruktur" class="instruktur">
                 <div class="container">
+                    <div class="row">
+                        <div class="col-12 col-lg-10 mx-auto">
                     <h1 class="mb-3">Instruktur</h1>
-                    <div class="row shadow p-3 mb-5 rounded border">
-                        <div class="col-8 col-lg-2 mb-3 text-center mx-auto">
-                            <img src="https://dummyimage.com/300x300" class="img-fluid rounded-circle" alt="">
-                        </div>
-                        <div class="col-12 col-lg-10">
-                            <div class="d-flex flex-column gap-1">
-                                <h3>Suparjono S.Pd</h3>
-                                <div>
-                                    <i class="bi bi-briefcase fs-5"></i>
-                                    Instruktur Pertama
+                    <div class="card shadow mb-5">
+                        <div class="card-body">
+                            <div class="row">
+                                <div class="col-8 col-lg-2 mb-3 text-center mx-auto">
+                                    <img src="https://dummyimage.com/300x300"
+                                        class="img-fluid rounded-circle"
+                                        alt="">
                                 </div>
-                                <div>
-                                    <i class="bi bi-clock fs-5"></i>
-                                    4 tahun pengalaman
-                                </div>
-                                <div class="mt-3">
-                                    <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Doloremque minus, quidem
-                                        harum quia itaque
-                                        debitis et facere aliquam accusamus similique quo! Aliquid, dicta. Tempore
-                                        consectetur laudantium
-                                        nemo, sapiente explicabo fugiat.</p>
+
+                                <div class="col-12 col-lg-10">
+                                    <div class="d-flex flex-column gap-1">
+                                        <h3>Suparjono S.Pd</h3>
+                                        <div>
+                                            <i class="bi bi-briefcase fs-5"></i>
+                                            Instruktur Pertama
+                                        </div>
+                                        <div>
+                                            <i class="bi bi-clock fs-5"></i>
+                                            4 tahun pengalaman
+                                        </div>
+                                        <div class="mt-3">
+                                            <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Enim ab quas culpa cumque ad excepturi necessitatibus veritatis dignissimos est tempore?</p>
+                                        </div>
+                                    </div>
                                 </div>
                             </div>
                         </div>
                     </div>
+                    </div>
+                    </div>
+
                 </div>
             </section>
         </div>
