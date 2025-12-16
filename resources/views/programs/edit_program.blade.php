@@ -7,7 +7,8 @@
 @endsection
 
 @section('content')
-    <section class="section">
+    {{-- <section class="section">
+        <div class="container-fluid">
         <div class="row">
             <div class="col-12 d-flex align-items-center justify-content-between mt-2 mb-3">
                 <h5 class="mb-0">Edit Program</h5>
@@ -20,6 +21,33 @@
                     $prefillEnd = old('end_date', $program->end_date ? \Carbon\Carbon::parse($program->end_date)->format('Y-m-d') : ($firstSchedule ? \Carbon\Carbon::parse($firstSchedule->end_time)->format('Y-m-d') : ''));
                 @endphp
                 <form id="form" action="{{ route('admin.program.update', $program->id) }}" method="post" enctype="multipart/form-data">
+                    @csrf
+                    @method('PATCH')
+
+                    <div class="row g-3"> --}}
+    <section class="section">
+    <div class="container-fluid">
+
+        <div class="card shadow-sm mb-4">
+            <div class="card-body">
+
+                <div class="d-flex align-items-center justify-content-between mb-4">
+                    <h5 class="mb-0">Edit Program</h5>
+                    <a href="{{ route('admin.program.schedules.index', $program->id) }}"
+                       class="btn btn-warning btn-sm">
+                       {{-- class="btn btn-outline-primary btn-sm"> --}}
+                        Kelola Jadwal
+                    </a>
+                </div>
+                @php
+                    $firstSchedule = $program->schedules()->orderBy('start_time')->first();
+                    $prefillStart = old('start_date', $program->start_date ? \Carbon\Carbon::parse($program->start_date)->format('Y-m-d') : ($firstSchedule ? \Carbon\Carbon::parse($firstSchedule->start_time)->format('Y-m-d') : ''));
+                    $prefillEnd = old('end_date', $program->end_date ? \Carbon\Carbon::parse($program->end_date)->format('Y-m-d') : ($firstSchedule ? \Carbon\Carbon::parse($firstSchedule->end_time)->format('Y-m-d') : ''));
+                @endphp
+                <form id="form"
+                      action="{{ route('admin.program.update', $program->id) }}"
+                      method="post"
+                      enctype="multipart/form-data">
                     @csrf
                     @method('PATCH')
 
@@ -129,8 +157,11 @@
                         </div>
                     </div>
                 </form>
+
             </div>
         </div>
+
+    </div>
     </section>
 @endsection
 
