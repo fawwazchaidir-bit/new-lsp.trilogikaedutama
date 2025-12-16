@@ -25,8 +25,8 @@
           @forelse($schedules as $i => $schedule)
             <tr>
               <td>{{ $i + 1 }}</td>
-              <td>{{ optional($schedule->start_time)->format('d M Y H:i') }}</td>
-              <td>{{ optional($schedule->end_time)->format('d M Y H:i') }}</td>
+              <td>{{ optional($schedule->event_start)->format('d M Y H:i') }}</td>
+              <td>{{ optional($schedule->event_end)->format('d M Y H:i') }}</td>
               <td>{{ $schedule->quota }}</td>
               <td><span class="badge bg-{{ $schedule->status === 'open' ? 'success' : ($schedule->status === 'closed' ? 'secondary' : ($schedule->status === 'done' ? 'info' : 'warning')) }}">{{ ucfirst($schedule->status) }}</span></td>
               <td class="d-flex gap-2">

@@ -11,11 +11,11 @@
         <div class="row g-3">
           <div class="col-md-6">
             <label class="form-label">Pendaftaran & Event Mulai</label>
-            <input type="datetime-local" name="start_time" class="form-control" required>
+            <input type="datetime-local" name="event_start" class="form-control" required>
           </div>
           <div class="col-md-6">
             <label class="form-label">Pendaftaran & Event Selesai</label>
-            <input type="datetime-local" name="end_time" class="form-control" required>
+            <input type="datetime-local" name="event_end" class="form-control" required>
           </div>
           <div class="col-md-6">
             <label class="form-label">Quota</label>

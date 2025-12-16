@@ -12,16 +12,16 @@ class ProgramSchedule extends Model
 
     protected $fillable = [
         'program_id',
-        'start_time',
-        'end_time',
+        'event_start',
+        'event_end',
         'quota',
         'status',
         'notes',
     ];
 
     protected $casts = [
-        'start_time' => 'datetime',
-        'end_time' => 'datetime',
+        'event_start' => 'datetime',
+        'event_end' => 'datetime',
     ];
 
     public function program()
