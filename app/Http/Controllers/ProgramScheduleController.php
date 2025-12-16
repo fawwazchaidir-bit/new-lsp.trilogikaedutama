@@ -13,7 +13,7 @@ class ProgramScheduleController extends Controller
      */
     public function index(Program $program)
     {
-        $schedules = $program->schedules()->orderByDesc('event_start')->get();
+        $schedules = $program->schedules()->orderByDesc('start_time')->get();
         return view('program_schedules.index', compact('program', 'schedules'));
     }
 
@@ -31,8 +31,8 @@ class ProgramScheduleController extends Controller
     public function store(Request $request, Program $program)
     {
         $validated = $request->validate([
-            'event_start' => 'required|date',
-            'event_end' => 'required|date|after_or_equal:event_start',
+            'start_time' => 'required|date',
+            'end_time' => 'required|date|after_or_equal:start_time',
             'quota' => 'required|integer|min:1',
             'status' => 'required|in:draft,open,closed,done',
             'notes' => 'nullable|string',
@@ -59,8 +59,8 @@ class ProgramScheduleController extends Controller
     public function update(Request $request, ProgramSchedule $schedule)
     {
         $validated = $request->validate([
-            'event_start' => 'required|date',
-            'event_end' => 'required|date|after_or_equal:event_start',
+            'start_time' => 'required|date',
+            'end_time' => 'required|date|after_or_equal:start_time',
             'quota' => 'required|integer|min:1',
             'status' => 'required|in:draft,open,closed,done',
             'notes' => 'nullable|string',

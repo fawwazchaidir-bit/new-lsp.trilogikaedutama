@@ -15,9 +15,9 @@
             </div>
             <div class="col-12">
                 @php
-                    $firstSchedule = $program->schedules()->orderBy('event_start')->first();
-                    $prefillStart = old('start_date', $program->start_date ? \Carbon\Carbon::parse($program->start_date)->format('Y-m-d') : ($firstSchedule ? \Carbon\Carbon::parse($firstSchedule->event_start)->format('Y-m-d') : ''));
-                    $prefillEnd = old('end_date', $program->end_date ? \Carbon\Carbon::parse($program->end_date)->format('Y-m-d') : ($firstSchedule ? \Carbon\Carbon::parse($firstSchedule->event_end)->format('Y-m-d') : ''));
+                    $firstSchedule = $program->schedules()->orderBy('start_time')->first();
+                    $prefillStart = old('start_date', $program->start_date ? \Carbon\Carbon::parse($program->start_date)->format('Y-m-d') : ($firstSchedule ? \Carbon\Carbon::parse($firstSchedule->start_time)->format('Y-m-d') : ''));
+                    $prefillEnd = old('end_date', $program->end_date ? \Carbon\Carbon::parse($program->end_date)->format('Y-m-d') : ($firstSchedule ? \Carbon\Carbon::parse($firstSchedule->end_time)->format('Y-m-d') : ''));
                 @endphp
                 <form id="form" action="{{ route('admin.program.update', $program->id) }}" method="post" enctype="multipart/form-data">
                     @csrf

@@ -94,7 +94,7 @@ class PageController extends Controller
     {
         $program = Program::where('slug', $slug)
             ->with(['activeSchedules' => function ($q) {
-                $q->orderBy('event_start');
+                $q->orderBy('start_time');
             }])
             ->first();
         if (!$program) {
@@ -171,17 +171,12 @@ class PageController extends Controller
     public function mendaftarProgram($link)
     {
         $program = Program::where('link', $link)->first();
-        $program = Program::where('link', $link)
-            ->with(['activeSchedules' => function ($q) {
-                $q->orderBy('event_start');
-            }])
-            ->first();
 
         if (!$program || $program->status !== 'active') {
             abort(404);
         }
 
-        $schedules = $program->activeSchedules;
+        $schedules = $program->schedules()->where('status', 'open')->orderBy('start_time')->get();
 
         return view('guest.form_daftar_program', compact('program', 'schedules'));
     }
@@ -278,7 +273,7 @@ class PageController extends Controller
                     'id' => $validate['id_program'],
                     'price' => $harga,
                     'quantity' => 1,
-                    'name' => $program->title . ' - ' . ($schedule->event_start?->format('d M Y') ?? 'Jadwal'),
+                    'name' => substr($program->title . ' - ' . ($schedule->start_time ? \Carbon\Carbon::parse($schedule->start_time)->format('d M Y') : 'Jadwal'), 0, 50),
                 ],
             ],
         ];

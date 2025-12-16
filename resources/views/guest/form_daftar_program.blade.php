@@ -48,7 +48,7 @@
                                         <option value="" disabled {{ request('schedule_id') ? '' : 'selected' }}>Pilih jadwal</option>
                                         @foreach(($schedules ?? []) as $schedule)
                                             <option value="{{ $schedule->id }}" {{ request('schedule_id') == $schedule->id ? 'selected' : '' }}>
-                                                {{ optional($schedule->event_start)->format('d M Y') }} - {{ optional($schedule->event_end)->format('d M Y') }} (Registrasi: {{ optional($schedule->registration_start)->format('d M Y') }} - {{ optional($schedule->registration_end)->format('d M Y') }})
+                                                {{ optional($schedule->start_time)->format('d M Y H:i') }} - {{ optional($schedule->end_time)->format('d M Y H:i') }}
                                             </option>
                                         @endforeach
                                     </select>

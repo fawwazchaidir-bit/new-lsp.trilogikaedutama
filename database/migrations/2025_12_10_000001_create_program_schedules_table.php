@@ -13,10 +13,8 @@ return new class extends Migration {
         Schema::create('program_schedules', function (Blueprint $table) {
             $table->id();
             $table->foreignId('program_id')->constrained('programs')->cascadeOnDelete();
-            $table->date('registration_start')->nullable();
-            $table->date('registration_end')->nullable();
-            $table->date('event_start')->nullable();
-            $table->date('event_end')->nullable();
+            $table->datetime('start_time')->nullable();
+            $table->datetime('end_time')->nullable();
             $table->integer('quota')->default(1);
             $table->enum('status', ['draft', 'open', 'closed', 'done'])->default('draft');
             $table->text('notes')->nullable();

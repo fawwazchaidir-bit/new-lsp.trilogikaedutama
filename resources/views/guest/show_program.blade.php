@@ -185,7 +185,7 @@
                                     <div>
                                         <i class="bi bi-calendar3"></i>
                                         @if($nextSchedule)
-                                            {{ optional($nextSchedule->event_start)->format('d M Y') }} - {{ optional($nextSchedule->event_end)->format('d M Y') }}
+                                            {{ optional($nextSchedule->start_time)->format('d M Y') }} - {{ optional($nextSchedule->end_time)->format('d M Y') }}
                                         @else
                                             Jadwal belum tersedia
                                         @endif
@@ -341,15 +341,13 @@
                                                         <span class="badge bg-primary text-uppercase">{{ $schedule->status }}</span>
                                                         <small class="text-muted">Quota: {{ $schedule->quota }}</small>
                                                     </div>
-                                                    <p class="mb-1"><i class="bi bi-calendar2-plus"></i> Registrasi: {{ optional($schedule->registration_start)->format('d M Y') }} - {{ optional($schedule->registration_end)->format('d M Y') }}</p>
-                                                    <p class="mb-2"><i class="bi bi-calendar3"></i> Event: {{ optional($schedule->event_start)->format('d M Y') }} - {{ optional($schedule->event_end)->format('d M Y') }}</p>
-                                                    {{-- <a class="btn btn-outline-primary w-100" href="{{ route('mendaftar.program', $program->link) }}?schedule_id={{ $schedule->id }}">Pilih Jadwal Ini</a> --}}
+                                                    <p class=\"mb-2\"><i class=\"bi bi-calendar3\"></i> Jadwal: {{ optional($schedule->start_time)->format('d M Y H:i') }} - {{ optional($schedule->end_time)->format('d M Y H:i') }}</p>
                                                     {{-- coba start --}}
                                                         @php
-                                                            $today = \Carbon\Carbon::today();
+                                                            $today = \Carbon\Carbon::now();
                                                         @endphp
 
-                                                        @if($schedule->registration_end && $today->lte($schedule->registration_end))
+                                                        @if($schedule->end_time && $today->lte($schedule->end_time))
                                                             <a class="btn btn-outline-primary w-100"
                                                             href="{{ route('mendaftar.program', $program->link) }}?schedule_id={{ $schedule->id }}">
                                                                 Pilih Jadwal Ini

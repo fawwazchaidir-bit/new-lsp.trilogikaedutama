@@ -11,12 +11,12 @@
         @method('PATCH')
         <div class="row g-3">
           <div class="col-md-6">
-            <label class="form-label">Pendaftaran & Event Mulai</label>
-            <input type="datetime-local" name="event_start" class="form-control" value="{{ optional($schedule->event_start)->format('Y-m-d\TH:i') }}" required>
+            <label class="form-label">Pendaftaran Mulai</label>
+            <input type="datetime-local" name="start_time" class="form-control" value="{{ optional($schedule->start_time)->format('Y-m-d\TH:i') }}" required>
           </div>
           <div class="col-md-6">
-            <label class="form-label">Pendaftaran & Event Selesai</label>
-            <input type="datetime-local" name="event_end" class="form-control" value="{{ optional($schedule->event_end)->format('Y-m-d\TH:i') }}" required>
+            <label class="form-label">Pendaftaran Selesai</label>
+            <input type="datetime-local" name="end_time" class="form-control" value="{{ optional($schedule->end_time)->format('Y-m-d\TH:i') }}" required>
           </div>
           <div class="col-md-6">
             <label class="form-label">Quota</label>

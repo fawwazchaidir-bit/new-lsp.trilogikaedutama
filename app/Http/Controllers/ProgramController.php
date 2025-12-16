@@ -32,8 +32,8 @@ class ProgramController extends Controller
 				})
 				->addColumn('jadwal_info', function ($data) {
 					$count = $data->schedules->count();
-					$nextSchedule = $data->schedules->where('status', 'open')->sortBy('event_start')->first();
-					$nextDate = $nextSchedule ? optional($nextSchedule->event_start)->format('d M Y') : 'Belum ada';
+					$nextSchedule = $data->schedules->where('status', 'open')->sortBy('start_time')->first();
+					$nextDate = $nextSchedule ? optional($nextSchedule->start_time)->format('d M Y') : 'Belum ada';
 					return '<span class="badge bg-info">' . $count . ' Jadwal</span><br><small>' . $nextDate . '</small>';
 				})
 				->addColumn('status', function ($data) {

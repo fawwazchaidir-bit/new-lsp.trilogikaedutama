@@ -67,10 +67,8 @@ class ProgramSeeder extends Seeder
 
             // Map legacy start/end dates into schedule records
             $programModel->schedules()->create([
-                'registration_start' => $program['start_date'] ?? null,
-                'registration_end' => $program['end_date'] ?? null,
-                'event_start' => $program['start_date'] ?? null,
-                'event_end' => $program['end_date'] ?? null,
+                'start_time' => $program['start_date'] ?? null,
+                'end_time' => $program['end_date'] ?? null,
                 'quota' => isset($program['quota']) ? (int) $program['quota'] : 1,
                 'status' => ($program['status'] ?? 'inactive') === 'active' ? 'open' : 'draft',
             ]);

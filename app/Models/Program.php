@@ -53,11 +53,11 @@ class Program extends Model
     // Fallback attributes to keep legacy views working after schedule fields moved
     public function getStartDateAttribute($value)
     {
-        return $value ?? optional($this->schedules->first())->event_start;
+        return $value ?? optional($this->schedules->first())->start_time;
     }
 
     public function getEndDateAttribute($value)
     {
-        return $value ?? optional($this->schedules->first())->event_end;
+        return $value ?? optional($this->schedules->first())->end_time;
     }
 }
