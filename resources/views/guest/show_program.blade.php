@@ -168,6 +168,19 @@
         <!-- Starter Section Section -->
         <section id="starter-section" class="starter-section section ">
             <div class="container-fluid">
+                @if($program->status !== 'active')
+                    <div class="row px-4 mb-4">
+                        <div class="col-12 col-lg-9 mx-auto">
+                            <div class="alert alert-warning d-flex align-items-center" role="alert">
+                                <i class="bi bi-exclamation-triangle-fill fs-3 me-3"></i>
+                                <div>
+                                    <strong>Program Tidak Aktif</strong><br>
+                                    Pendaftaran untuk program ini saat ini sudah ditutup. Silakan hubungi kami untuk informasi lebih lanjut.
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                @endif
                 <div class="row gy-3 px-4">
                     <div class="col-12 col-lg-3">
                         <img src="{{ asset('image/program/' . $program->image) }}" class="img-fluid rounded" alt="">
@@ -233,9 +246,15 @@
                                     <p class="text-center text-secondary">
                                         Daftarkan dirimu sekarang dan dapatkan harga spesial
                                     </p>
-                                    {{-- <a href="{{ route('mendaftar.program', $program->link) }}" --}}
-                                    <a href="#jadwal"
-                                        class="btn btn-primary-2 w-100 align-self-end">Pilih Jadwal & Daftar</a>
+                                    @if($program->status === 'active')
+                                        {{-- <a href="{{ route('mendaftar.program', $program->link) }}" --}}
+                                        <a href="#jadwal"
+                                            class="btn btn-primary-2 w-100 align-self-end">Pilih Jadwal & Daftar</a>
+                                    @else
+                                        <button class="btn btn-secondary w-100 align-self-end" disabled>
+                                            <i class="bi bi-lock me-2"></i>Pendaftaran Ditutup
+                                        </button>
+                                    @endif
                                 </div>
                             </div>
                         </div>
@@ -347,14 +366,14 @@
                                                             $today = \Carbon\Carbon::now();
                                                         @endphp
 
-                                                        @if($schedule->end_time && $today->lte($schedule->end_time))
+                                                        @if($program->status === 'active' && $schedule->end_time && $today->lte($schedule->end_time))
                                                             <a class="btn btn-outline-primary w-100"
                                                             href="{{ route('mendaftar.program', $program->link) }}?schedule_id={{ $schedule->id }}">
                                                                 Pilih Jadwal Ini
                                                             </a>
                                                         @else
                                                             <button class="btn btn-secondary w-100" disabled>
-                                                                Maaf, Pendaftaran Ditutup
+                                                                <i class="bi bi-lock me-1"></i> Pendaftaran Ditutup
                                                             </button>
                                                         @endif
                                                     {{-- coba end --}}

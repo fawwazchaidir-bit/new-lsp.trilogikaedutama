@@ -172,13 +172,16 @@ class PageController extends Controller
     {
         $program = Program::where('link', $link)->first();
 
-        if (!$program || $program->status !== 'active') {
+        if (!$program) {
             abort(404);
         }
 
+        // Check if program is inactive
+        $programClosed = $program->status !== 'active';
+
         $schedules = $program->schedules()->where('status', 'open')->orderBy('start_time')->get();
 
-        return view('guest.form_daftar_program', compact('program', 'schedules'));
+        return view('guest.form_daftar_program', compact('program', 'schedules', 'programClosed'));
     }
 
     public function pesanProgram($slug)

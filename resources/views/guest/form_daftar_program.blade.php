@@ -28,8 +28,19 @@
                                     ( {{ $program->title }} )</p>
                             </div>
 
+                            @if($programClosed ?? false)
+                                <div class="alert alert-warning m-4 d-flex align-items-center" role="alert">
+                                    <i class="bi bi-exclamation-triangle-fill fs-4 me-3"></i>
+                                    <div>
+                                        <strong>Pendaftaran Ditutup!</strong><br>
+                                        Mohon maaf, pendaftaran untuk program <strong>{{ $program->title }}</strong> saat ini sudah ditutup. 
+                                        Silakan hubungi kami untuk informasi lebih lanjut atau cek program lainnya.
+                                    </div>
+                                </div>
+                            @endif
+
                             <!-- <div class="text-bg-primary-2 p-2"></div> -->
-                            <form action="{{ route('pesan.program.store') }}" method="POST">
+                            <form action="{{ route('pesan.program.store') }}" method="POST" @if($programClosed ?? false) style="pointer-events: none; opacity: 0.5;" @endif>
                                 @csrf
                                 @if ($errors->any())
                                     <div class="alert alert-danger">
@@ -44,7 +55,7 @@
 
                                 <div class="mb-3">
                                     <label for="schedule" class="form-label">Pilih Jadwal *</label>
-                                    <select name="program_schedule_id" id="schedule" class="form-select" required>
+                                    <select name="program_schedule_id" id="schedule" class="form-select" required @if($programClosed ?? false) disabled @endif>
                                         <option value="" disabled {{ request('schedule_id') ? '' : 'selected' }}>Pilih jadwal</option>
                                         @foreach(($schedules ?? []) as $schedule)
                                             <option value="{{ $schedule->id }}" {{ request('schedule_id') == $schedule->id ? 'selected' : '' }}>
