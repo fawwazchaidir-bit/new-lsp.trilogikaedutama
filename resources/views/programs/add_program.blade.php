@@ -6,118 +6,167 @@
             margin-bottom: 0rem;
             margin-top: 0;
         }
+
+        /* Konsisten jarak label */
+        .form-label {
+            font-weight: 500;
+            margin-bottom: 6px;
+        }
+
+        /* Jarak antar input */
+        .form-control,
+        .form-select {
+            min-height: 42px;
+        }
+
+        /* Section spacing */
+        .form-section {
+            margin-bottom: 1.5rem;
+        }
+
+        /* Quill spacing */
+        .ql-container {
+            min-height: 220px;
+        }
     </style>
 @endsection
 @section('content')
     <section class="section">
-        <div class="row">
-            <div class="col-12">
-                <form id="form" action="{{ route('admin.program.store') }}" method="post" enctype="multipart/form-data">
-                    @csrf
-                    @method('POST')
-                    <div class="row">
-                        <div class="col-12">
-                            <div class="form-group">
-                                <label for="basicInput">Title</label>
-                                <input type="text" name="title" class="form-control">
-                            </div>
-                        </div>
-                        <div class="col-4">
-                            <label for="basicInput">Status</label>
-                            <div class="d-flex">
-                                <input type="radio" class="btn-check" name="status" id="status-active" value="active" autocomplete="off" checked>
-                                <label class="btn btn-outline-success me-2" for="status-active">Active</label>
 
-                                <input type="radio" class="btn-check" name="status" id="status-inactive" value="inactive" autocomplete="off">
-                                <label class="btn btn-outline-secondary" for="status-inactive">Inactive</label>
-                            </div>
-                        </div>
+        <div class="container-fluid">
+        <div class="card shadow-sm mb-4">
+            <div class="card-body">
 
-                        <div class="col-12">
-                            <div class="form-group">
-                                <label for="category_id">Kategori & Subkategori</label>
-                                <select name="category_id" id="category_id" class="form-select">
-                                    <option value="">Pilih subkategori (opsional)</option>
-                                    @foreach(($categories ?? []) as $parent)
-                                        <optgroup label="{{ $parent->name }}">
-                                            @foreach($parent->children as $child)
-                                                <option value="{{ $child->id }}">{{ $child->name }}</option>
-                                            @endforeach
-                                        </optgroup>
-                                    @endforeach
-                                </select>
-                            </div>
-                        </div>
-                        <div class="col-6">
-                            <div class="form-group">
-                                <label for="start_date">Tanggal Mulai</label>
-                                <input type="date" name="start_date" id="start_date" class="form-control">
-                            </div>
-                        </div>
-                        <div class="col-6">
-                            <div class="form-group">
-                                <label for="end_date">Tanggal Selesai</label>
-                                <input type="date" name="end_date" id="end_date" class="form-control">
-                            </div>
-                        </div>
-                        <div class="col-12">
-                            <div class="form-group">
-                                <label for="basicInput">harga</label>
-                                <input type="text" name="harga" class="form-control">
-                            </div>
-                        </div>
-                        <div class="col-12">
-                            <div class="form-group">
-                                <label for="basicInput">Image</label>
-                                <input type="file" name="image" class="form-control">
-                            </div>
-                        </div>
-                        <div class="col-12">
-                            <div class="form-group">
-                                <label for="basicInput">Content</label>
-                                <div id="editor" style="height: 240px;">
+                <div class="row g-4">
+                    <div class="col-12">
+                        <form id="form" action="{{ route('admin.program.store') }}" method="post" enctype="multipart/form-data">
+                            @csrf
+                            @method('POST')
+                            <div class="row">
+                                
+                                <div class="col-12">
+                                    <div class="form-section">
+                                        <label class="form-label">Title</label>
+                                        <input type="text" name="title" class="form-control">
+                                    </div>
                                 </div>
-                                <textarea name="content" id="quill-content" hidden></textarea>
-                            </div>
-                        </div>
-                        <div class="col-12">
-                            <div class="form-group">
-                                <label for="rundown">Rundown</label>
-                                <input type="file" id="rundown" name="rundown" class="form-control">
-                            </div>
-                        </div>
-                        <div class="col-12">
-                            <div class="form-group">
-                                <label for="basicInput">Link</label>
-                                <input type="text" name="link" class="form-control">
-                            </div>
-                        </div>
-                        <div class="col-12">
-                            <div class="form-group">
-                                <label for="basicInput">Harga DP</label>
-                                <input type="text" name="harga_dp" class="form-control">
-                            </div>
-                        </div>
-                        <div class="col-12">
-                            <h5>Kurikulum</h5>
-                            <div id="accordionContainer"></div>
 
-                            <button type="button" class="btn btn-success my-3" onclick="addAccordion()">+ Tambah Section
-                                (Accordion)</button>
+                                <div class="col-md-4">
+                                    <div class="form-section">
+                                        <label class="form-label">Status</label>
+                                        <div class="d-flex gap-2">
+                                            <input type="radio" class="btn-check" name="status" id="status-active" value="active" checked>
+                                            <label class="btn btn-outline-success" for="status-active">Active</label>
 
-                            <!-- Hidden Input untuk JSON -->
-                            <input type="hidden" name="curriculum" id="curriculumJson">
+                                            <input type="radio" class="btn-check" name="status" id="status-inactive" value="inactive">
+                                            <label class="btn btn-outline-secondary" for="status-inactive">Inactive</label>
+                                        </div>
+                                    </div>
+                                </div>
 
-                            <button type="submit" class="btn btn-primary">Simpan Course</button>
-                        </div>
+                                <div class="col-12">
+                                    <div class="form-section">
+                                        <label class="form-label">Kategori & Subkategori</label>
+                                        <select name="category_id" class="form-select">
+                                            <option value="">Pilih subkategori (opsional)</option>
+                                            @foreach($categories as $parent)
+                                                <optgroup label="{{ $parent->name }}">
+                                                    @foreach($parent->children as $child)
+                                                        <option value="{{ $child->id }}">{{ $child->name }}</option>
+                                                    @endforeach
+                                                </optgroup>
+                                            @endforeach
+                                        </select>
+                                    </div>
+                                </div>
+
+                                <div class="col-md-6">
+                                    <div class="form-section">
+                                        <label class="form-label">Tanggal Mulai</label>
+                                        <input type="date" name="start_date" class="form-control">
+                                    </div>
+                                </div>
+
+                                <div class="col-md-6">
+                                    <div class="form-section">
+                                        <label class="form-label">Tanggal Selesai</label>
+                                        <input type="date" name="end_date" class="form-control">
+                                    </div>
+                                </div>
+
+                                <div class="col-12">
+                                    <div class="form-section">
+                                        <label class="form-label">Harga</label>
+                                        <input type="text" name="harga" class="form-control">
+                                    </div>
+                                </div>
+
+                                <div class="col-12">
+                                    <div class="form-section">
+                                        <label class="form-label">Image</label>
+                                        <input type="file" name="image" class="form-control">
+                                    </div>
+                                </div>
+
+                                <div class="col-12">
+                                    <div class="form-section">
+                                        <label class="form-label">Content</label>
+                                        <div id="editor"></div>
+                                        <textarea name="content" id="quill-content" hidden></textarea>
+                                    </div>
+                                </div>
+
+                                <div class="col-12">
+                                    <div class="form-section">
+                                        <label class="form-label" for="rundown">Rundown</label>
+                                        <input type="file" id="rundown" name="rundown" class="form-control">
+                                    </div>
+                                </div>
+                                <div class="col-12">
+                                    <div class="form-section">
+                                        <label class="form-label" for="basicInput">Link</label>
+                                        <input type="text" name="link" class="form-control">
+                                    </div>
+                                </div>
+                                <div class="col-12">
+                                    <div class="form-section">
+                                        <label class="form-label" for="basicInput">Harga DP</label>
+                                        <input type="text" name="harga_dp" class="form-control">
+                                    </div>
+                                </div>
+                                <div class="col-12">
+                                    <h5>Kurikulum</h5>
+
+                                    <div id="accordionContainer"></div>
+                                    <div class="d-flex justify-content-start mt-4 gap-2">
+                                    <button type="button" class="btn btn-success " onclick="addAccordion()">+ Tambah Section
+                                        (Accordion)</button>
+
+                                    <!-- Hidden Input untuk JSON -->
+                                    <input type="hidden" name="curriculum" id="curriculumJson">
+
+                                    <button type="submit" class="btn btn-primary">Simpan Course</button>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row">
+                                
+
+                                <div class="d-flex justify-content-end mt-4 gap-2">
+                                    <a href="{{ route('admin.program.index') }}" class="btn btn-outline-secondary">
+                                        Batal
+                                    </a>
+                                    <button type="submit" class="btn btn-primary px-4" id="submit-button">
+                                        Simpan
+                                    </button>
+                                </div>
+
+                            </div>
+                        </form>
                     </div>
-                    <div class="row">
-                        <div class="d-flex justify-content-end">
-                            <button class="btn btn-primary" id="submit-button" type="submit">Simpan</button>
-                        </div>
-                    </div>
-                </form>
+                </div>
             </div>
+        </div>
         </div>
     </section>
 @endsection
