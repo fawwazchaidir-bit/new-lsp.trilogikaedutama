@@ -296,8 +296,17 @@ class PageController extends Controller
     public function payProgram($uuid)
     {
         $pesanProgram = PesanProgram::where('uuid', $uuid)->first();
+        
+        if (!$pesanProgram) {
+            abort(404, 'Data pembayaran tidak ditemukan.');
+        }
+        
         $program = Program::where('id', $pesanProgram->id_program)->first();
-        // dd($pesanProgram);
+        
+        if (!$program) {
+            abort(404, 'Program tidak ditemukan.');
+        }
+        
         return view('guest.payment', compact(['pesanProgram', 'program']));
     }
 

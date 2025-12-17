@@ -44,7 +44,10 @@ class PesanProgramController extends Controller
                 ->addColumn('DT_RowIndex', function ($row) {
                     return ++$this->index; // Increment the index
                 })
-                ->rawColumns(['created_at', 'status', 'program'])
+                ->addColumn('program.title', function ($data) {
+                    return $data->program ? $data->program->title : '<span class="text-muted">(Program terhapus)</span>';
+                })
+                ->rawColumns(['created_at', 'status', 'program.title'])
                 ->addColumn('created_at', function ($data) {
                     return date('d-m-Y', strtotime($data->created_at));
                 })
