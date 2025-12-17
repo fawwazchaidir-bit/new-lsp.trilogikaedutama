@@ -3,29 +3,27 @@
     <main class="main">
         <!-- Page Title -->
         <div class="page-title" data-aos="fade">
-            <div class="heading">
-                <div class="container">
-                    <div class="row d-flex justify-content-center">
-                        <div class="col-lg-8">
-                            <h1>Hubungi Kami</h1>
-                            <p>Kami siap membantu Anda. Silakan hubungi kami melalui informasi kontak di bawah atau isi
-                                formulir untuk mengirimkan pesan langsung kepada kami.</p>
-                        </div>
-                    </div>
-                </div>
-            </div>
-            <nav class="breadcrumbs">
-                <div class="container">
+            <div class="container d-lg-flex justify-content-between align-items-center">
+                <nav class="breadcrumbs">
                     <ol>
-                        <li><a href="{{ route('page.home') }}">Beranda</a></li>
+                        <li><a href="{{ route('page.home') }}">Home</a></li>
                         <li class="current">Kontak</li>
                     </ol>
-                </div>
-            </nav>
-        </div><!-- End Page Title -->
+                </nav>
+            </div>
+        </div>
+
+        <!-- End Page Title -->
 
         <!-- Contact Section -->
         <section id="contact" class="contact section">
+
+            <div class="container section-title" data-aos="fade-up">
+                    <h2 class="fw-bold">Hubungi Kami</h2>
+                    <h5>Kami siap membantu Anda. Silakan hubungi kami melalui informasi kontak di bawah atau isi
+                                formulir untuk mengirimkan pesan langsung kepada kami.</h5>
+            </div>
+
             <div class="container" data-aos="fade-up" data-aos-delay="100">
                 <div class="row gy-4">
                     <!-- Contact Info Cards -->

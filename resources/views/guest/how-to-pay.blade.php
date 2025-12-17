@@ -1,11 +1,26 @@
 @extends('layouts.front.main')
 
 @section('content')
+ <main class="main">
+        <!-- Page Title -->
+        <div class="page-title" data-aos="fade">
+            <div class="container d-lg-flex justify-content-between align-items-center">
+                <nav class="breadcrumbs">
+                    <ol>
+                        <li><a href="{{ route('page.home') }}">Home</a></li>
+                        <li class="current">Cara Pembayaran</li>
+                    </ol>
+                </nav>
+            </div>
+        </div>
+
 <div class="container py-4 py-md-5">
     <!-- Metode Pembayaran -->
     <div class="mb-4" data-aos="fade-up">
-        <h2 class="h5 mb-3">Metode Pembayaran</h2>
-        <p class="text-muted mb-3">Pilih metode pembayaran yang tersedia sesuai kenyamanan Anda.</p>
+        <div class="container section-title" data-aos="fade-up">
+                    <h2 class="fw-bold">Metode Pembayaran</h2>
+                    <h5>Pilih metode pembayaran yang tersedia sesuai kenyamanan Anda.</h5>
+        </div>
 
         <!-- Transfer Bank -->
         <div class="card border-0 shadow-sm mb-3">
@@ -221,4 +236,5 @@
         </div>
     </div>
 </div>
+ </main>
 @endsection

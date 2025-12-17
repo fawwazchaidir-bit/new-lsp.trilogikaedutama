@@ -6,7 +6,6 @@
         <!-- Page Title -->
         <div class="page-title" data-aos="fade">
             <div class="container d-lg-flex justify-content-between align-items-center">
-                <h1 class="mb-2 mb-lg-0">Cara Pendaftaran</h1>
                 <nav class="breadcrumbs">
                     <ol>
                         <li><a href="{{ route('page.home') }}">Home</a></li>
@@ -14,20 +13,18 @@
                     </ol>
                 </nav>
             </div>
-        </div><!-- End Page Title -->
+        </div>
+        
+        <!-- End Page Title -->
 
         <!-- Registration Steps Section -->
         <section class="section">
+            <div class="container section-title" data-aos="fade-up">
+                    <h2 class="fw-bold">Bergabung dengan Trilogika Edutama sangat mudah!</h2>
+                    <h5>Ikuti langkah-langkah sederhana berikut untuk memulai perjalanan pembelajaran Anda bersama kami.</h5>
+            </div>
+
             <div class="container">
-
-                <!-- Hero Text -->
-                <div class="row mb-5" data-aos="fade-up">
-                    <div class="col-12 text-center">
-                        <h2 class="mb-3">Bergabung dengan Trilogika Edutama sangat mudah!</h2>
-                        <p class="text-muted">Ikuti langkah-langkah sederhana berikut untuk memulai perjalanan pembelajaran Anda bersama kami.</p>
-                    </div>
-                </div>
-
                 <!-- Registration Steps -->
                 <div class="row mb-5">
                     <div class="col-12">
