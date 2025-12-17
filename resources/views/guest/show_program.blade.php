@@ -152,22 +152,24 @@
 @section('content')
     <main class="main">
 
-        <!-- Page Title -->
-        <div class="page-title" data-aos="fade">
-            <div class="container d-lg-flex justify-content-between align-items-center">
-                <!-- <h1 class="mb-2 mb-lg-0">Starter Page</h1> -->
-                <nav class="breadcrumbs">
-                    <ol>
-                        <li><a href="index.html">Home</a></li>
-                        <li class="current">Starter Page</li>
-                    </ol>
-                </nav>
-            </div>
-        </div><!-- End Page Title -->
+    <!-- Page Title -->
+    <div class="page-title" data-aos="fade">
+        <div class="container d-lg-flex justify-content-between align-items-center">
+            <nav class="breadcrumbs">
+                <ol>
+                    <li><a href="{{ route('page.home') }}">Home</a></li>
+                    <li><a href="{{ route('page.programs') }}">Program</a></li>
+                    <li class="current">Program Details</li>
+                </ol>
+            </nav>
+        </div>
+    </div> 
+    <!-- End Page Title -->
 
         <!-- Starter Section Section -->
         <section id="starter-section" class="starter-section section ">
             <div class="container-fluid">
+
                 @if($program->status !== 'active')
                     <div class="row px-4 mb-4">
                         <div class="col-12 col-lg-9 mx-auto">
@@ -181,85 +183,83 @@
                         </div>
                     </div>
                 @endif
-                <div class="row gy-3 px-4">
-                    <div class="col-12 col-lg-3">
-                        <img src="{{ asset('image/program/' . $program->image) }}" class="img-fluid rounded" alt="">
-                    </div>
-                    <div class="col-12 col-lg-6 mb-4 ps-3 d-flex flex-column justify-content-between">
-                        <div class="row">
-                            <div class="col-12">
-                                <h3>{{ $program->title }}</h3>
-                            </div>
-                            <div class="col-12 py-2">
-                                <div class="d-flex gap-1 flex-column">
-                                    <div>
-                                        <i class="bi bi-award"></i> {{ strtoupper($program->setifikasi ?? 'pelatihan') }}
-                                    </div>
-                                    <div>
-                                        <i class="bi bi-calendar3"></i>
-                                        @if($nextSchedule)
-                                            {{ optional($nextSchedule->start_time)->format('d M Y') }} - {{ optional($nextSchedule->end_time)->format('d M Y') }}
-                                        @else
-                                            Jadwal belum tersedia
-                                        @endif
-                                    </div>
-                                    <div>
-                                        <i class="bi bi-people"></i> {{ $nextSchedule->quota ?? $program->quota }} Quota
-                                    </div>
-                                    <div>
-                                        <i class="bi bi-camera-video"></i> full online
-                                    </div>
 
-                                </div>
-                            </div>
-                        </div>
-                        <div class="row">
-                            <div class="col-12 g-2">
+                <div class="row gy-4 px-0 px-md-4">
 
-                                <div class="d-flex gap-2">
-                                    <!-- <a href="" class="btn btn-primary-2 px-4">Daftar Sekarang</a> -->
-                                    <a href="#informasi" class="btn btn-outline-primary-2">Informasi</a>
-                                    {{-- <a href="#peluangKarir" class="btn btn-outline-primary-2">Peluang Karir</a> --}}
-                                    <a href="#kurikulum" class="btn btn-outline-primary-2">Kurikulum</a>
-                                    <a href="#jadwal" class="btn btn-outline-primary-2">Jadwal</a>
-                                    <a href="#instruktur" class="btn btn-outline-primary-2">Instruktur</a>
-                                </div>
-                            </div>
-                        </div>
+                    <!-- IMAGE -->
+                    <div class="col-12 col-lg-3 mb-3 mb-lg-0">
+                        <img src="{{ asset('image/program/' . $program->image) }}"
+                            class="img-fluid rounded w-100"
+                            alt="{{ $program->title }}">
                     </div>
-                    <div class="col-12 col-lg-3 d-flex justify-content-center align-items-baseline">
-                        <div class="card p-2 shadow">
-                            <div class="card-body">
-                                {{-- <div class="d-flex justify-content-between ">
-                                    <p class="fs-5 text-secondary">Harga: </p>
-                                    <p class=" fs-5 text-secondary"><del>Rp 2.520.000</del></p>
-                                </div> --}}
-                                <div class="d-flex justify-content-between ">
-                                    <p class="fs-4 fw-bold text-red">Harga: </p>
-                                    <p class=" fs-4 fw-bold text-red">Rp {{ number_format($program->harga, 0, ',', '.') }}
-                                    </p>
+
+                    <!-- INFO -->
+                    <div class="col-12 col-lg-6 d-flex flex-column justify-content-between">
+                        <div>
+                            <h3>{{ $program->title }}</h3>
+
+                            <div class="d-flex gap-1 flex-column py-2">
+                                <div>
+                                    <i class="bi bi-award"></i>
+                                    {{ strtoupper($program->setifikasi ?? 'pelatihan') }}
                                 </div>
-                                <!-- <div class="d-flex justify-content-between ">
-                                                                                                              <p class=" fs-4 fw-bold text-red">Rp 2.520.000</p>
-                                                                                                             </div> -->
-                                <div class="d-flex flex-column">
-                                    <p class="text-center text-secondary">
-                                        Daftarkan dirimu sekarang dan dapatkan harga spesial
-                                    </p>
-                                    @if($program->status === 'active')
-                                        {{-- <a href="{{ route('mendaftar.program', $program->link) }}" --}}
-                                        <a href="#jadwal"
-                                            class="btn btn-primary-2 w-100 align-self-end">Pilih Jadwal & Daftar</a>
+                                <div>
+                                    <i class="bi bi-calendar3"></i>
+                                    @if($nextSchedule)
+                                        {{ optional($nextSchedule->start_time)->format('d M Y') }}
+                                        -
+                                        {{ optional($nextSchedule->end_time)->format('d M Y') }}
                                     @else
-                                        <button class="btn btn-secondary w-100 align-self-end" disabled>
-                                            <i class="bi bi-lock me-2"></i>Pendaftaran Ditutup
-                                        </button>
+                                        Jadwal belum tersedia
                                     @endif
                                 </div>
+                                <div>
+                                    <i class="bi bi-people"></i>
+                                    {{ $nextSchedule->quota ?? $program->quota }} Quota
+                                </div>
+                                <div>
+                                    <i class="bi bi-camera-video"></i> Full online
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- BUTTONS -->
+                        <div class="d-flex flex-wrap gap-2 mt-2">
+                            <a href="#informasi" class="btn btn-outline-primary-2 flex-fill flex-md-grow-0">Informasi</a>
+                            <a href="#kurikulum" class="btn btn-outline-primary-2 flex-fill flex-md-grow-0">Kurikulum</a>
+                            <a href="#jadwal" class="btn btn-outline-primary-2 flex-fill flex-md-grow-0">Jadwal</a>
+                            <a href="#instruktur" class="btn btn-outline-primary-2 flex-fill flex-md-grow-0">Instruktur</a>
+                        </div>
+                    </div>
+
+                    <!-- PRICE -->
+                    <div class="col-12 col-lg-3 d-flex align-items-start">
+                        <div class="card shadow w-100">
+                            <div class="card-body">
+                                <div class="d-flex justify-content-between mb-2">
+                                    <span class="fs-4 fw-bold text-red">Harga</span>
+                                    <span class="fs-4 fw-bold text-red">
+                                        Rp {{ number_format($program->harga, 0, ',', '.') }}
+                                    </span>
+                                </div>
+
+                                <p class="text-center text-secondary">
+                                    Daftarkan dirimu sekarang dan dapatkan harga spesial
+                                </p>
+
+                                @if($program->status === 'active')
+                                    <a href="#jadwal" class="btn btn-primary-2 w-100">
+                                        Pilih Jadwal & Daftar
+                                    </a>
+                                @else
+                                    <button class="btn btn-secondary w-100" disabled>
+                                        <i class="bi bi-lock me-2"></i>Pendaftaran Ditutup
+                                    </button>
+                                @endif
                             </div>
                         </div>
                     </div>
-                    <!-- <div class="mt-5 border-bottom border-2"></div> -->
+
                 </div>
             </div>
         </section><!-- /Starter Section Section -->
@@ -269,7 +269,8 @@
             <section id="informasi" class="informasi section ">
                 <div class="container">
                     <div class="row">
-                        <div class="col-10 col-lg-10 mx-auto">
+                        {{-- <div class="col-10 col-lg-10 mx-auto"> --}}
+                        <div class="col-12 col-lg-10 mx-auto">
                             <h2>Informasi</h2>
                             <div class="program-content">
                                 {!! $program->content !!}
@@ -391,32 +392,40 @@
 
             <section id="instruktur" class="instruktur">
                 <div class="container">
+                    <div class="row">
+                        <div class="col-12 col-lg-10 mx-auto">
                     <h1 class="mb-3">Instruktur</h1>
-                    <div class="row shadow p-3 mb-5 rounded border">
-                        <div class="col-8 col-lg-2 mb-3 text-center mx-auto">
-                            <img src="https://dummyimage.com/300x300" class="img-fluid rounded-circle" alt="">
-                        </div>
-                        <div class="col-12 col-lg-10">
-                            <div class="d-flex flex-column gap-1">
-                                <h3>Suparjono S.Pd</h3>
-                                <div>
-                                    <i class="bi bi-briefcase fs-5"></i>
-                                    Instruktur Pertama
+                    <div class="card shadow mb-5">
+                        <div class="card-body">
+                            <div class="row">
+                                <div class="col-8 col-lg-2 mb-3 text-center mx-auto">
+                                    <img src="https://dummyimage.com/300x300"
+                                        class="img-fluid rounded-circle"
+                                        alt="">
                                 </div>
-                                <div>
-                                    <i class="bi bi-clock fs-5"></i>
-                                    4 tahun pengalaman
-                                </div>
-                                <div class="mt-3">
-                                    <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Doloremque minus, quidem
-                                        harum quia itaque
-                                        debitis et facere aliquam accusamus similique quo! Aliquid, dicta. Tempore
-                                        consectetur laudantium
-                                        nemo, sapiente explicabo fugiat.</p>
+
+                                <div class="col-12 col-lg-10">
+                                    <div class="d-flex flex-column gap-1">
+                                        <h3>Suparjono S.Pd</h3>
+                                        <div>
+                                            <i class="bi bi-briefcase fs-5"></i>
+                                            Instruktur Pertama
+                                        </div>
+                                        <div>
+                                            <i class="bi bi-clock fs-5"></i>
+                                            4 tahun pengalaman
+                                        </div>
+                                        <div class="mt-3">
+                                            <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Enim ab quas culpa cumque ad excepturi necessitatibus veritatis dignissimos est tempore?</p>
+                                        </div>
+                                    </div>
                                 </div>
                             </div>
                         </div>
                     </div>
+                    </div>
+                    </div>
+
                 </div>
             </section>
         </div>
