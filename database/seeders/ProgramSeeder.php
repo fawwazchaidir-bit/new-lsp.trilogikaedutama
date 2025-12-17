@@ -55,12 +55,8 @@ class ProgramSeeder extends Seeder
                     $categoryId = $cat->parent_id ? $cat->id : null;
                 }
             }
-            // Default to any existing subcategory under Pelatihan berbasis Kompetensi if found
-            if (!$categoryId) {
-                $parent = \App\Models\Category::where('slug', 'pelatihan-berbasis-kompetensi')->first();
-                $firstChild = $parent ? $parent->children()->first() : null;
-                $categoryId = $firstChild ? $firstChild->id : null;
-            }
+            // Note: If no matching category found, categoryId remains null
+            // Do NOT default to first subcategory - that causes programs to appear in wrong categories
             $programData['category_id'] = $categoryId;
 
             $programModel = Program::create($programData);
