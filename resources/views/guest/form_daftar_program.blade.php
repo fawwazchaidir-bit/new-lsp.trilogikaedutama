@@ -2,23 +2,24 @@
 @section('content')
     <main class="main">
 
-        <!-- Page Title -->
-        <div class="page-title" data-aos="fade">
-            <div class="container d-lg-flex justify-content-between align-items-center">
-                <!-- <h1 class="mb-2 mb-lg-0">Starter Page</h1> -->
-                <nav class="breadcrumbs">
-                    <ol>
-                        <li><a href="index.html">Home</a></li>
-                        <li class="current">Formulir</li>
-                    </ol>
-                </nav>
-            </div>
-        </div><!-- End Page Title -->
+    <!-- Page Title -->
+    <div class="page-title" data-aos="fade">
+        <div class="container d-lg-flex justify-content-between align-items-center">
+            <nav class="breadcrumbs">
+                <ol>
+                    <li><a href="{{ route('page.home') }}">Home</a></li>
+                    <li><a href="{{ route('page.programs') }}">Program</a></li>
+                    <li class="current">Formulir Pendaftaran</li>
+                </ol>
+            </nav>
+        </div>
+    </div> 
+    <!-- End Page Title -->
 
         <!-- Starter Section Section -->
         <section id="starter-section" class="starter-section section ">
             <div class="container-fluid">
-                <div class="row px-4">
+                <div class="row px-1">
                     <div class="col-12 col-lg-9 mx-auto mb-5">
                         <div class="card shadow">
                             <!-- <img src="https://dummyimage.com/800x200" alt="" class="img-fluid rounded-top"> -->
@@ -52,125 +53,141 @@
                                     </div>
                                 @endif
                                 <input type="hidden" name="id_program" value="{{ $program->id }}">
-
-                                <div class="mb-3">
-                                    <label for="schedule" class="form-label">Pilih Jadwal *</label>
-                                    <select name="program_schedule_id" id="schedule" class="form-select" required @if($programClosed ?? false) disabled @endif>
-                                        <option value="" disabled {{ request('schedule_id') ? '' : 'selected' }}>Pilih jadwal</option>
-                                        @foreach(($schedules ?? []) as $schedule)
-                                            <option value="{{ $schedule->id }}" {{ request('schedule_id') == $schedule->id ? 'selected' : '' }}>
-                                                {{ optional($schedule->start_time)->format('d M Y H:i') }} - {{ optional($schedule->end_time)->format('d M Y H:i') }}
-                                            </option>
-                                        @endforeach
-                                    </select>
-                                    @if(empty($schedules) || count($schedules) === 0)
-                                        <div class="form-text text-danger">Belum ada jadwal aktif untuk program ini.</div>
-                                    @endif
-                                </div>
-                                <div class="card-body p-4">
-                                    <div class="mb-3">
-                                        <label for="email" class="form-label">Alamat email *</label>
-                                        <input type="email" class="form-control" id="email" name="email"
-                                            aria-describedby="emailHelp">
-                                        <div id="emailHelp" class="form-text">Di isi dengan alamat email yang aktif.</div>
-                                    </div>
-                                    <div class="mb-3">
-                                        <label for="nama" class="form-label">Nama lengkap *</label>
-                                        <input type="text" class="form-control" id="nama" name="nama"
-                                            aria-describedby="emailHelp">
-                                        <div id="emailHelp" class="form-text">Di isi dengan nama lengkap sesuai KTP jika ada
-                                            gelar boleh di cantumkan.</div>
-                                    </div>
+                                {{-- pilih jadwal start --}}
+                                <div class="card-body p-4 border-bottom">
+                                    <h5 class="mb-3">📅 Pilih Jadwal</h5>
 
                                     <div class="mb-3">
-                                        <label for="tempat_lahir" class="form-label">Tempat lahir *</label>
-                                        <input type="text" class="form-control" id="tempat_lahir" name="tempat_lahir"
-                                            aria-describedby="emailHelp">
-                                        <div id="emailHelp" class="form-text">Di isi dengan tempat lahir sesuai KTP.</div>
-                                    </div>
-                                    <div class="mb-3">
-                                        <label for="tgl_lahir" class="form-label">Tanggal lahir *</label>
-                                        <input type="date" class="form-control" id="tgl_lahir" name="tgl_lahir"
-                                            aria-describedby="emailHelp">
-                                        <div id="emailHelp" class="form-text">Di isi dengan tanggal lahir sesuai KTP.</div>
-                                    </div>
-                                    <div class="mb-3 gender">
-                                        <label for="" class="form-label">Jenis kelamin *</label>
-                                        <div class="form-check">
-                                            <input class="form-check-input" type="radio" name="jenis_kelamin"
-                                                id="jenisKelamin1" value="L">
-                                            <label class="form-check-label" for="jenisKelamin1">
-                                                Laki-laki
-                                            </label>
-                                        </div>
-                                        <div class="form-check">
-                                            <input class="form-check-input" type="radio" name="jenis_kelamin"
-                                                id="jenisKelamin2" value="P">
-                                            <label class="form-check-label" for="jenisKelamin2">
-                                                Perempuan
-                                            </label>
-                                        </div>
-                                    </div>
-                                    <div class="mb-3">
-                                        <label for="exampleInputEmail1" class="form-label">Alamat KTP *</label>
-                                        <textarea name="alamat_ktp" class="form-control" id=""></textarea>
-                                        <div id="emailHelp" class="form-text">Di isi dengan alamat lengkap, sesuai alamat
-                                            yang tertera di KTP
-                                        </div>
-                                    </div>
-                                    <div class="mb-3">
-                                        <label for="exampleInputEmail1" class="form-label">Alamat Sekarang *</label>
-                                        <textarea name="alamat_domisili" class="form-control" id=""></textarea>
-                                        <div id="emailHelp" class="form-text">Di isi dengan alamat lengkap, sesuai alamat
-                                            tempat tinggal
-                                            sekarang</div>
-                                    </div>
-                                    <div class="mb-3">
-                                        <label for="no_hp" class="form-label">Nomor telepon *</label>
-                                        <input type="text" class="form-control" id="no_hp" name="no_hp"
-                                            aria-describedby="emailHelp">
-                                        <div id="emailHelp" class="form-text">Di isi dengan nomor telepon yang aktif.
-                                        </div>
-                                    </div>
+                                        <label class="form-label">Jadwal *</label>
+                                
+                                        @php
+                                            use Carbon\Carbon;
+                                            $now = Carbon::now();
+                                        @endphp
 
-                                    <div class="mb-3">
-                                        <label for="exampleInputEmail1" class="form-label">Pendidikan terakhir *</label>
-                                        <select class="form-select" aria-label="Default select example"
-                                            name="pendidikan">
-                                            <option selected>Pilih...</option>
-                                            <option value="SMP">SMP</option>
-                                            <option value="SMA">SMA</option>
-                                            <option value="SMK">SMK</option>
-                                            <option value="D1">D1</option>
-                                            <option value="D2">D2</option>
-                                            <option value="D3">D3</option>
-                                            <option value="D4">D4</option>
-                                            <option value="S1">S1</option>
-                                            <option value="S2">S2</option>
-                                            <option value="S3">S3</option>
+                                        <select name="program_schedule_id" class="form-select" required>
+                                            <option value="" disabled selected>Pilih jadwal</option>
+
+                                            @foreach($schedules as $schedule)
+                                                @php
+                                                    $isExpired = $schedule->end_time && Carbon::parse($schedule->end_time)->lt($now);
+                                                @endphp
+
+                                                <option
+                                                    value="{{ $schedule->id }}"
+                                                    {{ $isExpired ? 'disabled' : '' }}
+                                                >
+                                                    {{ optional($schedule->start_time)->format('d M Y H:i') }}
+                                                    -
+                                                    {{ optional($schedule->end_time)->format('d M Y H:i') }}
+                                                    {{ $isExpired ? '(Ditutup)' : '' }}
+                                                </option>
+                                            @endforeach
                                         </select>
+                                    </div>
+                                </div>
+                                {{-- pilih jadwal end --}}
 
-                                    </div>
-                                    <div class="mb-3">
-                                        <label for="sekolah" class="form-label">Sekolah / Universitas *</label>
-                                        <input type="text" class="form-control" id="sekolah" name="nama_sekolah">
-                                        <div id="emailHelp" class="form-text">Di isi dengan prosesi / jabatan yang
-                                            sekarang.
+                                {{-- data diri peserta start --}}
+                                <div class="card-body p-4 border-bottom">
+                                    <h5 class="mb-3">👤 Data Peserta</h5>
+
+                                    <div class="row g-3">
+                                        <div class="col-md-6">
+                                            <label class="form-label">Email *</label>
+                                            <input type="email" name="email" class="form-control" required>
                                         </div>
-                                    </div>
-                                    <div class="mb-3">
-                                        <label for="profesi" class="form-label">Profesi / Jabatan *</label>
-                                        <input type="text" class="form-control" id="profesi" name="profesi">
-                                        <div id="emailHelp" class="form-text">Di isi dengan prosesi / jabatan yang
-                                            sekarang.
+
+                                        <div class="col-md-6">
+                                            <label class="form-label">Nama Lengkap *</label>
+                                            <input type="text" name="nama" class="form-control" required>
                                         </div>
+
+                                        <div class="col-md-6">
+                                            <label class="form-label">Tempat Lahir *</label>
+                                            <input type="text" name="tempat_lahir" class="form-control">
+                                        </div>
+
+                                        <div class="col-md-6">
+                                            <label class="form-label">Tanggal Lahir *</label>
+                                            <input type="date" name="tgl_lahir" class="form-control">
+                                        </div>
+
+                                        <div class="col-12">
+                                            <label class="form-label">Jenis Kelamin *</label>
+                                            <div class="d-flex gap-4">
+                                                <div class="form-check">
+                                                    <input class="form-check-input" type="radio" name="jenis_kelamin" value="L">
+                                                    <label class="form-check-label">Laki-laki</label>
+                                                </div>
+                                                <div class="form-check">
+                                                    <input class="form-check-input" type="radio" name="jenis_kelamin" value="P">
+                                                    <label class="form-check-label">Perempuan</label>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <div class="col-12">
+                                            <label class="form-label">Alamat KTP *</label>
+                                            <textarea name="alamat_ktp" class="form-control" required></textarea>
+                                            <div id="alamatKTPhelp" class="form-text">Di isi dengan alamat lengkap, sesuai alamat
+                                            yang tertera di KTP
+                                            </div>
+                                        </div>
+                                        <div class="col-12">
+                                            <label class="form-label">Alamat Sekarang *</label>
+                                            <textarea name="alamat_domisili" class="form-control" required></textarea>
+                                            <div id="alamatDomisiliHelp" class="form-text">Di isi dengan alamat lengkap, sesuai alamat
+                                                tempat tinggal sekarang</div>
+                                        </div>
+                                        
+                                        <div class="col-md-6">
+                                            <label class="form-label">Nomor Telepon *</label>
+                                            <input type="text" name="no_hp" class="form-control" required>
+                                            <div id="noHpHelp" class="form-text">Di isi dengan nomor telepon yang aktif.
+                                            </div>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <label class="form-label">Pendidikan Terakhir *</label>
+                                            <select class="form-select" name="pendidikan" required>
+                                                <option value="" disabled selected>Pilih...</option>
+                                                <option value="SMP">SMP</option>
+                                                <option value="SMA">SMA</option>
+                                                <option value="SMK">SMK</option>
+                                                <option value="D1">D1</option>
+                                                <option value="D2">D2</option>
+                                                <option value="D3">D3</option>
+                                                <option value="D4">D4</option>
+                                                <option value="S1">S1</option>
+                                                <option value="S2">S2</option>
+                                                <option value="S3">S3</option>
+                                            </select>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <label class="form-label">Sekolah / Universitas *</label>
+                                            <input type="text" name="nama_sekolah" class="form-control" required>
+                                            <div id="sekolahHelp" class="form-text">Di isi dengan prosesi / jabatan yang
+                                                sekarang.
+                                            </div>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <label class="form-label">Profesi / Jabatan *</label>
+                                            <input type="text" name="profesi" class="form-control" required>
+                                            <div id="profesiHelp" class="form-text">Di isi dengan prosesi / jabatan yang
+                                                sekarang.
+                                            </div>
+                                        </div>
+                                        <div class="col-12">
+                                            <label class="form-label">Perusahaan / Organisasi *</label>
+                                            <input type="text" name="instansi" class="form-control" required>
+                                            <div id="instansiHelp" class="form-text">Di isi dengan nama perusahaan sekarang
+                                                bekerja.</div>
+                                        </div>
+                                        
                                     </div>
-                                    <div class="mb-3">
-                                        <label for="instansi" class="form-label">Perusahaan / Organisasi *</label>
-                                        <input type="text" class="form-control" id="instansi" name="instansi">
-                                        <div id="emailHelp" class="form-text">Di isi dengan nama perusahaan sekarang
-                                            bekerja.</div>
-                                    </div>
+                                </div>
+                                
+                                <div class="card-body p-4 border-bottom">
                                     <div class="mb-4 payment text-bg-primary-2 p-4 rounded">
                                         <label for="" class="form-label fs-5">Metode Pembayaran *</label>
                                         <div class="d-flex gap-3 mb-2">
@@ -197,7 +214,7 @@
                                     </div>
                                     <button type="submit" class="btn btn-primary-2 px-3" id="submitBtn"
                                         disabled>Kirim</button>
-                                    <button type="cancel" class="btn btn-secondary">Cancel</button>
+                                    <button type="cancel" class="btn btn-outline-secondary">Cancel</button>
                                 </div>
                             </form>
                         </div>
