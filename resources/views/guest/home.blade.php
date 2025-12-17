@@ -1,5 +1,104 @@
 @extends('layouts.front.main')
 @section('content')
+<style>
+    .clients {
+    padding: 60px 0;
+}
+
+.marquee {
+    width: 100%;
+    overflow: hidden;
+    position: relative;
+
+    /* fade kiri & kanan */
+    -webkit-mask-image: linear-gradient(
+        to right,
+        transparent 0%,
+        black 10%,
+        black 90%,
+        transparent 100%
+    );
+
+    mask-image: linear-gradient(
+        to right,
+        transparent 0%,
+        black 10%,
+        black 90%,
+        transparent 100%
+    );
+
+}
+
+
+.marquee-track {
+    display: flex;
+    gap: 40px;
+    width: max-content;
+}
+
+.marquee:hover .marquee-track {
+    animation-play-state: paused;
+}
+
+.client-logo {
+    flex: 0 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.client-logo img {
+    max-height: 120px;
+    width: auto;
+    /* filter: grayscale(100%); */
+    opacity: 0.7;
+    transition: 0.3s;
+}
+
+.client-logo img:hover {
+    /* filter: grayscale(0%); */
+    opacity: 1;
+}
+
+/* ANIMATIONS */
+.marquee-left .marquee-track {
+    animation: marquee-left 35s linear infinite;
+}
+
+.marquee-right .marquee-track {
+    animation: marquee-right 35s linear infinite;
+}
+
+@keyframes marquee-left {
+    from {
+        transform: translateX(0);
+    }
+    to {
+        transform: translateX(-50%);
+    }
+}
+
+@keyframes marquee-right {
+    from {
+        transform: translateX(-50%);
+    }
+    to {
+        transform: translateX(0);
+    }
+}
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+    .client-logo img {
+        max-height: 85px;
+    }
+
+    .marquee-track {
+        gap: 40px;
+    }
+}
+</style>
+
     <main class="main">
         <!-- Hero Section -->
         <section id="hero" class="hero section">
@@ -333,7 +432,7 @@
         <!-- /More Features Section -->
 
         <!-- Clients Section -->
-        <section section id="clients" class="clients section">
+        {{-- <section section id="clients" class="clients section">
             <div class="container section-title" data-aos="fade-up">
                 <h2>Partner kami</h2>
                 <p>Kerjasama dengan beberapa mitra kami</p>
@@ -355,7 +454,61 @@
 
             </div>
 
+        </section> --}}
+
+        {{-- coba start --}}
+        <section id="clients" class="clients section">
+            <div class="container section-title" data-aos="fade-up">
+                <h2>Partner kami</h2>
+                <p>Kerjasama dengan beberapa mitra kami</p>
+            </div>
+
+            <div class="container-fluid overflow-hidden" data-aos="fade-up">
+
+                <!-- ROW ATAS (KE KIRI) -->
+                <div class="marquee marquee-left">
+                    <div class="marquee-track">
+                        @foreach($partners as $partner)
+                            <div class="client-logo">
+                                <img src="{{ asset('image/partner/'.$partner->image) }}"
+                                    alt="{{ $partner->title }}">
+                            </div>
+                        @endforeach
+
+                        {{-- duplicate untuk infinite --}}
+                        @foreach($partners as $partner)
+                            <div class="client-logo">
+                                <img src="{{ asset('image/partner/'.$partner->image) }}"
+                                    alt="{{ $partner->title }}">
+                            </div>
+                        @endforeach
+                    </div>
+                </div>
+
+                <!-- ROW BAWAH (KE KANAN) -->
+                <div class="marquee marquee-right mt-4">
+                    <div class="marquee-track">
+                        @foreach($partners as $partner)
+                            <div class="client-logo">
+                                <img src="{{ asset('image/partner/'.$partner->image) }}"
+                                    alt="{{ $partner->title }}">
+                            </div>
+                        @endforeach
+
+                        {{-- duplicate --}}
+                        @foreach($partners as $partner)
+                            <div class="client-logo">
+                                <img src="{{ asset('image/partner/'.$partner->image) }}"
+                                    alt="{{ $partner->title }}">
+                            </div>
+                        @endforeach
+                    </div>
+                </div>
+
+            </div>
         </section>
+        {{-- coba end --}}
+
         <!-- /Clients Section -->
 
         <!-- Faq Section -->
