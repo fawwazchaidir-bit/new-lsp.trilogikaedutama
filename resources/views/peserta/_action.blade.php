@@ -12,3 +12,11 @@
    title="Hapus Data">
     <i class="bi bi-trash"></i>
 </a>
+
+<button type="button" 
+   class="btn btn-sm btn-info btn-submit-sertif"
+   data-id="{{ $peserta->id }}" 
+   data-nama="{{ $peserta->nama }}"
+   title="Pengajuan Sertifikat">
+    <i class="bi bi-file-earmark-plus"></i>
+</button>

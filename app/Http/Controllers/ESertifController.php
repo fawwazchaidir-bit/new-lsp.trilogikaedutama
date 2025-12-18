@@ -21,6 +21,7 @@ class ESertifController extends Controller
 
     /**
      * Display a listing of the resource.
+     * Also displays status labels.
      */
     public function index()
     {
@@ -53,16 +54,37 @@ class ESertifController extends Controller
             'peserta_id' => 'required|exists:pesertas,id',
             'program_id' => 'required|exists:programs,id',
             'schema_id' => 'required|exists:schemas,id',
-            'tanggal_terbit' => 'nullable|date',
         ]);
 
         try {
-            $sertifikat = $this->sertifikatService->createSertifikat($validated);
+            // Create draft certificate using service
+            $sertifikat = $this->sertifikatService->createSertifikat([
+                'peserta_id' => $validated['peserta_id'],
+                'program_id' => $validated['program_id'],
+                'schema_id' => $validated['schema_id'],
+                // Status will be 'draft' by default in service
+            ]);
+
+            // If request expects JSON (e.g. from AJAX in Peserta Index)
+            if ($request->wantsJson()) {
+                return response()->json([
+                    'success' => true,
+                    'message' => 'Pengajuan sertifikat berhasil (Status: Draft)',
+                    'data' => $sertifikat
+                ]);
+            }
 
             return redirect()
-                ->route('esertif.show', $sertifikat->id)
-                ->with('success', 'Sertifikat berhasil dibuat!');
+                ->route('esertif.index') // Redirect to list
+                ->with('success', 'Pengajuan sertifikat berhasil (Status: Draft)');
+
         } catch (\Exception $e) {
+            if ($request->wantsJson()) {
+                return response()->json([
+                    'success' => false,
+                    'message' => 'Gagal mengajukan sertifikat: ' . $e->getMessage()
+                ], 500);
+            }
             return back()
                 ->withInput()
                 ->with('error', 'Gagal membuat sertifikat: ' . $e->getMessage());
@@ -80,7 +102,7 @@ class ESertifController extends Controller
     }
 
     /**
-     * Show the form for editing the specified resource.
+     * Edit certificate (disabled/simplified for now)
      */
     public function edit(ESertif $esertif)
     {
@@ -100,7 +122,7 @@ class ESertifController extends Controller
             'peserta_id' => 'required|exists:pesertas,id',
             'program_id' => 'required|exists:programs,id',
             'schema_id' => 'required|exists:schemas,id',
-            'tanggal_terbit' => 'required|date',
+            // 'tanggal_terbit' => 'required|date', // Not strictly required if still draft
         ]);
 
         try {
@@ -113,6 +135,20 @@ class ESertifController extends Controller
             return back()
                 ->withInput()
                 ->with('error', 'Gagal mengupdate sertifikat: ' . $e->getMessage());
+        }
+    }
+
+    /**
+     * Publish sertifikat (ACC)
+     */
+    public function publish($id)
+    {
+        try {
+            $this->sertifikatService->publishSertifikat($id);
+
+            return back()->with('success', 'Sertifikat berhasil di-ACC (Published).');
+        } catch (\Exception $e) {
+            return back()->with('error', 'Gagal mempublish sertifikat: ' . $e->getMessage());
         }
     }
 

@@ -47,4 +47,9 @@ class Schema extends Model
         return $this->hasMany(Certificate::class);
     }
 
+    public function programs()
+    {
+        return $this->hasMany(Program::class);
+    }
+
 }

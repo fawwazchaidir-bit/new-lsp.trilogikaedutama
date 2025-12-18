@@ -80,7 +80,7 @@ class SertifikatService
     }
 
     /**
-     * Buat sertifikat baru
+     * Buat sertifikat baru (Draft)
      */
     public function createSertifikat(array $data)
     {
@@ -88,18 +88,41 @@ class SertifikatService
         $program = Program::findOrFail($data['program_id']);
         $schema = Schema::findOrFail($data['schema_id']);
 
-        $nomorSertifikat = $this->generateNomorSertifikat();
-        $uuid = $this->generateUUID();
-        $qrCodePath = $this->generateQRCode($uuid);
-
+        // Draft: No UUID, No QR, No Number yet (or maybe temporary number?)
+        // Requirement: UUID is null.
+        
         $sertifikat = ESertif::create([
             'peserta_id' => $peserta->id,
             'program_id' => $program->id,
             'schema_id' => $schema->id,
+            'status' => 'draft',
+            // 'tanggal_terbit' is null for draft
+        ]);
+
+        return $sertifikat;
+    }
+
+    /**
+     * Publish sertifikat: Generate Number, UUID, QR Code
+     */
+    public function publishSertifikat($id)
+    {
+        $sertifikat = ESertif::findOrFail($id);
+        
+        if ($sertifikat->status !== 'draft') {
+             return $sertifikat;
+        }
+
+        $nomorSertifikat = $this->generateNomorSertifikat();
+        $uuid = $this->generateUUID();
+        $qrCodePath = $this->generateQRCode($uuid);
+
+        $sertifikat->update([
             'no_sertifikat' => $nomorSertifikat,
-            'tanggal_terbit' => $data['tanggal_terbit'] ?? Carbon::now(),
+            'tanggal_terbit' => Carbon::now(),
             'uuid' => $uuid,
             'qr_code_path' => $qrCodePath,
+            'status' => 'published',
         ]);
 
         return $sertifikat;

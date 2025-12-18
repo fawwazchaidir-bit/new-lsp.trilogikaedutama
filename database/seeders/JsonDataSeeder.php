@@ -15,14 +15,15 @@ class JsonDataSeeder extends Seeder
      * - Tabel wilayah (provinces, regencies, districts, villages) - data terlalu besar
      * - Tabel sistem (migrations, failed_jobs, password_reset_tokens, etc)
      * - Tabel kosong
+     * - Tabel users & related (agar data admin login tidak terhapus)
      */
     protected array $tablesToSeed = [
-        // Auth & Users
-        'roles',                // 2 records
-        'users',                // 16 records
-        'user_data',            // 2 records
-        'model_has_roles',      // 16 records
-        'social_accounts',      // 10 records
+        // Auth & Users - DIKECUALIKAN agar admin login tetap ada
+        // 'roles',             // dikecualikan
+        // 'users',             // dikecualikan
+        // 'user_data',         // dikecualikan
+        // 'model_has_roles',   // dikecualikan
+        // 'social_accounts',   // dikecualikan
         
         // Content
         'tags',                 // 13 records
@@ -49,13 +50,16 @@ class JsonDataSeeder extends Seeder
     /**
      * Tabel-tabel yang harus di-truncate terlebih dahulu.
      * Urutan penting untuk menghindari constraint FK (child tables first).
+     * 
+     * DIKECUALIKAN: users, roles, model_has_roles, user_data, social_accounts
+     * agar data admin login tetap tersimpan.
      */
     protected array $tablesToTruncate = [
         // FK dependencies first (child tables)
         'article_tag',
-        'model_has_roles',
-        'social_accounts',
-        'user_data',
+        // 'model_has_roles',   // dikecualikan - terkait users
+        // 'social_accounts',   // dikecualikan - terkait users
+        // 'user_data',         // dikecualikan - terkait users
         'pesan_programs',
         'bukti_persyaratans',
         'data_pekerjaans',
@@ -70,8 +74,8 @@ class JsonDataSeeder extends Seeder
         'portofolios',
         'schemas',
         'programs',
-        'users',
-        'roles',
+        // 'users',             // dikecualikan - data admin login
+        // 'roles',             // dikecualikan - terkait users
     ];
 
     /**

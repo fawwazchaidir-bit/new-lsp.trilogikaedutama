@@ -17,6 +17,7 @@ class ESertif extends Model
         'tanggal_terbit',
         'uuid',
         'qr_code_path',
+        'status',
     ];
 
     protected $casts = [

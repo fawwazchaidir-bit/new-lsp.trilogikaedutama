@@ -186,6 +186,7 @@ Route::middleware(['auth', 'role:admin'])->group(function () {
     Route::get('/admin/esertif/{id}/download', [ESertifController::class, 'download'])->name('esertif.download');
     Route::get('/admin/esertif/bulk/create', [ESertifController::class, 'bulkCreate'])->name('esertif.bulk.create');
     Route::post('/admin/esertif/bulk/store', [ESertifController::class, 'bulkStore'])->name('esertif.bulk.store');
+    Route::post('/admin/esertif/{id}/publish', [ESertifController::class, 'publish'])->name('esertif.publish');
 });
 
 // Public Certificate Routes (no auth required)

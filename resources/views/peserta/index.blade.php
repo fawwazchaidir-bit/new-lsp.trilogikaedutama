@@ -68,6 +68,14 @@
                                                     <i class="bi bi-trash"></i>
                                                 </button>
                                             </form>
+
+                                            <button type="button" 
+                                               class="btn btn-sm btn-info btn-submit-sertif ms-1"
+                                               data-id="{{ $peserta->id }}" 
+                                               data-nama="{{ $peserta->nama }}"
+                                               title="Pengajuan Sertifikat">
+                                                <i class="bi bi-file-earmark-plus"></i>
+                                            </button>
                                         </td>
                                     </tr>
                                 @empty
@@ -101,37 +109,7 @@
         }
     </style>
 @endsection
-@section('content')
-    <div class="row justify-content-center">
-        <div class="col-md-12">
-            <div class="card">
-                <div class="card-header">
-                    <h4>Manajemen Data Peserta</h4>
-                </div>
-                <div class="card-body">
-                    <a href="#" class="btn btn-sm btn-success mb-2" data-bs-toggle="modal"
-                        data-bs-target="#modal-tambah">
-                        <i class="bi bi-plus-circle"></i> Tambah Peserta
-                    </a>
-                    <table id="tbl_list" class="table table-striped" cellspacing="0" width="100%">
-                        <thead>
-                            <tr>
-                                <th>No</th>
-                                <th>Nama</th>
-                                <th>NIK</th>
-                                <th>Email</th>
-                                <th>Telepon</th>
-                                <th>Jenis Kelamin</th>
-                                <th>Aksi</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                        </tbody>
-                    </table>
-                </div>
-            </div>
-        </div>
-    </div>
+
 
     <!-- Modal Tambah -->
     <div class="modal fade text-left" id="modal-tambah" tabindex="-1" role="dialog" aria-labelledby="modalTambahLabel"
@@ -389,14 +367,69 @@
             </div>
         </div>
     </div>
-@endsection
+
+    <!-- Modal Pengajuan Sertifikat -->
+    <div class="modal fade text-left" id="modal-submit-sertif" tabindex="-1" role="dialog" aria-labelledby="modalSubmitSertifLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered" role="document">
+            <div class="modal-content">
+                <div class="modal-header bg-info">
+                    <h4 class="modal-title text-white" id="modalSubmitSertifLabel">Pengajuan Sertifikat</h4>
+                    <button type="button" class="close" data-bs-dismiss="modal" aria-label="Close">
+                        <i data-feather="x"></i>
+                    </button>
+                </div>
+                <form id="formSubmitSertif">
+                    <div class="modal-body">
+                        <input type="hidden" name="peserta_id" id="sertif_peserta_id">
+                        
+                        <div class="form-group">
+                            <label>Nama Peserta</label>
+                            <input type="text" class="form-control" id="sertif_peserta_nama" readonly>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="sertif_program_id" class="form-label">Program <span class="text-danger">*</span></label>
+                            <select name="program_id" id="sertif_program_id" class="form-select" required>
+                                <option value="">Pilih Program</option>
+                                {{-- We need $programs variable here. We must pass it from Controller --}}
+                                @foreach($programs as $prog)
+                                    <option value="{{ $prog->id }}" data-schema="{{ $prog->schema_id }}">{{ $prog->title }}</option>
+                                @endforeach
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="sertif_schema_id" class="form-label">Skema <span class="text-danger">*</span></label>
+                            <select name="schema_id" id="sertif_schema_id" class="form-select" required>
+                                <option value="">Pilih Skema</option>
+                                @foreach($schemas as $schema)
+                                    <option value="{{ $schema->id }}">{{ $schema->judul }} ({{ $schema->nomor }})</option>
+                                @endforeach
+                            </select>
+                            <small class="text-muted">Otomatis terpilih jika Program memiliki relasi Skema.</small>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-light-secondary" data-bs-dismiss="modal">
+                            <span class="d-none d-sm-block">Batal</span>
+                        </button>
+                        <button type="submit" class="btn btn-info ms-1">
+                            <span class="d-none d-sm-block">Ajukan</span>
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    </div>
 
 @section('script')
     <script src="https://cdn.datatables.net/1.10.16/js/jquery.dataTables.min.js"></script>
     <script src="{{ asset('mazer') }}/assets/extensions/datatables.net-bs5/js/dataTables.bootstrap5.min.js"></script>
 
     <script>
-        (function () {
+        (function() {
             const csrfToken = document.querySelector('meta[name="csrf-token"]').getAttribute('content');
             const baseUrl = "{{ url('admin/peserta') }}";
             let table;
@@ -502,12 +535,61 @@
 
             // Initialize when DOM ready
             $(function () {
-                initDataTable();
+                // initDataTable(); // Disabled as we are using the simple table above
 
                 @if (session('success'))
                     showToast("{{ session('success') }}", true);
                 @endif
+                
+                // Submission Modal Handler
+                $(document).on('click', '.btn-submit-sertif', function() {
+                    const id = $(this).data('id');
+                    const nama = $(this).data('nama');
+                    
+                    $('#sertif_peserta_id').val(id);
+                    $('#sertif_peserta_nama').val(nama);
+                    $('#modal-submit-sertif').modal('show');
+                });
+                
+                // Handle Program change to auto-select Schema
+                $('#sertif_program_id').on('change', function() {
+                    const selectedOption = $(this).find('option:selected');
+                    const schemaId = selectedOption.data('schema');
+                    if (schemaId) {
+                        $('#sertif_schema_id').val(schemaId).trigger('change');
+                    }
+                });
+                
+                // Submit Form
+                $('#formSubmitSertif').on('submit', async function(e) {
+                    e.preventDefault();
+                    const formData = new FormData(this);
+                    
+                    try {
+                        const res = await fetch("{{ route('esertif.store') }}", {
+                            method: 'POST',
+                            headers: {
+                                'X-CSRF-TOKEN': csrfToken,
+                                'Accept': 'application/json',
+                            },
+                            body: formData
+                        });
+                        
+                        const json = await res.json();
+                        
+                        if (json.success) {
+                            showToast(json.message, true);
+                            $('#modal-submit-sertif').modal('hide');
+                        } else {
+                            showToast(json.message || 'Gagal mengajukan sertifikat', false);
+                        }
+                    } catch (err) {
+                        console.error(err);
+                        showToast('Terjadi kesalahan sistem', false);
+                    }
+                });
             });
+            
         })();
     </script>
 @endsection

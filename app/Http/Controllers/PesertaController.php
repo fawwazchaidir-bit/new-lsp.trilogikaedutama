@@ -13,8 +13,10 @@ class PesertaController extends Controller
     {
         // Simple query dengan pagination Laravel
         $pesertas = Peserta::orderBy('created_at', 'desc')->paginate(10);
+        $schemas = \App\Models\Schema::all(['id', 'judul', 'nomor']);
+        $programs = \App\Models\Program::all(['id', 'title', 'schema_id']);
 
-        return view('peserta.index', compact('pesertas'));
+        return view('peserta.index', compact('pesertas', 'schemas', 'programs'));
     }
 
     public function create()

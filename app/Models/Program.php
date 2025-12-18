@@ -30,11 +30,17 @@ class Program extends Model
         'meta_keywords',
         'start_date',
         'end_date',
+        'schema_id',
     ];
 
     public function schedules()
     {
         return $this->hasMany(ProgramSchedule::class);
+    }
+
+    public function schema()
+    {
+        return $this->belongsTo(Schema::class);
     }
     public function activeSchedules()
     {

@@ -19,15 +19,19 @@
                 <div class="d-flex justify-content-between align-items-center">
                     <h5 class="card-title">{{ $sertifikat->no_sertifikat }}</h5>
                     <div>
-                        <a href="{{ route('esertif.preview', $sertifikat->id) }}"
-                           class="btn btn-success"
-                           target="_blank">
-                            <i class="bi bi-file-earmark-text"></i> Preview
-                        </a>
-                        <a href="{{ route('esertif.download', $sertifikat->id) }}"
-                           class="btn btn-primary">
-                            <i class="bi bi-download"></i> Download PDF
-                        </a>
+                            @if($sertifikat->status == 'published')
+                                <a href="{{ route('esertif.preview', $sertifikat->id) }}"
+                                   class="btn btn-success"
+                                   target="_blank">
+                                    <i class="bi bi-file-earmark-text"></i> Preview
+                                </a>
+                                <a href="{{ route('esertif.download', $sertifikat->id) }}"
+                                   class="btn btn-primary">
+                                    <i class="bi bi-download"></i> Download PDF
+                                </a>
+                            @else
+                                <button class="btn btn-secondary" disabled>Draft (Belum Published)</button>
+                            @endif
                         <a href="{{ route('esertif.edit', $sertifikat->id) }}"
                            class="btn btn-warning">
                             <i class="bi bi-pencil"></i> Edit
@@ -50,19 +54,25 @@
                         <table class="table table-borderless">
                             <tr>
                                 <td width="200"><strong>No. Sertifikat</strong></td>
-                                <td>: {{ $sertifikat->no_sertifikat }}</td>
+                                <td>: {{ $sertifikat->no_sertifikat ?? '(Belum ada)' }}</td>
                             </tr>
                             <tr>
                                 <td><strong>UUID</strong></td>
-                                <td>: <code>{{ $sertifikat->uuid }}</code></td>
+                                <td>: <code>{{ $sertifikat->uuid ?? '-' }}</code></td>
                             </tr>
                             <tr>
                                 <td><strong>Tanggal Terbit</strong></td>
-                                <td>: {{ $sertifikat->tanggal_terbit->format('d F Y') }}</td>
+                                <td>: {{ $sertifikat->tanggal_terbit?->format('d F Y') ?? '-' }}</td>
                             </tr>
                             <tr>
                                 <td><strong>Status</strong></td>
-                                <td>: <span class="badge bg-success">Valid</span></td>
+                                <td>: 
+                                    @if($sertifikat->status == 'draft')
+                                        <span class="badge bg-warning">Draft</span>
+                                    @else
+                                        <span class="badge bg-success">Valid</span>
+                                    @endif
+                                </td>
                             </tr>
                         </table>
 
@@ -135,28 +145,36 @@
                     <div class="col-md-4">
                         <h6 class="text-muted mb-3">QR Code Validasi</h6>
 
-                        <div class="text-center">
-                            <img src="{{ $qr_code_url }}"
-                                 alt="QR Code"
-                                 class="img-fluid border rounded p-2"
-                                 style="max-width: 250px;">
+                        @if($sertifikat->status == 'published' && $sertifikat->qr_code_path)
+                            <div class="text-center">
+                                <img src="{{ $qr_code_url }}"
+                                     alt="QR Code"
+                                     class="img-fluid border rounded p-2"
+                                     style="max-width: 250px;">
 
-                            <div class="mt-3">
-                                <small class="text-muted d-block mb-2">URL Validasi:</small>
-                                <a href="{{ $validation_url }}"
-                                   target="_blank"
-                                   class="btn btn-sm btn-outline-primary">
-                                    <i class="bi bi-link-45deg"></i> Buka Link Validasi
-                                </a>
+                                <div class="mt-3">
+                                    <small class="text-muted d-block mb-2">URL Validasi:</small>
+                                    <a href="{{ $validation_url }}"
+                                       target="_blank"
+                                       class="btn btn-sm btn-outline-primary">
+                                        <i class="bi bi-link-45deg"></i> Buka Link Validasi
+                                    </a>
+                                </div>
                             </div>
-                        </div>
 
-                        <div class="alert alert-info mt-4">
-                            <small>
-                                <i class="bi bi-info-circle"></i>
-                                Scan QR code ini untuk memvalidasi keaslian sertifikat.
-                            </small>
-                        </div>
+                            <div class="alert alert-info mt-4">
+                                <small>
+                                    <i class="bi bi-info-circle"></i>
+                                    Scan QR code ini untuk memvalidasi keaslian sertifikat.
+                                </small>
+                            </div>
+                        @else
+                            <div class="alert alert-secondary text-center">
+                                <i class="bi bi-exclamation-circle d-block fs-1 mb-2"></i>
+                                QR Code belum tersedia.<br>
+                                Sertifikat masih dalam status <strong>Draft</strong>.
+                            </div>
+                        @endif
                     </div>
                 </div>
 

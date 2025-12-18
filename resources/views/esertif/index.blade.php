@@ -52,17 +52,25 @@
                                 <th>Program</th>
                                 <th>Schema</th>
                                 <th>Tanggal Terbit</th>
+                                <th>Status</th>
                                 <th>Aksi</th>
                             </tr>
                         </thead>
                         <tbody>
                             @forelse($sertifikats as $sertifikat)
                                 <tr>
-                                    <td>{{ $sertifikat->no_sertifikat }}</td>
-                                    <td>{{ $sertifikat->peserta->nama }}</td>
+                                    <td>{{ $sertifikat->no_sertifikat ?? '-' }}</td>
+                                    <td>{{ $sertifikat->peserta->nama ?? '-' }}</td>
                                     <td>{{ $sertifikat->program->title ?? ($sertifikat->program->nama ?? '-') }}</td>
                                     <td>{{ $sertifikat->schema->judul ?? ($sertifikat->schema->nama ?? '-') }}</td>
-                                    <td>{{ $sertifikat->tanggal_terbit->format('d/m/Y') }}</td>
+                                    <td>{{ $sertifikat->tanggal_terbit?->format('d/m/Y') ?? '-' }}</td>
+                                    <td>
+                                        @if($sertifikat->status == 'draft')
+                                            <span class="badge bg-warning">Draft</span>
+                                        @else
+                                            <span class="badge bg-success">Published</span>
+                                        @endif
+                                    </td>
                                     <td>
                                         <div class="btn-group" role="group">
                                             <a href="{{ route('esertif.show', $sertifikat->id) }}"
@@ -98,12 +106,26 @@
                                                     <i class="bi bi-trash"></i>
                                                 </button>
                                             </form>
+
+                                            @if($sertifikat->status == 'draft')
+                                                <form action="{{ route('esertif.publish', $sertifikat->id) }}"
+                                                      method="POST"
+                                                      class="d-inline"
+                                                      onsubmit="return confirm('Yakin ingin menerbitkan (ACC) sertifikat ini?')">
+                                                    @csrf
+                                                    <button type="submit"
+                                                            class="btn btn-sm btn-success"
+                                                            title="ACC / Publish">
+                                                        <i class="bi bi-check-circle"></i> ACC
+                                                    </button>
+                                                </form>
+                                            @endif
                                         </div>
                                     </td>
                                 </tr>
                             @empty
                                 <tr>
-                                    <td colspan="6" class="text-center">Belum ada data sertifikat</td>
+                                <td colspan="7" class="text-center">Belum ada data sertifikat</td>
                                 </tr>
                             @endforelse
                         </tbody>
