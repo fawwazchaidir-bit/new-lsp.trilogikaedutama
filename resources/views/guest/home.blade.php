@@ -103,7 +103,7 @@
         <!-- Hero Section -->
         <section id="hero" class="hero section">
             <div class="hero-bg">
-                <img src="{{ asset('newfront') }}/assets/img/hero-bg-light.webp" alt="">
+                <img src="{{ asset('newfront') }}/assets/img/hero-home-bg-img.png" alt="">
             </div>
             <div class="container">
                 <div class="row row-cols-1 row-cols-lg-2">
@@ -121,7 +121,7 @@
                         </div>
                     </div>
                     <div class="col">
-                        <img src="{{ asset('newfront') }}/assets/img/hero-services-img.png" class="img-fluid hero-img"
+                        <img src="{{ asset('newfront') }}/assets/img/hero-home-img.png" class="img-fluid hero-img"
                             alt="" data-aos="zoom-out" data-aos-delay="300">
                     </div>
                 </div>
@@ -141,7 +141,7 @@
                                         href="{{ route('page.category.program', 'pelatihan_berbasis_kompetensi') }}"
                                         class="stretched-link">Pelatihan Berbasis
                                         Kompetensi</a></h4>
-                                <p class="description">Lorem, ipsum dolor sit amet consectetur adipisicing elit. In, velit.
+                                <p class="description">Lembaga berbasis kompetensi adalah institusi pelatihan yang fokus mengembangkan keterampilan nyata sesuai standar industri
                                 </p>
                             </div>
                         </div>
@@ -154,7 +154,7 @@
                             <div>
                                 <h4 class="title"><a href="{{ route('page.category.program', 'seminar') }}"
                                         class="stretched-link">Seminar</a></h4>
-                                <p class="description">Lorem ipsum dolor, sit amet consectetur adipisicing elit. Quos, ea.
+                                <p class="description">Webinar adalah sesi pelatihan atau seminar yang dilakukan secara online, memungkinkan peserta belajar langsung dari instruktur tanpa harus hadir di lokasi.
                                 </p>
                             </div>
                         </div>
@@ -167,8 +167,8 @@
                                 <h4 class="title"><a href="{{ route('page.category.program', 'kelas_internasional') }}"
                                         class="stretched-link">Kerja Sama</a>
                                 </h4>
-                                <p class="description">Lorem ipsum dolor sit amet consectetur adipisicing elit. Inventore,
-                                    dicta!</p>
+                                <p class="description">Webinar adalah sesi pelatihan atau seminar yang dilakukan secara online, memungkinkan peserta belajar langsung dari instruktur tanpa harus hadir di lokasi.
+                                    </p>
                             </div>
                         </div>
                     </div>
@@ -179,8 +179,7 @@
                                 <h4 class="title"><a href="{{ route('page.category.program', 'kelas_reguler') }}"
                                         class="stretched-link">Alumni</a>
                                 </h4>
-                                <p class="description">Lorem ipsum dolor sit amet consectetur, adipisicing elit. Similique,
-                                    nulla?</p>
+                                <p class="description">Kelas Alumni adalah program pengembangan lanjutan yang ditujukan khusus untuk lulusan, bertujuan memperdalam keterampilan, memperluas jaringan, dan meningkatkan kompetensi agar tetap relevan dengan kebutuhan industri.</p>
                             </div>
                         </div>
                     </div>
@@ -268,11 +267,11 @@
                         <div class="row content">
                             <div class="col-4 d-none d-lg-block">
                                 <div class="d-flex align-items-end justify-content-center">
-                                    <img class="img-fluid" src="{{ asset('newfront') }}/assets/img/feature.png"
+                                    <img class="img-fluid" src="{{ asset('newfront') }}/assets/img/fix-1.png"
                                         alt="">
                                 </div>
                             </div>
-                            <div class="col-12 col-lg-8 p-4">
+                            <div class="col-12 col-lg-7 p-4 ps-lg-0">
                                 <h2 class="text-white fw-bold">Tingkatkan Kemampuan Profesionalmu Bersama Kami !</h2>
                                 <p class="">
                                     Kamu dapat belajar dan mengasah kemampuan profesionalmu melalui berbagai materi dan

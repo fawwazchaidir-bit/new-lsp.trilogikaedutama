@@ -301,7 +301,7 @@ class SertifikatService
         $filename = 'sertifikat-' . $noSertifikat . '.pdf';
 
         $pdf = new Html2Pdf('P', 'A4', 'en');
-        $pdf->setDefaultFont('Arial');
+        $pdf->setDefaultFont('helvetica');
         $pdf->writeHTML($html);
 
         // output sebagai string (S)

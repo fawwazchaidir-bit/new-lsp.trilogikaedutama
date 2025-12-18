@@ -1,43 +1,5 @@
 <style type="text/css">
 
-/* table td {
-    border:solid 1px #000000;
-
-} */
-    /* table {
-
-}
-
-table td {
-    text-align: center;
-    border:solid 1px #000000;
-}
-
-table.kompetensi
-{
-    table-layout: fixed;
-    border-collapse:collapse; 
-    font-size:12px;
-}
-
-
-table.kompetensi th
-{
-    border:solid 1px #000000;
-    padding: 5px;
-    
-    text-align:center;
-    height:10px;
-}
-
-table.kompetensi td
-{
-    border:solid 1px #000000;
-    padding: 5px;
-    
-    
-} */
-
 /* coba start */
 
 /* coba end */
@@ -58,83 +20,83 @@ table.kompetensi td
             <td style="width:100%"> <img src="{{ public_path('image/lpkk.png') }}" style="width:120px; margin-top:30px; margin-bottom:10px;"></td>
         </tr>
         <tr>
-            <td style="font-size:28px; font-weight:bold; text-transform:uppercase; height:60px; margin-top:30px; width:100%;">
+            <td style="font-size:24px; font-weight:bold; text-transform:uppercase; height:60px; margin-top:30px; width:100%;">
             SERTIFIKAT PELATIHAN</td>
         </tr>
         <tr>
-            <td style="font-size: 12px; height:20px; width:100%;">{{ $esertif->no_sertifikat }}</td>
+            <td style="font-size: 14px; height:20px; width:100%;">{{ $esertif->no_sertifikat }}</td>
         </tr>
         <tr>
-            <td style="font-size: 16px; height:50px; width:100%;">Dengan ini menyatakan bahwa,</td>
+            <td style="font-size: 14px; height:50px; width:100%;">Dengan ini menyatakan bahwa,</td>
         </tr>
         <tr>
-            <td style="font-size:28px; font-weight:bold; height:80px; width:100%;">
+            <td style="font-size:24px; font-weight:bold; height:80px; width:100%;">
             {{ $esertif->peserta->nama }}</td>
         </tr>
         <tr>
-            <td style="font-size: 16px; height:50px; width:100%;">Telah mengikuti Pelatihan Berbasis Kompetensi<br>pada Kejuruan,</td>
+            <td style="font-size: 14px; height:50px; width:100%;">Telah mengikuti Pelatihan Berbasis Kompetensi<br>pada Kejuruan,</td>
         </tr>
         <tr>
-            <td style="font-size:22px; font-weight:bold; height:60px; width:100%;">
+            <td style="font-size:20px; font-weight:bold; height:60px; width:100%;">
             {{ $esertif->program->title }}</td>
         </tr>
         <tr>
-            <td style="font-size: 16px; height:50px; width:100%;">Dengan Hasil,</td>
+            <td style="font-size: 14px; height:50px; width:100%;">Dengan Hasil,</td>
         </tr>
         <tr>
-            <td style="font-size:22px; font-weight:bold; width:100%;">
+            <td style="font-size:20px; font-weight:bold; width:100%;">
             {{ $hasil }}</td>
         </tr>
         <tr>
-            <td style="font-size: 16px; height:50px; width:100%;">Sehingga kepadanya diberikan Gelar Non - Akademik</td>
+            <td style="font-size: 14px; height:50px; width:100%;">Sehingga kepadanya diberikan Gelar Non - Akademik</td>
         </tr>
         <tr>
             <td style="font-size:16px; font-weight:bold; width:100%;">
             {{ $gelar_non_akademik }}</td>
         </tr>
         <tr>
-            <td style="font-size: 16px; height:50px; width:100%;">beserta hak dan kewajiban yang melekat pada Sertifikat Kompetensi tersebut</td>
+            <td style="font-size: 14px; height:50px; width:100%;">beserta hak dan kewajiban yang melekat pada Sertifikat Kompetensi tersebut</td>
         </tr>
         
     </table>
   
     <table align="center" style="margin-top: 30px; width: 90%;">
         <tr>
-            <td align="center" style="width:30%;"></td>
-            <td align="center" style="height:20px; width:30%;">
+            <td align="center" style="width:25%;"></td>
+            <td align="center" style="font-size:14px; height:20px; width:40%;">
             Yogyakarta, {{ \Carbon\Carbon::parse($esertif->tanggal_terbit)->translatedFormat('d F Y') }}
             </td>
-            <td align="center" style="width:30%;"></td>
+            <td align="center" style="width:25%;"></td>
             
         </tr>
         <tr>
-            <td align="center" style="width:30%;"></td>
-            <td align="center" style="font-weight:bold; width:30%;">
+            <td align="center" style="width:25%;"></td>
+            <td align="center" style="font-size:16px; font-weight:bold; width:40%;">
             {{ $lembaga }}</td>
-            <td align="center" style="width:30%;"></td>
+            <td align="center" style="width:25%;"></td>
             
         </tr>
         <tr>
-            <td align="left" style="width:30%;">
+            <td align="left" style="width:25%;">
                 <img src="{{ public_path('image/certif/lalpk-akre.png') }}" style="width: 120px; height:120px;">
             </td>
 
-            <td align="center" style="width:30%;">
+            <td align="center" style="width:40%;">
             <img src="{{ $qr_code_base64 ?? imgBase64('storage/' . $esertif->qr_code_path) }}" 
                  style="width:90px; height:90px;">
             </td>
-            <td style="width:30%;">
+            <td style="width:25%;">
             </td>
         </tr>
         <tr>
             <td></td>
-            <td align="center" style="font-weight:bold; text-decoration: underline;">
+            <td align="center" style="font-size:16px; font-weight:bold; text-decoration: underline;">
                 Fawwaz Chaidir, S.Psi.</td>
             <td></td>
         </tr>
         <tr>
             <td></td>
-            <td align="center">Direktur Utama</td>
+            <td align="center" style="font-size:16px;" >Direktur Utama</td>
             <td></td>
         </tr>
     </table>
