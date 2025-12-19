@@ -165,6 +165,115 @@
                         </a>
                     </li>
                 @endrole
+                @role('super-admin')
+                    <li class="sidebar-title">Menu</li>
+                    <li class="sidebar-item {{ request()->routeIs('dashboard') ? 'active' : '' }} ">
+                        <a href="{{ route('dashboard') }}" class='sidebar-link'>
+                            <i class="bi bi-grid-fill"></i>
+                            <span>Dashboard</span>
+                        </a>
+                    </li>
+
+                    <li class="sidebar-item {{ request()->is('admin/pesan-program*') ? 'active' : '' }} ">
+                        <a href="{{ route('pesan-program.index') }}" class="sidebar-link">
+                            <i class="bi bi-life-preserver"></i>
+                            <span>Pendaftaran Langsung</span>
+                        </a>
+                    </li>
+
+                    {{-- Pages Feature (submenu) --}}
+                    @php
+                        $pagesActiveSuperadmin = request()->is('admin/card*') || request()->is('admin/program*') ||
+                                    request()->is('admin/categories*') || request()->is('admin/article*') ||
+                                    request()->is('admin/portofolio*') || request()->is('admin/partner*');
+                    @endphp
+
+                    <li class="sidebar-item  has-sub {{ $pagesActiveSuperadmin ? 'active open' : '' }}">
+                        <a href="#" class='sidebar-link {{ $pagesActiveSuperadmin ? 'active' : '' }}'>
+                            <i class="bi bi-gear"></i>
+                            <span>Pages Feature</span>
+                        </a>
+                        <ul class="submenu" style="{{ $pagesActiveSuperadmin ? 'display:block;' : '' }}">
+                            <li class="submenu-item {{ request()->is('admin/card*') ? 'active' : '' }} ">
+                                <a href="{{ route('card.index') }}">Cards</a>
+                            </li>
+                            <li class="submenu-item {{ request()->is('admin/program*') ? 'active' : '' }} ">
+                                <a href="{{ route('admin.program.index') }}">Programs</a>
+                            </li>
+                            <li class="submenu-item {{ request()->is('admin/categories*') ? 'active' : '' }} ">
+                                <a href="{{ route('admin.categories.index') }}">Kategori</a>
+                            </li>
+                            <li class="submenu-item {{ request()->is('admin/article*') ? 'active' : '' }} ">
+                                <a href="{{ route('article.index') }}">Article</a>
+                            </li>
+                            <li class="submenu-item {{ request()->is('admin/portofolio*') ? 'active' : '' }} ">
+                                <a href="{{ route('portofolio.index') }}">Portofolio</a>
+                            </li>
+                            <li class="submenu-item {{ request()->is('admin/partner*') ? 'active' : '' }}">
+                                <a href="{{ route('partner.index') }}">Partner</a>
+                            </li>
+                        </ul>
+                    </li>
+
+                    {{-- Form Fb Ads --}}
+                    @php
+                        $fbActiveSuperadmin = request()->is('admin/fbAds*') || request()->is('admin/fbMessage*');
+                    @endphp
+
+                    <li class="sidebar-item  has-sub {{ $fbActiveSuperadmin ? 'active open' : '' }}">
+                        <a href="#" class='sidebar-link {{ $fbActiveSuperadmin ? 'active' : '' }}'>
+                            <i class="bi bi-facebook"></i>
+                            <span>Form Fb Ads</span>
+                        </a>
+                        <ul class="submenu" style="{{ $fbActiveSuperadmin ? 'display:block;' : '' }}">
+                            <li class="submenu-item {{ request()->is('admin/fbAds*') ? 'active' : '' }}">
+                                <a href="{{ route('fbAds.index') }}">Ads</a>
+                            </li>
+                            <li class="submenu-item {{ request()->is('admin/fbMessage*') ? 'active' : '' }}">
+                                <a href="{{ route('fbMessage.index') }}">Message</a>
+                            </li>
+                        </ul>
+                    </li>
+
+                    {{-- APL 01 Feature --}}
+                    @php
+                        $aplFeatureActiveSuperadmin = request()->is('admin/schema*') || request()->is('admin/user*') || request()->is('admin/data-sertifikasi*');
+                    @endphp
+
+                    <li class="sidebar-item  has-sub {{ $aplFeatureActiveSuperadmin ? 'active open' : '' }}">
+                        <a href="#" class='sidebar-link {{ $aplFeatureActiveSuperadmin ? 'active' : '' }}'>
+                            <i class="bi bi-gear"></i>
+                            <span>APL 01 Feature</span>
+                        </a>
+                        <ul class="submenu" style="{{ $aplFeatureActiveSuperadmin ? 'display:block;' : '' }}">
+                            <li class="submenu-item {{ request()->is('admin/schema*') ? 'active' : '' }}">
+                                <a href="{{ route('schema.index') }}">Schema</a>
+                            </li>
+                            <li class="submenu-item {{ request()->is('admin/user*') ? 'active' : '' }}">
+                                <a href="{{ route('user.index') }}">Peserta</a>
+                            </li>
+                            <li class="submenu-item {{ request()->is('admin/data-sertifikasi*') ? 'active' : '' }}">
+                                <a href="{{ route('data-sertifikasi.index') }}">Sertifikasi</a>
+                            </li>
+                        </ul>
+                    </li>
+
+                    {{-- Manajemen Peserta --}}
+                    <li class="sidebar-item {{ request()->is('admin/peserta*') ? 'active' : '' }}">
+                        <a href="{{ route('peserta.index') }}" class='sidebar-link'>
+                            <i class="bi bi-people-fill"></i>
+                            <span>Manajemen Peserta</span>
+                        </a>
+                    </li>
+
+                    {{-- E-Sertifikat --}}
+                    <li class="sidebar-item {{ request()->is('admin/esertif*') ? 'active' : '' }}">
+                        <a href="{{ route('esertif.index') }}" class='sidebar-link {{ request()->is('admin/esertif*') ? 'active' : '' }}'>
+                            <i class="bi bi-award-fill"></i>
+                            <span>E-Sertifikat</span>
+                        </a>
+                    </li>
+                @endrole
                 <li class="sidebar-item  ">
                     <form action="{{ route('logout') }}" method="post">
                         @csrf

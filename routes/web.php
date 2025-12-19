@@ -130,7 +130,7 @@ Route::middleware('auth')->group(function () {
     Route::post('/test/form', [GuestController::class, 'testFormStore'])->name('test.form.store');
 });
 
-Route::middleware(['auth', 'role:admin'])->group(function () {
+Route::middleware(['auth', 'role:admin|super-admin'])->group(function () {
     Route::resource('/admin/card', CardController::class);
     Route::resource('/admin/program', ProgramController::class)->names('admin.program');
 

@@ -26,6 +26,9 @@ class UserSeeder extends Seeder
 
         // Seed user_data from backup
         $this->seedUserData();
+
+        // Ensure default users exist (idempotent)
+        $this->seedDefaultUsers();
     }
 
     /**
