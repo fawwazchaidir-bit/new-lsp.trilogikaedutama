@@ -3,6 +3,15 @@
 @section('title', 'Manajemen E-Sertifikat')
 
 @section('content')
+
+<style>
+.btn-disabled {
+    pointer-events: none;
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+</style>
+
 <div class="page-heading">
     <div class="page-title">
         <div class="row">
@@ -84,7 +93,7 @@
                                                target="_blank">
                                                 <i class="bi bi-file-earmark-text"></i>
                                             </a>
-                                            <a href="{{ route('esertif.download', $sertifikat->id) }}"
+                                            {{-- <a href="{{ route('esertif.download', $sertifikat->id) }}"
                                                class="btn btn-sm btn-primary"
                                                title="Download PDF">
                                                 <i class="bi bi-download"></i>
@@ -93,7 +102,34 @@
                                                class="btn btn-sm btn-warning"
                                                title="Edit">
                                                 <i class="bi bi-pencil"></i>
-                                            </a>
+                                            </a> --}}
+                                            {{-- Download PDF --}}
+                                            @if($sertifikat->status === 'published')
+                                                <a href="{{ route('esertif.download', $sertifikat->id) }}"
+                                                class="btn btn-sm btn-primary"
+                                                title="Download PDF">
+                                                    <i class="bi bi-download"></i>
+                                                </a>
+                                            @else
+                                                <button class="btn btn-sm btn-primary btn-disabled"
+                                                        title="Sertifikat masih draft, belum bisa diunduh">
+                                                    <i class="bi bi-download"></i>
+                                                </button>
+                                            @endif
+
+                                            {{-- Edit --}}
+                                            @if($sertifikat->status === 'published')
+                                                <a href="{{ route('esertif.edit', $sertifikat->id) }}"
+                                                class="btn btn-sm btn-warning"
+                                                title="Edit Sertifikat">
+                                                    <i class="bi bi-pencil"></i>
+                                                </a>
+                                            @else
+                                                <button class="btn btn-sm btn-warning btn-disabled"
+                                                        title="Sertifikat masih draft, tidak bisa diedit">
+                                                    <i class="bi bi-pencil"></i>
+                                                </button>
+                                            @endif
                                             <form action="{{ route('esertif.destroy', $sertifikat->id) }}"
                                                   method="POST"
                                                   class="d-inline"
