@@ -20,7 +20,7 @@
             <td style="width:100%"> <img src="{{ public_path('image/lpkk.png') }}" style="width:120px; margin-top:30px; margin-bottom:10px;"></td>
         </tr>
         <tr>
-            <td style="font-size:24px; font-weight:bold; text-transform:uppercase; height:60px; margin-top:30px; width:100%;">
+            <td style="font-size:26px; font-weight:bold; text-transform:uppercase; height:60px; margin-top:30px; width:100%;">
             SERTIFIKAT PELATIHAN</td>
         </tr>
         <tr>
@@ -30,14 +30,14 @@
             <td style="font-size: 14px; height:50px; width:100%;">Dengan ini menyatakan bahwa,</td>
         </tr>
         <tr>
-            <td style="font-size:24px; font-weight:bold; height:80px; width:100%;">
+            <td style="font-size:26px; font-weight:bold; height:80px; width:100%;">
             {{ $esertif->peserta->nama }}</td>
         </tr>
         <tr>
             <td style="font-size: 14px; height:50px; width:100%;">Telah mengikuti Pelatihan Berbasis Kompetensi<br>pada Kejuruan,</td>
         </tr>
         <tr>
-            <td style="font-size:20px; font-weight:bold; height:60px; width:100%;">
+            <td style="font-size:22px; font-weight:bold; height:60px; width:100%;">
             {{ $esertif->program->title }}</td>
         </tr>
         <tr>
@@ -52,7 +52,8 @@
         </tr>
         <tr>
             <td style="font-size:16px; font-weight:bold; width:100%;">
-            {{ $gelar_non_akademik }}</td>
+                {{ $gelar_non_akademik ?: '-' }}
+            </td>
         </tr>
         <tr>
             <td style="font-size: 14px; height:50px; width:100%;">beserta hak dan kewajiban yang melekat pada Sertifikat Kompetensi tersebut</td>
@@ -142,10 +143,10 @@
     <table style="text-align: center; width: 90%; border: solid 1px #0e0e0e; border-collapse: collapse" align="center">
         <thead>
         <tr>
-            <th style="width: 5%; height: 30px; border: solid 1px #0e0e0e; background: #cfcfcf"><strong>NO</strong></th>
-            <th style="width: 25%; border: solid 1px #0e0e0e; background: #cfcfcf"><strong>KODE UNIT</strong></th>
-            <th style="width: 60%; border: solid 1px #0e0e0e; background: #cfcfcf"><strong>JUDUL UNIT KOMPETENSI</strong></th>
-            <th style="width: 10%; border: solid 1px #0e0e0e; background: #cfcfcf"><strong>JPL</strong></th>
+            <th style="width: 5%; height: 30px; border: solid 1px #0e0e0e; background: #ededed"><strong>NO</strong></th>
+            <th style="width: 25%; border: solid 1px #0e0e0e; background: #ededed"><strong>KODE UNIT</strong></th>
+            <th style="width: 60%; border: solid 1px #0e0e0e; background: #ededed"><strong>JUDUL UNIT KOMPETENSI</strong></th>
+            <th style="width: 10%; border: solid 1px #0e0e0e; background: #ededed"><strong>JPL</strong></th>
         </tr>
         </thead>
         <tbody>
@@ -161,8 +162,8 @@
         </tbody>
         <tfoot>
         <tr>
-            <th colspan="3" align="center" style="height: 20px; border: solid 1px #0e0e0e; background: #cfcfcf"><strong>TOTAL</strong></th>
-            <th align="center" style="border: solid 1px #0e0e0e; background: #cfcfcf"><strong>{{ $total_jpl }}</strong></th>
+            <th colspan="3" align="center" style="height: 20px; border: solid 1px #0e0e0e; background: #ededed"><strong>TOTAL</strong></th>
+            <th align="center" style="border: solid 1px #0e0e0e; background: #ededed"><strong>{{ $total_jpl }}</strong></th>
         </tr>
         </tfoot>
         

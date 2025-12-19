@@ -2,7 +2,7 @@
 <html>
 <head>
   <meta charset="utf-8">
-  <link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@300;400;700;900&display=swap" rel="stylesheet">
+  {{-- <link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@300;400;700;900&display=swap" rel="stylesheet"> --}}
 
   <title>Sertifikat // {{ $esertif->peserta->nama }}</title>
 
@@ -41,9 +41,11 @@
         flex-direction: column;
         align-items: center;
         gap: 40px;
-        font-family: 'Merriweather', serif;
+        /* font-family: 'Merriweather', serif; */
+        font-family: 'helvetica';
     }
 
+  
     .page {
         width: 210mm;
         height: 297mm;
@@ -58,6 +60,26 @@
         align-items: center;
 
     }
+
+      .watermark-draft {
+    position: fixed;
+    top: 45%;
+    left: 50%;
+    transform: translate(-50%, -50%) rotate(-30deg);
+
+    font-size: 80px;
+    font-weight: bold;
+    color: #000;
+    opacity: 0.08;
+
+    letter-spacing: 10px;
+    text-transform: uppercase;
+    z-index: 9999;
+
+    pointer-events: none;
+    white-space: nowrap;
+    }
+
 
     .content {
         position: relative;
@@ -88,7 +110,7 @@
     }
 
     h1, h2, h3 {
-    font-family: 'Merriweather', serif;
+    /* font-family: 'Merriweather', serif; */
     font-weight: 700; /* bold */
     }
 
@@ -189,6 +211,14 @@
 
     .qr-side {
      
+    }
+
+    .qr-draft {
+    font-size: 16px;
+    font-weight: bold;
+    color: #999;
+    letter-spacing: 2px;
+    text-transform: uppercase;
     }
 
     .qr-img {
@@ -374,8 +404,12 @@
 </head>
 
 <body>
+  
   {{-- HALAMAN DEPAN --}}
   <div class="page">
+    @if($esertif->status === 'draft')
+      <div class="watermark-draft">DRAFT</div>
+    @endif
 
       <div class="content">
 
@@ -414,8 +448,14 @@
           <div class="bottom-side">
             <div class="lalpk-side"><img src="{{ asset('image/certif/lalpk-akre.png') }}" class="lalpk-img"></div>
             <div class="sign-side">
-              <div class="qr-side"><img src="{{ imgPath('storage/' . $esertif->qr_code_path, $isPdfView) }}" class="qr-img"></div>
-              {{-- <img src="{{ asset('image/certif/ttd.png') }}" class="sign-ttd"> --}}
+              {{-- <div class="qr-side"><img src="{{ imgPath('storage/' . $esertif->qr_code_path, $isPdfView) }}" class="qr-img"></div> --}}
+              <div class="qr-side">
+                @if(!empty($esertif->qr_code_path))
+                    <img src="{{ imgPath('storage/' . $esertif->qr_code_path, $isPdfView) }}" class="qr-img">
+                @else
+                    <div class="qr-draft">DRAFT</div>
+                @endif
+            </div>
               <div class="sign">Fawwaz Chaidir, S.Psi.</div>
               <div class="sign-sit">Direktur Utama</div></div>
             
