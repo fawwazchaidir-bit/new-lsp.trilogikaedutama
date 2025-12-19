@@ -180,12 +180,16 @@ Route::middleware(['auth', 'role:admin'])->group(function () {
     // Peserta Management
     Route::resource('/admin/peserta', PesertaController::class);
 
-    // E-Sertifikat Management
+    // E-Sertifikat Management (CRUD - accessible by admin)
     Route::resource('/admin/esertif', ESertifController::class);
     Route::get('/admin/esertif/{id}/preview', [ESertifController::class, 'preview'])->name('esertif.preview');
     Route::get('/admin/esertif/{id}/download', [ESertifController::class, 'download'])->name('esertif.download');
     Route::get('/admin/esertif/bulk/create', [ESertifController::class, 'bulkCreate'])->name('esertif.bulk.create');
     Route::post('/admin/esertif/bulk/store', [ESertifController::class, 'bulkStore'])->name('esertif.bulk.store');
+});
+
+// Super Admin Only - ACC/Publish Sertifikat
+Route::middleware(['auth', 'role:super-admin'])->group(function () {
     Route::post('/admin/esertif/{id}/publish', [ESertifController::class, 'publish'])->name('esertif.publish');
 });
 

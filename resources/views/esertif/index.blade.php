@@ -108,6 +108,7 @@
                                             </form>
 
                                             @if($sertifikat->status == 'draft')
+                                                @role('super-admin')
                                                 <form action="{{ route('esertif.publish', $sertifikat->id) }}"
                                                       method="POST"
                                                       class="d-inline"
@@ -119,6 +120,9 @@
                                                         <i class="bi bi-check-circle"></i> ACC
                                                     </button>
                                                 </form>
+                                                @else
+                                                <span class="badge bg-secondary" title="Hanya Super Admin yang dapat ACC">Pending ACC</span>
+                                                @endrole
                                             @endif
                                         </div>
                                     </td>

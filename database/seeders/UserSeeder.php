@@ -33,7 +33,7 @@ class UserSeeder extends Seeder
      */
     private function seedRoles(): void
     {
-        $roles = ['admin', 'co-admin', 'guest'];
+        $roles = ['admin', 'super-admin', 'guest'];
         foreach ($roles as $role) {
             Role::firstOrCreate(['name' => $role]);
         }
@@ -122,6 +122,18 @@ class UserSeeder extends Seeder
      */
     public function seedDefaultUsers(): void
     {
+        // Super Admin - can approve certificates
+        $superAdmin = User::updateOrCreate(
+            ['email' => 'superadmin@trilogika.id'],
+            [
+                'name' => 'Super Admin Trilogika',
+                'email_verified_at' => now(),
+                'password' => bcrypt('12345678'),
+            ]
+        );
+        $superAdmin->syncRoles(['super-admin']);
+
+        // Admin
         $admin = User::updateOrCreate(
             ['email' => 'trilogikaedutamayk@gmail.com'],
             [
@@ -142,6 +154,6 @@ class UserSeeder extends Seeder
         );
         $guest->syncRoles(['guest']);
 
-        $this->command?->info('Created/Updated 2 default users');
+        $this->command?->info('Created/Updated 3 default users (super-admin, admin, guest)');
     }
 }

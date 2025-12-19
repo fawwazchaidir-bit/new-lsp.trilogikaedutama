@@ -50,8 +50,7 @@ class DatabaseSeeder extends Seeder
             ProgramSeeder::class,
             ProgramScheduleSeeder::class,
             ArticleSeeder::class,
-            SchemaSeeder::class,
-            UnitKompetensiSeeder::class,
+            SkemaJsonSeeder::class, // Menggunakan jsondata.json untuk Schema + Unit Kompetensi
             PortofolioSeeder::class,
             PesanProgramSeeder::class,
             PartnerSeeder::class,
