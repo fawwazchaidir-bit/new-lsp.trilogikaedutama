@@ -4,7 +4,7 @@
   <div class="card">
     <div class="card-header d-flex justify-content-between align-items-center">
       <h4 class="card-title">Kelola Jadwal: {{ $program->title }}</h4>
-      <a href="{{ route('admin.program.schedules.create', $program->id) }}" class="btn btn-primary btn-sm">+ Tambah Jadwal</a>
+      <a href="{{ route('admin.program.schedules.create', $program->id) }}" class="btn btn-primary">+ Tambah Jadwal</a>
     </div>
     <div class="card-body">
       @if(session('success'))

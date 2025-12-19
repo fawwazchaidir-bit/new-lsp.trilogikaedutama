@@ -34,7 +34,7 @@
                 <div class="d-flex align-items-center justify-content-between mb-4">
                     <h5 class="mb-0">Edit Program</h5>
                     <a href="{{ route('admin.program.schedules.index', $program->id) }}"
-                       class="btn btn-warning btn-sm">
+                       class="btn btn-warning">
                        {{-- class="btn btn-outline-primary btn-sm"> --}}
                         Kelola Jadwal
                     </a>

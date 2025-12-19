@@ -924,7 +924,7 @@ section,
 
 .hero .btn-get-started:hover {
   color: var(--contrast-color);
-  background: color-mix(in srgb, var(--accent-color), transparent 15%);
+  background: color-mix(in srgb, var(--accent-color-2), transparent 5%);
   box-shadow: 0 8px 28px rgba(0, 0, 0, 0.1);
 }
 
@@ -1021,6 +1021,7 @@ section,
 
 .featured-services .service-item .description {
   font-size: 14px;
+  text-align: justify;
 }
 
 .featured-services .service-item:hover .icon {
@@ -1375,6 +1376,7 @@ section,
 .more-features .features-image {
   position: relative;
   min-height: 400px;
+  
 }
 
 .more-features .features-image img {
@@ -1385,6 +1387,7 @@ section,
   height: 100%;
   object-fit: cover;
   z-index: 1;
+  border-radius: 10px;
 }
 
 .more-features h3 {
