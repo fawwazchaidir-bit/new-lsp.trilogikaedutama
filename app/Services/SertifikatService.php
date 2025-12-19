@@ -332,7 +332,7 @@ class SertifikatService
     {
         $data = $this->getSertifikatData($id);
         $data['is_pdf'] = false;
-        return view('certificates.sertif-dummy', $data);
+        return view('certificates.sertif-preview', $data);
     }
 
     /**
