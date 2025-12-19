@@ -292,52 +292,82 @@
                 <div class="container">
                     <div class="row">
                         <div class="col-12 col-lg-10 mx-auto">
-                            <h2>Kurikulum</h2>
+                            <h2>Unit Kompetensi</h2>
 
-                            @php
-                                $kurikulum = json_decode($program->kurikulum, true);
-                            @endphp
-
-                            @if($kurikulum && is_array($kurikulum) && count($kurikulum) > 0)
-                                <div class="accordion" id="accordionKurikulum">
-                                    @foreach($kurikulum as $index => $section)
-                                        <div class="accordion-item">
-                                            <h2 class="accordion-header">
-                                                <button class="accordion-button {{ $index > 0 ? 'collapsed' : '' }}" type="button"
-                                                    data-bs-toggle="collapse"
-                                                    data-bs-target="#kurikulum-{{ $index }}"
-                                                    aria-expanded="{{ $index === 0 ? 'true' : 'false' }}"
-                                                    aria-controls="kurikulum-{{ $index }}">
-                                                    {{ $section['title'] ?? 'Section ' . ($index + 1) }}
-                                                </button>
-                                            </h2>
-                                            <div id="kurikulum-{{ $index }}"
-                                                class="accordion-collapse collapse {{ $index === 0 ? 'show' : '' }}"
-                                                data-bs-parent="#accordionKurikulum">
-                                                <div class="accordion-body">
-                                                    @if(isset($section['materi']) && is_array($section['materi']) && count($section['materi']) > 0)
-                                                        <ol>
-                                                            @foreach($section['materi'] as $materi)
-                                                                <li class="border-bottom mb-3">
-                                                                    <div class="d-flex justify-content-between">
-                                                                        <div>{{ $materi['name'] ?? 'Materi' }}</div>
-                                                                        <div class="">{{ $materi['jp'] ?? '0' }} JP</div>
-                                                                    </div>
-                                                                </li>
-                                                            @endforeach
-                                                        </ol>
-                                                    @else
-                                                        <p class="text-muted">Belum ada materi untuk section ini.</p>
-                                                    @endif
-                                                </div>
-                                            </div>
-                                        </div>
-                                    @endforeach
+                            @if($program->schema && $program->schema->unitKompetensis->count() > 0)
+                                {{-- Tampilkan dari Schema / Unit Kompetensi --}}
+                                <div class="card shadow-sm mb-3">
+                                    <div class="card-header bg-primary text-white">
+                                        <strong>{{ $program->schema->nomor }} - {{ $program->schema->judul }}</strong>
+                                    </div>
+                                    <div class="card-body">
+                                        <table class="table table-striped mb-0">
+                                            <thead>
+                                                <tr>
+                                                    <th style="width: 20%">Kode Unit</th>
+                                                    <th>Judul Unit Kompetensi</th>
+                                                    <th style="width: 20%">Jenis Standar</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                @foreach($program->schema->unitKompetensis as $unit)
+                                                    <tr>
+                                                        <td><code>{{ $unit->kode }}</code></td>
+                                                        <td>{{ $unit->judul }}</td>
+                                                        <td><span class="badge bg-secondary">{{ $unit->jenis_standar ?? '-' }}</span></td>
+                                                    </tr>
+                                                @endforeach
+                                            </tbody>
+                                        </table>
+                                    </div>
                                 </div>
                             @else
-                                <div class="alert alert-info">
-                                    <i class="bi bi-info-circle"></i> Kurikulum untuk program ini sedang dalam proses penyusunan.
-                                </div>
+                                {{-- Fallback ke kurikulum JSON lama --}}
+                                @php
+                                    $kurikulum = json_decode($program->kurikulum, true);
+                                @endphp
+
+                                @if($kurikulum && is_array($kurikulum) && count($kurikulum) > 0)
+                                    <div class="accordion" id="accordionKurikulum">
+                                        @foreach($kurikulum as $index => $section)
+                                            <div class="accordion-item">
+                                                <h2 class="accordion-header">
+                                                    <button class="accordion-button {{ $index > 0 ? 'collapsed' : '' }}" type="button"
+                                                        data-bs-toggle="collapse"
+                                                        data-bs-target="#kurikulum-{{ $index }}"
+                                                        aria-expanded="{{ $index === 0 ? 'true' : 'false' }}"
+                                                        aria-controls="kurikulum-{{ $index }}">
+                                                        {{ $section['title'] ?? 'Section ' . ($index + 1) }}
+                                                    </button>
+                                                </h2>
+                                                <div id="kurikulum-{{ $index }}"
+                                                    class="accordion-collapse collapse {{ $index === 0 ? 'show' : '' }}"
+                                                    data-bs-parent="#accordionKurikulum">
+                                                    <div class="accordion-body">
+                                                        @if(isset($section['materi']) && is_array($section['materi']) && count($section['materi']) > 0)
+                                                            <ol>
+                                                                @foreach($section['materi'] as $materi)
+                                                                    <li class="border-bottom mb-3">
+                                                                        <div class="d-flex justify-content-between">
+                                                                            <div>{{ $materi['name'] ?? 'Materi' }}</div>
+                                                                            <div class="">{{ $materi['jp'] ?? '0' }} JP</div>
+                                                                        </div>
+                                                                    </li>
+                                                                @endforeach
+                                                            </ol>
+                                                        @else
+                                                            <p class="text-muted">Belum ada materi untuk section ini.</p>
+                                                        @endif
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        @endforeach
+                                    </div>
+                                @else
+                                    <div class="alert alert-info">
+                                        <i class="bi bi-info-circle"></i> Unit Kompetensi untuk program ini sedang dalam proses penyusunan.
+                                    </div>
+                                @endif
                             @endif
                         </div>
                     </div>

@@ -93,9 +93,12 @@ class PageController extends Controller
     public function programSlug($slug)
     {
         $program = Program::where('slug', $slug)
-            ->with(['activeSchedules' => function ($q) {
-                $q->orderBy('start_time');
-            }])
+            ->with([
+                'activeSchedules' => function ($q) {
+                    $q->orderBy('start_time');
+                },
+                'schema.unitKompetensis'
+            ])
             ->first();
         if (!$program) {
             abort(404);

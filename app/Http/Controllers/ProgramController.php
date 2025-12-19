@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\Program;
 use App\Models\ProgramSchedule;
 use App\Models\Category;
+use App\Models\Schema;
 use Illuminate\Http\Request;
 // use Illuminate\Support\Facades\Log;
 use Illuminate\Support\HtmlString;
@@ -61,7 +62,8 @@ class ProgramController extends Controller
 	public function create()
 	{
 		$categories = Category::with('children')->whereNull('parent_id')->get();
-		return view('programs.add_program', compact('categories'));
+		$schemas = Schema::where('status', 'active')->orderBy('judul')->get();
+		return view('programs.add_program', compact('categories', 'schemas'));
 	}
 
 	/**
@@ -81,6 +83,7 @@ class ProgramController extends Controller
 			'status' => 'required',
 			'harga_dp' => 'required',
 			'category_id' => 'nullable|exists:categories,id',
+			'schema_id' => 'nullable|exists:schemas,id',
 			'curriculum' => 'nullable|json',
 			'start_date' => 'nullable|date',
 			'end_date' => 'nullable|date|after_or_equal:start_date',
@@ -113,6 +116,7 @@ class ProgramController extends Controller
 			'status' => $validatedData['status'],
 			'harga_dp' => $validatedData['harga_dp'],
 			'category_id' => $validatedData['category_id'] ?? null,
+			'schema_id' => $validatedData['schema_id'] ?? null,
 			'kurikulum' => $validatedData['curriculum'] ?? null,
 			'start_date' => $validatedData['start_date'] ?? null,
 			'end_date' => $validatedData['end_date'] ?? null,
@@ -140,7 +144,8 @@ class ProgramController extends Controller
 	public function edit(Program $program)
 	{
 		$categories = Category::with('children')->whereNull('parent_id')->get();
-		return view('programs.edit_program', compact('program', 'categories'));
+		$schemas = Schema::where('status', 'active')->orderBy('judul')->get();
+		return view('programs.edit_program', compact('program', 'categories', 'schemas'));
 	}
 
 	/**
@@ -160,6 +165,7 @@ class ProgramController extends Controller
 			'status' => 'required',
 			'harga_dp' => 'required',
 			'category_id' => 'nullable|exists:categories,id',
+			'schema_id' => 'nullable|exists:schemas,id',
 			'curriculum' => 'nullable|json',
 			'start_date' => 'nullable|date',
 			'end_date' => 'nullable|date|after_or_equal:start_date',
@@ -207,6 +213,7 @@ class ProgramController extends Controller
 			'status' => $validatedData['status'],
 			'harga_dp' => $validatedData['harga_dp'],
 			'category_id' => $validatedData['category_id'] ?? null,
+			'schema_id' => $validatedData['schema_id'] ?? null,
 			'kurikulum' => $validatedData['curriculum'] ?? null,
 			'start_date' => $validatedData['start_date'] ?? null,
 			'end_date' => $validatedData['end_date'] ?? null,

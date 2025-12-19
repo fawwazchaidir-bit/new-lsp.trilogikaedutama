@@ -86,6 +86,19 @@
                             </div>
                         </div>
 
+                        <div class="col-12">
+                            <div class="form-group">
+                                <label for="schema_id">Skema Sertifikasi (Unit Kompetensi)</label>
+                                <select name="schema_id" id="schema_id" class="form-select">
+                                    <option value="">Pilih skema (opsional)</option>
+                                    @foreach(($schemas ?? []) as $schema)
+                                        <option value="{{ $schema->id }}" {{ (string) old('schema_id', $program->schema_id) === (string) $schema->id ? 'selected' : '' }}>{{ $schema->nomor }} - {{ $schema->judul }}</option>
+                                    @endforeach
+                                </select>
+                                <small class="text-muted">Pilih skema untuk menampilkan Unit Kompetensi di halaman program</small>
+                            </div>
+                        </div>
+
                         <div class="col-6">
                             <div class="form-group">
                                 <label for="start_date">Tanggal Mulai</label>
@@ -142,13 +155,6 @@
                                 <label for="harga_dp">Harga DP</label>
                                 <input type="text" name="harga_dp" id="harga_dp" class="form-control" value="{{ old('harga_dp', $program->harga_dp) }}">
                             </div>
-                        </div>
-
-                        <div class="col-12 mt-4">
-                            <h5>Kurikulum</h5>
-                            <div id="accordionContainer"></div>
-                            <button type="button" class="btn btn-success my-3" onclick="addAccordion()">+ Tambah Section (Accordion)</button>
-                            <input type="hidden" name="curriculum" id="curriculumJson" value="{{ old('curriculum', $program->kurikulum) }}">
                         </div>
 
                         <div class="col-12 d-flex justify-content-between">
@@ -229,71 +235,8 @@
             }
         });
 
-        function addAccordion() {
-            let accordionContainer = document.getElementById('accordionContainer');
-            let accordionItem = document.createElement('div'); accordionItem.classList.add('card','mb-3');
-            accordionItem.innerHTML = `
-            <div class="card-header">
-                <input type="text" class="form-control mb-2" placeholder="Judul Section" name="section_title" data-section-title>
-                <button type="button" class="btn btn-sm btn-primary" onclick="addMateri(this)">+ Tambah Materi</button>
-                <button type="button" class="btn btn-sm btn-danger" onclick="removeAccordion(this)">Hapus Section</button>
-            </div>
-            <div class="card-body materi-container"></div>`;
-            accordionContainer.appendChild(accordionItem);
-        }
-        function addMateri(button) {
-            let materiContainer = button.closest('.card').querySelector('.materi-container');
-            let materiItem = document.createElement('div'); materiItem.classList.add('row','mb-2');
-            materiItem.innerHTML = `
-            <div class="col-md-6"><input type="text" class="form-control" placeholder="Nama Materi" name="materi_name" data-materi-name></div>
-            <div class="col-md-4"><input type="number" class="form-control" placeholder="JP" name="materi_jp" data-materi-jp></div>
-            <div class="col-md-2"><button type="button" class="btn btn-danger btn-sm" onclick="removeMateri(this)">Hapus</button></div>`;
-            materiContainer.appendChild(materiItem);
-        }
-        function removeAccordion(button) { button.closest('.card').remove(); }
-        function removeMateri(button) { button.closest('.row').remove(); }
-
-        function loadExistingKurikulum() {
-            const curriculumJson = document.getElementById('curriculumJson').value;
-            if (!curriculumJson) return; let data; try { data = JSON.parse(curriculumJson); } catch(e) { return; }
-            data.forEach(section => {
-                let accordionContainer = document.getElementById('accordionContainer');
-                let materiHtml = '';
-                if (section.materi && Array.isArray(section.materi)) {
-                    section.materi.forEach(m => { materiHtml += `
-                        <div class=\"row mb-2\">
-                            <div class=\"col-md-6\"><input type=\"text\" class=\"form-control\" placeholder=\"Nama Materi\" name=\"materi_name\" data-materi-name value=\"${m.name || ''}\"></div>
-                            <div class=\"col-md-4\"><input type=\"number\" class=\"form-control\" placeholder=\"JP\" name=\"materi_jp\" data-materi-jp value=\"${m.jp || ''}\"></div>
-                            <div class=\"col-md-2\"><button type=\"button\" class=\"btn btn-danger btn-sm\" onclick=\"removeMateri(this)\">Hapus</button></div>
-                        </div>`; });
-                }
-                let accordionItem = document.createElement('div'); accordionItem.classList.add('card','mb-3');
-                accordionItem.innerHTML = `
-                    <div class=\"card-header\">
-                        <input type=\"text\" class=\"form-control mb-2\" placeholder=\"Judul Section\" name=\"section_title\" data-section-title value=\"${section.title || ''}\">\n                        <button type=\"button\" class=\"btn btn-sm btn-primary\" onclick=\"addMateri(this)\">+ Tambah Materi</button>
-                        <button type=\"button\" class=\"btn btn-sm btn-danger\" onclick=\"removeAccordion(this)\">Hapus Section</button>
-                    </div>
-                    <div class=\"card-body materi-container\">${materiHtml}</div>`;
-                accordionContainer.appendChild(accordionItem);
-            });
-        }
-
-        document.addEventListener('DOMContentLoaded', () => { loadExistingKurikulum(); });
-
         document.getElementById('form').addEventListener('submit', function() {
             document.getElementById('quill-content').value = quill.root.innerHTML;
-            const curriculum = [];
-            document.querySelectorAll('#accordionContainer > .card').forEach(section => {
-                const sectionTitle = section.querySelector('[data-section-title]').value.trim();
-                const materiList = [];
-                section.querySelectorAll('.materi-container > .row').forEach(materi => {
-                    const materiName = materi.querySelector('[data-materi-name]').value.trim();
-                    const materiJp = parseInt(materi.querySelector('[data-materi-jp]').value.trim());
-                    if (materiName && materiJp) { materiList.push({ name: materiName, jp: materiJp }); }
-                });
-                if (sectionTitle && materiList.length > 0) { curriculum.push({ title: sectionTitle, materi: materiList }); }
-            });
-            document.getElementById('curriculumJson').value = JSON.stringify(curriculum, null, 2);
         });
     </script>
 @endsection

@@ -80,6 +80,19 @@
                                     </div>
                                 </div>
 
+                                <div class="col-12">
+                                    <div class="form-section">
+                                        <label class="form-label">Skema Sertifikasi (Unit Kompetensi)</label>
+                                        <select name="schema_id" class="form-select">
+                                            <option value="">Pilih skema (opsional)</option>
+                                            @foreach(($schemas ?? []) as $schema)
+                                                <option value="{{ $schema->id }}">{{ $schema->nomor }} - {{ $schema->judul }}</option>
+                                            @endforeach
+                                        </select>
+                                        <small class="text-muted">Pilih skema untuk menampilkan Unit Kompetensi di halaman program</small>
+                                    </div>
+                                </div>
+
                                 <div class="col-md-6">
                                     <div class="form-section">
                                         <label class="form-label">Tanggal Mulai</label>
@@ -132,21 +145,6 @@
                                     <div class="form-section">
                                         <label class="form-label" for="basicInput">Harga DP</label>
                                         <input type="text" name="harga_dp" class="form-control">
-                                    </div>
-                                </div>
-                                <div class="col-12">
-                                    <h5>Kurikulum</h5>
-
-                                    <div id="accordionContainer"></div>
-                                    <div class="d-flex justify-content-start mt-4 gap-2">
-                                    <button type="button" class="btn btn-success " onclick="addAccordion()">+ Tambah Section
-                                        (Accordion)</button>
-
-                                    <!-- Hidden Input untuk JSON -->
-                                    <input type="hidden" name="curriculum" id="curriculumJson">
-
-                                    <button type="submit" class="btn btn-primary">Simpan Course</button>
-                                    </div>
                                 </div>
                             </div>
                             <div class="row">
@@ -329,90 +327,6 @@
 
             // Set nilai input teks dengan konten dari Quill.js
             document.querySelector('#quill-content').value = quillContent;
-        });
-
-
-
-        let accordionCount = 0;
-        let scheduleCount = 0;
-
-        function addAccordion() {
-            accordionCount++;
-            let accordionContainer = document.getElementById('accordionContainer');
-
-            let accordionItem = document.createElement('div');
-            accordionItem.classList.add('card', 'mb-3');
-            accordionItem.innerHTML = `
-            <div class="card-header">
-                <input type="text" class="form-control mb-2" placeholder="Judul Section" name="section_title" data-section-title>
-                <button type="button" class="btn btn-sm btn-primary" onclick="addMateri(this)">+ Tambah Materi</button>
-                <button type="button" class="btn btn-sm btn-danger" onclick="removeAccordion(this)">Hapus Section</button>
-            </div>
-            <div class="card-body materi-container"></div>
-        `;
-            accordionContainer.appendChild(accordionItem);
-        }
-
-        function addMateri(button) {
-            let materiContainer = button.closest('.card').querySelector('.materi-container');
-            let materiItem = document.createElement('div');
-            materiItem.classList.add('row', 'mb-2');
-            materiItem.innerHTML = `
-            <div class="col-md-6">
-                <input type="text" class="form-control" placeholder="Nama Materi" name="materi_name" data-materi-name>
-            </div>
-            <div class="col-md-4">
-                <input type="number" class="form-control" placeholder="JP" name="materi_jp" data-materi-jp>
-            </div>
-            <div class="col-md-2">
-                <button type="button" class="btn btn-danger btn-sm" onclick="removeMateri(this)">Hapus</button>
-            </div>
-        `;
-            materiContainer.appendChild(materiItem);
-        }
-
-        function removeAccordion(button) {
-            button.closest('.card').remove();
-        }
-
-        function removeMateri(button) {
-            button.closest('.row').remove();
-        }
-
-        // Jadwal dikelola terpisah pada halaman manajemen jadwal.
-
-        // Tidak ada inisialisasi jadwal di form program.
-
-        // Auto-generate JSON before submit
-        document.getElementById('form').addEventListener('submit', function(e) {
-            const curriculum = [];
-            document.querySelectorAll('#accordionContainer > .card').forEach(section => {
-                const sectionTitle = section.querySelector('[data-section-title]').value.trim();
-                const materiList = [];
-
-                section.querySelectorAll('.materi-container > .row').forEach(materi => {
-                    const materiName = materi.querySelector('[data-materi-name]').value.trim();
-                    const materiJp = parseInt(materi.querySelector('[data-materi-jp]').value
-                        .trim());
-
-                    if (materiName && materiJp) {
-                        materiList.push({
-                            name: materiName,
-                            jp: materiJp
-                        });
-                    }
-                });
-
-                if (sectionTitle && materiList.length > 0) {
-                    curriculum.push({
-                        title: sectionTitle,
-                        materi: materiList
-                    });
-                }
-            });
-
-            const jsonString = JSON.stringify(curriculum, null, 2);
-            document.getElementById('curriculumJson').value = jsonString;
         });
     </script>
 @endsection
