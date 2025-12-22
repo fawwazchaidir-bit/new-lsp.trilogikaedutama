@@ -28,6 +28,7 @@ class Program extends Model
         'meta_title',
         'meta_description',
         'meta_keywords',
+        'meta_pixel_id',
         'start_date',
         'end_date',
         'schema_id',

@@ -157,6 +157,14 @@
                             </div>
                         </div>
 
+                        <div class="col-12">
+                            <div class="form-group">
+                                <label for="meta_pixel_id">Meta Pixel ID</label>
+                                <input type="text" name="meta_pixel_id" id="meta_pixel_id" class="form-control" value="{{ old('meta_pixel_id', $program->meta_pixel_id) }}" placeholder="Masukkan Pixel ID (opsional)">
+                                <small class="text-muted">Pixel ID khusus untuk tracking campaign program ini</small>
+                            </div>
+                        </div>
+
                         <div class="col-12 d-flex justify-content-between">
                             <a class="btn btn-light" href="{{ route('admin.program.index') }}">Kembali</a>
                             <button class="btn btn-primary" id="submit-button" type="submit">Simpan</button>

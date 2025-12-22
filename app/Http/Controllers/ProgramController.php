@@ -90,6 +90,7 @@ class ProgramController extends Controller
 			'meta_title' => 'nullable|string|max:255',
 			'meta_description' => 'nullable|string',
 			'meta_keywords' => 'nullable|string',
+			'meta_pixel_id' => 'nullable|string|max:50',
 		]);
 
 		if ($request->hasFile('image')) {
@@ -123,6 +124,7 @@ class ProgramController extends Controller
 			'meta_title' => $validatedData['meta_title'] ?? null,
 			'meta_description' => $validatedData['meta_description'] ?? null,
 			'meta_keywords' => $validatedData['meta_keywords'] ?? null,
+			'meta_pixel_id' => $validatedData['meta_pixel_id'] ?? null,
 		]);
 
 		// Jadwal dikelola di halaman terpisah.
@@ -172,6 +174,7 @@ class ProgramController extends Controller
 			'meta_title' => 'nullable|string|max:255',
 			'meta_description' => 'nullable|string',
 			'meta_keywords' => 'nullable|string',
+			'meta_pixel_id' => 'nullable|string|max:50',
 			'schedule_start_time.*' => 'datetime|nullable',
 			'schedule_end_time.*' => 'datetime|nullable',
 			'schedule_quota.*' => 'integer|min:1|nullable',
@@ -220,6 +223,7 @@ class ProgramController extends Controller
 			'meta_title' => $validatedData['meta_title'] ?? null,
 			'meta_description' => $validatedData['meta_description'] ?? null,
 			'meta_keywords' => $validatedData['meta_keywords'] ?? null,
+			'meta_pixel_id' => $validatedData['meta_pixel_id'] ?? null,
 		]);
 
 		// Jadwal dikelola di halaman terpisah.

@@ -145,6 +145,15 @@
                                     <div class="form-section">
                                         <label class="form-label" for="basicInput">Harga DP</label>
                                         <input type="text" name="harga_dp" class="form-control">
+                                    </div>
+                                </div>
+
+                                <div class="col-12">
+                                    <div class="form-section">
+                                        <label class="form-label" for="meta_pixel_id">Meta Pixel ID</label>
+                                        <input type="text" name="meta_pixel_id" id="meta_pixel_id" class="form-control" placeholder="Masukkan Pixel ID (opsional)">
+                                        <small class="text-muted">Pixel ID khusus untuk tracking campaign program ini</small>
+                                    </div>
                                 </div>
                             </div>
                             <div class="row">
