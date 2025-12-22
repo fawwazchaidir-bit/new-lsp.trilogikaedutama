@@ -34,7 +34,7 @@ class PageController extends Controller
 
     public function contact()
     {
-        return view('contact_us');
+        return view('guest.contact');
     }
 
     public function list_portofolio()
@@ -363,6 +363,11 @@ class PageController extends Controller
     public function howToPay()
     {
         return view('guest.how-to-pay');
+    }
+
+    public function kelasAlumni()
+    {
+        return view('guest.kelas-alumni');
     }
 
     // SAMPLE CERTIFICATE PREVIEW (A4 dummy template)

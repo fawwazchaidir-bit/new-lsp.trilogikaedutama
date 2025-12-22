@@ -6,62 +6,64 @@
 
 <!-- Custom CSS -->
 <style>
-.timeline-line {
-    position: absolute;
-    left: 50%;
-    width: 4px;
-    background: #d9d9d9;
-    top: 0;
-    bottom: 0;
-    transform: translateX(-50%);
-    border-radius: 2px;
-}
-.timeline-item {
+/* Quote Box */
+.quote-box {
+    /* background: linear-gradient(135deg, #8b0000, #b11217); */
+    background: linear-gradient(135deg, #8C1007, #430602);
+    color: #fff;
+    border-radius: 16px;
+    padding: 32px;
     position: relative;
-    width: 50%;
-    padding: 30px 20px;
 }
-.timeline-item.left {
-    float: left;
-    text-align: right;
+
+.quote-box blockquote {
+    font-size: 18px;
+    line-height: 1.7;
 }
-.timeline-item.right {
-    float: right;
-    text-align: left;
+
+.quote-author {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: 24px;
 }
-.timeline-content {
+
+.quote-author img {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
     background: #fff;
-    padding: 25px;
-    border-radius: 12px;
-    border: 1px solid #eee;
-    box-shadow: 0 4px 12px rgba(0,0,0,0.05);
-}
-.timeline-content img {
-    margin-top: 15px;
-    width: 100%;
-    height: 230px;
     object-fit: cover;
-    border-radius: 8px;
+    border: 1px solid #8b0000; /* aksen biru seperti figma */
 }
-.year {
-    font-size: 40px;
-    font-weight: 700;
+
+/* History Card */
+.history-card {
+    background: #fff;
+    border-radius: 16px;
+    padding: 24px;
+    border: 1px solid #eee;
+    box-shadow: 0 6px 20px rgba(0,0,0,.06);
+    height: 100%;
+}
+
+.history-card img {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+    border-radius: 12px;
+    margin-top: 16px;
+}
+
+.history-year {
+    font-size: 28px;
+    font-weight: 800;
     color: #c5161d;
 }
 
-.clearfix::after {
-    content: "";
-    display: block;
-    clear: both;
-}
-
-@media(max-width: 992px){
-    .timeline-line { left: 8px; }
-    .timeline-item {
-        width: 100%;
-        float: none;
-        text-align: left !important;
-    }
+.history-title {
+    font-weight: 700;
+    margin-bottom: 8px;
 }
 </style>
 
@@ -88,7 +90,7 @@
     </div>
 
     <!-- Quote -->
-    <div class="container">
+    {{-- <div class="container">
         <div class="row justify-content-center mb-5">
             <div class="col-lg-8">
                 <figure data-aos="fade-up">
@@ -104,15 +106,34 @@
                 </figure>
             </div>
         </div>
+    </div> --}}
+    <div class="container mb-5">
+        <div class="quote-box" data-aos="fade-up">
+            <blockquote>
+                “Perjalanan adalah petualangan yang membawa kita melintasi beragam
+                pengalaman dan tantangan, mencakup lebih dari sekadar perpindahan
+                dari satu tempat ke tempat lainnya. Ia adalah sebuah proses
+                pembelajaran yang memperluas pandangan, merangsang pertumbuhan
+                pribadi, dan membuka pintu ke dunia yang luas.”
+            </blockquote>
+
+            <div class="quote-author">
+                <img src="{{ asset('newfront') }}/assets/img/Hazwan.png" alt="Founder">
+                <div>
+                    <strong>Hazwan Iskandar Jaya, S.P., M.M., CMT-ASEAN</strong><br>
+                    <small>Founder of Trilogika Edutama</small>
+                </div>
+            </div>
+        </div>
     </div>
 
     <!-- Vertical Timeline -->
-    <div class="container position-relative clearfix">
+    {{-- <div class="container position-relative clearfix">
 
-        <!-- Vertical line -->
+   
         <div class="timeline-line"></div>
 
-        <!-- TIMELINE ITEM 1 -->
+     
         <div class="timeline-item left" data-aos="fade-right">
             <div class="timeline-content">
                 <h3 class="year">2001</h3>
@@ -126,7 +147,7 @@
             </div>
         </div>
 
-        <!-- TIMELINE ITEM 2 -->
+      
         <div class="timeline-item right" data-aos="fade-left">
             <div class="timeline-content">
                 <h3 class="year">2019</h3>
@@ -140,7 +161,7 @@
             </div>
         </div>
 
-        <!-- TIMELINE ITEM 3 -->
+       
         <div class="timeline-item left" data-aos="fade-right">
             <div class="timeline-content">
                 <h3 class="year">2022</h3>
@@ -154,7 +175,7 @@
             </div>
         </div>
 
-        <!-- TIMELINE ITEM 4 -->
+        
         <div class="timeline-item right" data-aos="fade-left">
             <div class="timeline-content">
                 <h3 class="year">2024</h3>
@@ -167,6 +188,63 @@
             </div>
         </div>
 
+    </div> --}}
+    <div class="container">
+        <div class="row g-4">
+
+            <!-- 2001 -->
+            <div class="col-lg-6" data-aos="fade-up">
+                <div class="history-card">
+                    <div class="history-year">2001</div>
+                    <div class="history-title">Yayasan Bhakti Bangsa</div>
+                    <p>
+                        Yayasan Bhakti Bangsa adalah lembaga sosial yang berdiri pada
+                        tahun 2001 dengan fokus pada bidang sosial dan kemanusiaan.
+                    </p>
+                    <img src="{{ asset('image/history/yayasanbhakti.jpg') }}">
+                </div>
+            </div>
+
+            <!-- 2019 -->
+            <div class="col-lg-6" data-aos="fade-up" data-aos-delay="100">
+                <div class="history-card">
+                    <div class="history-year">2019</div>
+                    <div class="history-title">Trilogika Edutama</div>
+                    <p>
+                        Lembaga Pendidikan Vokasi dan Pelatihan Ketenagakerjaan yang
+                        berkembang dari Yayasan Bhakti Bangsa.
+                    </p>
+                    <img src="{{ asset('image/history/trilogika.JPG') }}">
+                </div>
+            </div>
+
+            <!-- 2022 -->
+            <div class="col-lg-6" data-aos="fade-up">
+                <div class="history-card">
+                    <div class="history-year">2022</div>
+                    <div class="history-title">LSP Pariwisata Indo Nusa</div>
+                    <p>
+                        Lembaga sertifikasi profesi sektor pariwisata untuk meningkatkan
+                        daya saing tenaga kerja.
+                    </p>
+                    <img src="{{ asset('image/history/lsppin.JPG') }}">
+                </div>
+            </div>
+
+            <!-- 2024 -->
+            <div class="col-lg-6" data-aos="fade-up" data-aos-delay="100">
+                <div class="history-card">
+                    <div class="history-year">2024</div>
+                    <div class="history-title">Trilogika Beauty Academy</div>
+                    <p>
+                        Lembaga pelatihan yang berfokus pada peningkatan keterampilan
+                        masyarakat Indonesia.
+                    </p>
+                    <img src="{{ asset('image/history/tebeauty.jpg') }}">
+                </div>
+            </div>
+
+        </div>
     </div>
 
 </section>
