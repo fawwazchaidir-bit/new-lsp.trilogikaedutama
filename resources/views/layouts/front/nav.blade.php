@@ -26,7 +26,7 @@
                         <li><a href="{{ route('page.category.program', 'seminar') }}">Seminar</a></li>
                         <li><a href="{{ route('page.category.program', 'kelas_alumni') }}">Kelas Alumni</a>
                         </li>
-                        <li><a href="{{ route('page.category.program', 'kerja_sama') }}">Kerja Sama</a></li>
+                        <li><a href="{{ route('page.kerja-sama') }}">Kerja Sama</a></li>
                     </ul>
                 </li>
                 <li><a href="{{ route('page.gallery') }}">Portofolio</a></li>

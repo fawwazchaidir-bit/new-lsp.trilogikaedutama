@@ -60,6 +60,7 @@ Route::get('/cara-bayar', [PageController::class, 'howToPay'])->name('page.how.t
 Route::get('/contoh-sertifikat', [PageController::class, 'sampleCertificate'])->name('certificate.sample');
 Route::get('/sertif-dummy', [PageController::class, 'sertifDummy'])->name('certificate.sertif-dummy');
 Route::get('/profil-pimpinan', [PageController::class, 'profilPimpinan'])->name('page.profil-pimpinan');
+Route::get('/kerja-sama', [PageController::class, 'kerjaSama'])->name('page.kerja-sama');
 
 // route meta
 Route::get('/meta/{link}', [PageController::class, 'meta'])->name('page.meta');
