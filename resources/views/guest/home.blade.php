@@ -101,12 +101,13 @@
 
     <main class="main">
         <!-- Hero Section -->
-        <section id="hero" class="hero section">
+        {{-- <section id="hero" class="hero section">
             <div class="hero-bg">
                 <img src="{{ asset('newfront') }}/assets/img/hero-home-bg-img.png" alt="">
             </div>
             <div class="container">
-                <div class="row row-cols-1 row-cols-lg-2">
+                
+                <div class="row align-items-center gy-4">
                     <div class="col text-center d-flex flex-column justify-content-center">
                         <h1 data-aos="fade-up">Trilogika <span>Edutama</span></h1>
                         <p data-aos="fade-up" data-aos-delay="100">Lembaga Training, Riset, dan Konsultan SDM untuk
@@ -114,10 +115,7 @@
                             Indonesia Emas 2045.<br></p>
                         <div class="d-flex justify-content-center" data-aos="fade-up" data-aos-delay="200">
                             <a href="#about" class="btn-get-started">Get Started</a>
-                            {{-- <a href="https://www.youtube.com/watch?v=Y7f98aduVJ8"
-                                class="glightbox btn-watch-video d-flex align-items-center"><i
-                                    class="bi bi-play-circle"></i><span>Watch
-                                    Video</span></a> --}}
+                            
                         </div>
                     </div>
                     <div class="col">
@@ -127,7 +125,51 @@
                 </div>
             </div>
 
-        </section><!-- /Hero Section -->
+        </section> --}}
+        <!-- /Hero Section -->
+
+        <!-- Hero Section -->
+        <section id="hero" class="hero section">
+            <div class="hero-bg">
+                <img src="{{ asset('newfront') }}/assets/img/hero-home-bg-img.png" alt="">
+            </div>
+
+            <div class="container">
+                <div class="row align-items-center gy-4">
+
+                    <!-- TEXT -->
+                    <div class="col-12 col-lg-6 text-center text-lg-start
+                                d-flex flex-column justify-content-center
+                                order-1 order-lg-1">
+
+                        <h1 data-aos="fade-up">
+                            Trilogika <span>Edutama</span>
+                        </h1>
+
+                        <p data-aos="fade-up" data-aos-delay="100">
+                            Lembaga Training, Riset, dan Konsultan SDM untuk
+                            Mewujudkan Indonesia Emas 2045.
+                        </p>
+
+                        <div class="d-flex justify-content-center justify-content-lg-start"
+                            data-aos="fade-up" data-aos-delay="200">
+                            <a href="#about" class="btn-get-started">Get Started</a>
+                        </div>
+                    </div>
+
+                    <!-- IMAGE -->
+                    <div class="col-12 col-lg-6 text-center order-2 order-lg-2">
+                        <img src="{{ asset('newfront') }}/assets/img/hero-home-img.png"
+                            class="img-fluid hero-img"
+                            alt=""
+                            data-aos="zoom-out"
+                            data-aos-delay="300">
+                    </div>
+
+                </div>
+            </div>
+        </section>
+        <!-- /Hero Section -->
 
         <!-- Featured Services Section -->
         <section id="featured-services" class="featured-services section light-background">
@@ -150,7 +192,7 @@
 
                     <div class="col-xl-3 col-lg-6" data-aos="fade-up" data-aos-delay="200">
                         <div class="service-item d-flex">
-                            <div class="icon flex-shrink-0"><i class="bi bi-camera-video"></i></div>
+                            <div class="icon flex-shrink-0"><i class="bi bi-person-workspace"></i></div>
                             <div>
                                 <h4 class="title"><a href="{{ route('page.category.program', 'seminar') }}"
                                         class="stretched-link">Seminar</a></h4>
@@ -162,7 +204,7 @@
 
                     <div class="col-xl-3 col-lg-6" data-aos="fade-up" data-aos-delay="300">
                         <div class="service-item d-flex">
-                            <div class="icon flex-shrink-0"><i class="bi bi-mortarboard"></i></div>
+                            <div class="icon flex-shrink-0"><i class="bi bi-people"></i></div>
                             <div>
                                 <h4 class="title"><a href="{{ route('page.category.program', 'kelas_internasional') }}"
                                         class="stretched-link">Kerja Sama</a>
@@ -174,7 +216,7 @@
                     </div>
                     <div class="col-xl-3 col-lg-6" data-aos="fade-up" data-aos-delay="300">
                         <div class="service-item d-flex">
-                            <div class="icon flex-shrink-0"><i class="bi bi-house"></i></div>
+                            <div class="icon flex-shrink-0"><i class="bi bi-mortarboard"></i></div>
                             <div>
                                 <h4 class="title"><a href="{{ route('page.category.program', 'kelas_reguler') }}"
                                         class="stretched-link">Alumni</a>
@@ -260,38 +302,34 @@
         <section id="features-details">
 
             <div class="container">
-
-
-                <div class="row justify-content-between text-bg-primary-2 rounded " data-aos="fade-up" data-aos-delay="200">
-                    <div class="col-lg-12">
+                <div class="row justify-content-between text-bg-primary-2 rounded " style="background: linear-gradient(135deg, #8C1007, #430602);"  data-aos="fade-up" data-aos-delay="200">
+                    <div class="col-lg-12"> 
                         <div class="row content">
-                            <div class="col-4 d-none d-lg-block">
-                                <div class="d-flex align-items-end justify-content-center">
+                            
+                            <div class="row align-items-center gy-4">
+                    
+                                <div class="col-md-auto order-2 order-lg-1">
+                                {{-- <div class="col-lg-6 d-none d-lg-block"> --}}
                                     <img class="img-fluid" src="{{ asset('newfront') }}/assets/img/fix-1.png"
                                         alt="">
                                 </div>
-                            </div>
-                            <div class="col-12 col-lg-7 p-4 ps-lg-0">
-                                <h2 class="text-white fw-bold">Tingkatkan Kemampuan Profesionalmu Bersama Kami !</h2>
-                                <p class="">
-                                    Kamu dapat belajar dan mengasah kemampuan profesionalmu melalui berbagai materi dan
-                                    pelatihan yang
-                                    dirancang sesuai dengan kebutuhan industri.
-                                    Jangan lewatkan kesempatan untuk berkembang dan menjadi lebih kompetitif di
-                                    bidangmu. Mari mulai
-                                    perjalanan belajarmu sekarang!
-                                </p>
-                                <a href="#" class="btn btn-lg btn-light text-red">Selengkapnya</a>
+                            
+                                <div class="col order-1 order-lg-2">
+                                {{-- <div class="col-lg-6"> --}}
+                                    <h2 class="text-white fw-bold">Tingkatkan Kemampuan Profesionalmu Bersama Kami !</h2>
+                                    <p class="" style="text-align: justify; font-size: 18px;">
+                                        Kamu dapat belajar dan mengasah kemampuan profesionalmu melalui berbagai materi dan
+                                        pelatihan yang dirancang sesuai dengan kebutuhan industri.
+                                        Jangan lewatkan kesempatan untuk berkembang dan menjadi lebih kompetitif di
+                                        bidangmu. Mari mulai
+                                        perjalanan belajarmu sekarang!
+                                    </p>
+                                    <a href="#" class="btn btn-lg btn-outline-light">Selengkapnya</a>
+                                </div>
                             </div>
                         </div>
                     </div>
-
                 </div>
-                <!-- Features Item -->
-
-
-                <!-- Features Item -->
-
             </div>
 
         </section>
@@ -303,13 +341,11 @@
         <section id="about" class="about section">
 
             <div class="container">
-
-                <div class="row gy-4">
-
+                <div class="row align-items-center gy-4">
                     <div class="col-lg-6 content mb-5" data-aos="fade-up" data-aos-delay="100">
                         <p class="who-we-are">trilogika edutama training institute</p>
                         <h3>Kenal lebih dekat dengan kami!</h3>
-                        <p class="fst-italic">
+                        <p class="fst-italic" style="text-align: justify;">
                             Sebagai lembaga pelatihan, riset, dan konsultan SDM, memiliki peran penting dalam membangun
                             SDM yang
                             kompeten. Melalui program-program pelatihan bersertifikasi kompetensi BNSP, Trilogika
@@ -360,29 +396,29 @@
         <!-- /About Section -->
         <!-- More Features Section -->
         <section id="more-features" class="more-features section">
-
             <div class="container">
 
-                <div class="row justify-content-around gy-4">
+                <div class="row align-items-center gy-4">
 
-                    <div class="col-lg-6 d-flex flex-column justify-content-center order-2 order-lg-1" data-aos="fade-up"
-                        data-aos-delay="100">
+                    <!-- KIRI: TEXT -->
+                    <div class="col-lg-6 d-flex flex-column justify-content-center"
+                        data-aos="fade-up" data-aos-delay="100">
+
                         <h3>Wujudkan Kompetensi Anda Bersama Trilogika Edutama</h3>
-                        <p>Di Trilogika Edutama, Anda akan belajar dari instruktur yang berpengalaman dan kompeten di
-                            bidangnya.
-                            Kami menyediakan berbagai program pelatihan yang dirancang untuk memenuhi kebutuhan industri
-                            dan individu
-                            yang ingin meningkatkan daya saing di dunia kerja</p>
+                        <p style="text-align: justify;">
+                            Di Trilogika Edutama, Anda akan belajar dari instruktur yang berpengalaman dan kompeten di
+                            bidangnya. Kami menyediakan berbagai program pelatihan yang dirancang untuk memenuhi kebutuhan industri
+                            dan individu yang ingin meningkatkan daya saing di dunia kerja
+                        </p>
 
-                        <div class="row">
+                        <div class="row gy-4">
 
                             <div class="col-lg-6 icon-box d-flex">
                                 <i class="bi bi-easel flex-shrink-0"></i>
                                 <div>
                                     <h4>Pelatihan Berbasis Kompetensi</h4>
-                                    <p> Program pelatihan kami dirancang sesuai dengan Standar Kompetensi Kerja Nasional
-                                        Indonesia (SKKNI)
-                                    </p>
+                                    <p style="text-align: justify;">Program pelatihan kami dirancang sesuai dengan Standar Kompetensi Kerja Nasional
+                                        Indonesia (SKKNI)</p>
                                 </div>
                             </div>
 
@@ -390,7 +426,7 @@
                                 <i class="bi bi-patch-check flex-shrink-0"></i>
                                 <div>
                                     <h4>Sertifikasi BNSP Resmi</h4>
-                                    <p>Dapatkan sertifikasi kompetensi yang diakui secara nasional dan meningkatkan
+                                    <p style="text-align: justify;">Dapatkan sertifikasi kompetensi yang diakui secara nasional dan meningkatkan
                                         kredibilitas Anda di
                                         dunia kerja.</p>
                                 </div>
@@ -400,7 +436,7 @@
                                 <i class="bi bi-person-check flex-shrink-0"></i>
                                 <div>
                                     <h4>Instruktur Berpengalaman</h4>
-                                    <p>Belajar dari instruktur yang ahli di bidangnya dan memiliki pengalaman praktis di
+                                    <p style="text-align: justify;">Belajar dari instruktur yang ahli di bidangnya dan memiliki pengalaman praktis di
                                         industri.</p>
                                 </div>
                             </div>
@@ -409,18 +445,19 @@
                                 <i class="bi bi-bag-check flex-shrink-0"></i>
                                 <div>
                                     <h4>Fasilitas Lengkap</h4>
-                                    <p>Nikmati lingkungan belajar yang nyaman dan dilengkapi dengan fasilitas pelatihan
-                                        yang mendukung
-                                        proses pembelajaran.</p>
+                                    <p style="text-align: justify;">Nikmati lingkungan belajar yang nyaman dan dilengkapi dengan fasilitas pelatihan
+                                        yang mendukung proses pembelajaran.</p>
                                 </div>
                             </div>
 
                         </div>
-
                     </div>
 
-                    <div class="features-image col-lg-5 order-1 order-lg-2" data-aos="fade-up" data-aos-delay="200">
-                        <img src="{{ asset('newfront') }}/assets/img/features-3.jpg" alt="">
+                    <!-- KANAN: IMAGE -->
+                    <div class="col-lg-6 text-center" data-aos="fade-up" data-aos-delay="200">
+                        <img src="{{ asset('newfront') }}/assets/img/features-3.jpg"
+                            class="img-fluid rounded"
+                            alt="">
                     </div>
 
                 </div>
