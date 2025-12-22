@@ -1,65 +1,51 @@
 @extends('layouts.front.main')
 @section('style')
     <style>
-        .gallery {
-            max-width: 1000px;
-            margin: auto;
-        }
-
-        .grid {
-            display: flex;
-            flex-wrap: wrap;
-            justify-content: center;
-            margin-left: -10px;
-            margin-right: -10px;
-        }
-
-        .grid-item {
-            width: 30%;
-            margin-bottom: 15px;
-            padding: 10px;
+        .gallery-title {
             text-align: center;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
+            margin-bottom: 48px;
         }
 
-        .title {
-            margin-top: 5px;
-            font-size: 14px;
-            font-weight: bold;
-            color: #333;
-            /* Sesuaikan warna */
+        .gallery-title h2 {
+            font-weight: 700;
         }
 
-        .grid-item img {
+        .gallery-divider {
+            width: 60px;
+            height: 3px;
+            background: #c5161d;
+            margin: 12px auto 0;
+            border-radius: 2px;
+        }
+
+        .gallery-card {
+            text-align: center;
+        }
+
+        .gallery-img {
             width: 100%;
-            border-radius: 8px;
-
-            display: block;
+            aspect-ratio: 1 / 1;
+            background: #e0e0e0;
+            border-radius: 12px;
+            overflow: hidden;
         }
 
-        .grid-item img:hover {
-            /* width: 105%; */
-            transform: translateY(-5px);
-            transition: 0.3s;
+        .gallery-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
         }
 
-        @media (max-width: 768px) {
-            .grid-item {
-                width: 48%;
-            }
-
-            /* 2 kolom di layar kecil */
+        .gallery-caption {
+            font-size: 13px;
+            margin-top: 8px;
+            color: #333;
         }
 
-        @media (max-width: 480px) {
-            .grid-item {
-                width: 100%;
-            }
-
-            /* 1 kolom di layar sangat kecil */
+        .pagination {
+            justify-content: flex-end;
         }
+       
     </style>
 @endsection
 @section('content')
@@ -71,8 +57,8 @@
                 <!-- <h1 class="mb-2 mb-lg-0">Starter Page</h1> -->
                 <nav class="breadcrumbs">
                     <ol>
-                        <li><a href="index.html">Home</a></li>
-                        <li class="current">Starter Page</li>
+                        <li><a href="{{ route('page.home') }}">Home</a></li>
+                        <li class="current">Portofolio</li>
                     </ol>
                 </nav>
             </div>
@@ -82,13 +68,19 @@
         <section id="starter-section" class="starter-section section">
 
             <!-- Section Title -->
-            <div class="container section-title" data-aos="fade-up">
+            {{-- <div class="container section-title" data-aos="fade-up">
                 <h2>Galery</h2>
                 <p>Galery kegiatan trilogika edutama</p>
-            </div><!-- End Section Title -->
-            <!-- https://dummyimage.com/1080x1080 -->
+            </div> --}}
+            <div class="gallery-title" data-aos="fade-up">
+                <h2>Galeri</h2>
+                <p>Galeri portofolio kegiatan trilogika edutama</p>
+                <div class="gallery-divider"></div>
+            </div>
+            <!-- End Section Title -->
+          
 
-            <div class="container" data-aos="fade-up">
+            {{-- <div class="container" data-aos="fade-up">
                 <div class="grid">
                     @foreach ($gallery as $item)
                         <div class="grid-item">
@@ -101,6 +93,30 @@
                     <div class="col-10 mx-auto">
                         {{ $gallery->links() }}
                     </div>
+                </div>
+            </div> --}}
+
+            <div class="container" data-aos="fade-up">
+                <div class="row g-4">
+
+                    @foreach ($gallery as $item)
+                        <div class="col-lg-4 col-md-6 col-sm-6">
+                            <div class="gallery-card">
+                                <div class="gallery-img">
+                                    <img src="{{ asset('image/portofolio/' . $item->image) }}" alt="{{ $item->title }}">
+                                </div>
+                                <div class="gallery-caption">
+                                    {{ $item->title }}
+                                </div>
+                            </div>
+                        </div>
+                    @endforeach
+
+                </div>
+
+                <!-- PAGINATION -->
+                <div class="mt-4">
+                    {{ $gallery->links() }}
                 </div>
             </div>
 
