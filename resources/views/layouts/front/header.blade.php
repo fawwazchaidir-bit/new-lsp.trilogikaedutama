@@ -30,6 +30,10 @@
     <!-- Main CSS File -->
     <link href="{{ asset('newfront') }}/assets/css/main.css" rel="stylesheet">
     @yield('style')
+    
+    <!-- Meta Pixel Tracking -->
+    @include('components.tracking.meta-pixel')
+    
     <!-- =======================================================
   * Template Name: QuickStart
   * Template URL: https://bootstrapmade.com/quickstart-bootstrap-startup-website-template/
