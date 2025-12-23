@@ -307,6 +307,15 @@
             const code = document.getElementById('referral_code_input').value.trim();
             const resultDiv = document.getElementById('referral_result');
 
+            // Check if DP is selected - referral not allowed
+            const paymentMethod = document.querySelector('input[name="harga"]:checked').value;
+            if (paymentMethod === 'DP') {
+                resultDiv.innerHTML = '<div class="alert alert-warning mb-0"><i class="bi bi-exclamation-triangle-fill"></i> Kode referral hanya berlaku untuk pembayaran <strong>Full Payment</strong></div>';
+                resultDiv.style.display = 'block';
+                resetReferral();
+                return;
+            }
+
             if (!code) {
                 resetReferral();
                 return;
@@ -357,6 +366,31 @@
                 resultDiv.innerHTML = '<div class="alert alert-danger mb-0"><i class="bi bi-x-circle-fill"></i> Kode referral tidak valid</div>';
                 resultDiv.style.display = 'block';
             }
+        });
+
+        // Handle payment method change - reset referral when DP is selected
+        document.querySelectorAll('input[name="harga"]').forEach(function(radio) {
+            radio.addEventListener('change', function() {
+                const resultDiv = document.getElementById('referral_result');
+                const referralInput = document.getElementById('referral_code_input');
+                const validateBtn = document.getElementById('btn_validate_referral');
+                
+                if (this.value === 'DP') {
+                    // Reset referral when switching to DP
+                    resetReferral();
+                    referralInput.disabled = true;
+                    referralInput.placeholder = 'Kode referral tidak berlaku untuk DP';
+                    validateBtn.disabled = true;
+                    resultDiv.innerHTML = '<div class="alert alert-warning mb-0"><i class="bi bi-info-circle-fill"></i> Kode referral hanya berlaku untuk <strong>Full Payment</strong></div>';
+                    resultDiv.style.display = 'block';
+                } else {
+                    // Enable referral for Full Payment
+                    referralInput.disabled = false;
+                    referralInput.placeholder = 'Masukkan kode referral jika ada';
+                    validateBtn.disabled = false;
+                    resultDiv.style.display = 'none';
+                }
+            });
         });
     </script>
 @endsection

@@ -242,12 +242,13 @@ class PageController extends Controller
         MidtransConfig::$isSanitized = env('MIDTRANS_IS_SANITIZED');
         MidtransConfig::$is3ds = env('MIDTRANS_IS_3DS');
 
-        // Handle referral code if provided
+        // Handle referral code if provided - ONLY for FULL payment (Option C)
         $referralCodeId = null;
         $discountAmount = 0;
         $cashbackAmount = 0;
         
-        if ($request->filled('referral_code_id')) {
+        // Referral code only applies to FULL payment, not DP
+        if ($status === 'process_full' && $request->filled('referral_code_id')) {
             $referral = \App\Models\ReferralCode::find($request->input('referral_code_id'));
             if ($referral && $referral->isValid()) {
                 $referralCodeId = $referral->id;
