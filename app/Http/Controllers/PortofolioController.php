@@ -28,8 +28,8 @@ class PortofolioController extends Controller
                     return '<img src="' . asset("image/portofolio/" . $row->image) . '" alt="Image" width="100" height="100">';
                 })
                 ->addColumn('action', function ($row) {
-                    $button = '<a href="'.route('portofolio.edit',$row->id).'" class="btn icon btn-success"><i class="bi bi-pencil"></i></a>
-                    <a href="" class="btn icon btn-danger" onclick="deletePost('.$row->id.')"><i class="bi bi-trash"></i></a>
+                    $button = '<a href="'.route('portofolio.edit',$row->id).'" class="btn btn-sm btn-warning"><i class="bi bi-pencil"></i></a> 
+                    <a href="" class="btn btn-sm btn-danger" onclick="deletePost('.$row->id.')"><i class="bi bi-trash"></i></a>
                     ';
                     return new HtmlString($button);
                 })

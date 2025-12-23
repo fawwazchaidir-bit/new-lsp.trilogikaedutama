@@ -79,7 +79,8 @@
                     @php
                         $pagesActive = request()->is('admin/card*') || request()->is('admin/program*') ||
                                     request()->is('admin/categories*') || request()->is('admin/article*') ||
-                                    request()->is('admin/portofolio*') || request()->is('admin/partner*');
+                                    request()->is('admin/portofolio*') || request()->is('admin/partner*') ||
+                                    request()->is('admin/testimonial*');
                     @endphp
 
                     <li class="sidebar-item  has-sub {{ $pagesActive ? 'active open' : '' }}">
@@ -105,6 +106,9 @@
                             </li>
                             <li class="submenu-item {{ request()->is('admin/partner*') ? 'active' : '' }}">
                                 <a href="{{ route('partner.index') }}">Partner</a>
+                            </li>
+                            <li class="submenu-item {{ request()->is('admin/testimonial*') ? 'active' : '' }}">
+                                <a href="{{ route('testimonial.index') }}">Testimonial</a>
                             </li>
 
                         </ul>

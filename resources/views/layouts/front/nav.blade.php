@@ -24,7 +24,7 @@
                         <li><a href="{{ route('page.category.program', 'pelatihan_berbasis_kompetensi') }}">Pelatihan
                                 Berbasis Kompetensi</a></li>
                         <li><a href="{{ route('page.category.program', 'seminar') }}">Seminar</a></li>
-                        <li><a href="{{ route('page.kelas-alumni') }}">Kelas Alumni</a>
+                        <li><a href="{{ route('page.kelas-alumni') }}">Alumni</a>
                         </li>
                         <li><a href="{{ route('page.kerja-sama') }}">Kerja Sama</a></li>
                     </ul>

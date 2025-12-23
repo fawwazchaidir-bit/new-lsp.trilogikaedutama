@@ -36,7 +36,7 @@
         <div class="container-fluid">
         <div class="card shadow-sm mb-4">
             <div class="card-body">
-
+                <h3>Add Program</h3>
                 <div class="row g-4">
                     <div class="col-12">
                         <form id="form" action="{{ route('admin.program.store') }}" method="post" enctype="multipart/form-data">

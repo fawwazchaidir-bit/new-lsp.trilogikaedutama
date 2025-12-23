@@ -17,10 +17,18 @@
     <div class="row justify-content-center">
         <div class="col-md-12">
             <div class="card">
-                <div class="card-header">Daftar Artikel</div>
+                <div class="card-header">
+                    <h3>Daftar Artikel</h3>
+                    <hr style="border: 2px solid #94bde9;">
+                    <a href="{{ route('article.create') }}" class="btn btn-primary mt-2">
+                        + Tambah Artikel
+                    </a>
+                </div>
+
+                {{-- <div class="card-header">Daftar Artikel</div> --}}
 
                 <div class="card-body">
-                    <a href="{{ route('article.create') }}" class="btn btn-sm btn-success mb-2">Tambah Data</a>
+                    {{-- <a href="{{ route('article.create') }}" class="btn btn-sm btn-success mb-2">Tambah Data</a> --}}
                     <table id="tbl_list" class="table table-striped" cellspacing="0" width="100%">
                     <thead>
                         <tr>

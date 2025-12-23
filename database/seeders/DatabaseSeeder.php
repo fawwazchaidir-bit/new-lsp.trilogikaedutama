@@ -55,6 +55,7 @@ class DatabaseSeeder extends Seeder
             PesanProgramSeeder::class,
             PartnerSeeder::class,
             PesertaSeeder::class,
+            TestimonialSeeder::class,
             // IndoRegionSeeder::class,
 
             // seeder sertif

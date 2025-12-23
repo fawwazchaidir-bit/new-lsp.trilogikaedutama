@@ -22,6 +22,8 @@ use App\Http\Controllers\FbAdsController;
 use App\Http\Controllers\SchemaController;
 use App\Http\Controllers\UnitKompetensiController;
 use App\Http\Controllers\UserController;
+use App\Http\Controllers\TestimonialController;
+
 
 // use App\Http\Controllers\CertificateController;
 
@@ -178,6 +180,10 @@ Route::middleware(['auth', 'role:admin|super-admin'])->group(function () {
     Route::patch('/admin/pesan-program/update-status/{pesanProgram}', [PesanProgramController::class, 'updateStatus'])->name('pesan-program.update-status');
 
     Route::resource('admin/partner', PartnerController::class);
+
+    Route::resource('admin/testimonial', TestimonialController::class);
+
+
 
     // Peserta Management
     Route::resource('/admin/peserta', PesertaController::class);

@@ -17,9 +17,17 @@
     <div class="row justify-content-center">
         <div class="col-md-12">
             <div class="card">
-                <div class="card-header">Daftar Skema</div>
+
+                <div class="card-header">
+                    <h3>Daftar Skema</h3>
+                    <hr style="border: 2px solid #94bde9;">
+                    <a href="#" class="btn btn-primary mb-2" data-bs-toggle="modal" data-bs-target="#large">+ Tambah Skema</a>
+                </div>
+
+                {{-- <div class="card-header">Daftar Skema</div> --}}
+
                 <div class="card-body">
-                    <a href="#" class="btn btn-sm btn-success mb-2" data-bs-toggle="modal" data-bs-target="#large">Tambah Data</a>
+                    
                     <table id="tbl_list" class="table table-striped" cellspacing="0" width="100%">
                     <thead>
                         <tr>

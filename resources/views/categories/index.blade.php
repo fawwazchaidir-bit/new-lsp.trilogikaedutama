@@ -2,10 +2,17 @@
 @section('content')
 <section class="section">
   <div class="card">
-    <div class="card-header d-flex justify-content-between align-items-center">
+    {{-- <div class="card-header d-flex justify-content-between align-items-center">
       <h4 class="card-title mb-0">Kategori</h4>
       <a href="{{ route('admin.categories.create') }}" class="btn btn-primary btn-sm">+ Tambah Kategori</a>
-    </div>
+    </div> --}}
+    <div class="card-header">
+                    <h3>Daftar Kategori</h3>
+                    <hr style="border: 2px solid #94bde9;">
+                    <a href="{{ route('admin.categories.create') }}" class="btn btn-primary mt-2">
+                        + Tambah Kategori
+                    </a>
+                </div>
     <div class="card-body">
       @if(session('success'))
         <div class="alert alert-success">{{ session('success') }}</div>

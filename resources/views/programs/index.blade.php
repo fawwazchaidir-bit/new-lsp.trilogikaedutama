@@ -19,7 +19,8 @@
         <div class="card">
             <div class="card-header">
                 <h3>Data Program</h3>
-                <a href="{{ route('admin.program.create') }}" class="btn btn-success mt-2">Tambah</a>
+                <hr style="border: 2px solid #94bde9;">
+                <a href="{{ route('admin.program.create') }}" class="btn btn-primary mt-2">+ Tambah Program</a>
             </div>
 
             <div class="card-body">

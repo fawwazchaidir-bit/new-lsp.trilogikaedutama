@@ -74,7 +74,7 @@ class PesanProgramController extends Controller
                     $button = '
                     <div class="btn-group" role="group" aria-label="Actions">
                         <a href="' . route('pesan-program.show', $row->id) . '" class="btn icon btn-primary"><i class="bi bi-eye"></i></a>
-                        <a href="' . route('pesan-program.edit', $row->id) . '" class="btn icon btn-success"><i class="bi bi-pencil"></i></a>';
+                        <a href="' . route('pesan-program.edit', $row->id) . '" class="btn icon btn-warning"><i class="bi bi-pencil"></i></a>';
                     
                     // Tombol delete hanya untuk super-admin
                     if (auth()->user()->hasRole('super-admin')) {
