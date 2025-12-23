@@ -139,7 +139,11 @@
                 </div>
             </div>
             <div class="col-md-6" data-aos="fade-up" data-aos-delay="100">
-                <div class="vm-gray-box"></div>
+                {{-- <div class="vm-gray-box"></div> --}}
+                <div class="ratio ratio-16x9 rounded-4 overflow-hidden shadow-sm">
+                        <iframe src="https://www.youtube.com/embed/KJWs7Y8KYko?si=QCqeEy6L5tyXZpCz"
+                                title="YouTube video" allowfullscreen></iframe>
+                </div>
             </div>
         </div>
 

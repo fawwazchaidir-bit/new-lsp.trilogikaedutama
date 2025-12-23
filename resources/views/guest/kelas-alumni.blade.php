@@ -21,7 +21,11 @@
             gap: 32px;
             align-items: center;
             border: 1px solid #eee;
-            box-shadow: 0 6px 20px rgba(0,0,0,.06);
+            /* box-shadow: 0 6px 20px rgba(0,0,0,.06); */
+            box-shadow: 0 12px 28px rgba(0,0,0,.06);
+            
+            height: 100%;
+            min-height: 420px; /* sesuaikan desain */
         }
 
         .highlight-card.reverse {
@@ -43,14 +47,26 @@
             object-fit: cover;
         }
 
+        
         .highlight-content {
-            flex: 1;
+            display: flex;
+            flex-direction: column;
+            height: 100%;
         }
 
-        .highlight-text {
+        /* .highlight-text {
             color: #555;
             margin-bottom: 16px;
             line-height: 1.7;
+        } */
+
+        .highlight-text {
+            flex-grow: 1;
+            overflow: hidden;
+
+            display: -webkit-box;
+            -webkit-line-clamp: 5; /* jumlah baris */
+            -webkit-box-orient: vertical;
         }
 
         .highlight-name {
@@ -77,109 +93,7 @@
             }
         }
         /* head konten end */
-        .testimonial-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 32px;
-        }
-
-        .testimonial-header h2 {
-            font-weight: 700;
-        }
-
-        .testimonial-nav button {
-            background: none;
-            border: 1px solid #ccc;
-            border-radius: 50%;
-            width: 36px;
-            height: 36px;
-            margin-left: 8px;
-            cursor: pointer;
-        }
-
-        .testimonial-card {
-            background: #fff;
-            border-radius: 16px;
-            box-shadow: 0 8px 24px rgba(0,0,0,.08);
-            overflow: hidden;
-        }
-
-        .testimonial-content {
-            padding: 40px;
-            display: flex;
-            flex-direction: column;
-            height: 100%;
-        }
-
-        .testimonial-text {
-            font-size: 16px;
-            line-height: 1.7;
-            color: #333;
-        }
-
-        .testimonial-name {
-            margin-top: 32px;
-            font-weight: 700;
-        }
-
-        .testimonial-role {
-            font-weight: 600;
-            color: #444;
-        }
-
-        .testimonial-divider {
-            height: 1px;
-            background: #e5e5e5;
-            margin: 24px 0;
-        }
-
-        .testimonial-link {
-            font-weight: 600;
-            text-decoration: none;
-            color: #000;
-        }
-
-        .testimonial-dots {
-            margin-top: auto;
-        }
-
-        .testimonial-dots span {
-            width: 8px;
-            height: 8px;
-            background: #ccc;
-            border-radius: 50%;
-            display: inline-block;
-            margin-right: 6px;
-        }
-
-        .testimonial-dots span.active {
-            background: #333;
-        }
-
-        /* Image */
-        .testimonial-image {
-            height: 100%;
-        }
-
-        .testimonial-image img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-        }
-
-        /* Footer link */
-        .testimonial-footer {
-            text-align: right;
-            margin-top: 24px;
-        }
-
-        /* Responsive */
-        @media (max-width: 768px) {
-            .testimonial-content {
-                padding: 24px;
-            }
-        }
+        
 
         /* //coba swiper */
         .testimonial-slider {
@@ -191,12 +105,14 @@
             border-radius: 16px;
             overflow: hidden;
             box-shadow: 0 8px 24px rgba(0,0,0,.08);
+            
+            height: 100%;
             display: flex;
             flex-direction: column;
-            height: 100%;
-            min-height: 460px;
+            min-height: 520px;
             transition: transform .25s ease, box-shadow .25s ease;
         }
+
 
         .testimonial-card-slider:hover {
             transform: translateY(-4px);
@@ -206,7 +122,12 @@
         .testimonial-video {
             position: relative;
             aspect-ratio: 16/9;
+            /* aspect-ratio: 4/3; */
+            /* background: #000; */
+
+            height: 220px; /* ⬅️ FIX tinggi video */
             background: #000;
+            flex-shrink: 0;
         }
 
         .testimonial-video iframe {
@@ -216,7 +137,12 @@
 
         .testimonial-body {
             padding: 20px;
+            display: flex;
+            flex-direction: column;
+            /* height: 100%; */
+            flex-grow: 1; /* ⬅️ ISI SISA TINGGI */
         }
+
 
         .testimonial-profile {
             display: flex;
@@ -239,6 +165,8 @@
             flex-direction: column;
             justify-content: flex-start;
         }
+
+        
 
         .testimonial-name {
             font-weight: 700;
@@ -263,6 +191,14 @@
             font-size: 14px;
             line-height: 1.6;
             color: #333;
+
+            flex-grow: 1;
+            overflow: hidden;
+
+            display: -webkit-box;
+            -webkit-line-clamp: 4;
+            -webkit-box-orient: vertical;
+
         }
 
         /* Video thumbnail */
@@ -338,6 +274,7 @@ function youtubeId($url) {
                 <p class="text-muted">
                     Berikut adalah beberapa testimoni dari alumni kami yang telah mengikuti pelatihan
                     dan mendapatkan manfaat besar dari pengalaman belajar bersama Trilogika Edutama.
+                
                 </p>
             </div>
 
@@ -373,10 +310,13 @@ function youtubeId($url) {
 
                 </div>
             </div>
+        </div>
+    </section>
             {{-- ===== END KONTEN ATAS ===== --}}
             {{-- coba konten atas end --}}
-            
-            <div class="swiper testimonial-slider">
+    <section class="section">
+        <div class="container">
+            <div class="swiper testimonial-slider mb-5" data-aos="fade-up">
                 <div class="swiper-wrapper">
 
                     @foreach ($testimonials as $item)
@@ -442,7 +382,7 @@ function youtubeId($url) {
 
                 </div>
             </div>
-
+        </div>
         </div>
     </section>
 
@@ -456,13 +396,14 @@ function youtubeId($url) {
 
     const highlightSwiper = new Swiper('.highlight-slider', {
         slidesPerView: 2,
+        slidesPerGroup: 2, 
         spaceBetween: 32,
         loop: true,
         grabCursor: true,
 
         // 🔹 autoplay (opsional, aman)
         autoplay: {
-            delay: 5000,
+            delay: 6000,
             disableOnInteraction: false,
             pauseOnMouseEnter: true,
         },

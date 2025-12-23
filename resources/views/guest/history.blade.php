@@ -128,67 +128,7 @@
     </div>
 
     <!-- Vertical Timeline -->
-    {{-- <div class="container position-relative clearfix">
 
-   
-        <div class="timeline-line"></div>
-
-     
-        <div class="timeline-item left" data-aos="fade-right">
-            <div class="timeline-content">
-                <h3 class="year">2001</h3>
-                <h5 class="fw-bold">Yayasan Bhakti Bangsa</h5>
-                <p>Yayasan Bhakti Bangsa adalah sebuah lembaga sosial yang berdiri pada tahun 2001 dengan fokus pada bidang
-                    sosial dan kemanusiaan. Berbasis di Yogyakarta, yayasan ini menjadi pilar dalam upaya meningkatkan
-                    kesejahteraan masyarakat dan memperjuangkan hak kemanusiaan.</p>
-
-                <img src="{{ asset('image/history/yayasanbhakti.jpg') }}"
-                     class="img-fluid rounded shadow-sm">
-            </div>
-        </div>
-
-      
-        <div class="timeline-item right" data-aos="fade-left">
-            <div class="timeline-content">
-                <h3 class="year">2019</h3>
-                <h5 class="fw-bold">Trilogika Edutama</h5>
-                <p>Trilogika Edutama adalah Lembaga Pendidikan Vokasi dan Pelatihan Ketenagakerjaan yang awalnya adalah
-                Yayasan Bhakti Bangsa. Mengikuti perkembangan zaman dan kebutuhan industri, yayasan kemudian dikonversi
-                menjadi lembaga profesional bernama Trilogika Edutama di tahun 2019.</p>
-
-                <img src="{{ asset('image/history/trilogika.JPG') }}"
-                     class="img-fluid rounded shadow-sm">
-            </div>
-        </div>
-
-       
-        <div class="timeline-item left" data-aos="fade-right">
-            <div class="timeline-content">
-                <h3 class="year">2022</h3>
-                <h5 class="fw-bold">LSP Pariwisata Indo Nusa</h5>
-                <p>LSP Pariwisata Indo Nusa adalah lembaga sertifikasi profesi yang didirikan oleh GIPI. LSP ini hadir
-                    untuk memberikan sertifikasi kompetensi bagi tenaga kerja sektor pariwisata agar lebih handal, kompeten,
-                    dan berdaya saing.</p>
-
-                <img src="{{ asset('image/history/lsppin.JPG') }}"
-                     class="img-fluid rounded shadow-sm">
-            </div>
-        </div>
-
-        
-        <div class="timeline-item right" data-aos="fade-left">
-            <div class="timeline-content">
-                <h3 class="year">2024</h3>
-                <h5 class="fw-bold">Trilogika Beauty Academy</h5>
-                <p>Trilogika Beauty Academy adalah lembaga pelatihan yang berfokus pada bidang kecantikan dengan tujuan
-                    memberikan keterampilan berdaya guna bagi masyarakat Indonesia sebagai upaya mengurangi pengangguran.</p>
-
-                <img src="{{ asset('image/history/tebeauty.jpg') }}"
-                     class="img-fluid rounded shadow-sm">
-            </div>
-        </div>
-
-    </div> --}}
     <div class="container">
         <div class="row g-4">
 
@@ -224,8 +164,7 @@
                     <div class="history-year">2022</div>
                     <div class="history-title">LSP Pariwisata Indo Nusa</div>
                     <p>
-                        Lembaga sertifikasi profesi sektor pariwisata untuk meningkatkan
-                        daya saing tenaga kerja.
+                        LSP Pariwisata Indo Nusa adalah Lembaga Sertifikasi Profesi yang berdiri untuk memastikan kompetensi individu dibidang Pariwisata secara menyeluruh (Perhotelan, Restoran, Kepemanduan, MICE, Desa Wisata, dll) melalui mekanisme dari Badan Nasional Sertifikasi Profesi (BNSP).
                     </p>
                     <img src="{{ asset('image/history/lsppin.JPG') }}">
                 </div>

@@ -140,8 +140,12 @@
                             <h4>Hazwan Iskandar Jaya, S.P., M.M., CMT-ASEAN</h4>
                             <div class="leader-role">Founder of Trilogika Edutama</div>
                             <p>
-                                Lorem ipsum dolor sit amet, consectetur adipiscing elit,
-                                sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.
+                                Seorang professional dalam bidang Training & Certification dengan lebih dari 20 tahun pengalaman yang sudah dipercaya oleh Instansi baik Pemerintah maupun Swasta. Background kompetensi beliau adalah sebagai berikut:
+                                <br>
+                                1. Magister Manajemen dari Universitas  Sarjanawiyata Tamansiswa Yogyakarta.<br>
+                                2. Master Trainer in Training Methodology ASEAN Level.<br>
+                                3. Asessor Kompetensi BNSP.<br>
+                                4. Ahli bidang Manajemen Sumber Daya Manusia.<br>
                             </p>
                         </div>
 
@@ -160,8 +164,13 @@
                             <h4>Fawwaz Chaidir, S.Psi.</h4>
                             <div class="leader-role">Co-Founder & CEO of Trilogika Edutama</div>
                             <p>
-                                Lorem ipsum dolor sit amet, consectetur adipiscing elit,
-                                sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.
+                                Seorang CEO yang menjabat untuk periode 2022 - 2027 dengan background cemerlang pada bidang Metodologi dan Manajemen Pemasaran, dengan kompetensi teknis sebagai berikut:<br>
+                                1. Sarjana Psikologi Universitas Sarjanawiyata Tamansiswa Yogyakarta.<br>
+                                2. Magister Manajemen Universitas Pembangunan Nasional "Veteran" Yogyakarta.<br>
+                                3. Master Trainer in Training Methodology by BNSP.<br>
+                                4. Asessor Kompetensi BNSP.<br>
+                                5. Certified Digital Marketing Specialist.<br>
+                                6. Certified in the field of Performance Productivity.<br>
                             </p>
                         </div>
 
