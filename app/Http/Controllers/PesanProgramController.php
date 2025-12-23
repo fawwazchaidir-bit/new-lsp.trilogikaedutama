@@ -74,7 +74,7 @@ class PesanProgramController extends Controller
                     $button = '
                     <div class="btn-group" role="group" aria-label="Actions">
                         <a href="' . route('pesan-program.show', $row->id) . '" class="btn icon btn-primary"><i class="bi bi-eye"></i></a>
-                        <a href="' . route('pesan-program.edit', $row->id) . '" class="btn icon btn-success"><i class="bi bi-pencil"></i></a>
+                        <a href="' . route('pesan-program.edit', $row->id) . '" class="btn icon btn-warning"><i class="bi bi-pencil"></i></a>
                         <a href="#" class="btn icon btn-danger" onclick="deletePost(' . $row->id . ')"><i class="bi bi-trash"></i></a>
                         <a href="#" class="btn icon btn-info export-to-peserta" data-id="' . $row->id . '" title="Export to Peserta"><i class="bi bi-person-plus"></i></a>
                     </div>

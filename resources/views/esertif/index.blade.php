@@ -39,19 +39,25 @@
 </style>
 
 <div class="page-heading">
-    <div class="page-title">
+    {{-- <div class="page-title">
         <div class="row">
             <div class="col-12 col-md-6 order-md-1 order-last">
                 <h3>Manajemen E-Sertifikat</h3>
                 <p class="text-subtitle text-muted">Kelola sertifikat digital peserta</p>
             </div>
         </div>
-    </div>
+    </div> --}}
 
     <section class="section">
         <div class="card">
             <div class="card-header">
-                <div class="d-flex justify-content-between align-items-center">
+                <h3>Daftar Sertifikat</h3>
+                    <hr style="border: 2px solid #94bde9;">
+                    <a href="{{ route('esertif.create') }}" class="btn btn-primary">
+                            <i class="bi bi-plus-circle"></i> Buat Sertifikat
+                        </a>
+
+                {{-- <div class="d-flex justify-content-between align-items-center">
                     <h5 class="card-title">Daftar Sertifikat</h5>
                     <div>
                         <a href="{{ route('esertif.bulk.create') }}" class="btn btn-success">
@@ -61,7 +67,7 @@
                             <i class="bi bi-plus-circle"></i> Buat Sertifikat
                         </a>
                     </div>
-                </div>
+                </div> --}}
             </div>
             <div class="card-body">
                 @if(session('success'))

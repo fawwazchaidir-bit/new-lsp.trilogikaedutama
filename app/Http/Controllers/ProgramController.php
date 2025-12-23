@@ -44,8 +44,8 @@ class ProgramController extends Controller
 				})
 				->addColumn('action', function ($data) {
 					$button = '
-						<a class="btn btn-primary" href="' . route('admin.program.edit', $data->id) . '"><i class="bi bi-pencil"></i></a>
-						<a class="btn btn-danger" href="#" onclick="deleteProgram(' . $data->id . ')"><i class="bi bi-trash"></i></a>
+						<a class="btn btn-sm btn-warning" href="' . route('admin.program.edit', $data->id) . '"><i class="bi bi-pencil"></i></a>
+						<a class="btn btn-sm btn-danger" href="#" onclick="deleteProgram(' . $data->id . ')"><i class="bi bi-trash"></i></a>
 					';
 
 					return new HtmlString($button);

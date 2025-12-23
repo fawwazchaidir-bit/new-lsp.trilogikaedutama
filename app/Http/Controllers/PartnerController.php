@@ -6,16 +6,38 @@ use App\Models\Partner;
 use Illuminate\Http\Request;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Support\Facades\Storage;
+use Yajra\DataTables\DataTables;
 
 class PartnerController extends Controller
 {
     /**
      * Display a listing of the resource.
      */
-    public function index()
+    public function index(Request $request)
     {
-        $datas = Partner::orderBy('created_at')->get();
-        return view('partner.index', compact('datas'));
+        if ($request->ajax()) {
+            $data = Partner::latest()->get();
+
+            return DataTables::of($data)
+                ->addIndexColumn()
+                ->addColumn('action', function ($row) {
+                    $editUrl = route('partner.edit', $row->id);
+
+                    return '
+                        <a href="'.$editUrl.'" class="btn btn-sm btn-warning">
+                            <i class="bi bi-pencil"></i>
+                        </a>
+                        <button onclick="deletePartner('.$row->id.')"
+                            class="btn btn-sm btn-danger">
+                            <i class="bi bi-trash"></i>
+                        </button>
+                    ';
+                })
+                ->rawColumns(['action'])
+                ->make(true);
+        }
+
+        return view('partner.index');
     }
 
     /**

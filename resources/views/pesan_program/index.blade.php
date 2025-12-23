@@ -30,16 +30,15 @@
 <div class="row justify-content-center">
     <div class="col-md-12">
         <div class="card">
-            <div class="card-header">Data Pendaftaran Langsung</div>
-            <div class="row ps-4 pb-3">
-                <div class="col-3">
-                    <!-- Button trigger for export modal -->
-                    <button type="button" class="btn btn-outline-primary block" data-bs-toggle="modal"
+            <div class="card-header">
+                    <h3>Data Pendaftaran Langsung</h3>
+                    <hr style="border: 2px solid #94bde9;">
+                    <button type="button" class="btn btn-primary block" data-bs-toggle="modal"
                     data-bs-target="#default">
                     Export Excel
                     </button>
+                    
                 </div>
-            </div>
             <div class="card-body">
                 <table id="tbl_list" class="table table-striped" cellspacing="0" width="100%">
                     <thead>

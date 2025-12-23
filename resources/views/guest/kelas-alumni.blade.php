@@ -120,6 +120,12 @@
             flex-direction: column;
             height: 100%;
             min-height: 460px;
+            transition: transform .25s ease, box-shadow .25s ease;
+        }
+
+        .testimonial-card-slider:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 28px rgba(0,0,0,.12);
         }
 
         .testimonial-video {
@@ -139,7 +145,7 @@
 
         .testimonial-profile {
             display: flex;
-            align-items: center;
+            align-items: flex-start;
             gap: 12px;
             margin-bottom: 12px;
         }
@@ -150,15 +156,26 @@
             border-radius: 50%;
             object-fit: cover;
             border: 1px solid #8b0000;
+            flex-shrink: 0;
+        }
+
+        .testimonial-profile-text {
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-start;
         }
 
         .testimonial-name {
             font-weight: 700;
+            line-height: 1.2;
+            margin: 0;
         }
 
         .testimonial-role {
             font-size: 13px;
             color: #555;
+            line-height: 1.3;
+            margin-top: 2px;
         }
 
         .testimonial-stars {
@@ -172,10 +189,49 @@
             line-height: 1.6;
             color: #333;
         }
+
+        /* Video thumbnail */
+        .video-thumb {
+            position: relative;
+            cursor: pointer;
+            background: #000;
+        }
+
+        .video-thumb img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .play-button {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 64px;
+            color: #fff;
+            background: rgba(0,0,0,.35);
+        }
+
     </style>
 @endsection
 @section('content')
 <main class="main">
+    {{-- embed youtube --}}
+@php
+function youtubeId($url) {
+    if (!$url) return null;
+
+    preg_match(
+        '/(youtu\.be\/|youtube\.com\/(watch\?v=|embed\/))([^\&\?\/]+)/',
+        $url,
+        $matches
+    );
+
+    return $matches[3] ?? null;
+}
+@endphp
 
     <!-- Page Title -->
     <div class="page-title" data-aos="fade">
@@ -183,7 +239,7 @@
             <nav class="breadcrumbs">
                 <ol>
                     <li><a href="{{ route('page.home') }}">Home</a></li>
-                    <li class="current">Alumni Kami</li>
+                    <li class="current">Alumni</li>
                 </ol>
             </nav>
         </div>
@@ -200,147 +256,73 @@
             </div>
 
             <!-- CARD -->
-            <div class="swiper testimonial-slider" data-aos="fade-up">
+            
+            <div class="swiper testimonial-slider">
                 <div class="swiper-wrapper">
 
-                    <!-- SLIDE 1 -->
+                    @foreach ($testimonials as $item)
                     <div class="swiper-slide">
                         <div class="testimonial-card-slider">
 
                             <!-- VIDEO -->
                             <div class="testimonial-video">
-                                <iframe src="https://www.youtube.com/embed/wTq7wdlWGWs"
-                                        title="Testimoni Alumni"
-                                        allowfullscreen></iframe>
+
+                                @php
+                                    $ytId = youtubeId($item->youtube_url);
+                                @endphp
+
+                                <div class="testimonial-video video-thumb"
+                                    @if($ytId) data-video-id="{{ $ytId }}" @endif>
+
+                                    @if ($ytId)
+                                        <img
+                                            src="https://img.youtube.com/vi/{{ $ytId }}/hqdefault.jpg"
+                                            alt="Video Testimoni">
+                                        <div class="play-button">▶</div>
+                                    @else
+                                        <div class="d-flex align-items-center justify-content-center h-100 text-white">
+                                            Video tidak tersedia
+                                        </div>
+                                    @endif
+                                </div>
                             </div>
 
                             <!-- BODY -->
                             <div class="testimonial-body">
 
                                 <div class="testimonial-profile">
-                                    <img src="{{ asset('newfront') }}/assets/img/Hazwan.png">
-                                    <div>
-                                        <div class="testimonial-name">Dery Sudrajat</div>
+                                    <img src="{{ asset('storage/' . $item->photo) }}" loading="lazy"
+                                        onerror="this.src='{{ asset('newfront/assets/img/default-user.jpg') }}'">
+
+                                    <div class="testimonial-profile-text">
+                                        <div class="testimonial-name">{{ $item->name }}</div>
                                         <div class="testimonial-role">
-                                            Android Engineer · <strong>Industrial Bank of Korea</strong>
+                                            {{ $item->position }}
+                                            @if($item->company)
+                                                · <strong>{{ $item->company }}</strong>
+                                            @endif
                                         </div>
                                     </div>
                                 </div>
 
+                                <!-- RATING -->
                                 <div class="testimonial-stars">
-                                    ★★★★★
+                                    @for ($i = 0; $i < $item->rating; $i++)
+                                        ★
+                                    @endfor
                                 </div>
 
                                 <p class="testimonial-text">
-                                    Bermula dari rasa penasaran yang dipicu oleh komputer lama milik ayahnya,
-                                    hingga akhirnya berkarier di bidang teknologi.
+                                    {{ $item->testimonial }}
                                 </p>
 
                             </div>
                         </div>
                     </div>
-
-                    <!-- SLIDE 2 -->
-                    <div class="swiper-slide">
-                        <div class="testimonial-card-slider">
-
-                            <div class="testimonial-video">
-                                <iframe src="https://www.youtube.com/embed/dQw4w9WgXcQ"
-                                        allowfullscreen></iframe>
-                            </div>
-
-                            <div class="testimonial-body">
-                                <div class="testimonial-profile">
-                                    <img src="{{ asset('image/alumni/fawwaz.jpg') }}">
-                                    <div>
-                                        <div class="testimonial-name">Fawwaz Chaidir</div>
-                                        <div class="testimonial-role">
-                                            Software Engineer · <strong>MGG Software</strong>
-                                        </div>
-                                    </div>
-                                </div>
-
-                                {{-- <div class="testimonial-stars">★★★★★</div> --}}
-
-                                <p class="testimonial-text">
-                                    Setelah ikut program, saya langsung memahami arah belajar
-                                    dan berhasil bekerja secara profesional.
-                                </p>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- SLIDE 3 -->
-                    <div class="swiper-slide">
-                        <div class="testimonial-card-slider">
-                            <div class="testimonial-video">
-                                <iframe src="https://www.youtube.com/embed/9bZkp7q19f0"
-                                        allowfullscreen></iframe>
-                            </div>
-
-                            <div class="testimonial-body">
-                                <div class="testimonial-profile">
-                                    <img src="{{ asset('image/alumni/faiz.jpg') }}">
-                                    <div>
-                                        <div class="testimonial-name">Faiz Rasyid</div>
-                                        <div class="testimonial-role">
-                                            Fullstack Developer · <strong>CCN Singapore Airlines</strong>
-                                        </div>
-                                    </div>
-                                </div>
-
-                                {{-- <div class="testimonial-stars">★★★★★</div> --}}
-
-                                <p class="testimonial-text">
-                                    Salary saya meningkat signifikan dan sekarang bekerja
-                                    di perusahaan internasional.
-                                </p>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- SLIDE 4 -->
-                    <div class="swiper-slide">
-                        <div class="testimonial-card-slider">
-                            <div class="testimonial-video">
-                                <iframe src="https://www.youtube.com/embed/9bZkp7q19f0"
-                                        allowfullscreen></iframe>
-                            </div>
-
-                            <div class="testimonial-body">
-                                <div class="testimonial-profile">
-                                    <img src="{{ asset('newfront') }}/assets/img/Hazwan.png">
-                                    <div>
-                                        <div class="testimonial-name">Faiz Rasyid</div>
-                                        <div class="testimonial-role">
-                                            Fullstack Developer · <strong>CCN Singapore Airlines</strong>
-                                        </div>
-                                    </div>
-                                </div>
-
-                                {{-- <div class="testimonial-stars">★★★★★</div> --}}
-
-                                <p class="testimonial-text">
-                                    Salary saya meningkat signifikan dan sekarang bekerja
-                                    di perusahaan internasional.
-                                </p>
-                            </div>
-                        </div>
-                    </div>
+                    @endforeach
 
                 </div>
-
-                <!-- NAVIGATION -->
-                {{-- <div class="swiper-button-next"></div>
-                <div class="swiper-button-prev"></div> --}}
             </div>
-
-            <!-- FOOTER -->
-            {{-- <div class="testimonial-footer">
-                <a href="#" class="testimonial-link">
-                    Lihat semua →
-                </a>
-            </div> --}}
 
         </div>
     </section>
@@ -352,14 +334,25 @@
 <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
 
 <script>
-new Swiper('.testimonial-slider', {
+const testimonialSwiper = new Swiper('.testimonial-slider', {
     slidesPerView: 3,
     spaceBetween: 24,
     loop: true,
-    navigation: {
-        nextEl: '.swiper-button-next',
-        prevEl: '.swiper-button-prev',
+    grabCursor: true,
+
+    // 🔹 performa
+    preloadImages: false,
+    lazy: true,
+    watchSlidesProgress: true,
+
+    // 🔹 autoplay (opsional, aman)
+    autoplay: {
+        delay: 4500,
+        disableOnInteraction: false,
+        pauseOnMouseEnter: true,
     },
+
+    // 🔹 responsive
     breakpoints: {
         0: {
             slidesPerView: 1
@@ -372,5 +365,35 @@ new Swiper('.testimonial-slider', {
         }
     }
 });
+
+testimonialSwiper.on('slideChange', () => {
+    document.querySelectorAll('.testimonial-video iframe').forEach(iframe => {
+        iframe.src = iframe.src; // stop video
+    });
+});
+
+document.addEventListener('click', function (e) {
+    const video = e.target.closest('.video-thumb');
+    if (!video) return;
+
+    // hentikan autoplay swiper
+    if (testimonialSwiper.autoplay) {
+        testimonialSwiper.autoplay.stop();
+    }
+
+    const videoId = video.dataset.videoId;
+    if (!videoId) return;
+
+    video.innerHTML = `
+        <iframe
+            src="https://www.youtube.com/embed/${videoId}?autoplay=1"
+            frameborder="0"
+            allow="autoplay; encrypted-media"
+            allowfullscreen
+            style="width:100%; height:100%;">
+        </iframe>
+    `;
+});
+
 </script>
 @endsection

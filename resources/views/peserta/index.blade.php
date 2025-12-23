@@ -5,7 +5,12 @@
         <div class="col-md-12">
             <div class="card">
                 <div class="card-header">
-                    <h4>Manajemen Data Peserta</h4>
+                     <h3>Manajemen Data Peserta</h3>
+                    <hr style="border: 2px solid #94bde9;">
+                    <a href="{{ route('peserta.create') }}" class="btn btn-primary mb-3">
+                        <i class="bi bi-plus-circle"></i> Tambah Peserta
+                    </a>
+                    {{-- <h4>Manajemen Data Peserta</h4> --}}
                 </div>
                 <div class="card-body">
                     {{-- Success Message --}}
@@ -17,9 +22,7 @@
                     @endif
 
                     {{-- Tombol Tambah --}}
-                    <a href="{{ route('peserta.create') }}" class="btn btn-success mb-3">
-                        <i class="bi bi-plus-circle"></i> Tambah Peserta
-                    </a>
+                    
 
                     {{-- Tabel Simple --}}
                     <div class="table-responsive">
@@ -54,7 +57,7 @@
                                         </td>
                                         <td>
                                             <a href="{{ route('peserta.edit', $peserta->id) }}"
-                                               class="btn btn-sm btn-primary">
+                                               class="btn btn-warning">
                                                 <i class="bi bi-pencil"></i>
                                             </a>
 
@@ -70,7 +73,7 @@
                                             </form>
 
                                             <button type="button" 
-                                               class="btn btn-sm btn-info btn-submit-sertif ms-1"
+                                               class="btn btn-info btn-submit-sertif ms-1"
                                                data-id="{{ $peserta->id }}" 
                                                data-nama="{{ $peserta->nama }}"
                                                title="Pengajuan Sertifikat">

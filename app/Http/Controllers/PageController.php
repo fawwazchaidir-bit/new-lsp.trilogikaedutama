@@ -15,6 +15,7 @@ use Midtrans\Snap;
 use Midtrans\Config as MidtransConfig;
 use Midtrans\Transaction as MidtransTransaction;
 use App\Models\Notification;
+use App\Models\Testimonial;
 
 class PageController extends Controller
 {
@@ -367,7 +368,12 @@ class PageController extends Controller
 
     public function kelasAlumni()
     {
-        return view('guest.kelas-alumni');
+        // return view('guest.kelas-alumni');
+        $testimonials = Testimonial::where('is_active', true)
+            ->latest()
+            ->get();
+
+        return view('guest.kelas-alumni', compact('testimonials'));
     }
 
     // SAMPLE CERTIFICATE PREVIEW (A4 dummy template)
