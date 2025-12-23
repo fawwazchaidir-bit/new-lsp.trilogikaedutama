@@ -247,6 +247,7 @@ class PesanProgramController extends Controller
                 'pendidikan' => $pesanProgram->pendidikan,
                 'nama_sekolah' => $pesanProgram->nama_sekolah,
                 'alamat' => $pesanProgram->alamat_domisili ?? $pesanProgram->alamat_ktp ?? '',
+                'status' => 'active', // Default status untuk peserta yang diexport dari pendaftaran
             ];
 
             // Prevent duplicate peserta by email or telepon

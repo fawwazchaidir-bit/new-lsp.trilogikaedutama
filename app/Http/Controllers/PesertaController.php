@@ -6,17 +6,44 @@ use App\Models\Peserta;
 use Illuminate\Http\Request;
 use Illuminate\Support\HtmlString;
 
+use Yajra\DataTables\Facades\DataTables;
+
 class PesertaController extends Controller
 {
 
     public function index()
     {
-        // Simple query dengan pagination Laravel
-        $pesertas = Peserta::orderBy('created_at', 'desc')->paginate(10);
+        // If AJAX request, return DataTables JSON
+        if (request()->ajax()) {
+            $data = Peserta::orderBy('created_at', 'desc');
+            
+            return DataTables::of($data)
+                ->addIndexColumn()
+                ->addColumn('status_badge', function ($row) {
+                    $badges = [
+                        'pending' => '<span class="badge bg-warning">Pending</span>',
+                        'active' => '<span class="badge bg-success">Active</span>',
+                        'inactive' => '<span class="badge bg-secondary">Inactive</span>',
+                        'completed' => '<span class="badge bg-primary">Completed</span>',
+                    ];
+                    return $badges[$row->status] ?? '<span class="badge bg-secondary">-</span>';
+                })
+                ->addColumn('action', function ($row) {
+                    $editBtn = '<a href="' . route('peserta.edit', $row->id) . '" class="btn btn-sm btn-warning"><i class="bi bi-pencil"></i></a>';
+                    $deleteBtn = '<button type="button" class="btn btn-sm btn-danger" onclick="deletePeserta(' . $row->id . ')"><i class="bi bi-trash"></i></button>';
+                    $sertifBtn = '<button type="button" class="btn btn-sm btn-info btn-submit-sertif" data-id="' . $row->id . '" data-nama="' . $row->nama . '" title="Pengajuan Sertifikat"><i class="bi bi-file-earmark-plus"></i></button>';
+                    
+                    return '<div class="btn-group">' . $editBtn . $deleteBtn . $sertifBtn . '</div>';
+                })
+                ->rawColumns(['status_badge', 'action'])
+                ->make(true);
+        }
+
+        // Regular request - return view
         $schemas = \App\Models\Schema::all(['id', 'judul', 'nomor']);
         $programs = \App\Models\Program::all(['id', 'title', 'schema_id']);
 
-        return view('peserta.index', compact('pesertas', 'schemas', 'programs'));
+        return view('peserta.index', compact('schemas', 'programs'));
     }
 
     public function create()
@@ -92,6 +119,10 @@ class PesertaController extends Controller
     public function destroy(Peserta $pesertum)
     {
         $pesertum->delete();
+
+        if (request()->ajax() || request()->wantsJson()) {
+            return response()->json(['success' => 'Peserta berhasil dihapus']);
+        }
 
         return redirect()->route('peserta.index')
             ->with('success', 'Peserta berhasil dihapus');

@@ -22,6 +22,7 @@ class Peserta extends Model
         'alamat',
         'kode_pos',
         'nama_sekolah',
+        'status',
     ];
 
     protected $casts = [
