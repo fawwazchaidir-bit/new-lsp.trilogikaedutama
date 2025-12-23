@@ -1,4 +1,4 @@
-@php
+<?php
     use App\Helpers\MetaPixelHelper;
     
     // Get pixel ID with priority:
@@ -19,9 +19,9 @@
         // Fallback: Global pixel only
         $finalPixelId = config('tracking.meta_pixel.pixel_id');
     }
-@endphp
+?>
 
-@if($finalPixelId)
+<?php if($finalPixelId): ?>
 <!-- Meta Pixel Code -->
 <script>
 !function(f,b,e,v,n,t,s)
@@ -32,16 +32,16 @@ n.queue=[];t=b.createElement(e);t.async=!0;
 t.src=v;s=b.getElementsByTagName(e)[0];
 s.parentNode.insertBefore(t,s)}(window, document,'script',
 'https://connect.facebook.net/en_US/fbevents.js');
-fbq('init', '{{ $finalPixelId }}');
-@if(isset($metaPixelEvent) && $metaPixelEvent)
-fbq('track', '{{ $metaPixelEvent }}', @json($metaPixelData ?? []));
-@else
+fbq('init', '<?php echo $finalPixelId; ?>');
+<?php if(isset($metaPixelEvent) && $metaPixelEvent): ?>
+fbq('track', '<?php echo $metaPixelEvent; ?>', <?php echo json_encode($metaPixelData ?? []); ?>);
+<?php else: ?>
 fbq('track', 'PageView');
-@endif
+<?php endif; ?>
 </script>
 <noscript>
 <img height="1" width="1" style="display:none" alt=""
-src="https://www.facebook.com/tr?id={{ $finalPixelId }}&ev=PageView&noscript=1" />
+src="https://www.facebook.com/tr?id=<?php echo $finalPixelId; ?>&ev=PageView&noscript=1" />
 </noscript>
 <!-- End Meta Pixel Code -->
-@endif
+<?php endif; ?>

@@ -1,4 +1,12 @@
 @extends('layouts.front.main')
+@php
+    // Meta Pixel: PageView untuk halaman tentang kami
+    $metaPixelEvent = 'PageView';
+    $metaPixelData = [
+        'page_type' => 'about',
+        'page_title' => 'Visi & Misi',
+    ];
+@endphp
 
 @section('content')
 

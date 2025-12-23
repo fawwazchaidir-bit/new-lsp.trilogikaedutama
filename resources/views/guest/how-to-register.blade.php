@@ -1,4 +1,12 @@
 @extends('layouts.front.main')
+@php
+    // Meta Pixel: PageView untuk halaman bantuan
+    $metaPixelEvent = 'PageView';
+    $metaPixelData = [
+        'page_type' => 'help',
+        'page_title' => 'Cara Pendaftaran',
+    ];
+@endphp
 
 @section('content')
     <main class="main">

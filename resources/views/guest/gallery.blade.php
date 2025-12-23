@@ -1,4 +1,13 @@
 @extends('layouts.front.main')
+@php
+    // Meta Pixel: Search event untuk browsing galeri
+    $metaPixelEvent = 'Search';
+    $metaPixelData = [
+        'page_type' => 'gallery',
+        'search_string' => 'Galeri Portofolio',
+        'content_category' => 'Portofolio',
+    ];
+@endphp
 @section('style')
     <style>
         .gallery-title {

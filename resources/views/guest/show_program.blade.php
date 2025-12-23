@@ -1,4 +1,16 @@
 @extends('layouts.front.main')
+@php
+    // Meta Pixel: ViewContent event untuk detail program
+    $metaPixelEvent = 'ViewContent';
+    $metaPixelData = [
+        'content_name' => $program->title,
+        'content_ids' => [(string)$program->id],
+        'content_type' => 'product',
+        'content_category' => $program->category->name ?? 'Program',
+        'value' => $program->harga,
+        'currency' => 'IDR',
+    ];
+@endphp
 @section('style')
     <style>
         ul.custom-list {

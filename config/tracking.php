@@ -11,8 +11,8 @@ return [
     |
     */
     'meta_pixel' => [
-        'enabled' => env('META_PIXEL_ENABLED', false),
-        'pixel_id' => env('META_PIXEL_ID', ''),
+        'enabled' => env('META_PIXEL_ENABLED', true),
+        'pixel_id' => env('META_PIXEL_ID', '883333847546660'),
     ],
 
     /*

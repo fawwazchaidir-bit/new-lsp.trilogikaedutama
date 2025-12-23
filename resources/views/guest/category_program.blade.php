@@ -1,4 +1,13 @@
 @extends('layouts.front.main')
+@php
+    // Meta Pixel: Search event untuk halaman kategori/browsing program
+    $metaPixelEvent = 'Search';
+    $metaPixelData = [
+        'page_type' => 'category',
+        'content_category' => $parent->name ?? ($child->name ?? 'All Programs'),
+        'search_string' => $parent->name ?? ($child->name ?? 'All Programs'),
+    ];
+@endphp
 @section('content')
 
 <style>

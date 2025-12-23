@@ -1,4 +1,14 @@
 @extends('layouts.front.main')
+@php
+    // Meta Pixel: ViewContent event untuk detail artikel
+    $metaPixelEvent = 'ViewContent';
+    $metaPixelData = [
+        'content_name' => $article->title,
+        'content_ids' => [(string)$article->id],
+        'content_type' => 'article',
+        'content_category' => 'Blog',
+    ];
+@endphp
 @section('content')
     <main class="main">
 

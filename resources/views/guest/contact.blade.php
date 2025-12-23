@@ -1,4 +1,12 @@
 @extends('layouts.front.main')
+@php
+    // Meta Pixel: Contact event untuk halaman kontak/bantuan
+    $metaPixelEvent = 'Contact';
+    $metaPixelData = [
+        'page_type' => 'contact',
+        'page_title' => 'Kontak Kami',
+    ];
+@endphp
 @section('content')
     <main class="main">
         <!-- Page Title -->

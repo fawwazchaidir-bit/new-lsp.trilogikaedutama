@@ -1,4 +1,12 @@
 @extends('layouts.front.main')
+@php
+    // Meta Pixel: PageView untuk halaman alumni
+    $metaPixelEvent = 'PageView';
+    $metaPixelData = [
+        'page_type' => 'alumni',
+        'page_title' => 'Kelas Alumni & Testimoni',
+    ];
+@endphp
 @section('style')
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css">
     <style>

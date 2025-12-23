@@ -1,4 +1,15 @@
 @extends('layouts.front.main')
+@php
+    // Meta Pixel: Lead event - user membuka form pendaftaran
+    $metaPixelEvent = 'Lead';
+    $metaPixelData = [
+        'content_name' => 'Form Pendaftaran - ' . $program->title,
+        'content_category' => 'registration',
+        'content_ids' => [(string)$program->id],
+        'value' => $program->harga,
+        'currency' => 'IDR',
+    ];
+@endphp
 @section('content')
     <main class="main">
 

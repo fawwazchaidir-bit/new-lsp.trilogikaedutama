@@ -1,4 +1,13 @@
 @extends('layouts.front.main')
+@php
+    // Meta Pixel: Search event untuk browsing artikel
+    $metaPixelEvent = 'Search';
+    $metaPixelData = [
+        'page_type' => 'article_list',
+        'search_string' => $search ?? 'Articles',
+        'content_category' => $activeTag ?? 'All Articles',
+    ];
+@endphp
 @section('content')
     <main class="main">
 

@@ -32,7 +32,11 @@
     @yield('style')
     
     <!-- Meta Pixel Tracking -->
-    @include('components.tracking.meta-pixel')
+    @include('components.tracking.meta-pixel', [
+        'program' => $program ?? null,
+        'metaPixelEvent' => $metaPixelEvent ?? null,
+        'metaPixelData' => $metaPixelData ?? [],
+    ])
     
     <!-- =======================================================
   * Template Name: QuickStart

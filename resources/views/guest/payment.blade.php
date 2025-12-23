@@ -1,10 +1,17 @@
 @extends('layouts.front.main')
-@section('meta')
-    <!-- csrf token -->
-    <meta name="csrf-token" content="{{ csrf_token() }}">
-@endsection
 @php
     use Carbon\Carbon;
+
+    // Meta Pixel: InitiateCheckout event - user masuk halaman pembayaran
+    $metaPixelEvent = 'InitiateCheckout';
+    $metaPixelData = [
+        'content_name' => $program->title,
+        'content_ids' => [(string)$program->id],
+        'content_type' => 'product',
+        'value' => $pesanProgram->harga,
+        'currency' => 'IDR',
+        'num_items' => 1,
+    ];
 
     $time = Carbon::parse($pesanProgram->created_at)->addHours(2)->isoFormat('YYYY-MM-DD HH:mm:ss');
     $check = true;
@@ -12,6 +19,10 @@
         $check = false;
     }
 @endphp
+@section('meta')
+    <!-- csrf token -->
+    <meta name="csrf-token" content="{{ csrf_token() }}">
+@endsection
 @section('content')
     <main class="main">
         <!-- Starter Section Section -->
@@ -125,6 +136,18 @@
                 onSuccess: function(result) {
                     /* You may add your own js here, this is just example */
                     // document.getElementById('result-json').innerHTML += JSON.stringify(result, null, 2);
+
+                    // Meta Pixel: Purchase event - pembayaran berhasil
+                    if (typeof fbq !== 'undefined') {
+                        fbq('track', 'Purchase', {
+                            content_name: '{{ $program->title }}',
+                            content_ids: ['{{ $program->id }}'],
+                            content_type: 'product',
+                            value: {{ $pesanProgram->harga }},
+                            currency: 'IDR',
+                            order_id: '{{ $pesanProgram->uuid }}'
+                        });
+                    }
 
                     Swal.fire({
                         title: 'Success',

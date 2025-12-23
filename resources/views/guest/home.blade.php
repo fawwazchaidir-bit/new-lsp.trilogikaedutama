@@ -1,4 +1,12 @@
 @extends('layouts.front.main')
+@php
+    // Meta Pixel: PageView dengan page_type untuk Homepage
+    $metaPixelEvent = 'PageView';
+    $metaPixelData = [
+        'page_type' => 'home',
+        'page_title' => 'Trilogika Edutama - Beranda',
+    ];
+@endphp
 @section('content')
 <style>
     .clients {
