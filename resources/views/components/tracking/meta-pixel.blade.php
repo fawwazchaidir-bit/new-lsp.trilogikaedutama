@@ -1,4 +1,27 @@
-@if(config('tracking.meta_pixel.enabled') && config('tracking.meta_pixel.pixel_id'))
+@php
+    use App\Helpers\MetaPixelHelper;
+    
+    // Get pixel ID with priority:
+    // 1. Explicit pixelId passed to component
+    // 2. Program-specific pixel (if $program is set and has meta_pixel_id)
+    // 3. Global pixel from config
+    // 4. None (no tracking)
+    
+    $finalPixelId = null;
+    
+    if (isset($pixelId) && !empty($pixelId)) {
+        // Priority 1: Explicit pixel ID passed
+        $finalPixelId = $pixelId;
+    } elseif (isset($program)) {
+        // Priority 2 & 3: Use helper to get program-specific or global
+        $finalPixelId = MetaPixelHelper::getPixelIdForProgram($program);
+    } elseif (config('tracking.meta_pixel.enabled')) {
+        // Fallback: Global pixel only
+        $finalPixelId = config('tracking.meta_pixel.pixel_id');
+    }
+@endphp
+
+@if($finalPixelId)
 <!-- Meta Pixel Code -->
 <script>
 !function(f,b,e,v,n,t,s)
@@ -9,7 +32,7 @@ n.queue=[];t=b.createElement(e);t.async=!0;
 t.src=v;s=b.getElementsByTagName(e)[0];
 s.parentNode.insertBefore(t,s)}(window, document,'script',
 'https://connect.facebook.net/en_US/fbevents.js');
-fbq('init', '{{ config('tracking.meta_pixel.pixel_id') }}');
+fbq('init', '{{ $finalPixelId }}');
 @if(isset($metaPixelEvent) && $metaPixelEvent)
 fbq('track', '{{ $metaPixelEvent }}', @json($metaPixelData ?? []));
 @else
@@ -18,7 +41,7 @@ fbq('track', 'PageView');
 </script>
 <noscript>
 <img height="1" width="1" style="display:none" alt=""
-src="https://www.facebook.com/tr?id={{ config('tracking.meta_pixel.pixel_id') }}&ev=PageView&noscript=1" />
+src="https://www.facebook.com/tr?id={{ $finalPixelId }}&ev=PageView&noscript=1" />
 </noscript>
 <!-- End Meta Pixel Code -->
 @endif

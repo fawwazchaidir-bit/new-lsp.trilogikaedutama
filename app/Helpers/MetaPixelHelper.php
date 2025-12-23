@@ -116,4 +116,37 @@ class MetaPixelHelper
     {
         return config('tracking.meta_pixel.pixel_id', '');
     }
+
+    /**
+     * Get Pixel ID with priority: program-specific > global > none
+     * 
+     * @param \App\Models\Program|null $program
+     * @return string|null
+     */
+    public static function getPixelIdForProgram($program = null)
+    {
+        // Priority 1: Program-specific pixel (if program has meta_pixel_id)
+        if ($program && !empty($program->meta_pixel_id)) {
+            return $program->meta_pixel_id;
+        }
+        
+        // Priority 2: Global pixel from config (if enabled)
+        if (self::isEnabled()) {
+            return config('tracking.meta_pixel.pixel_id');
+        }
+        
+        // Priority 3: No tracking
+        return null;
+    }
+
+    /**
+     * Check if pixel tracking is enabled for a specific program
+     * 
+     * @param \App\Models\Program|null $program
+     * @return bool
+     */
+    public static function isEnabledForProgram($program = null)
+    {
+        return !empty(self::getPixelIdForProgram($program));
+    }
 }

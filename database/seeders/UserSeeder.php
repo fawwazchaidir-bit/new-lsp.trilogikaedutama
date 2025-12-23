@@ -131,7 +131,7 @@ class UserSeeder extends Seeder
             [
                 'name' => 'Super Admin Trilogika',
                 'email_verified_at' => now(),
-                'password' => bcrypt('12345678'),
+                'password' => bcrypt('Superpasswd3logi'),
             ]
         );
         $superAdmin->syncRoles(['super-admin']);
