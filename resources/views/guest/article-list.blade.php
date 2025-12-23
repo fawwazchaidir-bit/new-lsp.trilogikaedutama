@@ -17,12 +17,13 @@
                 <!-- <h1 class="mb-2 mb-lg-0">Starter Page</h1> -->
                 <nav class="breadcrumbs">
                     <ol>
-                        <li><a href="index.html">Home</a></li>
-                        <li class="current">Starter Page</li>
+                        <li><a href="{{ route('page.home') }}">Home</a></li>
+                        <li class="current">Articles</li>
                     </ol>
                 </nav>
             </div>
-        </div><!-- End Page Title -->
+        </div>
+        <!-- End Page Title -->
 
         <!-- Starter Section Section -->
         <section id="starter-section" class="starter-section section">

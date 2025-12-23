@@ -39,6 +39,7 @@ class TestimonialController extends Controller
         return view('testimonial.index');
     }
 
+    
     public function create()
     {
         return view('testimonial.create');
@@ -62,6 +63,7 @@ class TestimonialController extends Controller
         }
 
         $data['is_active'] = $request->has('is_active');
+        $data['is_highlight'] = $request->has('is_highlight');
 
         Testimonial::create($data);
 
@@ -98,6 +100,7 @@ class TestimonialController extends Controller
         }
 
         $data['is_active'] = $request->has('is_active');
+        $data['is_highlight'] = $request->has('is_highlight');
 
         $testimonial->update($data);
 

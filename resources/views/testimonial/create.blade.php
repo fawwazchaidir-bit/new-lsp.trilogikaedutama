@@ -72,6 +72,16 @@
                                                 <label>Aktifkan</label>
                                             </div><br>
                                         </div>
+                                        <div class="form-check mb-3">
+                                            <input type="checkbox"
+                                                class="form-check-input"
+                                                name="is_highlight"
+                                                value="1"
+                                                id="is_highlight">
+                                            <label class="form-check-label" for="is_highlight">
+                                                Tampilkan sebagai Highlight Alumni
+                                            </label>
+                                        </div>
                                      </div>
 
 
