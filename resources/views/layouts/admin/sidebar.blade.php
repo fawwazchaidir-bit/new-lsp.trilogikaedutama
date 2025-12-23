@@ -162,6 +162,14 @@
                         </a>
                     </li>
 
+                    {{-- Kode Referral --}}
+                    <li class="sidebar-item {{ request()->is('admin/referral-code*') ? 'active' : '' }}">
+                        <a href="{{ route('referral-code.index') }}" class='sidebar-link'>
+                            <i class="bi bi-gift"></i>
+                            <span>Kode Referral</span>
+                        </a>
+                    </li>
+
                     <li class="sidebar-item {{ request()->is('admin/esertif*') ? 'active' : '' }}">
                         <a href="{{ route('esertif.index') }}" class='sidebar-link {{ request()->is('admin/esertif*') ? 'active' : '' }}'>
                             <i class="bi bi-award-fill"></i>

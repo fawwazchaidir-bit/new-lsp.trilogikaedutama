@@ -199,8 +199,49 @@
                                 </div>
                                 
                                 <div class="card-body p-4 border-bottom">
+                                    <h5 class="mb-3">🎁 Kode Referral (Opsional)</h5>
+                                    <div class="row g-3">
+                                        <div class="col-md-8">
+                                            <input type="text" id="referral_code_input" class="form-control text-uppercase" 
+                                                placeholder="Masukkan kode referral jika ada">
+                                            <input type="hidden" name="referral_code_id" id="referral_code_id" value="">
+                                            <input type="hidden" name="discount_amount" id="discount_amount" value="0">
+                                            <input type="hidden" name="cashback_amount" id="cashback_amount" value="0">
+                                        </div>
+                                        <div class="col-md-4">
+                                            <button type="button" id="btn_validate_referral" class="btn btn-outline-primary w-100">
+                                                <i class="bi bi-check-circle"></i> Validasi
+                                            </button>
+                                        </div>
+                                    </div>
+                                    <div id="referral_result" class="mt-3" style="display:none;"></div>
+                                </div>
+
+                                <div class="card-body p-4 border-bottom">
                                     <div class="mb-4 payment text-bg-primary-2 p-4 rounded">
                                         <label for="" class="form-label fs-5">Metode Pembayaran *</label>
+                                        
+                                        {{-- Display price with discount --}}
+                                        <div id="price_display" class="mb-3">
+                                            <div class="d-flex justify-content-between align-items-center text-white">
+                                                <span>Harga Program:</span>
+                                                <span id="original_price">Rp {{ number_format($program->harga, 0, ',', '.') }}</span>
+                                            </div>
+                                            <div id="discount_row" style="display:none;" class="d-flex justify-content-between align-items-center text-warning">
+                                                <span>Potongan:</span>
+                                                <span id="discount_display">- Rp 0</span>
+                                            </div>
+                                            <div id="cashback_row" style="display:none;" class="d-flex justify-content-between align-items-center text-info">
+                                                <span>Cashback (setelah bayar):</span>
+                                                <span id="cashback_display">Rp 0</span>
+                                            </div>
+                                            <hr class="bg-white my-2">
+                                            <div class="d-flex justify-content-between align-items-center text-white fw-bold">
+                                                <span>Total Bayar:</span>
+                                                <span id="final_price">Rp {{ number_format($program->harga, 0, ',', '.') }}</span>
+                                            </div>
+                                        </div>
+
                                         <div class="d-flex gap-3 mb-2">
                                             <input type="radio" class="btn-check" id="success-outlined"
                                                 autocomplete="off" checked name="harga" value="FULL">
@@ -239,12 +280,83 @@
 @endsection
 @section('script')
     <script>
+        const originalPrice = {{ $program->harga }};
+        const dpPrice = {{ $program->harga_dp }};
+
         function toggleSubmitButton() {
             let checkBox = document.getElementById("persetujuan");
             let submitButton = document.getElementById("submitBtn");
-
-            // Jika checkbox dicentang, tombol aktif; jika tidak, tombol tetap disabled
             submitButton.disabled = !checkBox.checked;
         }
+
+        function formatRupiah(number) {
+            return 'Rp ' + number.toLocaleString('id-ID');
+        }
+
+        function resetReferral() {
+            document.getElementById('referral_code_id').value = '';
+            document.getElementById('discount_amount').value = '0';
+            document.getElementById('cashback_amount').value = '0';
+            document.getElementById('discount_row').style.display = 'none';
+            document.getElementById('cashback_row').style.display = 'none';
+            document.getElementById('final_price').textContent = formatRupiah(originalPrice);
+            document.getElementById('referral_result').style.display = 'none';
+        }
+
+        document.getElementById('btn_validate_referral').addEventListener('click', async function() {
+            const code = document.getElementById('referral_code_input').value.trim();
+            const resultDiv = document.getElementById('referral_result');
+
+            if (!code) {
+                resetReferral();
+                return;
+            }
+
+            try {
+                const response = await fetch('{{ route("api.validate.referral") }}', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'X-CSRF-TOKEN': '{{ csrf_token() }}',
+                        'Accept': 'application/json'
+                    },
+                    body: JSON.stringify({ code: code, price: originalPrice })
+                });
+
+                const data = await response.json();
+
+                if (data.valid) {
+                    // Set hidden inputs
+                    document.getElementById('referral_code_id').value = data.referral.id;
+                    document.getElementById('discount_amount').value = data.discount_amount;
+                    document.getElementById('cashback_amount').value = data.cashback_amount;
+
+                    // Show success message
+                    resultDiv.innerHTML = '<div class="alert alert-success mb-0"><i class="bi bi-check-circle-fill"></i> ' + data.message + '</div>';
+                    resultDiv.style.display = 'block';
+
+                    // Update price display
+                    if (data.referral.type === 'discount') {
+                        document.getElementById('discount_row').style.display = 'flex';
+                        document.getElementById('discount_display').textContent = '- ' + formatRupiah(data.discount_amount);
+                        document.getElementById('cashback_row').style.display = 'none';
+                    } else {
+                        document.getElementById('cashback_row').style.display = 'flex';
+                        document.getElementById('cashback_display').textContent = formatRupiah(data.cashback_amount);
+                        document.getElementById('discount_row').style.display = 'none';
+                    }
+                    
+                    document.getElementById('final_price').textContent = formatRupiah(data.final_price);
+                } else {
+                    resetReferral();
+                    resultDiv.innerHTML = '<div class="alert alert-danger mb-0"><i class="bi bi-x-circle-fill"></i> ' + data.message + '</div>';
+                    resultDiv.style.display = 'block';
+                }
+            } catch (error) {
+                resetReferral();
+                resultDiv.innerHTML = '<div class="alert alert-danger mb-0"><i class="bi bi-x-circle-fill"></i> Kode referral tidak valid</div>';
+                resultDiv.style.display = 'block';
+            }
+        });
     </script>
 @endsection

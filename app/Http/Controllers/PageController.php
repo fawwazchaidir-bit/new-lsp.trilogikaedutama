@@ -242,6 +242,31 @@ class PageController extends Controller
         MidtransConfig::$isSanitized = env('MIDTRANS_IS_SANITIZED');
         MidtransConfig::$is3ds = env('MIDTRANS_IS_3DS');
 
+        // Handle referral code if provided
+        $referralCodeId = null;
+        $discountAmount = 0;
+        $cashbackAmount = 0;
+        
+        if ($request->filled('referral_code_id')) {
+            $referral = \App\Models\ReferralCode::find($request->input('referral_code_id'));
+            if ($referral && $referral->isValid()) {
+                $referralCodeId = $referral->id;
+                $calculatedDiscount = $referral->calculateDiscount($harga);
+                
+                if ($referral->type === 'discount') {
+                    // Apply discount to price
+                    $discountAmount = $calculatedDiscount;
+                    $harga = max(0, $harga - $discountAmount);
+                } else {
+                    // Cashback - don't reduce price, just record it
+                    $cashbackAmount = $calculatedDiscount;
+                }
+                
+                // Increment usage count
+                $referral->incrementUsage();
+            }
+        }
+
         $pesanProgram = PesanProgram::create([
             'nama' => $validate['nama'],
             'email' => $validate['email'],
@@ -258,6 +283,9 @@ class PageController extends Controller
             'id_program' => $validate['id_program'],
             'program_schedule_id' => $schedule->id,
             'harga' => $harga,
+            'referral_code_id' => $referralCodeId,
+            'discount_amount' => $discountAmount,
+            'cashback_amount' => $cashbackAmount,
         ]);
 
         $params = [

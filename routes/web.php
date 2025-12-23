@@ -82,6 +82,9 @@ Route::get('/pay-program/{uuid}', [PageController::class, 'payProgram'])->name('
 Route::post('/pay-success/{pesanProgram}', [PageController::class, 'paySuccess'])->name('pay.success');
 Route::get('/payment-method',[PageController::class,'paymentMethod'])->name('payment.method');
 Route::get('/gallery',[PageController::class,'gallery'])->name('page.gallery');
+
+// Validate Referral Code API (no auth required)
+Route::post('/api/validate-referral', [\App\Http\Controllers\ReferralCodeController::class, 'validateCode'])->name('api.validate.referral');
 // Route::patch('/pay-dp/{pesanProgram}', [PageController::class, 'payDP'])->name('down.payment.program');
 
 // Route::get('/pesan-program/{slug}', [PageController::class, 'pesanProgram'])->name('pesan.program');
@@ -194,6 +197,9 @@ Route::middleware(['auth', 'role:admin|super-admin'])->group(function () {
     Route::get('/admin/esertif/{id}/download', [ESertifController::class, 'download'])->name('esertif.download');
     Route::get('/admin/esertif/bulk/create', [ESertifController::class, 'bulkCreate'])->name('esertif.bulk.create');
     Route::post('/admin/esertif/bulk/store', [ESertifController::class, 'bulkStore'])->name('esertif.bulk.store');
+
+    // Referral Code Management
+    Route::resource('/admin/referral-code', \App\Http\Controllers\ReferralCodeController::class);
 });
 
 // Super Admin Only - ACC/Publish Sertifikat
