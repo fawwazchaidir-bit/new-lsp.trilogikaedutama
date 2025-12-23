@@ -105,6 +105,45 @@
         gap: 40px;
     }
 }
+
+.about-images img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 16px;
+}
+
+/* Grid utama */
+.about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px; /* 🔥 jarak horizontal & vertical konsisten */
+}
+
+/* Kolom kiri (1 gambar besar) */
+.grid-big {
+    height: 100%;
+   
+}
+
+/* Kolom kanan (2 gambar stack) */
+.grid-small {
+    display: grid;
+    grid-template-rows: 1fr 1fr;
+    gap: 16px;
+}
+
+/* Responsive */
+@media (max-width: 991px) {
+    .about-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .grid-small {
+        grid-template-rows: auto;
+    }
+}
+
 </style>
 
     <main class="main">
@@ -375,26 +414,38 @@
                         <!-- <a href="#" class="read-more"><span>Read More</span><i class="bi bi-arrow-right"></i></a> -->
                     </div>
 
-                    <div class="col-lg-6 about-images" data-aos="fade-up" data-aos-delay="200">
-                        <div class="row gy-4">
+                    {{-- <div class="col-lg-6 about-images" data-aos="fade-up" data-aos-delay="200">
+                        <div class="row gy-2">
                             <div class="col-6">
-                                <img src="{{ asset('newfront') }}/assets/img/about-company-1.jpg" class="img-fluid"
+                                <img src="{{ asset('newfront') }}/assets/img/about-company-11.png" class="img-fluid"
                                     alt="">
                             </div>
                             <div class="col-6">
-                                <div class="row gy-4">
+                                <div class="row gy-2">
                                     <div class="col-lg-12">
-                                        <img src="{{ asset('newfront') }}/assets/img/about-company-2.jpg"
+                                        <img src="{{ asset('newfront') }}/assets/img/about-company-22.png"
                                             class="img-fluid" alt="">
                                     </div>
                                     <div class="col-lg-12">
-                                        <img src="{{ asset('newfront') }}/assets/img/about-company-3.jpg"
+                                        <img src="{{ asset('newfront') }}/assets/img/about-company-33.png"
                                             class="img-fluid" alt="">
                                     </div>
                                 </div>
                             </div>
                         </div>
 
+                    </div> --}}
+
+                    <div class="col-lg-6 about-images" data-aos="fade-up" data-aos-delay="200">
+                        <div class="about-grid">
+                            <div class="grid-big">
+                                <img src="{{ asset('newfront') }}/assets/img/about-company-11.png" alt="">
+                            </div>
+                            <div class="grid-small">
+                                <img src="{{ asset('newfront') }}/assets/img/about-company-22.png" alt="">
+                                <img src="{{ asset('newfront') }}/assets/img/about-company-33.png" alt="">
+                            </div>
+                        </div>
                     </div>
 
                 </div>
@@ -463,7 +514,7 @@
 
                     <!-- KANAN: IMAGE -->
                     <div class="col-lg-6 text-center" data-aos="fade-up" data-aos-delay="200">
-                        <img src="{{ asset('newfront') }}/assets/img/features-3.jpg"
+                        <img src="{{ asset('newfront') }}/assets/img/features-33.png"
                             class="img-fluid rounded"
                             alt="">
                     </div>
@@ -474,31 +525,6 @@
 
         </section>
         <!-- /More Features Section -->
-
-        <!-- Clients Section -->
-        {{-- <section section id="clients" class="clients section">
-            <div class="container section-title" data-aos="fade-up">
-                <h2>Partner kami</h2>
-                <p>Kerjasama dengan beberapa mitra kami</p>
-            </div>
-            <div class="container" data-aos="fade-up">
-
-                <div class="row gy-4">
-                    @forelse($partners as $partner)
-                        <div class="col-xl-2 col-md-3 col-4 client-logo">
-                            <img src="{{ asset('image/partner/' . $partner->image) }}" class="img-fluid"
-                                alt="{{ $partner->title }}" title="{{ $partner->title }}">
-                        </div>
-                    @empty
-                        <div class="col-12 text-center">
-                            <p class="text-muted">Belum ada data partner</p>
-                        </div>
-                    @endforelse
-                </div>
-
-            </div>
-
-        </section> --}}
 
         {{-- coba start --}}
         <section id="clients" class="clients section">

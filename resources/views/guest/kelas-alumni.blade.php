@@ -10,6 +10,73 @@
 @section('style')
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css">
     <style>
+        /* head konten start  */
+        /* ===== HIGHLIGHT TESTIMONIAL (KONTEN ATAS) ===== */
+
+        .highlight-card {
+            background: #fff;
+            border-radius: 16px;
+            padding: 28px;
+            display: flex;
+            gap: 32px;
+            align-items: center;
+            border: 1px solid #eee;
+            box-shadow: 0 6px 20px rgba(0,0,0,.06);
+        }
+
+        .highlight-card.reverse {
+            flex-direction: row-reverse;
+        }
+
+        .highlight-photo {
+            width: 220px;
+            height: 260px;
+            flex-shrink: 0;
+            border-radius: 14px;
+            overflow: hidden;
+            background: linear-gradient(135deg, #430602, #8C1007);
+        }
+
+        .highlight-photo img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .highlight-content {
+            flex: 1;
+        }
+
+        .highlight-text {
+            color: #555;
+            margin-bottom: 16px;
+            line-height: 1.7;
+        }
+
+        .highlight-name {
+            font-weight: 700;
+            margin-bottom: 4px;
+        }
+
+        .highlight-role {
+            color: #c5161d;
+            font-weight: 600;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .highlight-card,
+            .highlight-card.reverse {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .highlight-photo {
+                width: 100%;
+                height: 300px;
+            }
+        }
+        /* head konten end */
         .testimonial-header {
             display: flex;
             justify-content: space-between;
@@ -259,11 +326,55 @@ function youtubeId($url) {
 
             <!-- HEADER -->
             
-            <div class="container section-title" data-aos="fade-up">
+            {{-- <div class="container section-title" data-aos="fade-up">
                     <h2 class="fw-bold">Testimoni Alumni</h2>
-            </div>
+            </div> --}}
 
             <!-- CARD -->
+
+            {{-- ===== KONTEN ATAS (HIGHLIGHT TESTIMONIAL) ===== --}}
+            <div class="section-title text-center mb-5" data-aos="fade-up">
+                <h2 class="fw-bold">Apa Kata Mereka Tentang Trilogika Edutama?</h2>
+                <p class="text-muted">
+                    Berikut adalah beberapa testimoni dari alumni kami yang telah mengikuti pelatihan
+                    dan mendapatkan manfaat besar dari pengalaman belajar bersama Trilogika Edutama.
+                </p>
+            </div>
+
+            <div class="swiper highlight-slider mb-5" data-aos="fade-up">
+                <div class="swiper-wrapper">
+
+                    @foreach ($highlightTestimonials as $index => $item)
+                    <div class="swiper-slide">
+                        <div class="highlight-card {{ $index % 2 == 1 ? 'reverse' : '' }}">
+
+                            <div class="highlight-photo">
+                                <img src="{{ asset('storage/' . $item->photo) }}"
+                                    onerror="this.src='{{ asset('newfront/assets/img/default-user.jpg') }}'">
+                            </div>
+
+                            <div class="highlight-content">
+                                <p class="highlight-text">
+                                    {{ $item->testimonial }}
+                                </p>
+
+                                <h4 class="highlight-name">{{ $item->name }}</h4>
+                                <div class="highlight-role">
+                                    {{ $item->position }}
+                                    @if($item->company)
+                                        · <strong>{{ $item->company }}</strong>
+                                    @endif
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+                    @endforeach
+
+                </div>
+            </div>
+            {{-- ===== END KONTEN ATAS ===== --}}
+            {{-- coba konten atas end --}}
             
             <div class="swiper testimonial-slider">
                 <div class="swiper-wrapper">
@@ -342,6 +453,30 @@ function youtubeId($url) {
 <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
 
 <script>
+
+    const highlightSwiper = new Swiper('.highlight-slider', {
+        slidesPerView: 2,
+        spaceBetween: 32,
+        loop: true,
+        grabCursor: true,
+
+        // 🔹 autoplay (opsional, aman)
+        autoplay: {
+            delay: 5000,
+            disableOnInteraction: false,
+            pauseOnMouseEnter: true,
+        },
+
+        breakpoints: {
+            0: {
+                slidesPerView: 1
+            },
+            992: {
+                slidesPerView: 2
+            }
+        }
+    });
+
 const testimonialSwiper = new Swiper('.testimonial-slider', {
     slidesPerView: 3,
     spaceBetween: 24,

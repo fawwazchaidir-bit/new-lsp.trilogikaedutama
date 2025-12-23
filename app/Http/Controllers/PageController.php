@@ -368,12 +368,26 @@ class PageController extends Controller
 
     public function kelasAlumni()
     {
-        // return view('guest.kelas-alumni');
-        $testimonials = Testimonial::where('is_active', true)
+        $highlightTestimonials = Testimonial::where('is_active', 1)
+            ->where('is_highlight', 1)
+            ->latest()
+            ->limit(4)
+            ->get();
+
+        $testimonials = Testimonial::where('is_active', 1)
             ->latest()
             ->get();
 
-        return view('guest.kelas-alumni', compact('testimonials'));
+        return view('guest.kelas-alumni', compact(
+            'highlightTestimonials',
+            'testimonials'
+        ));
+        
+        // $testimonials = Testimonial::where('is_active', true)
+        //     ->latest()
+        //     ->get();
+
+        // return view('guest.kelas-alumni', compact('testimonials'));
     }
 
     // SAMPLE CERTIFICATE PREVIEW (A4 dummy template)

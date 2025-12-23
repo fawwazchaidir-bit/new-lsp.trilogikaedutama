@@ -15,5 +15,6 @@ class Testimonial extends Model
         'rating',
         'photo',
         'is_active',
+        'is_highlight',
     ];
 }
