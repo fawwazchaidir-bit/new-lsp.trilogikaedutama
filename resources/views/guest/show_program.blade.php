@@ -4,7 +4,7 @@
     $metaPixelEvent = 'ViewContent';
     $metaPixelData = [
         'content_name' => $program->title,
-        'content_ids' => [(string)$program->id],
+        'content_ids' => [(string) $program->id],
         'content_type' => 'product',
         'content_category' => $program->category->name ?? 'Program',
         'value' => $program->harga,
@@ -52,7 +52,7 @@
             display: block;
             margin: 20px auto;
             border-radius: 8px;
-            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
         }
 
         /* Styling paragraf */
@@ -164,32 +164,33 @@
 @section('content')
     <main class="main">
 
-    <!-- Page Title -->
-    <div class="page-title" data-aos="fade">
-        <div class="container d-lg-flex justify-content-between align-items-center">
-            <nav class="breadcrumbs">
-                <ol>
-                    <li><a href="{{ route('page.home') }}">Home</a></li>
-                    <li><a href="{{ route('page.programs') }}">Program</a></li>
-                    <li class="current">Program Details</li>
-                </ol>
-            </nav>
+        <!-- Page Title -->
+        <div class="page-title" data-aos="fade">
+            <div class="container d-lg-flex justify-content-between align-items-center">
+                <nav class="breadcrumbs">
+                    <ol>
+                        <li><a href="{{ route('page.home') }}">Home</a></li>
+                        <li><a href="{{ route('page.programs') }}">Program</a></li>
+                        <li class="current">Program Details</li>
+                    </ol>
+                </nav>
+            </div>
         </div>
-    </div> 
-    <!-- End Page Title -->
+        <!-- End Page Title -->
 
         <!-- Starter Section Section -->
         <section id="starter-section" class="starter-section section ">
             <div class="container-fluid">
 
-                @if($program->status !== 'active')
+                @if ($program->status !== 'active')
                     <div class="row px-4 mb-4">
                         <div class="col-12 col-lg-9 mx-auto">
                             <div class="alert alert-warning d-flex align-items-center" role="alert">
                                 <i class="bi bi-exclamation-triangle-fill fs-3 me-3"></i>
                                 <div>
                                     <strong>Program Tidak Aktif</strong><br>
-                                    Pendaftaran untuk program ini saat ini sudah ditutup. Silakan hubungi kami untuk informasi lebih lanjut.
+                                    Pendaftaran untuk program ini saat ini sudah ditutup. Silakan hubungi kami untuk
+                                    informasi lebih lanjut.
                                 </div>
                             </div>
                         </div>
@@ -200,8 +201,7 @@
 
                     <!-- IMAGE -->
                     <div class="col-12 col-lg-3 mb-3 mb-lg-0">
-                        <img src="{{ asset('image/program/' . $program->image) }}"
-                            class="img-fluid rounded w-100"
+                        <img src="{{ asset('image/program/' . $program->image) }}" class="img-fluid rounded w-100"
                             alt="{{ $program->title }}">
                     </div>
 
@@ -217,7 +217,7 @@
                                 </div>
                                 <div>
                                     <i class="bi bi-calendar3"></i>
-                                    @if($nextSchedule)
+                                    @if ($nextSchedule)
                                         {{ optional($nextSchedule->start_time)->format('d M Y') }}
                                         -
                                         {{ optional($nextSchedule->end_time)->format('d M Y') }}
@@ -259,7 +259,7 @@
                                     Daftarkan dirimu sekarang dan dapatkan harga spesial
                                 </p>
 
-                                @if($program->status === 'active')
+                                @if ($program->status === 'active')
                                     <a href="#jadwal" class="btn btn-primary-2 w-100">
                                         Pilih Jadwal & Daftar
                                     </a>
@@ -306,7 +306,7 @@
                         <div class="col-12 col-lg-10 mx-auto">
                             <h2>Unit Kompetensi</h2>
 
-                            @if($program->schema && $program->schema->unitKompetensis->count() > 0)
+                            @if ($program->schema && $program->schema->unitKompetensis->count() > 0)
                                 {{-- Tampilkan dari Schema / Unit Kompetensi --}}
                                 <div class="card shadow-sm mb-3">
                                     <div class="card-header bg-primary text-white">
@@ -322,11 +322,13 @@
                                                 </tr>
                                             </thead>
                                             <tbody>
-                                                @foreach($program->schema->unitKompetensis as $unit)
+                                                @foreach ($program->schema->unitKompetensis as $unit)
                                                     <tr>
                                                         <td><code>{{ $unit->kode }}</code></td>
                                                         <td>{{ $unit->judul }}</td>
-                                                        <td><span class="badge bg-secondary">{{ $unit->jenis_standar ?? '-' }}</span></td>
+                                                        <td><span
+                                                                class="badge bg-secondary">{{ $unit->jenis_standar ?? '-' }}</span>
+                                                        </td>
                                                     </tr>
                                                 @endforeach
                                             </tbody>
@@ -339,13 +341,13 @@
                                     $kurikulum = json_decode($program->kurikulum, true);
                                 @endphp
 
-                                @if($kurikulum && is_array($kurikulum) && count($kurikulum) > 0)
+                                @if ($kurikulum && is_array($kurikulum) && count($kurikulum) > 0)
                                     <div class="accordion" id="accordionKurikulum">
-                                        @foreach($kurikulum as $index => $section)
+                                        @foreach ($kurikulum as $index => $section)
                                             <div class="accordion-item">
                                                 <h2 class="accordion-header">
-                                                    <button class="accordion-button {{ $index > 0 ? 'collapsed' : '' }}" type="button"
-                                                        data-bs-toggle="collapse"
+                                                    <button class="accordion-button {{ $index > 0 ? 'collapsed' : '' }}"
+                                                        type="button" data-bs-toggle="collapse"
                                                         data-bs-target="#kurikulum-{{ $index }}"
                                                         aria-expanded="{{ $index === 0 ? 'true' : 'false' }}"
                                                         aria-controls="kurikulum-{{ $index }}">
@@ -356,13 +358,14 @@
                                                     class="accordion-collapse collapse {{ $index === 0 ? 'show' : '' }}"
                                                     data-bs-parent="#accordionKurikulum">
                                                     <div class="accordion-body">
-                                                        @if(isset($section['materi']) && is_array($section['materi']) && count($section['materi']) > 0)
+                                                        @if (isset($section['materi']) && is_array($section['materi']) && count($section['materi']) > 0)
                                                             <ol>
-                                                                @foreach($section['materi'] as $materi)
+                                                                @foreach ($section['materi'] as $materi)
                                                                     <li class="border-bottom mb-3">
                                                                         <div class="d-flex justify-content-between">
                                                                             <div>{{ $materi['name'] ?? 'Materi' }}</div>
-                                                                            <div class="">{{ $materi['jp'] ?? '0' }} JP</div>
+                                                                            <div class="">{{ $materi['jp'] ?? '0' }}
+                                                                                JP</div>
                                                                         </div>
                                                                     </li>
                                                                 @endforeach
@@ -377,7 +380,8 @@
                                     </div>
                                 @else
                                     <div class="alert alert-info">
-                                        <i class="bi bi-info-circle"></i> Unit Kompetensi untuk program ini sedang dalam proses penyusunan.
+                                        <i class="bi bi-info-circle"></i> Unit Kompetensi untuk program ini sedang dalam
+                                        proses penyusunan.
                                     </div>
                                 @endif
                             @endif
@@ -391,36 +395,39 @@
                     <div class="row">
                         <div class="col-12 col-lg-10 mx-auto">
                             <h2>Jadwal Tersedia</h2>
-                            @if($program->activeSchedules->isEmpty())
+                            @if ($program->activeSchedules->isEmpty())
                                 <p class="text-muted">Belum ada jadwal aktif.</p>
                             @else
                                 <div class="row g-3">
-                                    @foreach($program->activeSchedules as $schedule)
+                                    @foreach ($program->activeSchedules as $schedule)
                                         <div class="col-md-6">
                                             <div class="card h-100 shadow-sm">
                                                 <div class="card-body">
                                                     <div class="d-flex justify-content-between align-items-center mb-2">
-                                                        <span class="badge bg-primary text-uppercase">{{ $schedule->status }}</span>
+                                                        <span
+                                                            class="badge bg-primary text-uppercase">{{ $schedule->status }}</span>
                                                         <small class="text-muted">Quota: {{ $schedule->quota }}</small>
                                                     </div>
-                                                    <p class=\"mb-2\"><i class=\"bi bi-calendar3\"></i> Jadwal: {{ optional($schedule->start_time)->format('d M Y H:i') }} - {{ optional($schedule->end_time)->format('d M Y H:i') }}</p>
+                                                    <p class=\"mb-2\"><i class=\"bi bi-calendar3\"></i> Jadwal:
+                                                        {{ optional($schedule->start_time)->format('d M Y H:i') }} -
+                                                        {{ optional($schedule->end_time)->format('d M Y H:i') }}</p>
                                                     {{-- coba start --}}
-                                                        @php
-                                                            $today = \Carbon\Carbon::now();
-                                                        @endphp
+                                                    @php
+                                                        $today = \Carbon\Carbon::now();
+                                                    @endphp
 
-                                                        @if($program->status === 'active' && $schedule->end_time && $today->lte($schedule->end_time))
-                                                            <a class="btn btn-outline-primary w-100"
+                                                    @if ($program->status === 'active' && $schedule->end_time && $today->lte($schedule->end_time))
+                                                        <a class="btn btn-outline-primary w-100"
                                                             href="{{ route('mendaftar.program', $program->link) }}?schedule_id={{ $schedule->id }}">
-                                                                Pilih Jadwal Ini
-                                                            </a>
-                                                        @else
-                                                            <button class="btn btn-secondary w-100" disabled>
-                                                                <i class="bi bi-lock me-1"></i> Pendaftaran Ditutup
-                                                            </button>
-                                                        @endif
+                                                            Pilih Jadwal Ini
+                                                        </a>
+                                                    @else
+                                                        <button class="btn btn-secondary w-100" disabled>
+                                                            <i class="bi bi-lock me-1"></i> Pendaftaran Ditutup
+                                                        </button>
+                                                    @endif
                                                     {{-- coba end --}}
-                                                
+
                                                 </div>
                                             </div>
                                         </div>
@@ -432,7 +439,7 @@
                 </div>
             </section>
 
-            <section id="instruktur" class="instruktur">
+            {{-- <section id="instruktur" class="instruktur">
                 <div class="container">
                     <div class="row">
                         <div class="col-12 col-lg-10 mx-auto">
@@ -469,7 +476,7 @@
                     </div>
 
                 </div>
-            </section>
+            </section> --}}
         </div>
 
     </main>

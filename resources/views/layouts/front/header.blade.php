@@ -4,14 +4,14 @@
 <head>
     <meta charset="utf-8">
     <meta content="width=device-width, initial-scale=1.0" name="viewport">
-    <title>Index - QuickStart Bootstrap Template</title>
+    <title>{{ env('APP_NAME') }}</title>
     <meta name="description" content="">
     <meta name="keywords" content="">
     @yield('meta')
 
     <!-- Favicons -->
-    <link href="{{ asset('newfront') }}/assets/img/favicon.png" rel="icon">
-    <link href="{{ asset('newfront') }}/assets/img/apple-touch-icon.png" rel="apple-touch-icon">
+    <link href="{{ asset('') }}image/favicon.png" rel="icon">
+    <link href="{{ asset('') }}image/favicon.png" rel="apple-touch-icon">
 
     <!-- Fonts -->
     <link href="https://fonts.googleapis.com" rel="preconnect">
@@ -30,14 +30,14 @@
     <!-- Main CSS File -->
     <link href="{{ asset('newfront') }}/assets/css/main.css" rel="stylesheet">
     @yield('style')
-    
+
     <!-- Meta Pixel Tracking -->
     @include('components.tracking.meta-pixel', [
         'program' => $program ?? null,
         'metaPixelEvent' => $metaPixelEvent ?? null,
         'metaPixelData' => $metaPixelData ?? [],
     ])
-    
+
     <!-- =======================================================
   * Template Name: QuickStart
   * Template URL: https://bootstrapmade.com/quickstart-bootstrap-startup-website-template/

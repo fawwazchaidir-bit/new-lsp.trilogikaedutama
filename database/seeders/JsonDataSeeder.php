@@ -24,24 +24,24 @@ class JsonDataSeeder extends Seeder
         // 'user_data',         // dikecualikan
         // 'model_has_roles',   // dikecualikan
         // 'social_accounts',   // dikecualikan
-        
+
         // Content
         'tags',                 // 13 records
         'articles',             // 40 records
         'article_tag',          // 11 records
         'portofolios',          // 44 records
-        
+
         // Programs & Sertifikasi
         'programs',             // 114 records
-        'schemas',              // 1 records
-        'unit_kompetensis',     // 3 records
+        // 'schemas',              // 1 records
+        // 'unit_kompetensis',     // 3 records
         'pesan_programs',       // 506 records
-        
+
         // Data Peserta
-        'bukti_persyaratans',   // 15 records
-        'data_pekerjaans',      // 2 records
-        'data_sertifikasis',    // 2 records
-        
+        // 'bukti_persyaratans',   // 15 records
+        // 'data_pekerjaans',      // 2 records
+        // 'data_sertifikasis',    // 2 records
+
         // Facebook Integration
         'fb_ads',               // 3 records
         'fb_messages',          // 70 records
@@ -61,18 +61,18 @@ class JsonDataSeeder extends Seeder
         // 'social_accounts',   // dikecualikan - terkait users
         // 'user_data',         // dikecualikan - terkait users
         'pesan_programs',
-        'bukti_persyaratans',
-        'data_pekerjaans',
-        'data_sertifikasis',
-        'unit_kompetensis',
+        // 'bukti_persyaratans',
+        // 'data_pekerjaans',
+        // 'data_sertifikasis',
+        // 'unit_kompetensis',
         'fb_messages',
         'fb_ads',
-        
+
         // Then parent tables
         'articles',
         'tags',
         'portofolios',
-        'schemas',
+        // 'schemas',
         'programs',
         // 'users',             // dikecualikan - data admin login
         // 'roles',             // dikecualikan - terkait users
@@ -84,17 +84,17 @@ class JsonDataSeeder extends Seeder
     public function run(): void
     {
         $jsonPath = database_path('seeders/backup/trilogika_laravel.json');
-        
+
         if (!File::exists($jsonPath)) {
             $this->command->error("File JSON tidak ditemukan: {$jsonPath}");
             return;
         }
 
         $this->command->info("Membaca dan mem-parse file JSON...");
-        
+
         $jsonContent = File::get($jsonPath);
         $data = json_decode($jsonContent, true);
-        
+
         if (json_last_error() !== JSON_ERROR_NONE) {
             $this->command->error("Error parsing JSON: " . json_last_error_msg());
             return;
@@ -102,7 +102,7 @@ class JsonDataSeeder extends Seeder
 
         // Extract tabel dari struktur JSON PHPMyAdmin
         $tables = $this->extractTables($data);
-        
+
         if (empty($tables)) {
             $this->command->error("Tidak ada tabel yang ditemukan dalam file JSON.");
             return;
@@ -137,7 +137,7 @@ class JsonDataSeeder extends Seeder
     protected function extractTables(array $data): array
     {
         $tables = [];
-        
+
         foreach ($data as $item) {
             if (isset($item['type']) && $item['type'] === 'table' && isset($item['name'])) {
                 $tableName = $item['name'];
@@ -145,7 +145,7 @@ class JsonDataSeeder extends Seeder
                 $tables[$tableName] = $tableData;
             }
         }
-        
+
         return $tables;
     }
 
@@ -155,7 +155,7 @@ class JsonDataSeeder extends Seeder
     protected function truncateTables(): void
     {
         $this->command->info("Menghapus data lama dari tabel...");
-        
+
         foreach ($this->tablesToTruncate as $table) {
             try {
                 if (DB::getSchemaBuilder()->hasTable($table)) {
@@ -182,16 +182,16 @@ class JsonDataSeeder extends Seeder
         try {
             // Insert data in chunks untuk menghindari memory issues
             $chunks = array_chunk($data, 100);
-            
+
             foreach ($chunks as $chunk) {
                 // Convert string values ke tipe yang sesuai jika perlu
                 $cleanedChunk = array_map(function ($row) {
                     return $this->cleanRowData($row);
                 }, $chunk);
-                
+
                 DB::table($tableName)->insert($cleanedChunk);
             }
-            
+
             $this->command->line("  - Berhasil: {$tableName} (" . count($data) . " records)");
         } catch (\Exception $e) {
             $this->command->error("  - Gagal seed {$tableName}: " . $e->getMessage());
@@ -204,7 +204,7 @@ class JsonDataSeeder extends Seeder
     protected function cleanRowData(array $row): array
     {
         $cleaned = [];
-        
+
         foreach ($row as $key => $value) {
             // Konversi null string ke actual null
             if ($value === 'null' || $value === '') {
@@ -214,12 +214,11 @@ class JsonDataSeeder extends Seeder
             elseif (is_string($value) && is_numeric($value) && !str_contains($value, ' ')) {
                 // Tetap sebagai string untuk ID dan field yang perlu string
                 $cleaned[$key] = $value;
-            }
-            else {
+            } else {
                 $cleaned[$key] = $value;
             }
         }
-        
+
         return $cleaned;
     }
 }
