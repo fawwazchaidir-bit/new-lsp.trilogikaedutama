@@ -116,6 +116,13 @@
 
                                 <div class="col-12">
                                     <div class="form-section">
+                                        <label class="form-label" for="basicInput">Harga DP</label>
+                                        <input type="text" name="harga_dp" class="form-control">
+                                    </div>
+                                </div>
+
+                                <div class="col-12">
+                                    <div class="form-section">
                                         <label class="form-label">Image</label>
                                         <input type="file" name="image" class="form-control">
                                     </div>
@@ -141,12 +148,7 @@
                                         <input type="text" name="link" class="form-control">
                                     </div>
                                 </div>
-                                <div class="col-12">
-                                    <div class="form-section">
-                                        <label class="form-label" for="basicInput">Harga DP</label>
-                                        <input type="text" name="harga_dp" class="form-control">
-                                    </div>
-                                </div>
+                                
 
                                 <div class="col-12">
                                     <div class="form-section">
