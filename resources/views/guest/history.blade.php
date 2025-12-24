@@ -9,6 +9,7 @@
 
  /* ===== SECTION TITLE ===== */
 .vm-title {
+    font-size: 24px;
     text-align: center;
     margin-bottom: 48px;
 }
@@ -69,8 +70,8 @@
 }
 
 .quote-author img {
-    width: 44px;
-    height: 44px;
+    width: 60px;
+    height: 60px;
     border-radius: 50%;
     object-fit: cover;
     border: 1px solid rgba(255,255,255,.6);
@@ -107,19 +108,21 @@
 
 .history-year {
     font-size: 40px;
-    font-weight: 700;
+    font-weight: 600;
     color: #8C1007;
 }
 
 .history-title {
     font-size: 20px;
-    font-weight: 700;
-    margin-bottom: 8px;
+    font-weight: 600;
+    margin-bottom: 20px;
 }
 
 .history-card p {
     font-size: 16px;
+    font-weight: 500;
     line-height: 1.7;
+    text-align: justify
 }
 
 /* IMAGE PLACEHOLDER STYLE */
