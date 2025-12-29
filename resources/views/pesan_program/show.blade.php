@@ -87,8 +87,28 @@
         <tr>
             <td>Program</td>
             <td>:</td>
-            <td>{{ $program->title }}</td>
+            <td>
+                <strong>{{ $program->title }}</strong>
+            </td>
         </tr>
+        @if($pesanProgram->schedule)
+        <tr>
+            <td>Jadwal Kelas</td>
+            <td>:</td>
+            <td>
+                <span class="badge bg-info text-dark">
+                    {{ \Carbon\Carbon::parse($pesanProgram->schedule->start_time)->translatedFormat('d M Y H:i') }}
+                    - 
+                    {{ \Carbon\Carbon::parse($pesanProgram->schedule->end_time)->translatedFormat('d M Y H:i') }}
+                </span>
+                @if($pesanProgram->schedule->status)
+                    <span class="badge bg-{{ $pesanProgram->schedule->status === 'open' ? 'success' : ($pesanProgram->schedule->status === 'closed' ? 'secondary' : 'warning') }}">
+                        {{ ucfirst($pesanProgram->schedule->status) }}
+                    </span>
+                @endif
+            </td>
+        </tr>
+        @endif
         <tr>
             <td>Transaction time</td>
             <td>:</td>
