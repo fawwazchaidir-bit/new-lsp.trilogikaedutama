@@ -57,39 +57,149 @@ class PageController extends Controller
         }
         return view('show_portofolio', compact('portofolio'));
     }
-    public function programs()
+    public function programs(Request $request)
     {
-        $programs = Program::orderByDesc('created_at')->paginate(6);
+        $query = Program::where('status', 'active');
+
+        // Search by title
+        if ($request->filled('q')) {
+            $search = $request->input('q');
+            $query->where(function ($q) use ($search) {
+                $q->where('title', 'like', "%{$search}%")
+                  ->orWhere('content', 'like', "%{$search}%");
+            });
+        }
+
+        // Filter by price range
+        if ($request->filled('price_min')) {
+            $query->where('harga', '>=', $request->input('price_min'));
+        }
+        if ($request->filled('price_max')) {
+            $query->where('harga', '<=', $request->input('price_max'));
+        }
+
+        // Sorting
+        $sort = $request->input('sort', 'newest');
+        switch ($sort) {
+            case 'oldest':
+                $query->orderBy('created_at', 'asc');
+                break;
+            case 'price_low':
+                $query->orderBy('harga', 'asc');
+                break;
+            case 'price_high':
+                $query->orderBy('harga', 'desc');
+                break;
+            case 'title_az':
+                $query->orderBy('title', 'asc');
+                break;
+            case 'title_za':
+                $query->orderBy('title', 'desc');
+                break;
+            default:
+                $query->orderBy('created_at', 'desc');
+        }
+
+        $programs = $query->paginate(9)->appends($request->query());
         $parents = \App\Models\Category::with('children')->whereNull('parent_id')->orderBy('name')->get();
-        return view('guest.category_program', compact('programs','parents'));
+        
+        return view('guest.category_program', [
+            'programs' => $programs,
+            'parents' => $parents,
+            'search' => $request->input('q'),
+            'sort' => $sort,
+            'priceMin' => $request->input('price_min'),
+            'priceMax' => $request->input('price_max'),
+        ]);
     }
-    public function categoryProgram($slug)
+    
+    public function categoryProgram(Request $request, $slug)
     {
         // Normalize route segment: accept underscores and spaces, convert to hyphen slug
         $normalized = str($slug)->replace('_','-')->slug();
+        
+        // Base query builder
+        $query = Program::where('status', 'active');
+
+        // Search by title
+        if ($request->filled('q')) {
+            $search = $request->input('q');
+            $query->where(function ($q) use ($search) {
+                $q->where('title', 'like', "%{$search}%")
+                  ->orWhere('content', 'like', "%{$search}%");
+            });
+        }
+
+        // Filter by price range
+        if ($request->filled('price_min')) {
+            $query->where('harga', '>=', $request->input('price_min'));
+        }
+        if ($request->filled('price_max')) {
+            $query->where('harga', '<=', $request->input('price_max'));
+        }
+
+        // Sorting
+        $sort = $request->input('sort', 'newest');
+        switch ($sort) {
+            case 'oldest':
+                $query->orderBy('created_at', 'asc');
+                break;
+            case 'price_low':
+                $query->orderBy('harga', 'asc');
+                break;
+            case 'price_high':
+                $query->orderBy('harga', 'desc');
+                break;
+            case 'title_az':
+                $query->orderBy('title', 'asc');
+                break;
+            case 'title_za':
+                $query->orderBy('title', 'desc');
+                break;
+            default:
+                $query->orderBy('created_at', 'desc');
+        }
+
+        $parents = \App\Models\Category::with('children')->whereNull('parent_id')->orderBy('name')->get();
+        $viewData = [
+            'parents' => $parents,
+            'search' => $request->input('q'),
+            'sort' => $sort,
+            'priceMin' => $request->input('price_min'),
+            'priceMax' => $request->input('price_max'),
+        ];
+
         // Determine if slug refers to a parent category or a subcategory
         $parent = \App\Models\Category::whereNull('parent_id')->where('slug', $normalized)->first();
         if ($parent) {
             $childIds = $parent->children()->pluck('id');
-            $programs = Program::whereIn('category_id', $childIds)->orderBy('created_at', 'desc')->paginate(6);
+            $programs = (clone $query)->whereIn('category_id', $childIds)->paginate(9)->appends($request->query());
             $subcategories = $parent->children()->orderBy('name')->get();
-            $parents = \App\Models\Category::with('children')->whereNull('parent_id')->orderBy('name')->get();
-            return view('guest.category_program', compact('programs', 'subcategories', 'parent','parents'));
+            return view('guest.category_program', array_merge($viewData, [
+                'programs' => $programs,
+                'subcategories' => $subcategories,
+                'parent' => $parent,
+            ]));
         }
 
         $child = \App\Models\Category::whereNotNull('parent_id')->where('slug', $normalized)->first();
         if ($child) {
-            $programs = Program::where('category_id', $child->id)->orderBy('created_at', 'desc')->paginate(6);
+            $programs = (clone $query)->where('category_id', $child->id)->paginate(9)->appends($request->query());
             $parent = $child->parent;
             $subcategories = $parent ? $parent->children()->orderBy('name')->get() : collect();
-            $parents = \App\Models\Category::with('children')->whereNull('parent_id')->orderBy('name')->get();
-            return view('guest.category_program', compact('programs', 'subcategories', 'parent', 'child','parents'));
+            return view('guest.category_program', array_merge($viewData, [
+                'programs' => $programs,
+                'subcategories' => $subcategories,
+                'parent' => $parent,
+                'child' => $child,
+            ]));
         }
 
         // Fallback: no category match, show latest programs
-        $programs = Program::orderBy('created_at', 'desc')->paginate(6);
-        $parents = \App\Models\Category::with('children')->whereNull('parent_id')->orderBy('name')->get();
-        return view('guest.category_program', compact('programs','parents'));
+        $programs = $query->paginate(9)->appends($request->query());
+        return view('guest.category_program', array_merge($viewData, [
+            'programs' => $programs,
+        ]));
     }
     public function programSlug($slug)
     {

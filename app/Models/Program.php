@@ -43,6 +43,7 @@ class Program extends Model
     {
         return $this->belongsTo(Schema::class);
     }
+
     public function activeSchedules()
     {
         return $this->schedules()->where('status', 'open');

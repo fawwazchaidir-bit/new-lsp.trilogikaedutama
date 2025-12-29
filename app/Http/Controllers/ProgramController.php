@@ -17,11 +17,23 @@ class ProgramController extends Controller
 	/**
 	 * Display a listing of the resource.
 	 */
-	public function index()
+	public function index(Request $request)
 	{
 		if (request()->ajax()) {
 			$this->index = 0;
-			$data = Program::with('schedules')->orderBy('created_at', 'desc')->get();
+			$query = Program::with('schedules');
+
+			// Filter by status
+			if ($request->filled('status')) {
+				$query->where('status', $request->input('status'));
+			}
+
+			// Filter by category
+			if ($request->filled('category_id')) {
+				$query->where('category_id', $request->input('category_id'));
+			}
+
+			$data = $query->orderBy('created_at', 'desc')->get();
 
 			return datatables()->of($data)
 				->rawColumns(['status', 'jadwal_info'])
@@ -53,7 +65,8 @@ class ProgramController extends Controller
 				->make(true);
 		}
 
-		return view('programs.index');
+		$categories = Category::with('children')->whereNull('parent_id')->get();
+		return view('programs.index', compact('categories'));
 	}
 
 	/**
