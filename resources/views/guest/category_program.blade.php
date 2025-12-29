@@ -279,7 +279,7 @@
                         <form id="filterForm" method="GET" action="{{ request()->url() }}">
                             <div class="row g-2 align-items-center">
                                 <!-- Search Input -->
-                                <div class="col-12 col-md-4">
+                                <div class="col-12 col-md-8">
                                     <div class="input-group">
                                         <span class="input-group-text"><i class="bi bi-search"></i></span>
                                         <input type="text" 
@@ -288,22 +288,6 @@
                                                placeholder="Cari program..." 
                                                value="{{ $search ?? '' }}">
                                     </div>
-                                </div>
-
-                                <!-- Price Range -->
-                                <div class="col-6 col-md-2">
-                                    <input type="number" 
-                                           class="form-control" 
-                                           name="price_min" 
-                                           placeholder="Min Rp"
-                                           value="{{ $priceMin ?? '' }}">
-                                </div>
-                                <div class="col-6 col-md-2">
-                                    <input type="number" 
-                                           class="form-control" 
-                                           name="price_max" 
-                                           placeholder="Max Rp"
-                                           value="{{ $priceMax ?? '' }}">
                                 </div>
 
                                 <!-- Sort -->
@@ -331,24 +315,12 @@
                             </div>
 
                             <!-- Active Filters Display -->
-                            @if(($search ?? null) || ($priceMin ?? null) || ($priceMax ?? null))
+                            @if(($search ?? null))
                             <div class="active-filters">
                                 @if($search ?? null)
                                     <span class="filter-tag">
                                         "{{ $search }}"
                                         <span class="remove-filter" data-filter="q">&times;</span>
-                                    </span>
-                                @endif
-                                @if($priceMin ?? null)
-                                    <span class="filter-tag">
-                                        Min: Rp {{ number_format($priceMin, 0, ',', '.') }}
-                                        <span class="remove-filter" data-filter="price_min">&times;</span>
-                                    </span>
-                                @endif
-                                @if($priceMax ?? null)
-                                    <span class="filter-tag">
-                                        Max: Rp {{ number_format($priceMax, 0, ',', '.') }}
-                                        <span class="remove-filter" data-filter="price_max">&times;</span>
                                     </span>
                                 @endif
                             </div>
@@ -370,7 +342,7 @@
 
                     @php
                         // Check if any filter/search is active
-                        $hasActiveFilter = ($search ?? null) || ($priceMin ?? null) || ($priceMax ?? null);
+                        $hasActiveFilter = ($search ?? null);
                     @endphp
 
                     <!-- Subcategories Display - Only show if no filter active -->
