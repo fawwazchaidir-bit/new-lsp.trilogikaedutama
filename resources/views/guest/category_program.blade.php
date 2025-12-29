@@ -13,7 +13,8 @@
 <style>
 /* Card Image Wrapper */
 .card-img-wrapper {
-    aspect-ratio: 16 / 9;
+    /* aspect-ratio: 16 / 9; */
+    aspect-ratio: 1 / 1;
     height: auto;
     overflow: hidden;
 }

@@ -10,7 +10,7 @@
 @section('content')
 <style>
     .clients {
-    padding: 60px 0;
+    padding: 1px 0;
 }
 
 .marquee {
@@ -40,7 +40,7 @@
 
 .marquee-track {
     display: flex;
-    gap: 40px;
+    gap: 1px;
     width: max-content;
 }
 
@@ -56,7 +56,7 @@
 }
 
 .client-logo img {
-    max-height: 120px;
+    max-height: 180px;
     width: auto;
     /* filter: grayscale(100%); */
     opacity: 0.7;
@@ -70,11 +70,11 @@
 
 /* ANIMATIONS */
 .marquee-left .marquee-track {
-    animation: marquee-left 35s linear infinite;
+    animation: marquee-left 100s linear infinite;
 }
 
 .marquee-right .marquee-track {
-    animation: marquee-right 35s linear infinite;
+    animation: marquee-right 100s linear infinite;
 }
 
 @keyframes marquee-left {
@@ -98,11 +98,11 @@
 /* RESPONSIVE */
 @media (max-width: 768px) {
     .client-logo img {
-        max-height: 85px;
+        max-height: 120px;
     }
 
     .marquee-track {
-        gap: 40px;
+        gap: 1px;
     }
 }
 
@@ -356,13 +356,12 @@
                             <div class="row align-items-center gy-4 mt-0">
                     
                                 <div class="col-md-auto order-2 order-lg-1">
-                                {{-- <div class="col-lg-6 d-none d-lg-block"> --}}
                                     <img class="img-fluid" src="{{ asset('newfront') }}/assets/img/fix-1.png"
                                         alt="">
                                 </div>
                             
                                 <div class="col order-1 order-lg-2">
-                                {{-- <div class="col-lg-6"> --}}
+                                
                                     <h2 class="text-white fw-bold " style="font-size: 24px">Tingkatkan Kemampuan Profesionalmu Bersama Kami !</h2>
                                     <p class="" style="text-align: justify; font-size: 20px;">
                                         Kamu dapat belajar dan mengasah kemampuan profesionalmu melalui berbagai materi dan
@@ -371,7 +370,9 @@
                                         bidangmu. Mari mulai
                                         perjalanan belajarmu sekarang!
                                     </p>
+                                    
                                     <a href="#" class="btn btn-lg btn-light" style="font-size: 16px">Selengkapnya</a>
+                                    
                                 </div>
                             </div>
                         </div>
