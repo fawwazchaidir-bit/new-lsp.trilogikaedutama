@@ -230,7 +230,7 @@
                                         href="{{ route('page.category.program', 'pelatihan_berbasis_kompetensi') }}"
                                         class="stretched-link">Pelatihan Berbasis
                                         Kompetensi</a></h4>
-                                <p class="description">Lembaga berbasis kompetensi adalah institusi pelatihan yang fokus mengembangkan keterampilan nyata sesuai standar industri
+                                <p class="description">Pelatihan Berbasis Kompetensi adalah Pelatihan yang berfokus pada pemecahan masalah Sumber Daya Manusia sesuai Standar Industri
                                 </p>
                             </div>
                         </div>
@@ -243,7 +243,7 @@
                             <div>
                                 <h4 class="title"><a href="{{ route('page.category.program', 'seminar') }}"
                                         class="stretched-link">Seminar</a></h4>
-                                <p class="description">Webinar adalah sesi pelatihan atau seminar yang dilakukan secara online, memungkinkan peserta belajar langsung dari instruktur tanpa harus hadir di lokasi.
+                                <p class="description">Pembahasan Topik - Topik aktual yang dibawakan oleh Ahli Bertaraf Nasional dan Internasional. Tersedia dalam Format Offline dan Online.
                                 </p>
                             </div>
                         </div>
@@ -253,10 +253,10 @@
                         <div class="service-item d-flex">
                             <div class="icon flex-shrink-0"><i class="bi bi-people"></i></div>
                             <div>
-                                <h4 class="title"><a href="{{ route('page.category.program', 'kelas_internasional') }}"
+                                <h4 class="title"><a href="{{ route('page.kerja-sama') }}"
                                         class="stretched-link">Kerja Sama</a>
                                 </h4>
-                                <p class="description">Webinar adalah sesi pelatihan atau seminar yang dilakukan secara online, memungkinkan peserta belajar langsung dari instruktur tanpa harus hadir di lokasi.
+                                <p class="description">Trilogika Edutama membuka peluang kerja sama dengan berbagai Stakeholder, baik Pemerintah, Swasta, Perusahaan, maupun Non-Govermental Organization (NGO) untuk Pengembangan Kualitas SDM.
                                     </p>
                             </div>
                         </div>
@@ -265,10 +265,10 @@
                         <div class="service-item d-flex">
                             <div class="icon flex-shrink-0"><i class="bi bi-mortarboard"></i></div>
                             <div>
-                                <h4 class="title"><a href="{{ route('page.category.program', 'kelas_reguler') }}"
+                                <h4 class="title"><a href="{{ route('page.kelas-alumni') }}"
                                         class="stretched-link">Alumni</a>
                                 </h4>
-                                <p class="description">Kelas Alumni adalah program pengembangan lanjutan yang ditujukan khusus untuk lulusan, bertujuan memperdalam keterampilan, memperluas jaringan, dan meningkatkan kompetensi agar tetap relevan dengan kebutuhan industri.</p>
+                                <p class="description">Lihat profil para Alumni kami. Mulai dari Level Staff hingga Direktur. Perusahaan Nasional & Multinasional. Mereka menunggu Anda bergabung!</p>
                             </div>
                         </div>
                     </div>
@@ -353,7 +353,7 @@
                     <div class="col-lg-12"> 
                         <div class="row content">
                             
-                            <div class="row align-items-center gy-4">
+                            <div class="row align-items-center gy-4 mt-0">
                     
                                 <div class="col-md-auto order-2 order-lg-1">
                                 {{-- <div class="col-lg-6 d-none d-lg-block"> --}}
@@ -363,15 +363,15 @@
                             
                                 <div class="col order-1 order-lg-2">
                                 {{-- <div class="col-lg-6"> --}}
-                                    <h2 class="text-white fw-bold">Tingkatkan Kemampuan Profesionalmu Bersama Kami !</h2>
-                                    <p class="" style="text-align: justify; font-size: 18px;">
+                                    <h2 class="text-white fw-bold " style="font-size: 24px">Tingkatkan Kemampuan Profesionalmu Bersama Kami !</h2>
+                                    <p class="" style="text-align: justify; font-size: 20px;">
                                         Kamu dapat belajar dan mengasah kemampuan profesionalmu melalui berbagai materi dan
                                         pelatihan yang dirancang sesuai dengan kebutuhan industri.
                                         Jangan lewatkan kesempatan untuk berkembang dan menjadi lebih kompetitif di
                                         bidangmu. Mari mulai
                                         perjalanan belajarmu sekarang!
                                     </p>
-                                    <a href="#" class="btn btn-lg btn-outline-light">Selengkapnya</a>
+                                    <a href="#" class="btn btn-lg btn-light" style="font-size: 16px">Selengkapnya</a>
                                 </div>
                             </div>
                         </div>
@@ -390,26 +390,15 @@
             <div class="container">
                 <div class="row align-items-center gy-4">
                     <div class="col-lg-6 content mb-5" data-aos="fade-up" data-aos-delay="100">
-                        <p class="who-we-are">trilogika edutama training institute</p>
+                        <p class="who-we-are" style="">trilogika edutama training institute</p>
                         <h3>Kenal lebih dekat dengan kami!</h3>
-                        <p class="fst-italic" style="text-align: justify;">
-                            Sebagai lembaga pelatihan, riset, dan konsultan SDM, memiliki peran penting dalam membangun
-                            SDM yang
-                            kompeten. Melalui program-program pelatihan bersertifikasi kompetensi BNSP, Trilogika
-                            Edutama membantu
-                            masyarakat, swasta, dan pemerintah daerah untuk meningkatkan kompetensi SDM di berbagai
-                            bidang.
+                        <p class="" style="text-align: justify; font-size: 16px;">
+                            Sebagai lembaga pelatihan, riset, dan lembaga konsultan SDM, memiliki peran penting dalam membangun SDM yang kompeten. Melalui program-program Pelatihan bersertifikasi kompetensi BNSP, Trilogika Edutama membantu masyarakat, swasta, dan pemerintah daerah untuk meningkatkan kompetensi SDM di berbagai bidang.
                         </p>
                         <ul>
-                            <li><i class="bi bi-check-circle"></i> <span>Memberdayakan SDM Melalui Pelatihan
-                                    Bersertifikasi Kompetensi
-                                    BNSP. </span></li>
-                            <li><i class="bi bi-check-circle"></i> <span>Membangun Jembatan Antara Pendidikan dan
-                                    Industri,
-                                    Menciptakan SDM Siap Kerja.</span></li>
-                            <li><i class="bi bi-check-circle"></i> <span>Mitra Terpercaya Anda dalam Pengembangan SDM
-                                    yang
-                                    Berkelanjutan.</span></li>
+                            <li><i class="bi bi-check-circle"></i> <span>Pelatihan Berbasis Kompetensi (tidak perlu pakai BNSP) </span></li>
+                            <li><i class="bi bi-check-circle"></i> <span>Sebagai Media untuk Link and Match antara Dunia Pendidikan dan Dunia Industri  (DUDI) untuk membentuk SDM terampil siap kerja.</span></li>
+                            <li><i class="bi bi-check-circle"></i> <span>Mitra Terpecaya Anda Dalam Pengembangan SDM yang Berkelanjutan.</span></li>
                         </ul>
                         <!-- <a href="#" class="read-more"><span>Read More</span><i class="bi bi-arrow-right"></i></a> -->
                     </div>
@@ -464,10 +453,8 @@
                         data-aos="fade-up" data-aos-delay="100">
 
                         <h3>Wujudkan Kompetensi Anda Bersama Trilogika Edutama</h3>
-                        <p style="text-align: justify;">
-                            Di Trilogika Edutama, Anda akan belajar dari instruktur yang berpengalaman dan kompeten di
-                            bidangnya. Kami menyediakan berbagai program pelatihan yang dirancang untuk memenuhi kebutuhan industri
-                            dan individu yang ingin meningkatkan daya saing di dunia kerja
+                        <p style="text-align: justify; font-size:16px">
+                            Di Trilogika Edutama, Anda akan belajar dari instruktur yang berpengalaman dan kompeten di bidangnya. Kami menyediakan berbagai program pelatihan yang dirancang untuk memenuhi kebutuhan industri dan individu yang ingin meningkatkan daya saing di dunia kerja.
                         </p>
 
                         <div class="row gy-4">
@@ -476,7 +463,7 @@
                                 <i class="bi bi-easel flex-shrink-0"></i>
                                 <div>
                                     <h4>Pelatihan Berbasis Kompetensi</h4>
-                                    <p style="text-align: justify;">Program pelatihan kami dirancang sesuai dengan Standar Kompetensi Kerja Nasional
+                                    <p style="text-align: justify; font-size:16px">Program pelatihan kami dirancang sesuai dengan Standar Kompetensi Kerja Nasional
                                         Indonesia (SKKNI)</p>
                                 </div>
                             </div>
@@ -485,7 +472,7 @@
                                 <i class="bi bi-patch-check flex-shrink-0"></i>
                                 <div>
                                     <h4>Sertifikasi BNSP Resmi</h4>
-                                    <p style="text-align: justify;">Dapatkan sertifikasi kompetensi yang diakui secara nasional dan meningkatkan
+                                    <p style="text-align: justify; font-size:16px">Dapatkan sertifikasi kompetensi yang diakui secara nasional dan meningkatkan
                                         kredibilitas Anda di
                                         dunia kerja.</p>
                                 </div>
@@ -495,7 +482,7 @@
                                 <i class="bi bi-person-check flex-shrink-0"></i>
                                 <div>
                                     <h4>Instruktur Berpengalaman</h4>
-                                    <p style="text-align: justify;">Belajar dari instruktur yang ahli di bidangnya dan memiliki pengalaman praktis di
+                                    <p style="text-align: justify; font-size:16px">Belajar dari instruktur yang ahli di bidangnya dan memiliki pengalaman praktis di
                                         industri.</p>
                                 </div>
                             </div>
@@ -504,7 +491,7 @@
                                 <i class="bi bi-bag-check flex-shrink-0"></i>
                                 <div>
                                     <h4>Fasilitas Lengkap</h4>
-                                    <p style="text-align: justify;">Nikmati lingkungan belajar yang nyaman dan dilengkapi dengan fasilitas pelatihan
+                                    <p style="text-align: justify; font-size:16px">Nikmati lingkungan belajar yang nyaman dan dilengkapi dengan fasilitas pelatihan
                                         yang mendukung proses pembelajaran.</p>
                                 </div>
                             </div>
@@ -530,7 +517,7 @@
         <section id="clients" class="clients section">
             <div class="container section-title" data-aos="fade-up">
                 <h2>Partner kami</h2>
-                <p>Kerjasama dengan beberapa mitra kami</p>
+                <p>Kerja Sama dengan beberapa mitra kami</p>
             </div>
 
             <div class="container-fluid overflow-hidden" data-aos="fade-up">

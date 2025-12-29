@@ -40,7 +40,7 @@
 }
 
 .leader-role {
-    color: #c5161d;
+    color: #8C1007;
     font-weight: 600;
     margin-bottom: 12px;
 }
@@ -89,43 +89,6 @@
                 <p class="text-muted mt-2">Profil para pemimpin yang berperan dalam mengarahkan visi dan misi perusahaan.</p>
             </div>
 
-            {{-- <div class="row gy-5 justify-content-center">
-                
-
-            
-                     <div class="col-6 col-md-6 col-lg-4 mb-4" data-aos="fade-up" data-aos-delay="100">
-                    <div class="leader-card shadow-sm rounded-4 overflow-hidden bg-white">
-
-                        <div class="leader-img">
-                        <img src="{{ asset('image/profilpimpinan/hazwan-iskandar-jaya.png') }}" class="leader-image" alt="">
-                        </div>
-
-                        <div class="p-4">
-                            <h5 class="fw-bold mb-1">Hazwan Iskandar Jaya, S.P., M.M., CMT-ASEAN</h5>
-                            <span class="text-danger fw-semibold">Founder of Trilogika Edutama</span>
-
-                        
-
-                        </div>
-                    </div>
-                </div>
-
-                
-                    <div class="col-6 col-md-6 col-lg-4 mb-4" data-aos="fade-up" data-aos-delay="200">
-                    <div class="leader-card shadow-sm rounded-4 overflow-hidden bg-white">
-
-                        <div class="leader-img">
-                            <img src="{{ asset('image/profilpimpinan/fawwaz-chaidir.png') }}" class="leader-image" alt="">
-                        </div>
-
-                        <div class="p-4">
-                            <h5 class="fw-bold mb-1">Fawwaz Chaidir, S.Psi</h5>
-                            <span class="text-danger fw-semibold">Co-Founder & CEO of Trilogika Edutama</span>
-                     
-                        </div>
-                    </div>
-                </div>
-            </div> --}}
             <div class="row gy-4">
 
                 <!-- LEADER 1 -->
