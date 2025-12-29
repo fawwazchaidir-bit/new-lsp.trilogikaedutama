@@ -5,7 +5,7 @@
     $metaPixelData = [
         'content_name' => 'Form Pendaftaran - ' . $program->title,
         'content_category' => 'registration',
-        'content_ids' => [(string)$program->id],
+        'content_ids' => [(string) $program->id],
         'value' => $program->harga,
         'currency' => 'IDR',
     ];
@@ -13,19 +13,19 @@
 @section('content')
     <main class="main">
 
-    <!-- Page Title -->
-    <div class="page-title" data-aos="fade">
-        <div class="container d-lg-flex justify-content-between align-items-center">
-            <nav class="breadcrumbs">
-                <ol>
-                    <li><a href="{{ route('page.home') }}">Home</a></li>
-                    <li><a href="{{ route('page.programs') }}">Program</a></li>
-                    <li class="current">Formulir Pendaftaran</li>
-                </ol>
-            </nav>
+        <!-- Page Title -->
+        <div class="page-title" data-aos="fade">
+            <div class="container d-lg-flex justify-content-between align-items-center">
+                <nav class="breadcrumbs">
+                    <ol>
+                        <li><a href="{{ route('page.home') }}">Home</a></li>
+                        <li><a href="{{ route('page.programs') }}">Program</a></li>
+                        <li class="current">Formulir Pendaftaran</li>
+                    </ol>
+                </nav>
+            </div>
         </div>
-    </div> 
-    <!-- End Page Title -->
+        <!-- End Page Title -->
 
         <!-- Starter Section Section -->
         <section id="starter-section" class="starter-section section ">
@@ -40,19 +40,21 @@
                                     ( {{ $program->title }} )</p>
                             </div>
 
-                            @if($programClosed ?? false)
+                            @if ($programClosed ?? false)
                                 <div class="alert alert-warning m-4 d-flex align-items-center" role="alert">
                                     <i class="bi bi-exclamation-triangle-fill fs-4 me-3"></i>
                                     <div>
                                         <strong>Pendaftaran Ditutup!</strong><br>
-                                        Mohon maaf, pendaftaran untuk program <strong>{{ $program->title }}</strong> saat ini sudah ditutup. 
+                                        Mohon maaf, pendaftaran untuk program <strong>{{ $program->title }}</strong> saat
+                                        ini sudah ditutup.
                                         Silakan hubungi kami untuk informasi lebih lanjut atau cek program lainnya.
                                     </div>
                                 </div>
                             @endif
 
                             <!-- <div class="text-bg-primary-2 p-2"></div> -->
-                            <form action="{{ route('pesan.program.store') }}" method="POST" @if($programClosed ?? false) style="pointer-events: none; opacity: 0.5;" @endif>
+                            <form action="{{ route('pesan.program.store') }}" method="POST"
+                                @if ($programClosed ?? false) style="pointer-events: none; opacity: 0.5;" @endif>
                                 @csrf
                                 @if ($errors->any())
                                     <div class="alert alert-danger">
@@ -70,7 +72,7 @@
 
                                     <div class="mb-3">
                                         <label class="form-label">Jadwal *</label>
-                                
+
                                         @php
                                             use Carbon\Carbon;
                                             $now = Carbon::now();
@@ -79,15 +81,14 @@
                                         <select name="program_schedule_id" class="form-select" required>
                                             <option value="" disabled selected>Pilih jadwal</option>
 
-                                            @foreach($schedules as $schedule)
+                                            @foreach ($schedules as $schedule)
                                                 @php
-                                                    $isExpired = $schedule->end_time && Carbon::parse($schedule->end_time)->lt($now);
+                                                    $isExpired =
+                                                        $schedule->end_time &&
+                                                        Carbon::parse($schedule->end_time)->lt($now);
                                                 @endphp
 
-                                                <option
-                                                    value="{{ $schedule->id }}"
-                                                    {{ $isExpired ? 'disabled' : '' }}
-                                                >
+                                                <option value="{{ $schedule->id }}" {{ $isExpired ? 'disabled' : '' }}>
                                                     {{ optional($schedule->start_time)->format('d M Y H:i') }}
                                                     -
                                                     {{ optional($schedule->end_time)->format('d M Y H:i') }}
@@ -128,11 +129,13 @@
                                             <label class="form-label">Jenis Kelamin *</label>
                                             <div class="d-flex gap-4">
                                                 <div class="form-check">
-                                                    <input class="form-check-input" type="radio" name="jenis_kelamin" value="L">
+                                                    <input class="form-check-input" type="radio" name="jenis_kelamin"
+                                                        value="L">
                                                     <label class="form-check-label">Laki-laki</label>
                                                 </div>
                                                 <div class="form-check">
-                                                    <input class="form-check-input" type="radio" name="jenis_kelamin" value="P">
+                                                    <input class="form-check-input" type="radio" name="jenis_kelamin"
+                                                        value="P">
                                                     <label class="form-check-label">Perempuan</label>
                                                 </div>
                                             </div>
@@ -141,17 +144,19 @@
                                         <div class="col-12">
                                             <label class="form-label">Alamat KTP *</label>
                                             <textarea name="alamat_ktp" class="form-control" required></textarea>
-                                            <div id="alamatKTPhelp" class="form-text">Di isi dengan alamat lengkap, sesuai alamat
-                                            yang tertera di KTP
+                                            <div id="alamatKTPhelp" class="form-text">Di isi dengan alamat lengkap, sesuai
+                                                alamat
+                                                yang tertera di KTP
                                             </div>
                                         </div>
                                         <div class="col-12">
                                             <label class="form-label">Alamat Sekarang *</label>
                                             <textarea name="alamat_domisili" class="form-control" required></textarea>
-                                            <div id="alamatDomisiliHelp" class="form-text">Di isi dengan alamat lengkap, sesuai alamat
+                                            <div id="alamatDomisiliHelp" class="form-text">Di isi dengan alamat lengkap,
+                                                sesuai alamat
                                                 tempat tinggal sekarang</div>
                                         </div>
-                                        
+
                                         <div class="col-md-6">
                                             <label class="form-label">Nomor Telepon *</label>
                                             <input type="text" name="no_hp" class="form-control" required>
@@ -191,13 +196,14 @@
                                         <div class="col-12">
                                             <label class="form-label">Perusahaan / Organisasi *</label>
                                             <input type="text" name="instansi" class="form-control" required>
-                                            <div id="instansiHelp" class="form-text">Di isi dengan nama perusahaan sekarang
+                                            <div id="instansiHelp" class="form-text">Di isi dengan nama perusahaan
+                                                sekarang
                                                 bekerja.</div>
                                         </div>
-                                        
+
                                     </div>
                                 </div>
-                                
+
                                 <div class="card-body p-4 border-bottom">
                                     <div class="mb-4 payment text-bg-primary-2 p-4 rounded">
                                         <label for="" class="form-label fs-5">Metode Pembayaran *</label>
@@ -206,11 +212,13 @@
                                                 autocomplete="off" checked name="harga" value="FULL">
                                             <label class="btn btn-outline-light" for="success-outlined">Full payment Rp
                                                 {{ number_format($program->harga, 0, ',', '.') }}</label>
-
-                                            <input type="radio" class="btn-check" id="danger-outlined"
-                                                autocomplete="off" name="harga" value="DP">
-                                            <label class="btn btn-outline-light" for="danger-outlined">DP Down payment Rp
-                                                {{ number_format($program->harga_dp, 0, ',', '.') }}</label>
+                                            @if ($program->harga_dp > 10000)
+                                                <input type="radio" class="btn-check" id="danger-outlined"
+                                                    autocomplete="off" name="harga" value="DP">
+                                                <label class="btn btn-outline-light" for="danger-outlined">DP Down payment
+                                                    Rp
+                                                    {{ number_format($program->harga_dp, 0, ',', '.') }}</label>
+                                            @endif
                                         </div>
                                     </div>
                                     <div class="mb-4 form-check">
