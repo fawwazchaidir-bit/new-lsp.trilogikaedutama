@@ -101,13 +101,13 @@
 
                         <div class="col-6">
                             <div class="form-group">
-                                <label for="start_date">Tanggal Mulai</label>
+                                <label for="start_date">Pendaftaran Mulai</label>
                                 <input type="date" name="start_date" id="start_date" class="form-control" value="{{ $prefillStart }}">
                             </div>
                         </div>
                         <div class="col-6">
                             <div class="form-group">
-                                <label for="end_date">Tanggal Selesai</label>
+                                <label for="end_date">Pendaftaran Selesai</label>
                                 <input type="date" name="end_date" id="end_date" class="form-control" value="{{ $prefillEnd }}">
                             </div>
                         </div>
@@ -119,18 +119,11 @@
                             </div>
                         </div>
 
-                        <div class="col-6">
+                        <div class="col-12">
                             <label for="image">Image Program</label>
                             <input type="file" class="form-control" name="image" id="image">
                             @if(!empty($program->image))
                                 <div class="mt-2"><img src="{{ asset('image/program/'.$program->image) }}" alt="Preview Image" style="max-height:120px"></div>
-                            @endif
-                        </div>
-                        <div class="col-6">
-                            <label for="rundown">Image Rundown</label>
-                            <input type="file" class="form-control" name="rundown" id="rundown">
-                            @if(!empty($program->rundown))
-                                <div class="mt-2"><img src="{{ asset('image/program/'.$program->rundown) }}" alt="Preview Rundown" style="max-height:120px"></div>
                             @endif
                         </div>
 

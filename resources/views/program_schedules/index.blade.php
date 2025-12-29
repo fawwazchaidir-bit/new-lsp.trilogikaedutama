@@ -14,8 +14,8 @@
         <thead>
           <tr>
             <th>#</th>
-            <th>Mulai</th>
-            <th>Selesai</th>
+            <th>Kelas Mulai</th>
+            <th>Kelas Selesai</th>
             <th>Quota</th>
             <th>Status</th>
             <th>Aksi</th>

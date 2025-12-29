@@ -95,14 +95,14 @@
 
                                 <div class="col-md-6">
                                     <div class="form-section">
-                                        <label class="form-label">Tanggal Mulai</label>
+                                        <label class="form-label">Pendaftaran Mulai</label>
                                         <input type="date" name="start_date" class="form-control">
                                     </div>
                                 </div>
 
                                 <div class="col-md-6">
                                     <div class="form-section">
-                                        <label class="form-label">Tanggal Selesai</label>
+                                        <label class="form-label">Pendaftaran Selesai</label>
                                         <input type="date" name="end_date" class="form-control">
                                     </div>
                                 </div>
@@ -136,12 +136,6 @@
                                     </div>
                                 </div>
 
-                                <div class="col-12">
-                                    <div class="form-section">
-                                        <label class="form-label" for="rundown">Rundown</label>
-                                        <input type="file" id="rundown" name="rundown" class="form-control">
-                                    </div>
-                                </div>
                                 <div class="col-12">
                                     <div class="form-section">
                                         <label class="form-label" for="basicInput">Link</label>
