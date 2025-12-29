@@ -9,7 +9,69 @@
         'value' => $program->harga,
         'currency' => 'IDR',
     ];
+    
+    // Get schedule_id from URL parameter
+    $selectedScheduleId = request()->query('schedule_id');
 @endphp
+@section('style')
+<style>
+/* Enhanced form styling - visible borders */
+.form-control,
+.form-select {
+    border: 1px solid #333 !important;
+    border-radius: 6px;
+}
+
+.form-control:focus,
+.form-select:focus {
+    border-color: #8C1007 !important;
+    box-shadow: 0 0 0 2px rgba(140, 16, 7, 0.15) !important;
+}
+
+.form-check-input {
+    border: 2px solid #333 !important;
+    width: 1.2em;
+    height: 1.2em;
+}
+
+.form-check-input:checked {
+    background-color: #8C1007;
+    border-color: #8C1007 !important;
+}
+
+.form-check-input:focus {
+    box-shadow: 0 0 0 2px rgba(140, 16, 7, 0.15);
+}
+
+textarea.form-control {
+    min-height: 80px;
+}
+
+/* Consent checkbox styling */
+#persetujuan-wrapper {
+    padding: 12px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    background: #f9f9f9;
+}
+
+#persetujuan-wrapper.is-invalid {
+    border-color: #dc3545;
+    background: #fff5f5;
+}
+
+.consent-error {
+    color: #dc3545;
+    font-size: 0.875rem;
+    margin-top: 8px;
+    display: none;
+}
+
+.consent-error.show {
+    display: block;
+}
+</style>
+@endsection
 @section('content')
     <main class="main">
 
@@ -79,16 +141,19 @@
                                         @endphp
 
                                         <select name="program_schedule_id" class="form-select" required>
-                                            <option value="" disabled selected>Pilih jadwal</option>
+                                            <option value="" disabled {{ !$selectedScheduleId ? 'selected' : '' }}>Pilih jadwal</option>
 
                                             @foreach ($schedules as $schedule)
                                                 @php
                                                     $isExpired =
                                                         $schedule->end_time &&
                                                         Carbon::parse($schedule->end_time)->lt($now);
+                                                    $isSelected = $selectedScheduleId == $schedule->id;
                                                 @endphp
 
-                                                <option value="{{ $schedule->id }}" {{ $isExpired ? 'disabled' : '' }}>
+                                                <option value="{{ $schedule->id }}" 
+                                                    {{ $isExpired ? 'disabled' : '' }}
+                                                    {{ $isSelected && !$isExpired ? 'selected' : '' }}>
                                                     {{ optional($schedule->start_time)->format('d M Y H:i') }}
                                                     -
                                                     {{ optional($schedule->end_time)->format('d M Y H:i') }}
@@ -145,16 +210,14 @@
                                             <label class="form-label">Alamat KTP *</label>
                                             <textarea name="alamat_ktp" class="form-control" required></textarea>
                                             <div id="alamatKTPhelp" class="form-text">Di isi dengan alamat lengkap, sesuai
-                                                alamat
-                                                yang tertera di KTP
+                                                alamat yang tertera di KTP.
                                             </div>
                                         </div>
                                         <div class="col-12">
                                             <label class="form-label">Alamat Sekarang *</label>
                                             <textarea name="alamat_domisili" class="form-control" required></textarea>
                                             <div id="alamatDomisiliHelp" class="form-text">Di isi dengan alamat lengkap,
-                                                sesuai alamat
-                                                tempat tinggal sekarang</div>
+                                                sesuai alamat tempat tinggal sekarang. <strong>untuk keperluan pengiriman sertifikat, harap lengkap hingga kode pos.</strong></div>
                                         </div>
 
                                         <div class="col-md-6">
@@ -167,9 +230,9 @@
                                             <label class="form-label">Pendidikan Terakhir *</label>
                                             <select class="form-select" name="pendidikan" required>
                                                 <option value="" disabled selected>Pilih...</option>
+                                                <option value="SD">SD</option>
                                                 <option value="SMP">SMP</option>
-                                                <option value="SMA">SMA</option>
-                                                <option value="SMK">SMK</option>
+                                                <option value="SMA/Sederajat">SMA/Sederajat</option>
                                                 <option value="D1">D1</option>
                                                 <option value="D2">D2</option>
                                                 <option value="D3">D3</option>
@@ -201,12 +264,13 @@
                                                 bekerja.</div>
                                         </div>
 
-                                    </div>
+                                </div>
                                 </div>
 
                                 <div class="card-body p-4 border-bottom">
                                     <div class="mb-4 payment text-bg-primary-2 p-4 rounded">
                                         <label for="" class="form-label fs-5">Metode Pembayaran *</label>
+                                        <div class="form-text text-light mb-2" style="opacity: 0.9;">Harap memilih salah satu</div>
                                         <div class="d-flex gap-3 mb-2">
                                             <input type="radio" class="btn-check" id="success-outlined"
                                                 autocomplete="off" checked name="harga" value="FULL">
@@ -221,19 +285,24 @@
                                             @endif
                                         </div>
                                     </div>
-                                    <div class="mb-4 form-check">
-                                        <input type="checkbox" class="form-check-input" id="persetujuan"
-                                            onchange="toggleSubmitButton()" autocomplete="off">
-                                        <label class="form-check-label" for="persetujuan"><u>Saya menyetujui
-                                                keikutsertaan
-                                                saya dalam program ini</u>. Saya memahami dan menyetujui bahwa informasi
-                                            yang
-                                            saya
-                                            berikan akan dijaga kerahasiaannya</label>
+                                    <div class="mb-4" id="persetujuan-wrapper">
+                                        <div class="form-check">
+                                            <input type="checkbox" class="form-check-input" id="persetujuan"
+                                                onchange="toggleSubmitButton()" autocomplete="off">
+                                            <label class="form-check-label" for="persetujuan"><u>Saya menyetujui
+                                                    keikutsertaan
+                                                    saya dalam program ini</u>. Saya memahami dan menyetujui bahwa informasi
+                                                yang
+                                                saya
+                                                berikan akan dijaga kerahasiaannya</label>
+                                        </div>
+                                        <div class="consent-error" id="consentError">
+                                            <i class="bi bi-exclamation-circle me-1"></i>Harap centang persetujuan untuk melanjutkan pendaftaran.
+                                        </div>
                                     </div>
                                     <button type="submit" class="btn btn-primary-2 px-3" id="submitBtn"
-                                        disabled>Kirim</button>
-                                    <button type="cancel" class="btn btn-outline-secondary">Cancel</button>
+                                        disabled onclick="return validateConsent()">Kirim</button>
+                                    <a href="{{ url()->previous() }}" class="btn btn-outline-secondary">Cancel</a>
                                 </div>
                             </form>
                         </div>
@@ -250,9 +319,30 @@
         function toggleSubmitButton() {
             let checkBox = document.getElementById("persetujuan");
             let submitButton = document.getElementById("submitBtn");
+            let wrapper = document.getElementById("persetujuan-wrapper");
+            let errorMsg = document.getElementById("consentError");
 
-            // Jika checkbox dicentang, tombol aktif; jika tidak, tombol tetap disabled
+            // Jika checkbox dicentang, tombol aktif dan hapus error
             submitButton.disabled = !checkBox.checked;
+            
+            if (checkBox.checked) {
+                wrapper.classList.remove('is-invalid');
+                errorMsg.classList.remove('show');
+            }
+        }
+        
+        function validateConsent() {
+            let checkBox = document.getElementById("persetujuan");
+            let wrapper = document.getElementById("persetujuan-wrapper");
+            let errorMsg = document.getElementById("consentError");
+            
+            if (!checkBox.checked) {
+                wrapper.classList.add('is-invalid');
+                errorMsg.classList.add('show');
+                wrapper.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                return false;
+            }
+            return true;
         }
     </script>
 @endsection
