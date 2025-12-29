@@ -33,7 +33,7 @@
     background: linear-gradient(135deg, #8C1007, #430602);
     color: #fff;
     border-radius: 16px;
-    padding: 32px;
+    padding: 60px;
     margin-bottom: 24px;
 }
 
@@ -41,13 +41,27 @@
     background: linear-gradient(135deg, #430602, #8C1007);
     color: #fff;
     border-radius: 16px;
-    padding: 32px;
+    padding: 60px;
     margin-bottom: 24px;
+}
+
+.vm-red-card p {
+    font-size: 20px;
+    font-weight: 500;
+    font-family: 'Montserrat', sans-serif;
+
+}
+
+.vm-red-card-2 li {
+    font-size: 20px;
+    font-weight: 500;
+   font-family: 'Montserrat', sans-serif;
 }
 
 
 
 .vm-red-card h3 {
+    font-size: 24px;
     font-weight: 700;
     margin-bottom: 12px;
     color: #fff
@@ -55,6 +69,7 @@
 
 
 .vm-red-card-2 h3 {
+    font-size: 24px;
     font-weight: 700;
     margin-bottom: 12px;
     color: #fff
