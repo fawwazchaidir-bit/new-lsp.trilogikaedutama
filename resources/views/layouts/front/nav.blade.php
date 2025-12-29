@@ -46,7 +46,11 @@
             <i class="mobile-nav-toggle d-xl-none bi bi-list"></i>
         </nav>
 
-        <!-- <a class="btn-getstarted" href="index.html#about">Get Started</a> -->
+        @auth
+            <a class="btn-getstarted" href="{{ route('dashboard') }}">Dashboard</a>
+        @else
+            <a class="btn-getstarted" href="{{ route('login') }}">Login</a>
+        @endauth
 
     </div>
 </header>
