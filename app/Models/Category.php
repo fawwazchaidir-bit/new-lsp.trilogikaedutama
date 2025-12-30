@@ -13,7 +13,10 @@ class Category extends Model
         'name',
         'slug',
         'parent_id',
+        'image',
     ];
+
+    protected $appends = ['image_url'];
 
     public function parent()
     {
@@ -28,5 +31,26 @@ class Category extends Model
     public function programs()
     {
         return $this->hasMany(Program::class, 'category_id');
+    }
+
+    /**
+     * Get the image URL with fallback to default image
+     */
+    public function getImageUrlAttribute()
+    {
+        if ($this->image) {
+            // Check if it's a full URL
+            if (str_starts_with($this->image, 'http://') || str_starts_with($this->image, 'https://')) {
+                return $this->image;
+            }
+            
+            // Check if file exists in category folder
+            if (file_exists(public_path('image/category/' . $this->image))) {
+                return asset('image/category/' . $this->image);
+            }
+        }
+        
+        // Fallback to default image
+        return asset('image/templageimgcategory.jpg');
     }
 }

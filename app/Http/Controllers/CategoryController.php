@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\Category;
 use Illuminate\Http\Request;
 use Illuminate\Support\Str;
+use Illuminate\Support\Facades\File;
 
 class CategoryController extends Controller
 {
@@ -28,8 +29,24 @@ class CategoryController extends Controller
         $data = $request->validate([
             'name' => 'required|string|max:255',
             'parent_id' => 'nullable|exists:categories,id',
+            'image' => 'nullable|image|mimes:jpeg,png,jpg,gif,webp|max:2048',
         ]);
         $data['slug'] = Str::slug($data['name']);
+
+        // Handle image upload
+        if ($request->hasFile('image')) {
+            $image = $request->file('image');
+            $imageName = time() . '_' . Str::slug($data['name']) . '.' . $image->getClientOriginalExtension();
+            
+            // Ensure directory exists
+            $destinationPath = public_path('image/category');
+            if (!File::isDirectory($destinationPath)) {
+                File::makeDirectory($destinationPath, 0755, true);
+            }
+            
+            $image->move($destinationPath, $imageName);
+            $data['image'] = $imageName;
+        }
 
         Category::create($data);
         return redirect()->route('admin.categories.index')->with('success','Kategori berhasil dibuat');
@@ -46,12 +63,47 @@ class CategoryController extends Controller
         $data = $request->validate([
             'name' => 'required|string|max:255',
             'parent_id' => 'nullable|exists:categories,id',
+            'image' => 'nullable|image|mimes:jpeg,png,jpg,gif,webp|max:2048',
         ]);
         $data['slug'] = Str::slug($data['name']);
 
         // prevent setting itself as parent
         if(isset($data['parent_id']) && $data['parent_id'] == $category->id){
             return back()->withErrors(['parent_id' => 'Tidak boleh memilih diri sendiri sebagai parent']);
+        }
+
+        // Handle image removal
+        if ($request->has('remove_image') && $request->remove_image == '1') {
+            // Delete old image
+            if ($category->image) {
+                $oldImagePath = public_path('image/category/' . $category->image);
+                if (File::exists($oldImagePath)) {
+                    File::delete($oldImagePath);
+                }
+            }
+            $data['image'] = null;
+        }
+        // Handle new image upload
+        elseif ($request->hasFile('image')) {
+            // Delete old image first
+            if ($category->image) {
+                $oldImagePath = public_path('image/category/' . $category->image);
+                if (File::exists($oldImagePath)) {
+                    File::delete($oldImagePath);
+                }
+            }
+            
+            $image = $request->file('image');
+            $imageName = time() . '_' . Str::slug($data['name']) . '.' . $image->getClientOriginalExtension();
+            
+            // Ensure directory exists
+            $destinationPath = public_path('image/category');
+            if (!File::isDirectory($destinationPath)) {
+                File::makeDirectory($destinationPath, 0755, true);
+            }
+            
+            $image->move($destinationPath, $imageName);
+            $data['image'] = $imageName;
         }
 
         $category->update($data);
@@ -66,7 +118,17 @@ class CategoryController extends Controller
         if ($category->programs()->exists()) {
             return back()->withErrors(['delete' => 'Kategori terpakai oleh program']);
         }
+        
+        // Delete image if exists
+        if ($category->image) {
+            $imagePath = public_path('image/category/' . $category->image);
+            if (File::exists($imagePath)) {
+                File::delete($imagePath);
+            }
+        }
+        
         $category->delete();
         return redirect()->route('admin.categories.index')->with('success','Kategori dihapus');
     }
 }
+

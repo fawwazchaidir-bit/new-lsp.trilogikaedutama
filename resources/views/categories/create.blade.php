@@ -16,7 +16,7 @@
           </ul>
         </div>
       @endif
-      <form action="{{ route('admin.categories.store') }}" method="POST">
+      <form action="{{ route('admin.categories.store') }}" method="POST" enctype="multipart/form-data">
         @csrf
         <div class="mb-3">
           <label class="form-label">Nama</label>
@@ -31,9 +31,38 @@
             @endforeach
           </select>
         </div>
+        <div class="mb-3">
+          <label class="form-label">Gambar (opsional)</label>
+          <input type="file" name="image" class="form-control" accept="image/*" onchange="previewImage(this)">
+          <div class="form-text">Format: JPEG, PNG, JPG, GIF, WEBP. Maksimal 2MB.</div>
+          <div id="imagePreview" class="mt-2" style="display: none;">
+            <img src="" alt="Preview" class="img-thumbnail" style="max-height: 150px;">
+          </div>
+        </div>
         <button type="submit" class="btn btn-primary">Simpan</button>
       </form>
     </div>
   </div>
 </section>
 @endsection
+
+@section('script')
+<script>
+function previewImage(input) {
+  const preview = document.getElementById('imagePreview');
+  const img = preview.querySelector('img');
+  
+  if (input.files && input.files[0]) {
+    const reader = new FileReader();
+    reader.onload = function(e) {
+      img.src = e.target.result;
+      preview.style.display = 'block';
+    }
+    reader.readAsDataURL(input.files[0]);
+  } else {
+    preview.style.display = 'none';
+  }
+}
+</script>
+@endsection
+

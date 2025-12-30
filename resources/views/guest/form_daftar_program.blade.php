@@ -47,34 +47,33 @@ textarea.form-control {
     min-height: 80px;
 }
 
-/* Highlight merah tipis untuk kolom yang kosong/belum diisi */
-.form-control.form-empty,
-.form-select.form-empty {
-    border-color: #e74c3c !important;
-    box-shadow: 0 0 0 2px rgba(231, 76, 60, 0.15) !important;
-    background-color: rgba(231, 76, 60, 0.03);
+/* Styling untuk kolom yang error (hanya muncul saat validasi) */
+.form-control.is-invalid,
+.form-select.is-invalid {
+    border-color: #dc3545 !important;
+    box-shadow: 0 0 0 2px rgba(220, 53, 69, 0.15) !important;
+    background-color: rgba(220, 53, 69, 0.03);
 }
 
-/* Label dengan tanda kolom belum diisi */
-.form-empty-label {
-    color: #e74c3c;
-}
-
-/* Radio button group yang belum dipilih */
-.radio-group-empty {
+/* Radio button group yang error */
+.radio-group-invalid {
     padding: 8px 12px;
     border-radius: 6px;
-    border: 1px solid #e74c3c;
-    box-shadow: 0 0 0 2px rgba(231, 76, 60, 0.15);
-    background-color: rgba(231, 76, 60, 0.03);
+    border: 1px solid #dc3545;
+    box-shadow: 0 0 0 2px rgba(220, 53, 69, 0.15);
+    background-color: rgba(220, 53, 69, 0.03);
 }
 
-/* Hilangkan highlight saat fokus dan sudah diisi */
-.form-control:not(.form-empty):focus,
-.form-select:not(.form-empty):focus {
-    border-color: #8C1007 !important;
-    box-shadow: 0 0 0 2px rgba(140, 16, 7, 0.15) !important;
-    background-color: #fff;
+/* Pesan error per field */
+.field-error {
+    color: #dc3545;
+    font-size: 0.875rem;
+    margin-top: 4px;
+    display: none;
+}
+
+.field-error.show {
+    display: block;
 }
 
 /* Consent checkbox styling */
@@ -331,7 +330,7 @@ textarea.form-control {
                                         </div>
                                     </div>
                                     <button type="submit" class="btn btn-primary-2 px-3" id="submitBtn"
-                                        disabled onclick="return validateConsent()">Kirim</button>
+                                        disabled>Kirim</button>
                                     <a href="{{ url()->previous() }}" class="btn btn-outline-secondary">Cancel</a>
                                 </div>
                             </form>
@@ -361,113 +360,172 @@ textarea.form-control {
                 errorMsg.classList.remove('show');
             }
         }
-        
-        function validateConsent() {
-            let checkBox = document.getElementById("persetujuan");
-            let wrapper = document.getElementById("persetujuan-wrapper");
-            let errorMsg = document.getElementById("consentError");
-            
-            if (!checkBox.checked) {
-                wrapper.classList.add('is-invalid');
-                errorMsg.classList.add('show');
-                wrapper.scrollIntoView({ behavior: 'smooth', block: 'center' });
-                return false;
+
+        // Fungsi untuk membuat/menampilkan pesan error pada field
+        function showFieldError(field, message) {
+            // Cari atau buat element error
+            let errorEl = field.parentElement.querySelector('.field-error');
+            if (!errorEl) {
+                errorEl = document.createElement('div');
+                errorEl.className = 'field-error';
+                field.parentElement.appendChild(errorEl);
             }
-            return true;
+            errorEl.innerHTML = '<i class="bi bi-exclamation-circle me-1"></i>' + message;
+            errorEl.classList.add('show');
+            field.classList.add('is-invalid');
         }
 
-        // Fungsi untuk mengecek dan menandai kolom kosong
-        function checkEmptyFields() {
-            // Cek semua input text, email, date, dan textarea
-            const textInputs = document.querySelectorAll('input[type="text"], input[type="email"], input[type="date"], textarea');
-            textInputs.forEach(function(input) {
-                if (input.value.trim() === '') {
-                    input.classList.add('form-empty');
+        // Fungsi untuk menghapus pesan error pada field
+        function clearFieldError(field) {
+            const errorEl = field.parentElement.querySelector('.field-error');
+            if (errorEl) {
+                errorEl.classList.remove('show');
+            }
+            field.classList.remove('is-invalid');
+        }
+
+        // Fungsi untuk menghapus semua error
+        function clearAllErrors() {
+            document.querySelectorAll('.field-error').forEach(el => el.classList.remove('show'));
+            document.querySelectorAll('.is-invalid').forEach(el => el.classList.remove('is-invalid'));
+            document.querySelectorAll('.radio-group-invalid').forEach(el => el.classList.remove('radio-group-invalid'));
+        }
+
+        // Fungsi utama validasi form saat submit
+        function validateForm(event) {
+            // Hapus semua error sebelumnya
+            clearAllErrors();
+
+            let firstInvalidField = null;
+            let isValid = true;
+
+            // Daftar field yang wajib diisi
+            const requiredFields = [
+                { name: 'program_schedule_id', label: 'Jadwal', type: 'select' },
+                { name: 'email', label: 'Email', type: 'input' },
+                { name: 'nama', label: 'Nama Lengkap', type: 'input' },
+                { name: 'tempat_lahir', label: 'Tempat Lahir', type: 'input' },
+                { name: 'tgl_lahir', label: 'Tanggal Lahir', type: 'input' },
+                { name: 'jenis_kelamin', label: 'Jenis Kelamin', type: 'radio' },
+                { name: 'alamat_ktp', label: 'Alamat KTP', type: 'textarea' },
+                { name: 'alamat_domisili', label: 'Alamat Sekarang', type: 'textarea' },
+                { name: 'no_hp', label: 'Nomor Telepon', type: 'input' },
+                { name: 'pendidikan', label: 'Pendidikan Terakhir', type: 'select' },
+                { name: 'nama_sekolah', label: 'Sekolah / Universitas', type: 'input' },
+                { name: 'profesi', label: 'Profesi / Jabatan', type: 'input' },
+                { name: 'instansi', label: 'Perusahaan / Organisasi', type: 'input' },
+            ];
+
+            requiredFields.forEach(function(fieldInfo) {
+                if (fieldInfo.type === 'radio') {
+                    // Untuk radio button
+                    const radios = document.querySelectorAll('input[name="' + fieldInfo.name + '"]');
+                    let radioChecked = false;
+                    radios.forEach(function(radio) {
+                        if (radio.checked) radioChecked = true;
+                    });
+
+                    if (!radioChecked) {
+                        isValid = false;
+                        const radioGroup = radios[0].closest('.d-flex');
+                        if (radioGroup) {
+                            radioGroup.classList.add('radio-group-invalid');
+                            // Tambah pesan error di bawah radio group
+                            let errorEl = radioGroup.parentElement.querySelector('.field-error');
+                            if (!errorEl) {
+                                errorEl = document.createElement('div');
+                                errorEl.className = 'field-error';
+                                radioGroup.parentElement.appendChild(errorEl);
+                            }
+                            errorEl.innerHTML = '<i class="bi bi-exclamation-circle me-1"></i>Kolom ' + fieldInfo.label + ' harus diisi terlebih dahulu';
+                            errorEl.classList.add('show');
+                        }
+                        if (!firstInvalidField) {
+                            firstInvalidField = radios[0];
+                        }
+                    }
                 } else {
-                    input.classList.remove('form-empty');
+                    // Untuk input, select, textarea
+                    const field = document.querySelector('[name="' + fieldInfo.name + '"]');
+                    if (field) {
+                        let isEmpty = false;
+                        
+                        if (fieldInfo.type === 'select') {
+                            isEmpty = field.value === '' || (field.selectedIndex === 0 && field.options[0].disabled);
+                        } else {
+                            isEmpty = field.value.trim() === '';
+                        }
+
+                        if (isEmpty) {
+                            isValid = false;
+                            showFieldError(field, 'Kolom ' + fieldInfo.label + ' harus diisi terlebih dahulu');
+                            if (!firstInvalidField) {
+                                firstInvalidField = field;
+                            }
+                        }
+                    }
                 }
             });
 
-            // Cek semua select
-            const selects = document.querySelectorAll('select');
-            selects.forEach(function(select) {
-                // Jika value kosong atau masih di posisi default "Pilih..."
-                if (select.value === '' || select.selectedIndex === 0 && select.options[0].disabled) {
-                    select.classList.add('form-empty');
-                } else {
-                    select.classList.remove('form-empty');
-                }
-            });
-
-            // Cek radio button jenis kelamin
-            const radioGroup = document.querySelector('.d-flex.gap-4');
-            const radioInputs = document.querySelectorAll('input[name="jenis_kelamin"]');
-            let radioChecked = false;
-            radioInputs.forEach(function(radio) {
-                if (radio.checked) {
-                    radioChecked = true;
-                }
-            });
-            
-            if (radioGroup) {
-                if (!radioChecked) {
-                    radioGroup.classList.add('radio-group-empty');
-                } else {
-                    radioGroup.classList.remove('radio-group-empty');
+            // Cek checkbox persetujuan
+            const checkBox = document.getElementById("persetujuan");
+            if (!checkBox.checked) {
+                isValid = false;
+                const wrapper = document.getElementById("persetujuan-wrapper");
+                const errorMsg = document.getElementById("consentError");
+                wrapper.classList.add('is-invalid');
+                errorMsg.classList.add('show');
+                if (!firstInvalidField) {
+                    firstInvalidField = checkBox;
                 }
             }
+
+            // Jika ada field yang invalid, scroll ke field tersebut
+            if (!isValid && firstInvalidField) {
+                event.preventDefault();
+                firstInvalidField.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                // Focus ke field setelah scroll selesai
+                setTimeout(function() {
+                    if (firstInvalidField.type !== 'radio') {
+                        firstInvalidField.focus();
+                    }
+                }, 500);
+                return false;
+            }
+
+            return true;
         }
 
         // Jalankan saat halaman dimuat
         document.addEventListener('DOMContentLoaded', function() {
-            // Cek kolom kosong saat halaman pertama kali dimuat
-            checkEmptyFields();
+            // Tambahkan event listener ke form
+            const form = document.querySelector('form');
+            if (form) {
+                form.addEventListener('submit', validateForm);
+            }
 
-            // Tambahkan event listener untuk setiap input
+            // Hapus error saat user mulai mengisi field
             const allInputs = document.querySelectorAll('input[type="text"], input[type="email"], input[type="date"], textarea, select');
             allInputs.forEach(function(input) {
-                // Hilangkan highlight saat user mulai mengisi
                 input.addEventListener('input', function() {
-                    if (this.value.trim() !== '') {
-                        this.classList.remove('form-empty');
-                    } else {
-                        this.classList.add('form-empty');
-                    }
+                    clearFieldError(this);
                 });
-
-                // Untuk select, gunakan event change
                 input.addEventListener('change', function() {
-                    if (this.tagName === 'SELECT') {
-                        if (this.value !== '' && !(this.selectedIndex === 0 && this.options[0].disabled)) {
-                            this.classList.remove('form-empty');
-                        } else {
-                            this.classList.add('form-empty');
-                        }
-                    }
-                });
-
-                // Juga hilangkan highlight saat focus untuk UX yang lebih baik
-                input.addEventListener('focus', function() {
-                    // Tidak langsung hilangkan, biarkan user mengisi dulu
-                });
-
-                // Cek lagi saat blur/kehilangan focus
-                input.addEventListener('blur', function() {
-                    if (this.value.trim() === '') {
-                        this.classList.add('form-empty');
-                    } else {
-                        this.classList.remove('form-empty');
-                    }
+                    clearFieldError(this);
                 });
             });
 
-            // Event listener untuk radio button jenis kelamin
+            // Hapus error saat radio button dipilih
             const radioInputs = document.querySelectorAll('input[name="jenis_kelamin"]');
             radioInputs.forEach(function(radio) {
                 radio.addEventListener('change', function() {
-                    const radioGroup = document.querySelector('.d-flex.gap-4');
+                    const radioGroup = this.closest('.d-flex');
                     if (radioGroup) {
-                        radioGroup.classList.remove('radio-group-empty');
+                        radioGroup.classList.remove('radio-group-invalid');
+                        const errorEl = radioGroup.parentElement.querySelector('.field-error');
+                        if (errorEl) {
+                            errorEl.classList.remove('show');
+                        }
                     }
                 });
             });
