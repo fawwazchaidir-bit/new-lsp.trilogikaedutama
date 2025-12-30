@@ -135,6 +135,34 @@
     overflow: hidden;
     transition: all 0.3s ease;
     box-shadow: 0 2px 10px rgba(0,0,0,0.06);
+    cursor: pointer;
+}
+
+.program-card .card-title {
+    font-size: 0.8rem;
+    line-height: 1.4;
+    display: -webkit-box;
+    -webkit-line-clamp: 3; /* tampil max 2 baris */
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+
+    min-height: calc(1.4em * 3); /* paksa tinggi sama */
+}
+
+.program-card-link {
+    text-decoration: none;
+    color: inherit;
+    display: block;
+}
+
+.program-card-link:hover {
+    text-decoration: none;
+    color: inherit;
+}
+
+.program-card-link:focus-visible .program-card {
+    outline: 2px solid #8C1007;
+    outline-offset: 4px;
 }
 
 .program-card:hover {
@@ -375,7 +403,7 @@
                         @if($programs->count() > 0)
                             <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
                                 @foreach ($programs as $program)
-                                    <div class="col">
+                                    {{-- <div class="col">
                                         <div class="card program-card shadow-sm h-100 d-flex flex-column">
                                             <div class="card-img-wrapper">
                                                 <img src="{{ asset('image/program/' . $program->image) }}"
@@ -396,6 +424,41 @@
                                                 </a>
                                             </div>
                                         </div>
+                                    </div> --}}
+                                    <div class="col">
+                                        <a href="{{ route('program.slug', $program->slug) }}"
+                                        class="program-card-link">
+
+                                            <div class="card program-card h-100 d-flex flex-column">
+
+                                                <div class="card-img-wrapper">
+                                                    <img src="{{ asset('image/program/' . $program->image) }}"
+                                                        alt="{{ $program->title }}"
+                                                        class="card-img-top"
+                                                        onerror="this.src='{{ asset('image/templageimgcategory.jpg') }}'">
+                                                </div>
+
+                                                <div class="card-body d-flex flex-column">
+                                                    <div class="price-tag">
+                                                        Rp {{ number_format($program->harga, 0, ',', '.') }}
+                                                    </div>
+
+                                                    {{-- <h6 class="fw-bold card-title mb-3">
+                                                        {{ $program->title }}
+                                                    </h6> --}}
+
+                                                    <h6 class="fw-bold card-title mb-3"
+                                                        title="{{ $program->title }}">
+                                                        {{ $program->title }}
+                                                    </h6>
+
+                                                    <span class="btn btn-primary-2 mt-auto">
+                                                        Selengkapnya <i class="bi bi-arrow-right"></i>
+                                                    </span>
+                                                </div>
+
+                                            </div>
+                                        </a>
                                     </div>
                                 @endforeach
                             </div>
