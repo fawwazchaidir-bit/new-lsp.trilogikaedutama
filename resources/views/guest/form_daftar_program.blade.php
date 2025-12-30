@@ -314,7 +314,7 @@ textarea.form-control {
                                             @endif
                                         </div>
                                     </div>
-                                    <div class="mb-4 bg-info" id="persetujuan-wrapper">
+                                    <div class="mb-4 bg-warning" id="persetujuan-wrapper">
                                         <div class="form-check ">
                                             <input type="checkbox" class="form-check-input" id="persetujuan"
                                                 onchange="toggleSubmitButton()" autocomplete="off">
