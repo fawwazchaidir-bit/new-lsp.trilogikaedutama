@@ -202,17 +202,17 @@ textarea.form-control {
                                     <div class="row g-3">
                                         <div class="col-md-6">
                                             <label class="form-label">Email *</label>
-                                            <input type="email" name="email" class="form-control" required>
+                                            <input type="email" name="email" class="form-control" placeholder="Contoh: nama@email.com" required>
                                         </div>
 
                                         <div class="col-md-6">
                                             <label class="form-label">Nama Lengkap *</label>
-                                            <input type="text" name="nama" class="form-control" required>
+                                            <input type="text" name="nama" class="form-control" placeholder="Masukkan nama lengkap sesuai KTP" required>
                                         </div>
 
                                         <div class="col-md-6">
                                             <label class="form-label">Tempat Lahir *</label>
-                                            <input type="text" name="tempat_lahir" class="form-control">
+                                            <input type="text" name="tempat_lahir" class="form-control" placeholder="Contoh: Jakarta">
                                         </div>
 
                                         <div class="col-md-6">
@@ -238,21 +238,21 @@ textarea.form-control {
 
                                         <div class="col-12">
                                             <label class="form-label">Alamat KTP *</label>
-                                            <textarea name="alamat_ktp" class="form-control" required></textarea>
+                                            <textarea name="alamat_ktp" class="form-control" placeholder="Masukkan alamat lengkap sesuai yang tertera di KTP" required></textarea>
                                             <div id="alamatKTPhelp" class="form-text">Di isi dengan alamat lengkap, sesuai
                                                 alamat yang tertera di KTP.
                                             </div>
                                         </div>
                                         <div class="col-12">
                                             <label class="form-label">Alamat Sekarang *</label>
-                                            <textarea name="alamat_domisili" class="form-control" required></textarea>
+                                            <textarea name="alamat_domisili" class="form-control" placeholder="Masukkan alamat domisili saat ini (Lengkap dengan RT/RW dan Kode Pos)" required></textarea>
                                             <div id="alamatDomisiliHelp" class="form-text">Di isi dengan alamat lengkap,
                                                 sesuai alamat tempat tinggal sekarang. <strong>untuk keperluan pengiriman sertifikat, harap lengkap hingga kode pos.</strong></div>
                                         </div>
 
                                         <div class="col-md-6">
                                             <label class="form-label">Nomor Telepon *</label>
-                                            <input type="text" name="no_hp" class="form-control" required>
+                                            <input type="text" name="no_hp" class="form-control" placeholder="Contoh: 08123456789" required>
                                             <div id="noHpHelp" class="form-text">Di isi dengan nomor telepon yang aktif.
                                             </div>
                                         </div>
@@ -274,21 +274,21 @@ textarea.form-control {
                                         </div>
                                         <div class="col-md-6">
                                             <label class="form-label">Sekolah / Universitas *</label>
-                                            <input type="text" name="nama_sekolah" class="form-control" required>
+                                            <input type="text" name="nama_sekolah" class="form-control" placeholder="Contoh: Universitas Gadjah Mada" required>
                                             <div id="sekolahHelp" class="form-text">Di isi dengan prosesi / jabatan yang
                                                 sekarang.
                                             </div>
                                         </div>
                                         <div class="col-md-6">
                                             <label class="form-label">Profesi / Jabatan *</label>
-                                            <input type="text" name="profesi" class="form-control" required>
+                                            <input type="text" name="profesi" class="form-control" placeholder="Contoh: Manager Operasional / Mahasiswa" required>
                                             <div id="profesiHelp" class="form-text">Di isi dengan prosesi / jabatan yang
                                                 sekarang.
                                             </div>
                                         </div>
                                         <div class="col-12">
                                             <label class="form-label">Perusahaan / Organisasi *</label>
-                                            <input type="text" name="instansi" class="form-control" required>
+                                            <input type="text" name="instansi" class="form-control" placeholder="Contoh: PT. Maju Bersama / Instansi Pemerintahan" required>
                                             <div id="instansiHelp" class="form-text">Di isi dengan nama perusahaan
                                                 sekarang
                                                 bekerja.</div>
