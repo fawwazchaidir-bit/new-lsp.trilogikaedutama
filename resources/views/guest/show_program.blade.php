@@ -240,7 +240,7 @@
                             <a href="#informasi" class="btn btn-outline-primary-2 flex-fill flex-md-grow-0">Informasi</a>
                             <a href="#kurikulum" class="btn btn-outline-primary-2 flex-fill flex-md-grow-0">Kurikulum</a>
                             <a href="#jadwal" class="btn btn-outline-primary-2 flex-fill flex-md-grow-0">Jadwal</a>
-                            <a href="#instruktur" class="btn btn-outline-primary-2 flex-fill flex-md-grow-0">Instruktur</a>
+                            {{-- <a href="#instruktur" class="btn btn-outline-primary-2 flex-fill flex-md-grow-0">Instruktur</a> --}}
                         </div>
                     </div>
 

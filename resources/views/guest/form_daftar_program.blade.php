@@ -314,13 +314,13 @@ textarea.form-control {
                                             @endif
                                         </div>
                                     </div>
-                                    <div class="mb-4" id="persetujuan-wrapper">
-                                        <div class="form-check">
+                                    <div class="mb-4 bg-info" id="persetujuan-wrapper">
+                                        <div class="form-check ">
                                             <input type="checkbox" class="form-check-input" id="persetujuan"
                                                 onchange="toggleSubmitButton()" autocomplete="off">
-                                            <label class="form-check-label" for="persetujuan"><u>Saya menyetujui
+                                            <label class="form-check-label" for="persetujuan"><u><strong>Saya menyetujui
                                                     keikutsertaan
-                                                    saya dalam program ini</u>. Saya memahami dan menyetujui bahwa informasi
+                                                    saya dalam program ini</u>.</strong> Saya memahami dan menyetujui bahwa informasi
                                                 yang
                                                 saya
                                                 berikan akan dijaga kerahasiaannya</label>
