@@ -116,10 +116,10 @@
     </div>
 
     <div class="container copyright text-center mt-4">
-        <p><strong class="px-1 sitename">Trilogika Edutama</strong><span> 2025</span></p>
-        <div class="credits">
+        <p><strong class="px-1 sitename">© 2025 - Trilogika Edutama</strong></p>
+        {{-- <div class="credits">
             Designed by <a href="https://bootstrapmade.com/">BootstrapMade</a> Dist <a href="https://themewagon.com">ThemeWagon</a>
-        </div>
+        </div> --}}
     </div>
 
 </footer>
