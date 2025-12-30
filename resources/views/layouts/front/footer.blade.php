@@ -220,7 +220,7 @@
 }
 
 .wa-float-btn.active {
-    border-radius: 50%;
+    border-radius: 50px;
     padding: 16px;
 }
 
@@ -435,7 +435,8 @@
     
     .wa-float-btn {
         padding: 14px;
-        border-radius: 50%;
+        /* border-radius: 50%; */
+        border-radius: 50px;
     }
     
     .wa-float-btn .wa-float-text {

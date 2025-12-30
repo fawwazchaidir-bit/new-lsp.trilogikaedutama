@@ -461,6 +461,11 @@ class PageController extends Controller
         return view('guest.profil-pimpinan');
     }
 
+    public function profilLembaga()
+    {
+        return view('guest.profil-lembaga');
+    }
+
     public function kerjaSama()
     {
         return view('guest.kerja-sama');

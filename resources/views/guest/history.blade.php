@@ -55,7 +55,7 @@
 }
 
 .quote-box blockquote {
-    font-size: 20px;
+    font-size: 1.3rem;
     text-align: justify;
     line-height: 1.8;
     margin: 0;
@@ -77,6 +77,42 @@
     border: 1px solid rgba(255,255,255,.6);
 }
 
+/* TABLET */
+@media (max-width: 992px) {
+    .quote-box {
+        padding: 48px;
+    }
+
+    .quote-box blockquote {
+        font-size: 1.1rem;
+        text-align: justify;
+    }
+}
+
+/* MOBILE */
+@media (max-width: 576px) {
+    .quote-box {
+        padding: 24px;
+        border-radius: 16px;
+    }
+
+    .quote-box blockquote {
+        font-size: 1rem;
+        line-height: 1.7;
+        text-align: justify; /* lebih enak dibaca di mobile */
+    }
+
+    .quote-author {
+        font-size: 14px;
+        gap: 10px;
+        margin-top: 16px;
+    }
+
+    .quote-author img {
+        width: 44px;
+        height: 44px;
+    }
+}
 /* ===== HISTORY CARD ===== */
 .history-card {
     background: #fff;
@@ -170,11 +206,11 @@
         <div class="quote-box" data-aos="fade-up">
             
             <blockquote>
-               <strong>"</strong> Perjalanan adalah petualangan yang membawa kita melintasi beragam
+               "Perjalanan adalah petualangan yang membawa kita melintasi beragam
                 pengalaman dan tantangan, mencakup lebih dari sekadar perpindahan
                 dari satu tempat ke tempat lainnya. Ia adalah sebuah proses
                 pembelajaran yang memperluas pandangan, merangsang pertumbuhan
-                pribadi, dan membuka pintu ke dunia yang luas. <strong>”</strong>
+                pribadi, dan membuka pintu ke dunia yang luas.”
             </blockquote>
 
             <div class="quote-author">

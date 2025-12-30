@@ -12,10 +12,11 @@
                 <li class="dropdown"><a href="#features"><span>Profil</span>
                         <i class="bi bi-chevron-down toggle-dropdown"> </i></a>
                     <ul>
-                        <li><a href="#">Profil Lembaga</a></li>
-                        <li><a href="{{ route('page.profil-pimpinan') }}">Profil Pimpinan</a></li>
-                        <li><a href="{{ route('page.visi-misi') }}">Visi dan Misi</a></li>
-                        <li><a href="{{ route('page.history') }}">Sejarah</a></li>
+                        <li><a href="{{ route('page.profil-lembaga') }}">Profil Lembaga</a></li>
+                        <li><a href="{{ route('page.history') }}">Sejarah Perusahaan</a></li>
+                        <li><a href="{{ route('page.profil-pimpinan') }}">Pimpinan Perusahaan</a></li>
+                        {{-- <li><a href="{{ route('page.visi-misi') }}">Visi dan Misi</a></li> --}}
+                        
                     </ul>
                 </li>
                 <li class="dropdown"><a href="#features"><span>Program</span>

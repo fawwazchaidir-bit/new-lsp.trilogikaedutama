@@ -64,6 +64,7 @@ Route::get('/sertif-dummy', [PageController::class, 'sertifDummy'])->name('certi
 Route::get('/profil-pimpinan', [PageController::class, 'profilPimpinan'])->name('page.profil-pimpinan');
 Route::get('/kerja-sama', [PageController::class, 'kerjaSama'])->name('page.kerja-sama');
 Route::get('/kelas-alumni', [PageController::class, 'kelasAlumni'])->name('page.kelas-alumni');
+Route::get('/profil-lembaga', [PageController::class, 'profilLembaga'])->name('page.profil-lembaga');
 
 // route meta
 Route::get('/meta/{link}', [PageController::class, 'meta'])->name('page.meta');
