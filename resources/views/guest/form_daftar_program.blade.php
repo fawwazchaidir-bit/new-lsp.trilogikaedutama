@@ -47,6 +47,36 @@ textarea.form-control {
     min-height: 80px;
 }
 
+/* Highlight merah tipis untuk kolom yang kosong/belum diisi */
+.form-control.form-empty,
+.form-select.form-empty {
+    border-color: #e74c3c !important;
+    box-shadow: 0 0 0 2px rgba(231, 76, 60, 0.15) !important;
+    background-color: rgba(231, 76, 60, 0.03);
+}
+
+/* Label dengan tanda kolom belum diisi */
+.form-empty-label {
+    color: #e74c3c;
+}
+
+/* Radio button group yang belum dipilih */
+.radio-group-empty {
+    padding: 8px 12px;
+    border-radius: 6px;
+    border: 1px solid #e74c3c;
+    box-shadow: 0 0 0 2px rgba(231, 76, 60, 0.15);
+    background-color: rgba(231, 76, 60, 0.03);
+}
+
+/* Hilangkan highlight saat fokus dan sudah diisi */
+.form-control:not(.form-empty):focus,
+.form-select:not(.form-empty):focus {
+    border-color: #8C1007 !important;
+    box-shadow: 0 0 0 2px rgba(140, 16, 7, 0.15) !important;
+    background-color: #fff;
+}
+
 /* Consent checkbox styling */
 #persetujuan-wrapper {
     padding: 12px;
@@ -316,6 +346,7 @@ textarea.form-control {
 @endsection
 @section('script')
     <script>
+        // Fungsi untuk toggle submit button berdasarkan checkbox persetujuan
         function toggleSubmitButton() {
             let checkBox = document.getElementById("persetujuan");
             let submitButton = document.getElementById("submitBtn");
@@ -344,5 +375,102 @@ textarea.form-control {
             }
             return true;
         }
+
+        // Fungsi untuk mengecek dan menandai kolom kosong
+        function checkEmptyFields() {
+            // Cek semua input text, email, date, dan textarea
+            const textInputs = document.querySelectorAll('input[type="text"], input[type="email"], input[type="date"], textarea');
+            textInputs.forEach(function(input) {
+                if (input.value.trim() === '') {
+                    input.classList.add('form-empty');
+                } else {
+                    input.classList.remove('form-empty');
+                }
+            });
+
+            // Cek semua select
+            const selects = document.querySelectorAll('select');
+            selects.forEach(function(select) {
+                // Jika value kosong atau masih di posisi default "Pilih..."
+                if (select.value === '' || select.selectedIndex === 0 && select.options[0].disabled) {
+                    select.classList.add('form-empty');
+                } else {
+                    select.classList.remove('form-empty');
+                }
+            });
+
+            // Cek radio button jenis kelamin
+            const radioGroup = document.querySelector('.d-flex.gap-4');
+            const radioInputs = document.querySelectorAll('input[name="jenis_kelamin"]');
+            let radioChecked = false;
+            radioInputs.forEach(function(radio) {
+                if (radio.checked) {
+                    radioChecked = true;
+                }
+            });
+            
+            if (radioGroup) {
+                if (!radioChecked) {
+                    radioGroup.classList.add('radio-group-empty');
+                } else {
+                    radioGroup.classList.remove('radio-group-empty');
+                }
+            }
+        }
+
+        // Jalankan saat halaman dimuat
+        document.addEventListener('DOMContentLoaded', function() {
+            // Cek kolom kosong saat halaman pertama kali dimuat
+            checkEmptyFields();
+
+            // Tambahkan event listener untuk setiap input
+            const allInputs = document.querySelectorAll('input[type="text"], input[type="email"], input[type="date"], textarea, select');
+            allInputs.forEach(function(input) {
+                // Hilangkan highlight saat user mulai mengisi
+                input.addEventListener('input', function() {
+                    if (this.value.trim() !== '') {
+                        this.classList.remove('form-empty');
+                    } else {
+                        this.classList.add('form-empty');
+                    }
+                });
+
+                // Untuk select, gunakan event change
+                input.addEventListener('change', function() {
+                    if (this.tagName === 'SELECT') {
+                        if (this.value !== '' && !(this.selectedIndex === 0 && this.options[0].disabled)) {
+                            this.classList.remove('form-empty');
+                        } else {
+                            this.classList.add('form-empty');
+                        }
+                    }
+                });
+
+                // Juga hilangkan highlight saat focus untuk UX yang lebih baik
+                input.addEventListener('focus', function() {
+                    // Tidak langsung hilangkan, biarkan user mengisi dulu
+                });
+
+                // Cek lagi saat blur/kehilangan focus
+                input.addEventListener('blur', function() {
+                    if (this.value.trim() === '') {
+                        this.classList.add('form-empty');
+                    } else {
+                        this.classList.remove('form-empty');
+                    }
+                });
+            });
+
+            // Event listener untuk radio button jenis kelamin
+            const radioInputs = document.querySelectorAll('input[name="jenis_kelamin"]');
+            radioInputs.forEach(function(radio) {
+                radio.addEventListener('change', function() {
+                    const radioGroup = document.querySelector('.d-flex.gap-4');
+                    if (radioGroup) {
+                        radioGroup.classList.remove('radio-group-empty');
+                    }
+                });
+            });
+        });
     </script>
 @endsection
