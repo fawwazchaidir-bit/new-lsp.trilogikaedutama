@@ -35,7 +35,7 @@ class PesanProgramController extends Controller
 
         if (request()->ajax()) {
             $this->index = 0; // Initialize the index counter
-            $query = PesanProgram::with('program'); // Eager load the 'program' relation
+            $query = PesanProgram::with(['program', 'schedule']); // Eager load program and schedule relations
 
             // Apply sorting (optional)
             $query->orderBy('created_at', 'desc'); // Example sorting by 'created_at'
@@ -47,7 +47,15 @@ class PesanProgramController extends Controller
                 ->addColumn('program.title', function ($data) {
                     return $data->program ? $data->program->title : '<span class="text-muted">(Program terhapus)</span>';
                 })
-                ->rawColumns(['created_at', 'status', 'program.title'])
+                ->addColumn('jadwal', function ($data) {
+                    if ($data->schedule) {
+                        $start = \Carbon\Carbon::parse($data->schedule->start_time)->translatedFormat('d M Y');
+                        $end = \Carbon\Carbon::parse($data->schedule->end_time)->translatedFormat('d M Y');
+                        return '<span class="badge bg-info text-dark">' . $start . ' - ' . $end . '</span>';
+                    }
+                    return '<span class="text-muted">-</span>';
+                })
+                ->rawColumns(['created_at', 'status', 'program.title', 'jadwal'])
                 ->addColumn('created_at', function ($data) {
                     return date('d-m-Y', strtotime($data->created_at));
                 })
@@ -110,6 +118,9 @@ class PesanProgramController extends Controller
      */
     public function show(PesanProgram $pesanProgram)
     {
+        // Eager load schedule relationship
+        $pesanProgram->load('schedule');
+        
         try{
             $midtransStatus =  Transaction::status($pesanProgram->order_id)->transaction_status;
         }catch (\Exception $e) {

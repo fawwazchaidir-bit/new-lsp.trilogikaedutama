@@ -47,6 +47,7 @@
                             <th>Nama</th>
                             <th>Tanggal</th>
                             <th>Program</th>
+                            <th>Jadwal</th>
                             <th>Status</th>
                             <th>Aksi</th>
                         </tr>
@@ -126,6 +127,9 @@ aria-labelledby="myModalLabel1" aria-hidden="true">
                 },
                 {
                     data: 'program.title',
+                },
+                {
+                    data: 'jadwal',
                 },
                 {
                     data: 'status',
