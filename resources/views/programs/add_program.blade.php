@@ -281,16 +281,22 @@
             var quillContent = document.querySelector('#editor .ql-editor').innerHTML;
             document.querySelector('#quill-content').value = quillContent;
             
+            // Remove any existing content_images hidden inputs first
+            document.querySelectorAll('input[name="content_images[]"]').forEach(el => el.remove());
+            
             // Get FilePond uploaded file paths
             var files = pond.getFiles();
             var uploadedPaths = files
-                .filter(file => file.serverId && file.serverId.includes('program-content/')) // Only valid paths
+                .filter(file => file.serverId && file.serverId.includes('program-content/'))
                 .map(file => file.serverId);
             
-            console.log('Uploaded paths:', uploadedPaths); // Debug
+            // Deduplicate paths using Set
+            var uniquePaths = [...new Set(uploadedPaths)];
+            
+            console.log('Uploaded paths:', uniquePaths);
             
             // Create hidden inputs for each uploaded image path
-            uploadedPaths.forEach(function(path, index) {
+            uniquePaths.forEach(function(path) {
                 var input = document.createElement('input');
                 input.type = 'hidden';
                 input.name = 'content_images[]';

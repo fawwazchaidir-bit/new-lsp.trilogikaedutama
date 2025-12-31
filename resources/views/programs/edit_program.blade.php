@@ -239,7 +239,7 @@
         
         var pond = FilePond.create(document.querySelector('#content-images'), {
             allowMultiple: true,
-            maxFiles: 10,
+            maxFiles: 20,
             files: existingFiles,
             name: 'content_images', // This sets the field name for upload
             server: {
@@ -276,20 +276,25 @@
             // Get Quill content
             document.getElementById('quill-content').value = quill.root.innerHTML;
             
+            // Remove any existing content_images hidden inputs first
+            document.querySelectorAll('input[name="content_images[]"]').forEach(el => el.remove());
+            
             // Get FilePond uploaded file paths
             var files = pond.getFiles();
             var uploadedPaths = files
                 .filter(file => {
                     var path = file.serverId || file.source;
-                    // Only include valid paths that contain 'program-content/'
                     return path && path.includes('program-content/');
                 })
                 .map(file => file.serverId || file.source);
             
-            console.log('Uploaded paths:', uploadedPaths); // Debug
+            // Deduplicate paths using Set
+            var uniquePaths = [...new Set(uploadedPaths)];
+            
+            console.log('Uploaded paths:', uniquePaths);
             
             // Create hidden inputs for each image path
-            uploadedPaths.forEach(function(path) {
+            uniquePaths.forEach(function(path) {
                 var input = document.createElement('input');
                 input.type = 'hidden';
                 input.name = 'content_images[]';
