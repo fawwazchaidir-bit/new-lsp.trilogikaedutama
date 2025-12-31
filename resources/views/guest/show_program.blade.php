@@ -159,6 +159,127 @@
                 margin: 15px auto;
             }
         }
+
+        #jadwal .btn-primary-2 {
+            box-shadow: 0 6px 18px rgba(140,16,7,0.25);
+        }
+
+        /* Buuton */
+    .btn-daftar {
+        color: white;
+        border: none;
+        background: rgb(60, 156, 246);
+        padding: 15px;
+        font-size: 1rem;
+        text-align: center;
+        cursor: pointer;
+        border-radius: 20px;
+
+        box-shadow:
+            0 0 20px #bdb;
+
+    }
+
+
+    .btn-daftar:hover {
+
+        transform: scale(1.05);
+        border: none;
+        background: gray;
+        padding: 15px;
+        /* font-size: 14px; */
+         font-size: 1rem;
+        text-align: center;
+        cursor: pointer;
+        border-radius: 20px;
+
+
+        background: linear-gradient(110deg, #ff2400, #e81d1d,
+                #e8b71d, #e3e81d, #1de840, #2b1de8, #1ddde8, #dd00f3, #dd00f3);
+
+        background-size: 1800% 1800%;
+
+        -webkit-animation: rainbow 14s ease infinite;
+        -z-animation: rainbow 14s ease infinite;
+        -o-animation: rainbow 14s ease infinite;
+        animation: rainbow 14s ease infinite;
+
+    }
+
+
+    @-webkit-keyframes rainbow {
+        0% {
+            background-position: 0% 82%
+        }
+
+        50% {
+            background-position: 100% 19%
+        }
+
+        100% {
+            background-position: 0% 82%
+        }
+    }
+
+    @-moz-keyframes rainbow {
+        0% {
+            background-position: 0% 82%
+        }
+
+        50% {
+            background-position: 100% 19%
+        }
+
+        100% {
+            background-position: 0% 82%
+        }
+    }
+
+    @-o-keyframes rainbow {
+        0% {
+            background-position: 0% 82%
+        }
+
+        50% {
+            background-position: 100% 19%
+        }
+
+        100% {
+            background-position: 0% 82%
+        }
+    }
+
+    @keyframes rainbow {
+        0% {
+            background-position: 0% 82%
+        }
+
+        50% {
+            background-position: 100% 19%
+        }
+
+        100% {
+            background-position: 0% 82%
+        }
+
+    }
+
+    .btn-daftar-dis {
+        color: white;
+        border: none;
+        background: rgb(70, 70, 70);
+        padding: 15px;
+        font-size: 1rem;
+        text-align: center;
+        cursor: pointer;
+        border-radius: 20px;
+
+        box-shadow:
+            0 0 20px #bdb;
+
+    }
+
+    /* Close Button */
     </style>
 @endsection
 @section('content')
@@ -230,6 +351,7 @@
                                     {{ $nextSchedule->quota ?? $program->quota }} Quota
                                 </div>
                                 <div>
+
                                     @php
                                         $tipePelaksanaan = $program->tipe_pelaksanaan ?? 'online';
                                         $tipeLabels = [
@@ -240,6 +362,8 @@
                                         $tipeInfo = $tipeLabels[$tipePelaksanaan] ?? $tipeLabels['online'];
                                     @endphp
                                     <i class="bi {{ $tipeInfo['icon'] }}"></i> {{ $tipeInfo['label'] }}
+
+                                 
                                 </div>
                             </div>
                         </div>
@@ -406,6 +530,21 @@
                 </div>
             </section>
 
+            {{-- coba start --}}
+            @php
+                use Carbon\Carbon;
+
+                $now = Carbon::now();
+
+                $nearestSchedule = $program->activeSchedules
+                    ->filter(function ($schedule) use ($now) {
+                        return $schedule->end_time && $now->lte($schedule->end_time);
+                    })
+                    ->sortBy('start_time')
+                    ->first();
+            @endphp
+            {{-- coba end --}}
+
             <section id="jadwal" class="section mt-4">
                 <div class="container">
                     <div class="row">
@@ -449,6 +588,36 @@
                                         </div>
                                     @endforeach
                                 </div>
+
+                                {{-- CTA GLOBAL DI BAWAH JADWAL --}}
+                                <div class="text-center mt-4">
+
+                                    @if ($program->status === 'active' && $nearestSchedule)
+
+                                        <a href="{{ route('mendaftar.program', $program->link) }}?schedule_id={{ $nearestSchedule->id }}"
+                                        class="btn-daftar btn-lg px-5">
+                                            <i class="bi bi-check-circle me-2"></i>
+                                            Daftar Sekarang
+                                        </a>
+
+                                        {{-- <div class="text-muted mt-2">
+                                            Jadwal terdekat:
+                                            <strong>
+                                                {{ optional($nearestSchedule->start_time)->format('d M Y') }}
+                                            </strong>
+                                        </div> --}}
+
+                                    @else
+
+                                        <button class="btn-daftar-dis btn-secondary btn-lg px-5" disabled>
+                                            <i class="bi bi-lock me-2"></i>
+                                            Jadwal Belum Tersedia
+                                        </button>
+
+                                    @endif
+
+                                </div>
+
                             @endif
                         </div>
                     </div>

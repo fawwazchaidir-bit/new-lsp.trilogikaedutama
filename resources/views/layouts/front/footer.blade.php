@@ -26,22 +26,22 @@
             <div class="col-lg-2 col-md-3 footer-links">
                 <h4>Lainnya</h4>
                 <ul>
-                    <li><a href="#">Artikel</a></li>
-                    <li><a href="#">Profile</a></li>
-                    <li><a href="#">Visi & Misi</a></li>
-                    <li><a href="{{ route('page.list.portofolio') }}">Portofolio</a></li>
+                    <li><a href="{{ route('page.articles') }}">Artikel</a></li>
+                    <li><a href="{{ route('page.profil-lembaga') }}">Profile</a></li>
+                    {{-- <li><a href="#">Visi & Misi</a></li> --}}
+                    <li><a href="{{ route('page.gallery') }}">Portofolio</a></li>
                     <!-- <li><a href="#">FAQ</a></li> -->
-                    <li><a href="#">Privacy policy</a></li>
+                    <li><a href="{{ route('page.privacy_policy') }}">Privacy policy</a></li>
                 </ul>
             </div>
 
             <div class="col-lg-2 col-md-3 footer-links">
                 <h4>Program Populer</h4>
                 <ul>
-                    <li><a href="#">Pelatihan Berbasis Kompetensi</a></li>
-                    <li><a href="#">Seminar</a></li>
-                    <li><a href="#">Kerjasama</a></li>
-                    <li><a href="#">Alumni</a></li>
+                    <li><a href="{{ route('page.category.program', 'pelatihan_berbasis_kompetensi') }}">Pelatihan Berbasis Kompetensi</a></li>
+                    <li><a href="{{ route('page.category.program', 'seminar') }}">Seminar</a></li>
+                    <li><a href="{{ route('page.kerja-sama') }}">Kerjasama</a></li>
+                    <li><a href="{{ route('page.kelas-alumni') }}">Alumni</a></li>
                 </ul>
             </div>
 
