@@ -121,7 +121,7 @@
 /* ===== KENALI KAMI ===== */
 .gray-section {
     background: #f2f2f2;
-    border-radius: 16px;
+    /* border-radius: 16px; */
     padding: 40px;
     margin: 56px 0;
 }
@@ -260,7 +260,7 @@
     <section class="section">
         <div class="container">
         <!-- WHY -->
-            <div class="white-card mt-5" data-aos="fade-up">
+            <div class="white-card" data-aos="fade-up">
                 <h3 class="fw-bold mb-3">Mengapa Perlu Sertifikasi?</h3>
                 <p class="mb-0">
                     Dalam rangka menyongsong Indonesia Emas 2045, Trilogika Edutama Yogyakarta sebagai Lembaga Pelatihan Kerja Berbasis Kompetensi yang telah Terakreditasi oleh Kementerian Tenaga Kerja RI menyediakan berbagai skema pengembangan kompetensi. Sertifikasi Kompetensi diperlukan untuk membuktikan bahwa seseorang telah memiliki kualifikasi yang diperlukan baik secara Knowledge, Skill, maupun Attitude sesuai standar yang telah ditetapkan yaitu Standar Kompetensi Kerja Nasional Indonesia (SKKNI) dan Standar Internasional (SI).

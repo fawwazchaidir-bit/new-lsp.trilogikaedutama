@@ -151,6 +151,34 @@
         color: var(--default-color);
         max-width: 700px;
     }
+
+    /* coba start */
+    .gray-section {
+    background: #f2f2f2;
+    /* border-radius: 16px; */
+    padding: 40px;
+    margin: 56px 0;
+    }
+
+    .gray-section h4 {
+        font-weight: 700;
+        margin-bottom: 12px;
+    }
+    .gray-section p {
+        font-size: 20px;
+        line-height: 1.8;
+        text-align: justify;
+    }
+
+    
+
+    .video-box {
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 6px 20px rgba(0,0,0,.08);
+    width: auto;
+    }
+    /* coba end */
 </style>
 @endsection
 
@@ -207,8 +235,8 @@
                         </div>
                         <h4>Instansi Pemerintah</h4>
                         <p>
-                            Kerja sama pelatihan untuk ASN, pemerintah daerah, dan lembaga negara dalam 
-                            meningkatkan kompetensi aparatur sipil negara.
+                            Kerja sama pelatihan untuk ASN, pemerintah daerah, lembaga negara dan masyarakat dalam 
+                            meningkatkan kompetensi sesuai kebutuhan.
                         </p>
                     </div>
                 </div>
@@ -243,15 +271,23 @@
 
             </div>
 
+        </div>
+    </section>
             <!-- Benefits Section -->
-            <div class="row mt-5" data-aos="fade-up">
-                <div class="col-lg-6 mb-4">
+            {{-- <div class="row mt-5" data-aos="fade-up">
+                <div class="col-lg-6">
                     <h2>Keuntungan Bermitra</h2>
                     <p style="font-size: 1.1rem;">
                         Bergabung sebagai mitra Trilogika Edutama memberikan berbagai keuntungan 
                         untuk pengembangan SDM organisasi Anda.
                     </p>
+                    <br>
+                    <div class="ratio ratio-16x9 video-box">
+                        <iframe src="https://www.youtube.com/embed/wTq7wdlWGWs"
+                                allowfullscreen></iframe>
+                    </div>
                 </div>
+                
                 <div class="col-lg-6">
                     <div class="benefit-item" data-aos="fade-left" data-aos-delay="100">
                         <div class="check-icon">
@@ -263,7 +299,7 @@
                         <div class="check-icon">
                             <i class="bi bi-check-lg"></i>
                         </div>
-                        <p><strong>Instruktur Berpengalaman</strong> - Tenaga pengajar profesional dengan sertifikasi nasional</p>
+                        <p><strong>Instruktur Berpengalaman</strong> - Tenaga pengajar profesional dengan sertifikasi nasional dan internasional</p>
                     </div>
                     <div class="benefit-item" data-aos="fade-left" data-aos-delay="300">
                         <div class="check-icon">
@@ -278,22 +314,74 @@
                         <p><strong>Fleksibel</strong> - Jadwal dan lokasi pelatihan dapat disesuaikan</p>
                     </div>
                 </div>
-            </div>
+            </div> --}}
+
+            {{-- coba start --}}
+                <section class="gray-section" data-aos="fade-up">
+                    <div class="container">
+                        <div class="row align-items-center">
+                            
+                            <div class="col-md-6">
+                                <h4>Keuntungan Bermitra</h4>
+                                <p class="mb-5">
+                                    Bergabung sebagai mitra Trilogika Edutama memberikan berbagai keuntungan 
+                        untuk pengembangan SDM organisasi Anda.
+                                </p>
+                                <div class="vid mb-5">
+                                    <div class="ratio ratio-16x9 video-box">
+                                        <iframe src="https://www.youtube.com/embed/wTq7wdlWGWs"
+                                                allowfullscreen></iframe>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="col-md-6">
+                                <div class="benefit-item" data-aos="fade-left" data-aos-delay="100">
+                                    <div class="check-icon">
+                                        <i class="bi bi-check-lg"></i>
+                                    </div>
+                                    <p><strong>Program Kustom</strong><br>Materi pelatihan disesuaikan dengan kebutuhan spesifik organisasi Anda</p>
+                                </div>
+                                <div class="benefit-item" data-aos="fade-left" data-aos-delay="200">
+                                    <div class="check-icon">
+                                        <i class="bi bi-check-lg"></i>
+                                    </div>
+                                    <p><strong>Instruktur Berpengalaman</strong><br>Tenaga pengajar profesional dengan sertifikasi Nasional dan Internasional</p>
+                                </div>
+                                <div class="benefit-item" data-aos="fade-left" data-aos-delay="300">
+                                    <div class="check-icon">
+                                        <i class="bi bi-check-lg"></i>
+                                    </div>
+                                    <p><strong>Sertifikat Resmi</strong><br>Peserta mendapatkan sertifikat kompetensi yang diakui</p>
+                                </div>
+                                <div class="benefit-item" data-aos="fade-left" data-aos-delay="400">
+                                    <div class="check-icon">
+                                        <i class="bi bi-check-lg"></i>
+                                    </div>
+                                    <p><strong>Fleksibel</strong><br>Jadwal dan lokasi pelatihan dapat disesuaikan</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            {{-- coba end --}}
 
             <!-- CTA Section -->
-            <div class="cta-section mt-5" data-aos="zoom-in">
-                <h3>Tertarik Untuk Bermitra?</h3>
-                <p>Hubungi kami sekarang untuk konsultasi dan informasi lebih lanjut tentang program kerja sama.</p>
-                <a href="https://wa.me/6285701246319?text=Halo,%20saya%20tertarik%20untuk%20kerja%20sama%20dengan%20Trilogika%20Edutama" 
-                   target="_blank" 
-                   class="btn-cta">
-                    <i class="bi bi-whatsapp"></i>
-                    Hubungi via WhatsApp
-                </a>
-            </div>
+             <section class="kerja-sama-section py-5">
+                <div class="container">
+                    <div class="cta-section mt-5" data-aos="zoom-in">
+                        <h3>Tertarik Untuk Bermitra?</h3>
+                        <p>Hubungi kami sekarang untuk konsultasi dan informasi lebih lanjut tentang program kerja sama.</p>
+                        <a href="https://wa.me/6285701246319?text=Halo,%20saya%20tertarik%20untuk%20kerja%20sama%20dengan%20Trilogika%20Edutama" 
+                        target="_blank" 
+                        class="btn-cta">
+                            <i class="bi bi-whatsapp"></i>
+                            Hubungi via WhatsApp
+                        </a>
+                    </div>
 
-        </div>
-    </section>
+                </div>
+            </section>
 
 </main>
 @endsection
