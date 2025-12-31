@@ -144,6 +144,101 @@
     }
 }
 
+/* ===== CTA CARD ===== */
+.feature-cta {
+    position: relative;
+    background: linear-gradient(135deg, #8C1007, #430602);
+    border-radius: 20px;
+    padding: 36px 40px 80px; /* bawah dilebihkan untuk tempat gambar */
+    color: #fff;
+    overflow: hidden;
+}
+
+/* CONTENT */
+.feature-content {
+    max-width: 720px;
+}
+
+.feature-title {
+    font-size: 26px;
+    color: #fff;
+    font-weight: 700;
+    line-height: 1.3;
+    margin-bottom: 14px;
+}
+
+.feature-desc {
+    font-size: 16px;
+    line-height: 1.7;
+    margin-bottom: 20px;
+}
+
+/* BUTTON */
+.feature-btn {
+    font-size: 15px;
+    padding: 10px 22px;
+    border-radius: 10px;
+}
+
+/* ===== IMAGE DESKTOP ===== */
+.feature-image-wrap {
+    position: absolute;
+    bottom: -8px;          /* menempel ke bawah card */
+    right: 48px;
+}
+
+.feature-img {
+    /* width: 220px; */
+    width: 420px;
+    max-width: none;
+}
+
+/* IMAGE DESKTOP - KIRI */
+.feature-image-left {
+    position: absolute;
+    bottom: -8px;     /* tetap menempel bawah */
+    left: 48px;       /* PINDAH KE KIRI */
+}
+
+
+/* ===== MOBILE ADJUST ===== */
+@media (max-width: 768px) {
+
+    .feature-cta {
+        padding: 24px 20px 0;
+        
+        
+    }
+
+    .feature-title {
+        font-size: 20px;
+    }
+
+    .feature-desc {
+        font-size: 15px;
+        text-align: justify;
+    }
+
+    /* IMAGE JADI NORMAL FLOW */
+    .feature-image-wrap {
+        position: static;
+        /* position: absolute; */
+        margin-top: 16px;
+        text-align: center;
+        bottom: -8px; 
+    }
+
+    .feature-img {
+        width: 320px;
+       
+    }
+
+    /* CTA BUTTON TIDAK FULL */
+    .feature-btn {
+        width: auto;
+    }
+}
+
 </style>
 
     <main class="main">
@@ -279,74 +374,11 @@
         </section>
         <!-- /Featured Services Section -->
 
-        <!-- Features Section -->
-        {{-- <section id="features" class="features section">
-
-
-            <div class="container section-title" data-aos="fade-up">
-                <h2 class="position-relative">Progam Pelatihan Baru</h2>
-                <p>Program pelatihan di bidang pengembangan diri, manajemen, hingga keterampilan teknis.</p>
-            </div>
-
-            <div class="container">
-                <div class="row justify-content-between">
-
-                    <div class="col-lg-6 d-flex align-items-center mb-3">
-                        <ul class="nav nav-tabs" data-aos="fade-up" data-aos-delay="100">
-                            @foreach ($programs as $program)
-                                <li class="nav-item">
-                                    <a class="nav-link {{ $loop->first ? 'active show' : '' }}" data-bs-toggle="tab"
-                                        data-bs-target="#features-tab-{{ $loop->iteration }}">
-                                        <i class="bi bi-{{ $loop->iteration }}-circle"></i>
-                                        <div class="">
-                                            <h4>{{ $program->title }}</h4>
-                                            <p class="d-none d-lg-block">
-
-                                            </p>
-                                        </div>
-                                    </a>
-                                </li>
-                            @endforeach
-
-                        </ul>
-
-                    </div>
-
-                    <div class="col-lg-5 d-lg-block d-md-none d-sm-none">
-                        <div class="tab-content" data-aos="fade-up" data-aos-delay="200">
-                            @foreach ($programs as $program)
-                                <div class="tab-pane fade {{ $loop->first ? 'active show' : '' }}"
-                                    id="features-tab-{{ $loop->iteration }}">
-                                    <div class="position-relative">
-                                        <img src="{{ asset('image/program/' . $program->image) }}" alt=""
-                                            class="img-fluid">
-                                        <div class="position-absolute top-0 start-0">
-                                            <a href="" class="btn btn-primary-2 px-4 fs-5 shadow">
-                                                Daftar Sekarang
-                                            </a>
-                                        </div>
-                                    </div>
-                                </div>
-                            @endforeach
-
-
-
-
-
-                        </div>
-
-                    </div>
-
-                </div>
-
-            </div>
-
-        </section> --}}
-        <!-- /Features Section -->
-
         <!-- Features Details Section -->
         <!-- <section id="features-details" class="features-details section"> -->
-        <section id="features-details">
+
+
+        {{-- <section id="features-details">
 
             <div class="container">
                 <div class="row justify-content-between text-bg-primary-2 rounded " style="background: linear-gradient(135deg, #8C1007, #430602);"  data-aos="fade-up" data-aos-delay="200">
@@ -380,8 +412,40 @@
                 </div>
             </div>
 
-        </section>
+        </section> --}}
         <!-- /Features Details Section -->
+
+        <section id="features-details" class="py-4 py-lg-5">
+            <div class="container">
+                <div class="feature-cta" data-aos="fade-up">
+
+                    <div class="row justify-content-end">
+                        <!-- TEXT CONTENT (KANAN) -->
+                        <div class="col-12 col-lg-8 feature-content">
+                            <h2 class="feature-title">
+                                Tingkatkan Kemampuan Profesionalmu Bersama Kami
+                            </h2>
+
+                            <p class="feature-desc">
+                                Kamu dapat belajar dan mengasah kemampian profesionalmu melalui berbagai materi dan pelatihan yang dirancang sesuai kebutuhan industri. Jangan lewatkan kesempatan untuk berkembang dan menjadi lebih kompetitif di bidangmu. Mari mulai perjalanan belajarmu sekarang!
+                            </p>
+
+                            <a href="#" class="btn btn-light feature-btn">
+                                Selengkapnya
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- IMAGE (KIRI) -->
+                    <div class="feature-image-wrap feature-image-left">
+                        <img src="{{ asset('newfront') }}/assets/img/fix-1.png"
+                            alt="Pelatihan Profesional"
+                            class="feature-img">
+                    </div>
+
+                </div>
+            </div>
+        </section>
 
 
 
@@ -401,30 +465,9 @@
                             <li><i class="bi bi-check-circle"></i> <span>Sebagai Media untuk Link and Match antara Dunia Pendidikan dan Dunia Industri  (DUDI) untuk membentuk SDM terampil siap kerja.</span></li>
                             <li><i class="bi bi-check-circle"></i> <span>Mitra Terpecaya Anda Dalam Pengembangan SDM yang Berkelanjutan.</span></li>
                         </ul>
-                        <!-- <a href="#" class="read-more"><span>Read More</span><i class="bi bi-arrow-right"></i></a> -->
-                    </div>
+                      </div>
 
-                    {{-- <div class="col-lg-6 about-images" data-aos="fade-up" data-aos-delay="200">
-                        <div class="row gy-2">
-                            <div class="col-6">
-                                <img src="{{ asset('newfront') }}/assets/img/about-company-11.png" class="img-fluid"
-                                    alt="">
-                            </div>
-                            <div class="col-6">
-                                <div class="row gy-2">
-                                    <div class="col-lg-12">
-                                        <img src="{{ asset('newfront') }}/assets/img/about-company-22.png"
-                                            class="img-fluid" alt="">
-                                    </div>
-                                    <div class="col-lg-12">
-                                        <img src="{{ asset('newfront') }}/assets/img/about-company-33.png"
-                                            class="img-fluid" alt="">
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-
-                    </div> --}}
+                    
 
                     <div class="col-lg-6 about-images" data-aos="fade-up" data-aos-delay="200">
                         <div class="about-grid">
