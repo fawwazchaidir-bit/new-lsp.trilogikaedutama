@@ -31,7 +31,8 @@ class PesertaController extends Controller
                 ->addColumn('action', function ($row) {
                     $editBtn = '<a href="' . route('peserta.edit', $row->id) . '" class="btn btn-sm btn-warning"><i class="bi bi-pencil"></i></a>';
                     $deleteBtn = '<button type="button" class="btn btn-sm btn-danger" onclick="deletePeserta(' . $row->id . ')"><i class="bi bi-trash"></i></button>';
-                    $sertifBtn = '<button type="button" class="btn btn-sm btn-info btn-submit-sertif" data-id="' . $row->id . '" data-nama="' . $row->nama . '" title="Pengajuan Sertifikat"><i class="bi bi-file-earmark-plus"></i></button>';
+                    $programId = $row->program_id ?? '';
+                    $sertifBtn = '<button type="button" class="btn btn-sm btn-info btn-submit-sertif" data-id="' . $row->id . '" data-nama="' . $row->nama . '" data-program-id="' . $programId . '" title="Pengajuan Sertifikat"><i class="bi bi-file-earmark-plus"></i></button>';
                     
                     return '<div class="btn-group">' . $editBtn . $deleteBtn . $sertifBtn . '</div>';
                 })

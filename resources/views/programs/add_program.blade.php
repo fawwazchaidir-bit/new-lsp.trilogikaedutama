@@ -64,6 +64,17 @@
                                     </div>
                                 </div>
 
+                                <div class="col-md-4">
+                                    <div class="form-section">
+                                        <label class="form-label">Tipe Pelaksanaan</label>
+                                        <select name="tipe_pelaksanaan" class="form-select">
+                                            <option value="online">Full Online</option>
+                                            <option value="offline">Full Offline</option>
+                                            <option value="hybrid">Hybrid (Online & Offline)</option>
+                                        </select>
+                                    </div>
+                                </div>
+
                                 <div class="col-12">
                                     <div class="form-section">
                                         <label class="form-label">Kategori & Subkategori</label>

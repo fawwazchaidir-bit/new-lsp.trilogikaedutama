@@ -17,6 +17,7 @@ class Program extends Model
         'image',
         'slug',
         'status',
+        'tipe_pelaksanaan',
         'harga',
         'harga_dp',
         'harga_diskon',
@@ -42,6 +43,14 @@ class Program extends Model
     public function schema()
     {
         return $this->belongsTo(Schema::class);
+    }
+
+    /**
+     * Relationship: Program has many Peserta
+     */
+    public function pesertas()
+    {
+        return $this->hasMany(Peserta::class);
     }
 
     public function activeSchedules()

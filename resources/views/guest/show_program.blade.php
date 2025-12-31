@@ -230,7 +230,16 @@
                                     {{ $nextSchedule->quota ?? $program->quota }} Quota
                                 </div>
                                 <div>
-                                    <i class="bi bi-camera-video"></i> Full online
+                                    @php
+                                        $tipePelaksanaan = $program->tipe_pelaksanaan ?? 'online';
+                                        $tipeLabels = [
+                                            'online' => ['icon' => 'bi-camera-video', 'label' => 'Full Online'],
+                                            'offline' => ['icon' => 'bi-building', 'label' => 'Full Offline'],
+                                            'hybrid' => ['icon' => 'bi-arrows-angle-expand', 'label' => 'Hybrid (Online & Offline)'],
+                                        ];
+                                        $tipeInfo = $tipeLabels[$tipePelaksanaan] ?? $tipeLabels['online'];
+                                    @endphp
+                                    <i class="bi {{ $tipeInfo['icon'] }}"></i> {{ $tipeInfo['label'] }}
                                 </div>
                             </div>
                         </div>

@@ -83,6 +83,7 @@
                                     <option value="{{ $prog->id }}" data-schema="{{ $prog->schema_id }}">{{ $prog->title }}</option>
                                 @endforeach
                             </select>
+                            <small class="text-muted" id="program_info" style="display:none;">Program sudah ditentukan dari data pendaftaran.</small>
                         </div>
                         
                         <div class="form-group">
@@ -200,9 +201,24 @@
                 $(document).on('click', '.btn-submit-sertif', function() {
                     const id = $(this).data('id');
                     const nama = $(this).data('nama');
+                    const programId = $(this).data('program-id');
                     
                     $('#sertif_peserta_id').val(id);
                     $('#sertif_peserta_nama').val(nama);
+                    
+                    // Auto-select program if available from peserta data
+                    if (programId) {
+                        $('#sertif_program_id').val(programId).trigger('change');
+                        // Disable program dropdown - sudah ditentukan dari data pendaftaran
+                        $('#sertif_program_id').prop('disabled', true);
+                        $('#program_info').show();
+                    } else {
+                        $('#sertif_program_id').val('').trigger('change');
+                        // Enable program dropdown - belum ada data program
+                        $('#sertif_program_id').prop('disabled', false);
+                        $('#program_info').hide();
+                    }
+                    
                     $('#modal-submit-sertif').modal('show');
                 });
                 
@@ -218,7 +234,18 @@
                 // Submit Form
                 $('#formSubmitSertif').on('submit', async function(e) {
                     e.preventDefault();
+                    
+                    // Enable disabled fields before collecting form data
+                    const programSelect = $('#sertif_program_id');
+                    const wasDisabled = programSelect.prop('disabled');
+                    programSelect.prop('disabled', false);
+                    
                     const formData = new FormData(this);
+                    
+                    // Restore disabled state
+                    if (wasDisabled) {
+                        programSelect.prop('disabled', true);
+                    }
                     
                     try {
                         const res = await fetch("{{ route('esertif.store') }}", {

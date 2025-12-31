@@ -70,6 +70,17 @@
                             </div>
                         </div>
 
+                        <div class="col-4">
+                            <div class="form-group">
+                                <label for="tipe_pelaksanaan">Tipe Pelaksanaan</label>
+                                <select name="tipe_pelaksanaan" id="tipe_pelaksanaan" class="form-select">
+                                    <option value="online" {{ old('tipe_pelaksanaan', $program->tipe_pelaksanaan) === 'online' ? 'selected' : '' }}>Full Online</option>
+                                    <option value="offline" {{ old('tipe_pelaksanaan', $program->tipe_pelaksanaan) === 'offline' ? 'selected' : '' }}>Full Offline</option>
+                                    <option value="hybrid" {{ old('tipe_pelaksanaan', $program->tipe_pelaksanaan) === 'hybrid' ? 'selected' : '' }}>Hybrid (Online & Offline)</option>
+                                </select>
+                            </div>
+                        </div>
+
                         <div class="col-12">
                             <div class="form-group">
                                 <label for="category_id">Kategori & Subkategori</label>

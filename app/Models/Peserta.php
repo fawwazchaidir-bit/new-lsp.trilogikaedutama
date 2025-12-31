@@ -23,11 +23,18 @@ class Peserta extends Model
         'kode_pos',
         'nama_sekolah',
         'status',
+        'program_id',
     ];
 
     protected $casts = [
         'tanggal_lahir' => 'date',
     ];
 
-    // Standalone for MVP, no relation to User
+    /**
+     * Relationship: Peserta belongs to a Program
+     */
+    public function program()
+    {
+        return $this->belongsTo(Program::class);
+    }
 }
