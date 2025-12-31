@@ -15,6 +15,7 @@ use App\Http\Controllers\PesertaController;
 use App\Http\Controllers\PortofolioController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\ProgramController;
+use App\Http\Controllers\ProgramImageController;
 use App\Http\Controllers\ProgramScheduleController;
 use App\Http\Controllers\CategoryController;
 use App\Http\Controllers\FbAdsController;
@@ -138,6 +139,10 @@ Route::middleware('auth')->group(function () {
 Route::middleware(['auth', 'role:admin|super-admin'])->group(function () {
     Route::resource('/admin/card', CardController::class);
     Route::resource('/admin/program', ProgramController::class)->names('admin.program');
+    
+    // FilePond image upload for program content
+    Route::post('/admin/program/upload-content-image', [ProgramImageController::class, 'upload'])->name('admin.program.upload-content-image');
+    Route::delete('/admin/program/delete-content-image', [ProgramImageController::class, 'delete'])->name('admin.program.delete-content-image');
 
     // Categories Management
     Route::resource('/admin/categories', CategoryController::class)->names('admin.categories');

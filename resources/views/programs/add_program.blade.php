@@ -1,6 +1,9 @@
 @extends('layouts.admin.main')
 @section('style')
     <link href="https://cdn.quilljs.com/1.3.6/quill.snow.css" rel="stylesheet">
+    <!-- FilePond CSS -->
+    <link href="https://unpkg.com/filepond@^4/dist/filepond.css" rel="stylesheet">
+    <link href="https://unpkg.com/filepond-plugin-image-preview/dist/filepond-plugin-image-preview.css" rel="stylesheet">
     <style>
         body.theme-dark p {
             margin-bottom: 0rem;
@@ -27,6 +30,11 @@
         /* Quill spacing */
         .ql-container {
             min-height: 220px;
+        }
+
+        /* FilePond styling */
+        .filepond--root {
+            margin-bottom: 0;
         }
     </style>
 @endsection
@@ -134,16 +142,26 @@
 
                                 <div class="col-12">
                                     <div class="form-section">
-                                        <label class="form-label">Image</label>
+                                        <label class="form-label">Image (Thumbnail Program)</label>
                                         <input type="file" name="image" class="form-control">
+                                    </div>
+                                </div>
+
+                                <!-- FilePond Content Images -->
+                                <div class="col-12">
+                                    <div class="form-section">
+                                        <label class="form-label">Gambar Konten Program</label>
+                                        <input type="file" id="content-images" name="content_images[]" multiple>
+                                        <small class="text-muted">Upload gambar untuk ditampilkan di halaman detail program. Bisa upload multiple gambar.</small>
                                     </div>
                                 </div>
 
                                 <div class="col-12">
                                     <div class="form-section">
-                                        <label class="form-label">Content</label>
+                                        <label class="form-label">Content (Deskripsi Program)</label>
                                         <div id="editor"></div>
                                         <textarea name="content" id="quill-content" hidden></textarea>
+                                        <small class="text-muted">Tulis deskripsi program. Untuk gambar, gunakan input "Gambar Konten Program" di atas.</small>
                                     </div>
                                 </div>
 
@@ -186,10 +204,14 @@
 @endsection
 @section('script')
     <script src="https://cdn.quilljs.com/1.3.6/quill.js"></script>
+    <!-- FilePond JS -->
+    <script src="https://unpkg.com/filepond-plugin-image-preview/dist/filepond-plugin-image-preview.js"></script>
+    <script src="https://unpkg.com/filepond@^4/dist/filepond.js"></script>
     <script>
+        // Quill toolbar WITHOUT image and video buttons (disabled to prevent base64 storage)
         var toolbarOptions = [
-            ['bold', 'italic', 'underline', 'strike'], // toggled buttons
-            ['blockquote', 'link', 'image', 'video'],
+            ['bold', 'italic', 'underline', 'strike'],
+            ['blockquote', 'link'], // Removed 'image' and 'video'
             [{
                 'list': 'ordered'
             }, {
@@ -206,143 +228,75 @@
 
         ];
 
-        // Fungsi untuk resize gambar otomatis (max 1080px seperti Instagram)
-        function resizeImage(file, maxWidth = 1080, maxHeight = 1080, quality = 0.9) {
-            return new Promise((resolve, reject) => {
-                var reader = new FileReader();
-                reader.onload = function(e) {
-                    var img = new Image();
-                    img.onload = function() {
-                        var canvas = document.createElement('canvas');
-                        var ctx = canvas.getContext('2d');
-
-                        var width = img.width;
-                        var height = img.height;
-
-                        // Hitung dimensi baru dengan mempertahankan aspect ratio
-                        if (width > height) {
-                            if (width > maxWidth) {
-                                height = Math.round((height * maxWidth) / width);
-                                width = maxWidth;
-                            }
-                        } else {
-                            if (height > maxHeight) {
-                                width = Math.round((width * maxHeight) / height);
-                                height = maxHeight;
-                            }
-                        }
-
-                        canvas.width = width;
-                        canvas.height = height;
-
-                        // Draw image ke canvas dengan ukuran baru
-                        ctx.drawImage(img, 0, 0, width, height);
-
-                        // Convert canvas ke base64 dengan kompresi
-                        var resizedBase64 = canvas.toDataURL('image/jpeg', quality);
-                        resolve(resizedBase64);
-                    };
-                    img.onerror = reject;
-                    img.src = e.target.result;
-                };
-                reader.onerror = reject;
-                reader.readAsDataURL(file);
-            });
-        }
-
         var quill = new Quill('#editor', {
             theme: 'snow',
             modules: {
-                toolbar: {
-                    container: toolbarOptions,
-                    handlers: {
-                        image: function() {
-                            var choice = prompt('Pilih:\n1 = Upload gambar dari komputer\n2 = Embed dari URL/link gambar\n\nMasukkan 1 atau 2:');
-
-                            if (choice === '1') {
-                                var input = document.createElement('input');
-                                input.setAttribute('type', 'file');
-                                input.setAttribute('accept', 'image/*');
-                                input.click();
-
-                                input.onchange = async function() {
-                                    var file = input.files[0];
-                                    if (file) {
-                                        try {
-                                            // Resize gambar sebelum insert
-                                            var resizedBase64 = await resizeImage(file);
-                                            var range = quill.getSelection();
-                                            quill.insertEmbed(range.index, 'image', resizedBase64);
-                                        } catch (error) {
-                                            console.error('Error resizing image:', error);
-                                            alert('Gagal memproses gambar');
-                                        }
-                                    }
-                                };
-                            } else if (choice === '2') {
-                                var imageUrl = prompt('Masukkan URL gambar:');
-                                if (imageUrl) {
-                                    var range = quill.getSelection();
-                                    quill.insertEmbed(range.index, 'image', imageUrl);
-                                }
-                            }
-                        },
-                        video: function() {
-                            var url = prompt('Masukkan URL embed (YouTube, Vimeo, atau iframe html):');
-                            if (url) {
-                                // Jika input adalah URL YouTube atau Vimeo, konversi ke embed format
-                                if (url.includes('youtube.com') || url.includes('youtu.be')) {
-                                    var videoId = url.split('v=')[1] || url.split('youtu.be/')[1];
-                                    if (videoId) {
-                                        videoId = videoId.split('&')[0];
-                                        var range = quill.getSelection();
-                                        quill.insertEmbed(range.index, 'video', 'https://www.youtube.com/embed/' + videoId);
-                                    }
-                                } else if (url.includes('vimeo.com')) {
-                                    var videoId = url.split('vimeo.com/')[1];
-                                    if (videoId) {
-                                        var range = quill.getSelection();
-                                        quill.insertEmbed(range.index, 'video', 'https://player.vimeo.com/video/' + videoId);
-                                    }
-                                } else {
-                                    // Jika URL custom, anggap sudah dalam format embed
-                                    var range = quill.getSelection();
-                                    quill.insertEmbed(range.index, 'video', url);
-                                }
-                            }
-                        }
-                    }
-                }
+                toolbar: toolbarOptions
             }
         });
 
-        // Handle paste image dari clipboard
-        document.querySelector('#editor').addEventListener('paste', async function(e) {
+        // Block paste image - only allow text paste
+        document.querySelector('#editor').addEventListener('paste', function(e) {
             var items = (e.clipboardData || e.originalEvent.clipboardData).items;
             for (var i = 0; i < items.length; i++) {
                 if (items[i].kind === 'file' && items[i].type.indexOf('image') !== -1) {
                     e.preventDefault();
-                    var file = items[i].getAsFile();
-                    try {
-                        // Resize gambar sebelum insert
-                        var resizedBase64 = await resizeImage(file);
-                        var range = quill.getSelection();
-                        quill.insertEmbed(range.index, 'image', resizedBase64);
-                    } catch (error) {
-                        console.error('Error resizing pasted image:', error);
-                        alert('Gagal memproses gambar yang dipaste');
-                    }
+                    alert('Untuk menambahkan gambar, gunakan fitur "Gambar Konten Program" di atas.');
+                    return;
                 }
             }
         });
 
-        // Tambahkan event listener ke form untuk mengisi nilai input teks saat formulir dikirim
-        document.querySelector('#form').addEventListener('submit', function() {
-            // Dapatkan isi dari editor Quill.js
-            var quillContent = document.querySelector('#editor .ql-editor').innerHTML;
+        // Setup FilePond
+        FilePond.registerPlugin(FilePondPluginImagePreview);
+        
+        var pond = FilePond.create(document.querySelector('#content-images'), {
+            allowMultiple: true,
+            maxFiles: 10,
+            name: 'content_images', // This sets the field name for upload
+            server: {
+                process: {
+                    url: '{{ route("admin.program.upload-content-image") }}',
+                    method: 'POST',
+                    headers: {
+                        'X-CSRF-TOKEN': '{{ csrf_token() }}'
+                    }
+                },
+                revert: {
+                    url: '{{ route("admin.program.delete-content-image") }}',
+                    method: 'DELETE',
+                    headers: {
+                        'X-CSRF-TOKEN': '{{ csrf_token() }}'
+                    }
+                }
+            },
+            labelIdle: 'Drag & Drop gambar atau <span class="filepond--label-action">Browse</span>',
+            acceptedFileTypes: ['image/jpeg', 'image/png', 'image/jpg', 'image/gif', 'image/webp'],
+            maxFileSize: '5MB'
+        });
 
-            // Set nilai input teks dengan konten dari Quill.js
+        // Handle form submit
+        document.querySelector('#form').addEventListener('submit', function(e) {
+            // Get Quill content
+            var quillContent = document.querySelector('#editor .ql-editor').innerHTML;
             document.querySelector('#quill-content').value = quillContent;
+            
+            // Get FilePond uploaded file paths
+            var files = pond.getFiles();
+            var uploadedPaths = files
+                .filter(file => file.serverId && file.serverId.includes('program-content/')) // Only valid paths
+                .map(file => file.serverId);
+            
+            console.log('Uploaded paths:', uploadedPaths); // Debug
+            
+            // Create hidden inputs for each uploaded image path
+            uploadedPaths.forEach(function(path, index) {
+                var input = document.createElement('input');
+                input.type = 'hidden';
+                input.name = 'content_images[]';
+                input.value = path;
+                document.querySelector('#form').appendChild(input);
+            });
         });
     </script>
 @endsection

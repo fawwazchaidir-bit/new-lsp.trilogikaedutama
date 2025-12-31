@@ -90,6 +90,8 @@ class ProgramController extends Controller
 			'title' => 'required',
 			'harga' => 'required',
 			'content' => 'required',
+			'content_images' => 'nullable|array',
+			'content_images.*' => 'nullable|string',
 			'image' => 'required|image|mimes:jpeg,png,jpg,gif|max:2048',
 			'rundown' => 'nullable|image|mimes:jpeg,png,jpg,gif|max:2048',
 			'link' => 'nullable|string|max:255',
@@ -125,6 +127,7 @@ class ProgramController extends Controller
 			'title' => $validatedData['title'],
 			'harga' => $validatedData['harga'],
 			'content' => $validatedData['content'],
+			'content_images' => $validatedData['content_images'] ?? [],
 			'image' => $validatedData['image'] ?? null,
 			'rundown' => $validatedData['rundown'] ?? null,
 			'link' => $validatedData['link'] ?? null,
@@ -176,6 +179,8 @@ class ProgramController extends Controller
 			'title' => 'required',
 			'harga' => 'required',
 			'content' => 'required',
+			'content_images' => 'nullable|array',
+			'content_images.*' => 'nullable|string',
 			'image' => 'nullable|image|mimes:jpeg,png,jpg,gif|max:2048',
 			'rundown' => 'nullable|image|mimes:jpeg,png,jpg,gif|max:2048',
 			'link' => 'nullable|string|max:255',
@@ -226,6 +231,7 @@ class ProgramController extends Controller
 			'title' => $validatedData['title'],
 			'harga' => $validatedData['harga'],
 			'content' => $validatedData['content'],
+			'content_images' => $validatedData['content_images'] ?? [],
 			'image' => $validatedData['image'],
 			'rundown' => $validatedData['rundown'],
 			'link' => $validatedData['link'] ?? null,
@@ -253,16 +259,39 @@ class ProgramController extends Controller
 	 */
 	public function destroy(Program $program)
 	{
-		if ($program->image && file_exists(public_path('image/program/' . $program->image))) {
-			unlink(public_path('image/program/' . $program->image));
-		}
-		if ($program->rundown && file_exists(public_path('image/program/' . $program->rundown))) {
-			unlink(public_path('image/program/' . $program->rundown));
-		}
+		try {
+			\DB::beginTransaction();
+			
+			// Delete related schedules first
+			$program->schedules()->delete();
+			
+			// Delete image files
+			if ($program->image && file_exists(public_path('image/program/' . $program->image))) {
+				unlink(public_path('image/program/' . $program->image));
+			}
+			if ($program->rundown && file_exists(public_path('image/program/' . $program->rundown))) {
+				unlink(public_path('image/program/' . $program->rundown));
+			}
+			
+			// Delete content images from storage
+			if ($program->content_images && is_array($program->content_images)) {
+				foreach ($program->content_images as $imagePath) {
+					if (\Storage::disk('public')->exists($imagePath)) {
+						\Storage::disk('public')->delete($imagePath);
+					}
+				}
+			}
 
-		$program->delete();
+			$program->delete();
+			
+			\DB::commit();
 
-		return redirect()->back()->with('success', 'Program berhasil dihapus');
+			return redirect()->back()->with('success', 'Program berhasil dihapus');
+		} catch (\Exception $e) {
+			\DB::rollBack();
+			\Log::error('Failed to delete program', ['id' => $program->id, 'error' => $e->getMessage()]);
+			return redirect()->back()->with('danger', 'Gagal menghapus program: ' . $e->getMessage());
+		}
 	}
 }
 

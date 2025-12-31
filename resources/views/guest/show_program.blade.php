@@ -420,13 +420,20 @@
                             <div class="program-content">
                                 {!! $program->content !!}
                             </div>
-                            {{-- <b>Lorem ipsum dolor sit amet: </b>
-
-                            <ul class="custom-list">
-                                <li>Satu</li>
-                                <li>Dua</li>
-                                <li>Tiga</li>
-                            </ul> --}}
+                            
+                            {{-- Content Images - Blogspot Style (Vertical) --}}
+                            @if($program->content_images && count($program->content_images) > 0)
+                                <div class="content-images-vertical mt-4">
+                                    @foreach($program->content_images as $index => $imagePath)
+                                        <div class="mb-4 text-center">
+                                            <img src="{{ asset('storage/' . $imagePath) }}" 
+                                                 alt="Gambar Program {{ $index + 1 }}" 
+                                                 class="img-fluid rounded shadow-sm"
+                                                 style="max-width: 100%; height: auto;">
+                                        </div>
+                                    @endforeach
+                                </div>
+                            @endif
                         </div>
                     </div>
                 </div>
