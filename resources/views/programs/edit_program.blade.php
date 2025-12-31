@@ -1,30 +1,16 @@
 @extends('layouts.admin.main')
 @section('style')
     <link href="https://cdn.quilljs.com/1.3.6/quill.snow.css" rel="stylesheet">
+    <!-- FilePond CSS -->
+    <link href="https://unpkg.com/filepond@^4/dist/filepond.css" rel="stylesheet">
+    <link href="https://unpkg.com/filepond-plugin-image-preview/dist/filepond-plugin-image-preview.css" rel="stylesheet">
     <style>
         body.theme-dark p { margin-bottom: 0rem; margin-top: 0; }
+        .filepond--root { margin-bottom: 0; }
     </style>
 @endsection
 
 @section('content')
-    {{-- <section class="section">
-        <div class="container-fluid">
-        <div class="row">
-            <div class="col-12 d-flex align-items-center justify-content-between mt-2 mb-3">
-                <h5 class="mb-0">Edit Program</h5>
-                <a href="{{ route('admin.program.schedules.index', $program->id) }}" class="btn btn-outline-primary btn-sm">Kelola Jadwal</a>
-            </div>
-            <div class="col-12">
-                @php
-                    $firstSchedule = $program->schedules()->orderBy('start_time')->first();
-                    $prefillStart = old('start_date', $program->start_date ? \Carbon\Carbon::parse($program->start_date)->format('Y-m-d') : ($firstSchedule ? \Carbon\Carbon::parse($firstSchedule->start_time)->format('Y-m-d') : ''));
-                    $prefillEnd = old('end_date', $program->end_date ? \Carbon\Carbon::parse($program->end_date)->format('Y-m-d') : ($firstSchedule ? \Carbon\Carbon::parse($firstSchedule->end_time)->format('Y-m-d') : ''));
-                @endphp
-                <form id="form" action="{{ route('admin.program.update', $program->id) }}" method="post" enctype="multipart/form-data">
-                    @csrf
-                    @method('PATCH')
-
-                    <div class="row g-3"> --}}
     <section class="section">
     <div class="container-fluid">
 
@@ -35,7 +21,6 @@
                     <h5 class="mb-0">Edit Program</h5>
                     <a href="{{ route('admin.program.schedules.index', $program->id) }}"
                        class="btn btn-warning">
-                       {{-- class="btn btn-outline-primary btn-sm"> --}}
                         Kelola Jadwal
                     </a>
                 </div>
@@ -131,19 +116,29 @@
                         </div>
 
                         <div class="col-12">
-                            <label for="image">Image Program</label>
+                            <label for="image">Image Program (Thumbnail)</label>
                             <input type="file" class="form-control" name="image" id="image">
                             @if(!empty($program->image))
                                 <div class="mt-2"><img src="{{ asset('image/program/'.$program->image) }}" alt="Preview Image" style="max-height:120px"></div>
                             @endif
                         </div>
 
+                        <!-- FilePond Content Images -->
                         <div class="col-12">
                             <div class="form-group">
-                                <label>Content</label>
+                                <label>Gambar Konten Program</label>
+                                <input type="file" id="content-images" name="content_images[]" multiple>
+                                <small class="text-muted">Upload gambar untuk ditampilkan di halaman detail program.</small>
+                            </div>
+                        </div>
+
+                        <div class="col-12">
+                            <div class="form-group">
+                                <label>Content (Deskripsi Program)</label>
                                 <div id="editor" style="min-height: 240px;"></div>
                                 <input type="hidden" id="content-old" value="{{ old('content', $program->content) }}">
                                 <textarea name="content" id="quill-content" hidden></textarea>
+                                <small class="text-muted">Untuk gambar, gunakan fitur "Gambar Konten Program" di atas.</small>
                             </div>
                         </div>
 
@@ -185,70 +180,122 @@
 
 @section('script')
     <script src="https://cdn.quilljs.com/1.3.6/quill.js"></script>
+    <!-- FilePond JS -->
+    <script src="https://unpkg.com/filepond-plugin-image-preview/dist/filepond-plugin-image-preview.js"></script>
+    <script src="https://unpkg.com/filepond@^4/dist/filepond.js"></script>
     <script>
+        // Quill toolbar WITHOUT image and video (disabled to prevent base64 storage)
         let toolbarOptions = [
             ['bold', 'italic', 'underline', 'strike'],
-            ['blockquote', 'link', 'image', 'video'],
+            ['blockquote', 'link'], // Removed 'image' and 'video'
             [{'list': 'ordered'}, {'list': 'bullet'}],
             [{'header': [1, 2, 3, 4, 5, 6, false]}],
             [{'align': []}],
         ];
 
-        function resizeImage(file, maxWidth = 1080, maxHeight = 1080, quality = 0.9) {
-            return new Promise((resolve, reject) => {
-                var reader = new FileReader();
-                reader.onload = function(e) {
-                    var img = new Image();
-                    img.onload = function() {
-                        var canvas = document.createElement('canvas');
-                        var ctx = canvas.getContext('2d');
-                        var width = img.width; var height = img.height;
-                        if (width > height) { if (width > maxWidth) { height = Math.round((height * maxWidth) / width); width = maxWidth; } }
-                        else { if (height > maxHeight) { width = Math.round((width * maxHeight) / height); height = maxHeight; } }
-                        canvas.width = width; canvas.height = height; ctx.drawImage(img, 0, 0, width, height);
-                        resolve(canvas.toDataURL('image/jpeg', quality));
-                    };
-                    img.onerror = reject; img.src = e.target.result;
-                };
-                reader.onerror = reject; reader.readAsDataURL(file);
-            });
-        }
-
         var quill = new Quill('#editor', {
             theme: 'snow',
-            modules: { toolbar: { container: toolbarOptions, handlers: {
-                image: function() {
-                    var choice = prompt('Pilih:\n1 = Upload gambar dari komputer\n2 = Embed dari URL/link gambar\n\nMasukkan 1 atau 2:');
-                    if (choice === '1') {
-                        var input = document.createElement('input'); input.type = 'file'; input.accept = 'image/*'; input.click();
-                        input.onchange = async function() { var file = input.files[0]; if (file) { try { var resized = await resizeImage(file); var range = quill.getSelection(); quill.insertEmbed(range.index, 'image', resized); } catch(e) { alert('Gagal memproses gambar'); } } };
-                    } else if (choice === '2') {
-                        var url = prompt('Masukkan URL gambar:'); if (url) { var range = quill.getSelection(); quill.insertEmbed(range.index, 'image', url); }
-                    }
-                },
-                video: function() {
-                    var url = prompt('Masukkan URL embed (YouTube, Vimeo, atau iframe html):');
-                    if (!url) return; var range = quill.getSelection();
-                    if (url.includes('youtube.com') || url.includes('youtu.be')) { var id = url.split('v=')[1] || url.split('youtu.be/')[1]; if (id) { id = id.split('&')[0]; quill.insertEmbed(range.index, 'video', 'https://www.youtube.com/embed/' + id); } }
-                    else if (url.includes('vimeo.com')) { var vid = url.split('vimeo.com/')[1]; if (vid) quill.insertEmbed(range.index, 'video', 'https://player.vimeo.com/video/' + vid); }
-                    else { quill.insertEmbed(range.index, 'video', url); }
-                }
-            }}}
+            modules: { toolbar: toolbarOptions }
         });
 
-        var oldContent = document.getElementById('content-old').value; if (oldContent) { quill.root.innerHTML = oldContent; }
+        // Load existing content
+        var oldContent = document.getElementById('content-old').value;
+        if (oldContent) { 
+            quill.root.innerHTML = oldContent; 
+        }
 
-        document.querySelector('#editor').addEventListener('paste', async function(e) {
+        // Block paste image - only allow text paste
+        document.querySelector('#editor').addEventListener('paste', function(e) {
             var items = (e.clipboardData || e.originalEvent.clipboardData).items;
             for (var i = 0; i < items.length; i++) {
                 if (items[i].kind === 'file' && items[i].type.indexOf('image') !== -1) {
-                    e.preventDefault(); var file = items[i].getAsFile(); try { var resized = await resizeImage(file); var range = quill.getSelection(); quill.insertEmbed(range.index, 'image', resized); } catch(e) { alert('Gagal memproses gambar'); }
+                    e.preventDefault();
+                    alert('Untuk menambahkan gambar, gunakan fitur "Gambar Konten Program" di atas.');
+                    return;
                 }
             }
         });
 
-        document.getElementById('form').addEventListener('submit', function() {
+        // Setup FilePond
+        FilePond.registerPlugin(FilePondPluginImagePreview);
+        
+        // Prepare existing images for FilePond
+        var existingImages = @json($program->content_images ?? []);
+        var existingFiles = existingImages.map(function(path) {
+            return {
+                source: path,
+                options: {
+                    type: 'local',
+                    file: {
+                        name: path.split('/').pop(),
+                        size: 0
+                    },
+                    metadata: {
+                        poster: '{{ asset("storage") }}/' + path
+                    }
+                }
+            };
+        });
+        
+        var pond = FilePond.create(document.querySelector('#content-images'), {
+            allowMultiple: true,
+            maxFiles: 10,
+            files: existingFiles,
+            name: 'content_images', // This sets the field name for upload
+            server: {
+                process: {
+                    url: '{{ route("admin.program.upload-content-image") }}',
+                    method: 'POST',
+                    headers: {
+                        'X-CSRF-TOKEN': '{{ csrf_token() }}'
+                    }
+                },
+                revert: {
+                    url: '{{ route("admin.program.delete-content-image") }}',
+                    method: 'DELETE',
+                    headers: {
+                        'X-CSRF-TOKEN': '{{ csrf_token() }}'
+                    }
+                },
+                load: (source, load, error, progress, abort, headers) => {
+                    // Load existing images for preview
+                    var url = '{{ asset("storage") }}/' + source;
+                    fetch(url)
+                        .then(response => response.blob())
+                        .then(load)
+                        .catch(error);
+                }
+            },
+            labelIdle: 'Drag & Drop gambar atau <span class="filepond--label-action">Browse</span>',
+            acceptedFileTypes: ['image/jpeg', 'image/png', 'image/jpg', 'image/gif', 'image/webp'],
+            maxFileSize: '5MB'
+        });
+
+        // Handle form submit
+        document.getElementById('form').addEventListener('submit', function(e) {
+            // Get Quill content
             document.getElementById('quill-content').value = quill.root.innerHTML;
+            
+            // Get FilePond uploaded file paths
+            var files = pond.getFiles();
+            var uploadedPaths = files
+                .filter(file => {
+                    var path = file.serverId || file.source;
+                    // Only include valid paths that contain 'program-content/'
+                    return path && path.includes('program-content/');
+                })
+                .map(file => file.serverId || file.source);
+            
+            console.log('Uploaded paths:', uploadedPaths); // Debug
+            
+            // Create hidden inputs for each image path
+            uploadedPaths.forEach(function(path) {
+                var input = document.createElement('input');
+                input.type = 'hidden';
+                input.name = 'content_images[]';
+                input.value = path;
+                document.querySelector('#form').appendChild(input);
+            });
         });
     </script>
 @endsection

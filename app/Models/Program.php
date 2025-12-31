@@ -14,6 +14,7 @@ class Program extends Model
     protected $fillable = [
         'title',
         'content',
+        'content_images',
         'image',
         'slug',
         'status',
@@ -23,7 +24,7 @@ class Program extends Model
         'harga_diskon',
         'link',
         'rundown',
-            'category_id',
+        'category_id',
         'kurikulum',
         'setifikasi',
         'meta_title',
@@ -33,6 +34,11 @@ class Program extends Model
         'start_date',
         'end_date',
         'schema_id',
+    ];
+
+    protected $casts = [
+        'content_images' => 'array',
+        'kurikulum' => 'array',
     ];
 
     public function schedules()
