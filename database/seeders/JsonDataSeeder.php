@@ -36,6 +36,7 @@ class JsonDataSeeder extends Seeder
         // 'schemas',              // 1 records
         // 'unit_kompetensis',     // 3 records
         'pesan_programs',       // 506 records
+        'testimonials',
 
         // Data Peserta
         // 'bukti_persyaratans',   // 15 records
@@ -67,6 +68,7 @@ class JsonDataSeeder extends Seeder
         // 'unit_kompetensis',
         'fb_messages',
         'fb_ads',
+        'testimonials',
 
         // Then parent tables
         'articles',
