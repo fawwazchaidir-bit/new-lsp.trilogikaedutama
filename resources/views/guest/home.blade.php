@@ -461,7 +461,7 @@
                             Sebagai lembaga pelatihan, riset, dan lembaga konsultan SDM, memiliki peran penting dalam membangun SDM yang kompeten. Melalui program-program Pelatihan bersertifikasi kompetensi BNSP, Trilogika Edutama membantu masyarakat, swasta, dan pemerintah daerah untuk meningkatkan kompetensi SDM di berbagai bidang.
                         </p>
                         <ul>
-                            <li><i class="bi bi-check-circle"></i> <span>Pelatihan Berbasis Kompetensi (tidak perlu pakai BNSP) </span></li>
+                            <li><i class="bi bi-check-circle"></i> <span>Pelatihan Berbasis Kompetensi.</span></li>
                             <li><i class="bi bi-check-circle"></i> <span>Sebagai Media untuk Link and Match antara Dunia Pendidikan dan Dunia Industri  (DUDI) untuk membentuk SDM terampil siap kerja.</span></li>
                             <li><i class="bi bi-check-circle"></i> <span>Mitra Terpecaya Anda Dalam Pengembangan SDM yang Berkelanjutan.</span></li>
                         </ul>
