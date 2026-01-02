@@ -169,7 +169,8 @@ class SertifikatService
             'gelar_non_akademik' => $gelar_non_akademik,
             'acuan_skkni' => 'SKKNI Nomor 299 Tahun 2014',
 
-            'total_jpl' => $sertifikat->schema->unitKompetensis->count() * 8,
+            // 'total_jpl' => $sertifikat->schema->unitKompetensis->count() * 8,
+            'total_jpl' => $sertifikat->schema->unitKompetensis->sum('jpl'),
             'qr_code_url' => Storage::url($sertifikat->qr_code_path),
             'qr_code_base64' => $this->qrToBase64($sertifikat->qr_code_path),
             'validation_url' => url("/sertifikat/validasi/{$sertifikat->uuid}"),
