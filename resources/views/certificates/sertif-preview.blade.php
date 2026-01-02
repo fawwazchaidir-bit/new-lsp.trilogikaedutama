@@ -175,7 +175,9 @@
         </tr>
         <tr>
             <td style="font-size:20px; padding-bottom:10px; font-weight:bold; width:100%;">
-            {{ $hasil }}</td>
+            {{ $hasil }}<br>
+            <span style="color:#484848; font-style:italic; font-size: 14px;">({{ $hasil_en }})</span>
+            </td>
         </tr>
         @if(!empty($gelar_non_akademik))
         <tr>

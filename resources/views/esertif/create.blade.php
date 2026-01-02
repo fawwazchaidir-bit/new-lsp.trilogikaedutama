@@ -123,4 +123,14 @@
         </div>
     </section>
 </div>
+
+@section('script')
+<script>
+    document.getElementById('predikat').addEventListener('change', function() {
+        const selectedOption = this.options[this.selectedIndex];
+        const predikatEn = selectedOption.getAttribute('data-en');
+        document.getElementById('predikat_en').value = predikatEn || '';
+    });
+</script>
+@endsection
 @endsection

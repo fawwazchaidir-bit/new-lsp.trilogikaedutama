@@ -17,6 +17,8 @@ class Schema extends Model
         'status',
         'gelar_non_akademik',
         'use_jpl',
+        'predikat',
+        'predikat_en',
     ];
 
     // Backwards compatibility: some code expects `tujuan` field
