@@ -312,8 +312,8 @@
         <thead>
         <tr>
             <th style="width: 5%; height: 30px; border: solid 1px #0e0e0e; background: #ededed"><strong>NO</strong></th>
-            <th style="width: 25%; border: solid 1px #0e0e0e; background: #ededed"><strong>KODE UNIT</strong></th>
-            <th style="width: 60%; border: solid 1px #0e0e0e; background: #ededed"><strong>JUDUL UNIT KOMPETENSI</strong></th>
+            <th style="width: 25%; border: solid 1px #0e0e0e; background: #ededed"><strong>Kode Unit</strong><br><a style="color:#484848; font-style:italic;">Unit Code</a></th>
+            <th style="width: 60%; border: solid 1px #0e0e0e; background: #ededed"><strong>JUDUL UNIT KOMPETENSI</strong><br><a style="color:#484848; font-style:italic;">Title of Competency Unit</a></th>
             <th style="width: 10%; border: solid 1px #0e0e0e; background: #ededed"><strong>JPL</strong></th>
         </tr>
         </thead>
@@ -337,7 +337,7 @@
         
     </table>
     <br>
-    <table style="width: 85%; margin-top:13mm;" align="center">
+    <table style="width: 85%; margin-top:10mm;" align="center">
             <tr>
                 <td align="left" style="width: 20%">
                     <div style="text-align: center; vertical-align: middle; width:28mm; height:38mm;  border:1px solid #000; font-size:11px;">
@@ -351,7 +351,8 @@
             </tr>
             <tr>
                 <td align="left" style="width: 20%"></td>
-                <td align="left" style="width: 40%;">Tanda Tangan Pemilik</td>
+                <td align="left" style="width: 40%;">Tanda Tangan Pemilik<br><a style="color:#484848; font-style:italic;">Signature of Holder</a></td>
+
                 <td style="width: 40%"></td>
             </tr>
     </table>
