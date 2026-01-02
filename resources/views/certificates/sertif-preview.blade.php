@@ -124,14 +124,19 @@
             <td style="width:100%"> <img src="{{ asset('image/lpkk.png') }}" class="logo" style="width:120px; margin-top:30px; margin-bottom:10px;"></td>
         </tr>
         <tr>
-            <td style="font-size:26px; font-weight:bold; text-transform:uppercase; height:60px; margin-top:30px; width:100%;">
+            <td style="font-size:26px; font-weight:bold; text-transform:uppercase; margin-top:30px; width:100%;">
             SERTIFIKAT PELATIHAN</td>
+            
+        </tr>
+        <tr>
+            <td style="color:#484848; font-size:24px; font-style:italic; font-weight:bold; text-transform:uppercase; padding-bottom:10px; margin-top:1px; width:100%;">
+            TRAINING CERTIFICATE</td>
         </tr>
         {{-- <tr>
             <td style="font-size: 14px; height:20px; width:100%;">{{ $esertif->no_sertifikat }}</td>
         </tr> --}}
         <tr>
-            <td style="font-size:14px; height:20px; width:100%;">
+            <td style="font-size:14px; height:22px; width:100%; font-weight:bold; padding-bottom:10px;">
                 @if($esertif->status === 'draft')
                     <span style="color:#999; font-style:italic;">
                         NOMOR SERTIFIKAT BELUM TERBIT
@@ -142,37 +147,81 @@
             </td>
         </tr>
         <tr>
-            <td style="font-size: 14px; height:50px; width:100%;">Dengan ini menyatakan bahwa,</td>
+            <td style="font-size: 14px; width:100%;">Dengan ini menyatakan bahwa,</td>
+        </tr>
+        <tr>
+            <td style="color:#484848; font-size:14px; font-style:italic; width:100%;">This is to certify that,</td>
         </tr>
         <tr>
             <td style="font-size:26px; font-weight:bold; height:80px; width:100%;">
             {{ $esertif->peserta->nama }}</td>
         </tr>
         <tr>
-            <td style="font-size: 14px; height:50px; width:100%;">Telah mengikuti Pelatihan Berbasis Kompetensi<br>pada Kejuruan,</td>
+            <td style="font-size: 14px; width:100%;">Telah mengikuti Pelatihan Berbasis Kompetensi<br>pada Kejuruan,</td>
         </tr>
         <tr>
-            <td style="font-size:22px; font-weight:bold; height:60px; width:100%;">
+            <td style="color:#484848; font-style:italic; padding-bottom:10px; font-size: 14px; width:100%;">Is participated in Competency Based Training
+<br>in Vocational,</td>
+        </tr>
+        <tr>
+            <td style="font-size:22px; font-weight:bold; height:60px; padding-bottom:10px; width:100%;">
             {{ $esertif->program->title }}</td>
         </tr>
         <tr>
-            <td style="font-size: 14px; height:50px; width:100%;">Dengan Hasil,</td>
+            <td style="font-size: 14px; width:100%;">Dengan Hasil,</td>
         </tr>
         <tr>
-            <td style="font-size:20px; font-weight:bold; width:100%;">
+            <td style="color:#484848; font-style:italic; padding-bottom:10px; font-size: 14px; width:100%;">With Results,</td>
+        </tr>
+        <tr>
+            <td style="font-size:20px; padding-bottom:10px; font-weight:bold; width:100%;">
             {{ $hasil }}</td>
         </tr>
-        <tr>
-            <td style="font-size: 14px; height:50px; width:100%;">Sehingga kepadanya diberikan Gelar Non - Akademik</td>
+        {{-- <tr>
+            <td style="font-size: 14px; width:100%;">Sehingga kepadanya diberikan Gelar Non - Akademik</td>
         </tr>
         <tr>
-            <td style="font-size:16px; font-weight:bold; width:100%;">
+            <td style="color:#484848; font-style:italic; padding-bottom:10px; font-size: 14px; width:100%;">So he was given a Non-Academic Degree</td>
+        </tr>
+        <tr>
+            <td style="font-size:16px; padding-bottom:10px; font-weight:bold; width:100%;">
                 {{ $gelar_non_akademik ?: '-' }}
             </td>
         </tr>
         <tr>
-            <td style="font-size: 14px; height:30px; width:100%;">beserta hak dan kewajiban yang melekat pada Sertifikat Kompetensi tersebut</td>
+            <td style="font-size: 14px;  width:100%;">beserta hak dan kewajiban yang melekat pada Sertifikat Kompetensi tersebut</td>
         </tr>
+        <tr>
+            <td style="color:#484848; font-style:italic; padding-bottom:10px; font-size: 14px; width:100%;">along with the rights and obligations attached to the Competency Certificate</td>
+        </tr> --}}
+        @if(!empty($gelar_non_akademik))
+            <tr>
+                <td style="font-size: 14px; width:100%;">
+                    Sehingga kepadanya diberikan Gelar Non - Akademik
+                </td>
+            </tr>
+            <tr>
+                <td style="color:#484848; font-style:italic; padding-bottom:10px; font-size: 14px; width:100%;">
+                    So he was given a Non-Academic Degree
+                </td>
+            </tr>
+            <tr>
+                <td style="font-size:16px; padding-bottom:10px; font-weight:bold; width:100%;">
+                    {{ $gelar_non_akademik }}
+                </td>
+            </tr>
+            <tr>
+                <td style="font-size: 14px; width:100%;">
+                    beserta hak dan kewajiban yang melekat pada Sertifikat Kompetensi tersebut
+                </td>
+            </tr>
+            <tr>
+                <td style="color:#484848; font-style:italic; padding-bottom:10px; font-size: 14px; width:100%;">
+                    along with the rights and obligations attached to the Competency Certificate
+                </td>
+            </tr>
+        @endif
+
         
     </table>
   
@@ -217,7 +266,7 @@
         </tr>
         <tr>
             <td></td>
-            <td align="center" style="font-size:16px;" >Direktur Utama</td>
+            <td align="center" style="font-size:16px;" ><a>Direktur Utama / </a><a style="color:#484848; font-style:italic;">President Director</a></td>
             <td></td>
         </tr>
     </table>
@@ -231,21 +280,25 @@
     <table align="center" style="margin-top: 15mm; width: 90%;">
             <tr>
                 <td style="text-align:center; font-size:20px; font-weight:bold; width:100%;">
-            DAFTAR UNIT KOMPETENSI</td>
+            Daftar Unit Kompetensi</td>
+            </tr>
+            <tr>
+                <td style="color:#484848; font-style:italic; text-align:center; font-size:20px; font-weight:bold; width:100%;">
+            List of Unit(s) of Competency</td>
             </tr>
     </table>
     <br>
 
     <table style="width: 85%" align="center">
         <tr>
-            <td align="left" style="width: 60%">Acuan: {{ $acuan_skkni }}</td>
+            <td align="left" style="width: 60%"><a>Acuan / </a><a style="color:#484848; font-style:italic;">Reference</a> : {{ $acuan_skkni }}</td>
             <td style="width: 40%"></td>
         </tr>
     </table>
 
     <table style="width: 85%" align="center">
         <tr>
-            <td align="left" style="width: 60%">Durasi:
+            <td align="left" style="width: 60%"><a>Durasi / </a><a style="color:#484848; font-style:italic;">Duration</a> :
             {{ \Carbon\Carbon::parse($esertif->program->start_date)->translatedFormat('d') }} -
             {{ \Carbon\Carbon::parse($esertif->program->end_date)->translatedFormat('d F Y') }}
             ({{ $total_jpl }} JPL)
