@@ -194,7 +194,7 @@
         </tr>
         <tr>
             <td style="color:#484848; font-style:italic; padding-bottom:10px; font-size: 14px; width:100%;">along with the rights and obligations attached to the Competency Certificate</td>
-        </tr> --}}
+        </tr>
         @if(!empty($gelar_non_akademik))
             <tr>
                 <td style="font-size: 14px; width:100%;">
@@ -312,9 +312,9 @@
     <table style="text-align: center; width: 85%; border: solid 1px #0e0e0e; border-collapse: collapse" align="center">
         <thead>
         <tr>
-            <th style="font-size:12px; width: 5%; height: 30px; border: solid 1px #0e0e0e; background: #ededed"><strong>NO</strong></th>
+            <th style="font-size:12px; width: 5%; height: 30px; border: solid 1px #0e0e0e; background: #ededed"><strong>No</strong></th>
             <th style="font-size:12px; width: 25%; border: solid 1px #0e0e0e; background: #ededed"><strong>Kode Unit</strong><br><a style="color:#484848; font-style:italic;">Unit Code</a></th>
-            <th style="font-size:12px; width: 60%; border: solid 1px #0e0e0e; background: #ededed"><strong>JUDUL UNIT KOMPETENSI</strong><br><a style="color:#484848; font-style:italic;">Title of Competency Unit</a></th>
+            <th style="font-size:12px; width: 60%; border: solid 1px #0e0e0e; background: #ededed"><strong>Judul Unit Kompetensi</strong><br><a style="color:#484848; font-style:italic;">Title of Competency Unit</a></th>
             <th style="font-size:12px; width: 10%; border: solid 1px #0e0e0e; background: #ededed"><strong>JPL</strong></th>
         </tr>
         </thead>
@@ -324,7 +324,7 @@
                 <tr>
                     <td align="center" style="font-size:10px; width: 5%; border: solid 1px #0e0e0e">{{ $i + 1 }}</td>
                     <td width="20mm" style="font-size:10px; width: 25%; border: solid 1px #0e0e0e">{{ $unit->kode }}</td>
-                    <td align="left" style="font-size:10px; width: 60%; border: solid 1px #0e0e0e; padding-left: 5px;padding-right: 5px">{{ $unit->judul }}</td>
+                    <td align="left" style="font-size:10px; width: 60%; border: solid 1px #0e0e0e; padding-left: 5px;padding-right: 5px">{{ $unit->judul }}<br><a style="color:#484848; font-style:italic;" >({{ $unit->judul_en }})</a></td>
                     <td align="center" style="font-size:10px; width: 10%; border: solid 1px #0e0e0e">2</td>
                 </tr>
         @endforeach
