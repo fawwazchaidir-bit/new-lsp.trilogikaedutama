@@ -434,11 +434,17 @@
 
           <div class="hasil">{{ $hasil }}</div>
 
+          @if(!empty($gelar_non_akademik))
           <p>
               Sehingga kepadanya diberikan Gelar Non - Akademik<br>
               <strong class="jenis-sertif">{{ $gelar_non_akademik }}</strong><br>
               beserta hak dan kewajiban yang melekat pada Sertifikat Kompetensi tersebut
           </p>
+          @else
+          <p>
+              beserta hak dan kewajiban yang melekat pada Sertifikat Kompetensi tersebut
+          </p>
+          @endif
 
           {{-- <div class="tanggal">{{ $cert->issue_date->translatedFormat('d F Y') }}</div> --}}
           <div class="tanggal">Yogyakarta, {{ \Carbon\Carbon::parse($esertif->tanggal_terbit)->translatedFormat('d F Y') }}</div>

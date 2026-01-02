@@ -75,6 +75,8 @@
                             <option value="klaster">Klaster</option>
                             <option value="okupasi">Okupasi</option>
                         </select>
+                        <label for="" class="mt-2">Gelar Non Akademik (opsional)</label>
+                        <input type="text" name="gelar_non_akademik" class="form-control" placeholder="Contoh: Certified Professional">
                     </div>
                     <div class="modal-footer">
                         <button type="button" class="btn btn-light-secondary"
@@ -123,6 +125,8 @@
                             <option value="klaster">Klaster</option>
                             <option value="okupasi">Okupasi</option>
                         </select>
+                        <label for="" class="mt-2">Gelar Non Akademik (opsional)</label>
+                        <input type="text" name="gelar_non_akademik" class="form-control" id="gelar_non_akademik" placeholder="Contoh: Certified Professional">
                     </div>
                     <div class="modal-footer">
                         <button type="button" class="btn btn-light-secondary"

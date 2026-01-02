@@ -150,11 +150,17 @@
         <p>Dengan Hasil,</p>
         <div class="result-score">{{ $hasil }}</div>
 
+        @if(!empty($gelar_non_akademik))
         <p style="font-size: 14px;">
             Sehingga kepadanya diberikan Gelar Non - Akademik<br>
             <span class="gelar">{{ $gelar_non_akademik }}</span><br>
             beserta hak dan kewajiban yang melekat pada Sertifikat Kompetensi tersebut
         </p>
+        @else
+        <p style="font-size: 14px;">
+            beserta hak dan kewajiban yang melekat pada Sertifikat Kompetensi tersebut
+        </p>
+        @endif
 
         <div class="date-loc">Yogyakarta, {{ \Carbon\Carbon::parse($esertif->tanggal_terbit)->translatedFormat('d F Y') }}</div>
         <div class="institution">{{ $lembaga }}</div>

@@ -33,6 +33,7 @@ class SchemaController extends Controller
             'judul' => 'required',
             'nomor' => 'required',
             'jenis' => 'required',
+            'gelar_non_akademik' => 'nullable|string',
         ]);
 
         Schema::create($validate);
@@ -69,6 +70,7 @@ class SchemaController extends Controller
             'judul' => 'required',
             'nomor' => 'required',
             'jenis' => 'required',
+            'gelar_non_akademik' => 'nullable|string',
         ]);
 
         $schema->update($validate);
