@@ -37,6 +37,7 @@ class UnitKompetensiController extends Controller
         $validate = $request->validate([
             'kode' => 'required',
             'judul' => 'required',
+            'jpl' => 'nullable|integer',
             'jenis_standar' => 'required',
         ]);
 

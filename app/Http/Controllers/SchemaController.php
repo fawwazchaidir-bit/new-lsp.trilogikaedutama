@@ -34,7 +34,10 @@ class SchemaController extends Controller
             'nomor' => 'required',
             'jenis' => 'required',
             'gelar_non_akademik' => 'nullable|string',
+            'use_jpl' => 'nullable|boolean',
         ]);
+
+        $validate['use_jpl'] = $request->has('use_jpl') ? 1 : 0;
 
         Schema::create($validate);
         return redirect()->back()->with('success', 'Schema berhasil ditambahkan');
@@ -71,7 +74,10 @@ class SchemaController extends Controller
             'nomor' => 'required',
             'jenis' => 'required',
             'gelar_non_akademik' => 'nullable|string',
+            'use_jpl' => 'nullable|boolean',
         ]);
+
+        $validate['use_jpl'] = $request->has('use_jpl') ? 1 : 0;
 
         $schema->update($validate);
         return redirect()->back()->with('success', 'Schema berhasil di update');

@@ -12,6 +12,7 @@ class UnitKompetensi extends Model
     protected $fillable = [
         'kode',
         'judul',
+        'jpl',
         'jenis_standar',
         'schema_id',
     ];
