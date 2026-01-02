@@ -37,6 +37,7 @@ class UnitKompetensiController extends Controller
         $validate = $request->validate([
             'kode' => 'required',
             'judul' => 'required',
+            'judul_en' => 'nullable|string',
             'jpl' => 'nullable|integer',
             'jenis_standar' => 'required',
         ]);
@@ -72,7 +73,17 @@ class UnitKompetensiController extends Controller
      */
     public function update(Request $request, UnitKompetensi $unitKompetensi)
     {
-        //
+        $validate = $request->validate([
+            'kode' => 'required',
+            'judul' => 'required',
+            'judul_en' => 'nullable|string',
+            'jpl' => 'nullable|integer',
+            'jenis_standar' => 'required',
+        ]);
+
+        $unitKompetensi->update($validate);
+
+        return redirect()->back()->with('success', 'Unit Kompetensi berhasil diupdate');
     }
 
     /**

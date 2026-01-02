@@ -38,7 +38,12 @@
                         <tr>
                             <td>{{$loop->iteration}}</td>
                             <td class="text-bold-500">{{$unit->kode}}</td>
-                            <td>{{ $unit->judul }}</td>
+                            <td>
+                                {{ $unit->judul }}
+                                @if($unit->judul_en)
+                                <br><span style="color:#484848; font-style:italic; font-size:0.9em;">({{ $unit->judul_en }})</span>
+                                @endif
+                            </td>
                             @if($schema->use_jpl)
                             <td class="text-bold-500">{{ $unit->jpl ?: '-' }}</td>
                             @endif
@@ -83,6 +88,8 @@
                         <input type="text" name="kode" class="form-control">
                         <label for="">Judul</label>
                         <input type="text" name="judul" class="form-control">
+                        <label for="" class="mt-2">Judul (English) - Opsional</label>
+                        <input type="text" name="judul_en" class="form-control" placeholder="Contoh: Preparing Job Descriptions">
                         @if($schema->use_jpl)
                         <label for="" class="mt-2">JPL</label>
                         <input type="number" name="jpl" class="form-control" placeholder="Contoh: 16">
@@ -115,8 +122,9 @@
 <div class="me-1 mb-1 d-inline-block">
     <!-- Button trigger for large size modal -->
         <!--large size Modal -->
-    <form action="#" method="post" id="">
+    <form action="#" method="post" id="form-edit">
         @csrf
+        @method('PUT')
         <div class="modal fade text-left" id="modal-edit" tabindex="-1" role="dialog"
             aria-labelledby="myModalLabel17" aria-hidden="true">
             <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable modal-lg"
@@ -137,6 +145,8 @@
                         <input type="text" name="kode" class="form-control" id="kode">
                         <label for="">Judul</label>
                         <input type="text" name="judul" class="form-control" id="judul">
+                        <label for="" class="mt-2">Judul (English) - Opsional</label>
+                        <input type="text" name="judul_en" class="form-control" id="judul_en" placeholder="Contoh: Preparing Job Descriptions">
                         @if($schema->use_jpl)
                         <label for="" class="mt-2">JPL</label>
                         <input type="number" name="jpl" class="form-control" id="jpl" placeholder="Contoh: 16">
@@ -207,7 +217,11 @@ $.ajax({
 
         //fill data to form
         $('#judul').val(response.data.judul);
+        $('#judul_en').val(response.data.judul_en);
         $('#kode').val(response.data.kode);
+        @if($schema->use_jpl)
+        $('#jpl').val(response.data.jpl);
+        @endif
         $('#jenis_standar option').each(function() {
                 // Jika nilai opsi cocok dengan nilai yang diterima dari respons JSON
                 if ($(this).val() == response.data.jenis_standar) {
@@ -218,6 +232,9 @@ $.ajax({
                     $(this).prop('selected', false);
                 }
             });
+
+        //update form action
+        $('#form-edit').attr('action', `/admin/unit-kompetensi/${response.data.id}`);
 
         //open modal
         $('#modal-edit').modal('show');
