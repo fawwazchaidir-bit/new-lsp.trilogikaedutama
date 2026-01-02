@@ -1,15 +1,20 @@
 @extends('layouts.front.main')
 @php
     // Meta Pixel: ViewContent event untuk detail program
-    $metaPixelEvent = 'ViewContent';
-    $metaPixelData = [
-        'content_name' => $program->title,
-        'content_ids' => [(string) $program->id],
-        'content_type' => 'product',
-        'content_category' => $program->category->name ?? 'Program',
-        'value' => $program->harga,
-        'currency' => 'IDR',
-    ];
+    if ($program ?? null) {
+        $metaPixelEvent = 'ViewContent';
+        $metaPixelData = [
+            'content_name' => $program->title ?? 'Unknown Program',
+            'content_ids' => [strval($program->id ?? 'unknown')],
+            'content_type' => 'product',
+            'content_category' => trim($program->category->name ?? 'Program'),
+            'value' => (float) ($program->harga ?? 0), // Cast to float for proper JSON number type
+            'currency' => 'IDR',
+        ];
+    } else {
+        $metaPixelEvent = null;
+        $metaPixelData = [];
+    }
 @endphp
 @section('style')
     <style>
