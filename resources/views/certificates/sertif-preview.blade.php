@@ -132,9 +132,7 @@
             <td style="color:#484848; font-size:20px; font-style:italic; font-weight:bold; text-transform:uppercase; padding-bottom:10px; margin-top:1px; width:100%;">
             TRAINING CERTIFICATE</td>
         </tr>
-        {{-- <tr>
-            <td style="font-size: 14px; height:20px; width:100%;">{{ $esertif->no_sertifikat }}</td>
-        </tr> --}}
+        
         <tr>
             <td style="font-size:14px; height:22px; width:100%; font-weight:bold; padding-bottom:10px;">
                 @if($esertif->status === 'draft')
@@ -229,7 +227,7 @@
         <tr>
             <td align="center" style="width:25%;">
                 <img src="{{ asset('image/certif/lalpk-akre.png') }}" class="lalpk-img" style="width: 120px; height:120px; margin-left: 20px;">
-                {{-- <img src="{{ public_path('image/certif/lalpk-akre.png') }}" style="width: 120px; height:120px;"> --}}
+               
             </td>
 
             <td align="center" style="width:40%;">
@@ -346,4 +344,3 @@
 </body>
 </html>
 
-{{-- coba start --}}
