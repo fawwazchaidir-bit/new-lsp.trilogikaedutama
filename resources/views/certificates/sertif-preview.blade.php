@@ -129,7 +129,7 @@
             
         </tr>
         <tr>
-            <td style="color:#484848; font-size:24px; font-style:italic; font-weight:bold; text-transform:uppercase; padding-bottom:10px; margin-top:1px; width:100%;">
+            <td style="color:#484848; font-size:20px; font-style:italic; font-weight:bold; text-transform:uppercase; padding-bottom:10px; margin-top:1px; width:100%;">
             TRAINING CERTIFICATE</td>
         </tr>
         {{-- <tr>
@@ -150,7 +150,7 @@
             <td style="font-size: 14px; width:100%;">Dengan ini menyatakan bahwa,</td>
         </tr>
         <tr>
-            <td style="color:#484848; font-size:14px; font-style:italic; width:100%;">This is to certify that,</td>
+            <td style="color:#484848; font-size:14px; font-style:italic; width:100%;">this is to certify that,</td>
         </tr>
         <tr>
             <td style="font-size:26px; font-weight:bold; height:80px; width:100%;">
@@ -160,8 +160,7 @@
             <td style="font-size: 14px; width:100%;">Telah mengikuti Pelatihan Berbasis Kompetensi<br>pada Kejuruan,</td>
         </tr>
         <tr>
-            <td style="color:#484848; font-style:italic; padding-bottom:10px; font-size: 14px; width:100%;">Is participated in Competency Based Training
-<br>in Vocational,</td>
+            <td style="color:#484848; font-style:italic; padding-bottom:10px; font-size: 14px; width:100%;">has attended Competency-Based Training in the field of,</td>
         </tr>
         <tr>
             <td style="font-size:22px; font-weight:bold; height:60px; padding-bottom:10px; width:100%;">
@@ -289,14 +288,14 @@
     </table>
     <br>
 
-    <table style="width: 85%" align="center">
+    <table style="font-size:12px; width: 85%" align="center">
         <tr>
             <td align="left" style="width: 60%"><a>Acuan / </a><a style="color:#484848; font-style:italic;">Reference</a> : {{ $acuan_skkni }}</td>
             <td style="width: 40%"></td>
         </tr>
     </table>
 
-    <table style="width: 85%" align="center">
+    <table style="font-size:12px; width: 85%" align="center">
         <tr>
             <td align="left" style="width: 60%"><a>Durasi / </a><a style="color:#484848; font-style:italic;">Duration</a> :
             {{ \Carbon\Carbon::parse($esertif->program->start_date)->translatedFormat('d') }} -
@@ -311,33 +310,33 @@
     <table style="text-align: center; width: 85%; border: solid 1px #0e0e0e; border-collapse: collapse" align="center">
         <thead>
         <tr>
-            <th style="width: 5%; height: 30px; border: solid 1px #0e0e0e; background: #ededed"><strong>NO</strong></th>
-            <th style="width: 25%; border: solid 1px #0e0e0e; background: #ededed"><strong>Kode Unit</strong><br><a style="color:#484848; font-style:italic;">Unit Code</a></th>
-            <th style="width: 60%; border: solid 1px #0e0e0e; background: #ededed"><strong>JUDUL UNIT KOMPETENSI</strong><br><a style="color:#484848; font-style:italic;">Title of Competency Unit</a></th>
-            <th style="width: 10%; border: solid 1px #0e0e0e; background: #ededed"><strong>JPL</strong></th>
+            <th style="font-size:12px; width: 5%; height: 30px; border: solid 1px #0e0e0e; background: #ededed"><strong>NO</strong></th>
+            <th style="font-size:12px; width: 25%; border: solid 1px #0e0e0e; background: #ededed"><strong>Kode Unit</strong><br><a style="color:#484848; font-style:italic;">Unit Code</a></th>
+            <th style="font-size:12px; width: 60%; border: solid 1px #0e0e0e; background: #ededed"><strong>JUDUL UNIT KOMPETENSI</strong><br><a style="color:#484848; font-style:italic;">Title of Competency Unit</a></th>
+            <th style="font-size:12px; width: 10%; border: solid 1px #0e0e0e; background: #ededed"><strong>JPL</strong></th>
         </tr>
         </thead>
         <tbody>
 
         @foreach ($unit_kompetensis as $i => $unit)
                 <tr>
-                    <td align="center" style="width: 5%; border: solid 1px #0e0e0e">{{ $i + 1 }}</td>
-                    <td width="20mm" style="width: 25%; border: solid 1px #0e0e0e">{{ $unit->kode }}</td>
-                    <td align="left" style="width: 60%; border: solid 1px #0e0e0e; padding-left: 5px;padding-right: 5px">{{ $unit->judul }}</td>
-                    <td align="center" style="width: 10%; border: solid 1px #0e0e0e">2</td>
+                    <td align="center" style="font-size:10px; width: 5%; border: solid 1px #0e0e0e">{{ $i + 1 }}</td>
+                    <td width="20mm" style="font-size:10px; width: 25%; border: solid 1px #0e0e0e">{{ $unit->kode }}</td>
+                    <td align="left" style="font-size:10px; width: 60%; border: solid 1px #0e0e0e; padding-left: 5px;padding-right: 5px">{{ $unit->judul }}</td>
+                    <td align="center" style="font-size:10px; width: 10%; border: solid 1px #0e0e0e">2</td>
                 </tr>
         @endforeach
         </tbody>
         <tfoot>
         <tr>
-            <th colspan="3" align="center" style="height: 20px; border: solid 1px #0e0e0e; background: #ededed"><strong>TOTAL</strong></th>
-            <th align="center" style="border: solid 1px #0e0e0e; background: #ededed"><strong>{{ $total_jpl }}</strong></th>
+            <th colspan="3" align="center" style="font-size:12px; height: 20px; border: solid 1px #0e0e0e; background: #ededed"><strong>TOTAL</strong></th>
+            <th align="center" style="font-size:12px; border: solid 1px #0e0e0e; background: #ededed"><strong>{{ $total_jpl }}</strong></th>
         </tr>
         </tfoot>
         
     </table>
     <br>
-    <table style="width: 85%; margin-top:10mm;" align="center">
+    <table style="font-size:14px; width: 85%; margin-top:10mm;" align="center">
             <tr>
                 <td align="left" style="width: 20%">
                     <div style="text-align: center; vertical-align: middle; width:28mm; height:38mm;  border:1px solid #000; font-size:11px;">
