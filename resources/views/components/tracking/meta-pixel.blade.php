@@ -34,9 +34,10 @@ s.parentNode.insertBefore(t,s)}(window, document,'script',
 'https://connect.facebook.net/en_US/fbevents.js');
 fbq('init', '<?php echo $finalPixelId; ?>');
 <?php if(isset($metaPixelEvent) && $metaPixelEvent): ?>
-fbq('track', '<?php echo $metaPixelEvent; ?>', <?php echo json_encode($metaPixelData ?? []); ?>);
+fbq('track', '<?php echo htmlspecialchars($metaPixelEvent, ENT_QUOTES, 'UTF-8'); ?>', <?php echo json_encode($metaPixelData ?? [], JSON_UNESCAPED_UNICODE | JSON_HEX_QUOT); ?>);
 <?php else: ?>
-fbq('track', 'PageView');
+// Default PageView tracking
+window.fbq && fbq('track', 'PageView');
 <?php endif; ?>
 </script>
 <noscript>
