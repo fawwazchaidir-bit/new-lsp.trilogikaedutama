@@ -252,10 +252,14 @@ p {
 
         <p>Dengan Hasil,</p>
 
-        <div class="hasil">{{ $hasil }}</div>
+        <div class="hasil">{{ $hasil }}<br>
+            <span style="font-size: 14px; font-style: italic; color: #484848;">({{ $hasil_en }})</span>
+        </div>
 
+        @if(!empty($gelar_non_akademik))
         <p>Sehingga kepadanya diberikan Gelar Non - Akademik<br>
         <div class="gelar"><strong>{{ $gelar_non_akademik }}</strong></p></div>
+        @endif
         <p>beserta hak dan kewajiban yang melekat pada Sertifikat Kompetensi tersebut</p>
 
         {{-- <div class="tanggal">Yogyakarta, {{ \Carbon\Carbon::parse($esertif->tanggal_terbit)->translatedFormat('d F Y') }}</div>

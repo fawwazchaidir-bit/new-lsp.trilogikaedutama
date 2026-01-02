@@ -149,12 +149,19 @@
 
         <p>Dengan Hasil,</p>
         <div class="result-score">{{ $hasil }}</div>
+        <div style="font-size: 14px; font-style: italic; color: #484848; margin-top: -8px;">({{ $hasil_en }})</div>
 
+        @if(!empty($gelar_non_akademik))
         <p style="font-size: 14px;">
             Sehingga kepadanya diberikan Gelar Non - Akademik<br>
             <span class="gelar">{{ $gelar_non_akademik }}</span><br>
             beserta hak dan kewajiban yang melekat pada Sertifikat Kompetensi tersebut
         </p>
+        @else
+        <p style="font-size: 14px;">
+            beserta hak dan kewajiban yang melekat pada Sertifikat Kompetensi tersebut
+        </p>
+        @endif
 
         <div class="date-loc">Yogyakarta, {{ \Carbon\Carbon::parse($esertif->tanggal_terbit)->translatedFormat('d F Y') }}</div>
         <div class="institution">{{ $lembaga }}</div>

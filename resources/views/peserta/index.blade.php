@@ -96,6 +96,19 @@
                             </select>
                             <small class="text-muted">Otomatis terpilih jika Program memiliki relasi Skema.</small>
                         </div>
+                        
+                        <div class="form-group">
+                            <label for="sertif_predikat" class="form-label">Predikat <span class="text-danger">*</span></label>
+                            <select name="predikat" id="sertif_predikat" class="form-select" required>
+                                <option value="">Pilih Predikat</option>
+                                <option value="Kompeten" data-en="Competent">Kompeten</option>
+                                <option value="Sangat Baik" data-en="Excellent">Sangat Baik</option>
+                                <option value="Baik" data-en="Good">Baik</option>
+                                <option value="Cukup" data-en="Sufficient">Cukup</option>
+                            </select>
+                            <input type="hidden" name="predikat_en" id="sertif_predikat_en">
+                            <small class="text-muted">Terjemahan bahasa Inggris akan terisi otomatis.</small>
+                        </div>
                     </div>
                     <div class="modal-footer">
                         <button type="button" class="btn btn-light-secondary" data-bs-dismiss="modal">
@@ -229,6 +242,13 @@
                     if (schemaId) {
                         $('#sertif_schema_id').val(schemaId).trigger('change');
                     }
+                });
+                
+                // Handle Predikat change to auto-fill English translation
+                $('#sertif_predikat').on('change', function() {
+                    const selectedOption = $(this).find('option:selected');
+                    const predikatEn = selectedOption.data('en');
+                    $('#sertif_predikat_en').val(predikatEn || '');
                 });
                 
                 // Submit Form

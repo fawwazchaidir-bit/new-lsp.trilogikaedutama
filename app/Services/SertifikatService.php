@@ -163,12 +163,14 @@ class SertifikatService
             'lembaga' => 'TRILOGIKA EDUTAMA',
             'direktur_nama' => 'Susanto, S.Kom',
             'direktur_nip' => '123456789',
-            'hasil' => 'KOMPETEN',
+            'hasil' => $sertifikat->predikat ?? 'KOMPETEN',
+            'hasil_en' => $sertifikat->predikat_en ?? 'COMPETENT',
 
             'gelar_non_akademik' => $gelar_non_akademik,
             'acuan_skkni' => 'SKKNI Nomor 299 Tahun 2014',
 
-            'total_jpl' => $sertifikat->schema->unitKompetensis->count() * 8,
+            // 'total_jpl' => $sertifikat->schema->unitKompetensis->count() * 8,
+            'total_jpl' => $sertifikat->schema->unitKompetensis->sum('jpl'),
             'qr_code_url' => Storage::url($sertifikat->qr_code_path),
             'qr_code_base64' => $this->qrToBase64($sertifikat->qr_code_path),
             'validation_url' => url("/sertifikat/validasi/{$sertifikat->uuid}"),
