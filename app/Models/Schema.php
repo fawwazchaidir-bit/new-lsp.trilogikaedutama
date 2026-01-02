@@ -15,6 +15,8 @@ class Schema extends Model
         'judul',
         'deskripsi',
         'status',
+        'gelar_non_akademik',
+        'use_jpl',
     ];
 
     // Backwards compatibility: some code expects `tujuan` field

@@ -75,6 +75,14 @@
                             <option value="klaster">Klaster</option>
                             <option value="okupasi">Okupasi</option>
                         </select>
+                        <label for="" class="mt-2">Gelar Non Akademik (opsional)</label>
+                        <input type="text" name="gelar_non_akademik" class="form-control" placeholder="Contoh: Certified Professional">
+                        <div class="form-check mt-2">
+                            <input class="form-check-input" type="checkbox" name="use_jpl" id="use_jpl" value="1">
+                            <label class="form-check-label" for="use_jpl">
+                                Gunakan JPL di Unit Kompetensi
+                            </label>
+                        </div>
                     </div>
                     <div class="modal-footer">
                         <button type="button" class="btn btn-light-secondary"
@@ -123,6 +131,14 @@
                             <option value="klaster">Klaster</option>
                             <option value="okupasi">Okupasi</option>
                         </select>
+                        <label for="" class="mt-2">Gelar Non Akademik (opsional)</label>
+                        <input type="text" name="gelar_non_akademik" class="form-control" id="gelar_non_akademik" placeholder="Contoh: Certified Professional">
+                        <div class="form-check mt-2">
+                            <input class="form-check-input" type="checkbox" name="use_jpl" id="use_jpl_edit" value="1">
+                            <label class="form-check-label" for="use_jpl_edit">
+                                Gunakan JPL di Unit Kompetensi
+                            </label>
+                        </div>
                     </div>
                     <div class="modal-footer">
                         <button type="button" class="btn btn-light-secondary"

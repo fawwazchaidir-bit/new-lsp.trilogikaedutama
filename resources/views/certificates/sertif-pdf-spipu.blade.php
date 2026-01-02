@@ -47,14 +47,16 @@
             <td style="font-size:20px; font-weight:bold; width:100%;">
             {{ $hasil }}</td>
         </tr>
+        @if(!empty($gelar_non_akademik))
         <tr>
             <td style="font-size: 14px; height:50px; width:100%;">Sehingga kepadanya diberikan Gelar Non - Akademik</td>
         </tr>
         <tr>
             <td style="font-size:16px; font-weight:bold; width:100%;">
-                {{ $gelar_non_akademik ?: '-' }}
+                {{ $gelar_non_akademik }}
             </td>
         </tr>
+        @endif
         <tr>
             <td style="font-size: 14px; height:50px; width:100%;">beserta hak dan kewajiban yang melekat pada Sertifikat Kompetensi tersebut</td>
         </tr>
