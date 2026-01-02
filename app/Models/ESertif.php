@@ -18,6 +18,8 @@ class ESertif extends Model
         'uuid',
         'qr_code_path',
         'status',
+        'predikat',
+        'predikat_en',
     ];
 
     protected $casts = [

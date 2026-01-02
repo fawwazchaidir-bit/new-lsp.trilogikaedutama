@@ -432,7 +432,9 @@
 
           <p>Dengan Hasil,</p>
 
-          <div class="hasil">{{ $hasil }}</div>
+          <div class="hasil">{{ $hasil }}<br>
+              <span style="font-size: 14px; font-style: italic; color: #484848;">({{ $hasil_en }})</span>
+          </div>
 
           @if(!empty($gelar_non_akademik))
           <p>

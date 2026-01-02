@@ -54,6 +54,8 @@ class ESertifController extends Controller
             'peserta_id' => 'required|exists:pesertas,id',
             'program_id' => 'required|exists:programs,id',
             'schema_id' => 'required|exists:schemas,id',
+            'predikat' => 'required|string',
+            'predikat_en' => 'required|string',
         ]);
 
         try {
@@ -122,6 +124,8 @@ class ESertifController extends Controller
             'peserta_id' => 'required|exists:pesertas,id',
             'program_id' => 'required|exists:programs,id',
             'schema_id' => 'required|exists:schemas,id',
+            'predikat' => 'required|string',
+            'predikat_en' => 'required|string',
             // 'tanggal_terbit' => 'required|date', // Not strictly required if still draft
         ]);
 

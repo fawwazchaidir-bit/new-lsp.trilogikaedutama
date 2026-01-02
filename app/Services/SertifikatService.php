@@ -163,7 +163,8 @@ class SertifikatService
             'lembaga' => 'TRILOGIKA EDUTAMA',
             'direktur_nama' => 'Susanto, S.Kom',
             'direktur_nip' => '123456789',
-            'hasil' => 'KOMPETEN',
+            'hasil' => $sertifikat->predikat ?? 'KOMPETEN',
+            'hasil_en' => $sertifikat->predikat_en ?? 'COMPETENT',
 
             'gelar_non_akademik' => $gelar_non_akademik,
             'acuan_skkni' => 'SKKNI Nomor 299 Tahun 2014',

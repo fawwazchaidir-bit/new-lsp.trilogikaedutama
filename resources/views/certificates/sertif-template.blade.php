@@ -149,6 +149,7 @@
 
         <p>Dengan Hasil,</p>
         <div class="result-score">{{ $hasil }}</div>
+        <div style="font-size: 14px; font-style: italic; color: #484848; margin-top: -8px;">({{ $hasil_en }})</div>
 
         @if(!empty($gelar_non_akademik))
         <p style="font-size: 14px;">
