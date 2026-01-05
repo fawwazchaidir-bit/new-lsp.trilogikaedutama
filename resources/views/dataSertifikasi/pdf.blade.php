@@ -340,7 +340,14 @@
             </tr>
             <tr>
                 <td>Tanda Tangan</td>
-                <td height="60px"></td>
+                <td height="60px">
+                    @if(!empty($user->signature_path))
+                        <img 
+                            src="{{ public_path('storage/' . $user->signature_path) }}" 
+                            style="height:50px;"
+                        >
+                    @endif
+                </td>
             </tr>
             <tr>
                 <td rowspan="3" width="60%" style="vertical-align: baseline"><b>Catatan :</b></td>
