@@ -439,6 +439,32 @@
                 // Listen for changes
                 canvas.addEventListener('mouseup', updateSignatureStatus);
                 canvas.addEventListener('touchend', updateSignatureStatus);
+
+                // Load existing signature if available
+                @if(isset($userData->signature_path) && $userData->signature_path)
+                    const existingSignaturePath = "{{ asset('storage/' . $userData->signature_path) }}";
+                    const img = new Image();
+                    img.onload = function() {
+                        const ctx = canvas.getContext('2d');
+                        // Calculate aspect ratio to fit signature
+                        const scale = Math.min(canvas.offsetWidth / img.width, 300 / img.height);
+                        const x = (canvas.offsetWidth - img.width * scale) / 2;
+                        const y = (300 - img.height * scale) / 2;
+                        ctx.drawImage(img, x, y, img.width * scale, img.height * scale);
+                        
+                        // Convert to data URL and save
+                        const signatureData = canvas.toDataURL('image/png');
+                        signatureInput.value = signatureData;
+                        statusText.textContent = 'Tanda tangan sudah diambil ✓';
+                        statusText.classList.remove('text-muted');
+                        statusText.classList.add('text-success');
+                        console.log('Existing signature loaded');
+                    };
+                    img.onerror = function() {
+                        console.error('Failed to load existing signature');
+                    };
+                    img.src = existingSignaturePath;
+                @endif
             }
 
             // Initialize when document is ready

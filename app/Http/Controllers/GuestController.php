@@ -190,18 +190,19 @@ class GuestController extends Controller
 
         ]);
 
-        // coba start
+        // Process signature update
         if ($request->filled('signature')) {
-            if (Str::startsWith($request->signature, 'data:image')) {
-
-                // hapus signature lama jika ada
-                if ($userData->signature_path &&
-                    Storage::disk('public')->exists($userData->signature_path)) {
+            $signature = $request->signature;
+            
+            if (Str::startsWith($signature, 'data:image')) {
+                // Delete old signature file if exists
+                if ($userData->signature_path && Storage::disk('public')->exists($userData->signature_path)) {
                     Storage::disk('public')->delete($userData->signature_path);
                 }
 
+                // Decode and save new signature
                 $imageData = base64_decode(
-                    preg_replace('#^data:image/\w+;base64,#i', '', $request->signature)
+                    preg_replace('#^data:image/\w+;base64,#i', '', $signature)
                 );
 
                 $filename = 'signature_' . auth()->id() . '_' . time() . '.png';
@@ -209,10 +210,10 @@ class GuestController extends Controller
 
                 Storage::disk('public')->put($path, $imageData);
 
-                $validate['signature_path'] = $path;
+                // Update signature path in userData
+                $userData->signature_path = $path;
             }
         }
-        // coba end
 
         $userData->update($validate);
         $dataPekerjaan->update($validate2);
