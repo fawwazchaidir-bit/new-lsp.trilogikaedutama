@@ -158,6 +158,11 @@ class DataSertifikasiController extends Controller
             ->where('user_id', $dataSertif->user_id)
             ->first();
         
+        // Refresh to get latest signature_path
+        if ($user) {
+            $user->refresh();
+        }
+        
         // Get documents
         $documents = BuktiPersyaratan::where('user_id', $dataSertif->user_id)->get();
         $documentTypes = [
@@ -356,7 +361,7 @@ class DataSertifikasiController extends Controller
                     'status' => $doc ? $doc->status : 'tidak_ada',
                     'path' => $doc ? $doc->path : null,
                     'id' => $doc ? $doc->id : null,
-                    'exists' => $doc ? true : false,
+                    'exists' => $doc && !empty($doc->path) ? true : false,
                 ];
             }
 

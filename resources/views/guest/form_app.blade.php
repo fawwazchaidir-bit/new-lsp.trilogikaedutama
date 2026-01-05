@@ -67,6 +67,20 @@
                                             <small class="form-text text-muted">Pilih program sertifikasi yang ingin Anda ikuti</small>
                                         </div>
                                     </div>
+                                    <div class="col-md-12">
+                                        <div class="form-group">
+                                            <label for="tujuan_assessment"><strong>Tujuan Assessment</strong> <span class="text-danger">*</span></label>
+                                            <select id="tujuan_assessment" name="tujuan_assessment" class="form-control" required>
+                                                <option value="">-- Pilih Tujuan --</option>
+                                                <option value="Sertifikasi">Sertifikasi</option>
+                                                <option value="Sertifiksasi Ulang">Sertifiksasi Ulang</option>
+                                                <option value="Pengakuan Kompetensi Terkini (PKT)">Pengakuan Kompetensi Terkini (PKT)</option>
+                                                <option value="Rekognisi Pembelajaran Lampau">Rekognisi Pembelajaran Lampau</option>
+                                                <option value="Lainnya">Lainnya</option>
+                                            </select>
+                                            <small class="form-text text-muted">Pilih tujuan sertifikasi sesuai dengan pengalaman yang anda miliki</small>
+                                        </div>
+                                    </div>
                                 </div>
                                 <hr>
 

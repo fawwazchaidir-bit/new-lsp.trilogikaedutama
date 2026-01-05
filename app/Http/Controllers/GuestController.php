@@ -135,6 +135,8 @@ class GuestController extends Controller
         
         // Validate program/schema selection
         $schemaId = $request->input('schema_id');
+        $tujuanAssessment = $request->input('tujuan_assessment');
+        
         if ($schemaId) {
             // Create data sertifikasi if program is selected
             DataSertifikasi::updateOrCreate(
@@ -142,7 +144,7 @@ class GuestController extends Controller
                 [
                     'schema_id' => $schemaId,
                     'status' => 'daftar',
-                    'tujuan' => 'Mengikuti sertifikasi'
+                    'tujuan' => $tujuanAssessment ?? 'Sertifikasi'
                 ]
             );
         }
@@ -210,9 +212,24 @@ class GuestController extends Controller
 
                 Storage::disk('public')->put($path, $imageData);
 
-                // Update signature path in userData
-                $userData->signature_path = $path;
+                // Add signature path to validate array
+                $validate['signature_path'] = $path;
             }
+        }
+
+        // Update program and tujuan if changed
+        $schemaId = $request->input('schema_id');
+        $tujuanAssessment = $request->input('tujuan_assessment');
+        
+        if ($schemaId) {
+            DataSertifikasi::updateOrCreate(
+                ['user_id' => auth()->user()->id],
+                [
+                    'schema_id' => $schemaId,
+                    'tujuan' => $tujuanAssessment ?? 'Sertifikasi',
+                    'status' => 'daftar'
+                ]
+            );
         }
 
         $userData->update($validate);

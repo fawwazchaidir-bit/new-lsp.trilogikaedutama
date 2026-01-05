@@ -53,6 +53,20 @@
                                             <small class="form-text text-muted">Anda bisa mengubah pilihan program sertifikasi</small>
                                         </div>
                                     </div>
+                                    <div class="col-md-12">
+                                        <div class="form-group">
+                                            <label for="tujuan_assessment"><strong>Tujuan Assessment</strong> <span class="text-danger">*</span></label>
+                                            <select id="tujuan_assessment" name="tujuan_assessment" class="form-control" required>
+                                                <option value="">-- Pilih Tujuan --</option>
+                                                <option value="Sertifikasi" {{ ($dataSertifikasi->tujuan ?? '') == 'Sertifikasi' ? 'selected' : '' }}>Sertifikasi</option>
+                                                <option value="Sertifiksasi Ulang" {{ ($dataSertifikasi->tujuan ?? '') == 'Sertifiksasi Ulang' ? 'selected' : '' }}>Sertifiksasi Ulang</option>
+                                                <option value="Pengakuan Kompetensi Terkini (PKT)" {{ ($dataSertifikasi->tujuan ?? '') == 'Pengakuan Kompetensi Terkini (PKT)' ? 'selected' : '' }}>Pengakuan Kompetensi Terkini (PKT)</option>
+                                                <option value="Rekognisi Pembelajaran Lampau" {{ ($dataSertifikasi->tujuan ?? '') == 'Rekognisi Pembelajaran Lampau' ? 'selected' : '' }}>Rekognisi Pembelajaran Lampau</option>
+                                                <option value="Lainnya" {{ ($dataSertifikasi->tujuan ?? '') == 'Lainnya' ? 'selected' : '' }}>Lainnya</option>
+                                            </select>
+                                            <small class="form-text text-muted">Pilih tujuan sertifikasi sesuai dengan pengalaman yang anda miliki</small>
+                                        </div>
+                                    </div>
                                 </div>
                                 <hr>
 

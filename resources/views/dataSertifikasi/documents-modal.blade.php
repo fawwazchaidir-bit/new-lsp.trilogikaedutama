@@ -24,7 +24,9 @@
                                 <td>
                                     <strong>{{ $doc['label'] }}</strong>
                                     @if ($doc['exists'] && $doc['id'])
-                                        <br><small><a href="{{ route('download.document', $doc['id']) }}" target="_blank" class="text-muted"><i class="bi bi-download"></i> View Document</a></small>
+                                        <br><small><a href="{{ route('download.document', $doc['id']) }}" target="_blank" class="text-primary"><i class="bi bi-download"></i> View Document</a></small>
+                                    @else
+                                        <br><small class="text-muted"><i class="bi bi-download"></i> View Document (Belum diupload)</small>
                                     @endif
                                 </td>
                                 <td class="text-center">

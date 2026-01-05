@@ -395,8 +395,8 @@
 
     <!-- Pendaftaran Sertifikasi -->
     <div class="col-12 col-md-6 col-lg-4">
-        <div class="card apl-card">
-            <a href="{{ route('all.sertifikasi') }}">
+        <div class="card apl-card" style="opacity: 0.6; pointer-events: none; cursor: not-allowed;">
+            <a href="{{ route('all.sertifikasi') }}" style="pointer-events: none;">
                 <div class="card-body text-center py-5">
                     <div class="card-icon text-warning">
                         <i class="bi bi-certificate"></i>
@@ -409,9 +409,7 @@
                         @elseif($sertifikasiStatus === 'daftar' || $sertifikasiStatus === 'proses')
                             <span class="badge bg-warning text-dark">⏱ Menunggu</span>
                         @else
-                            <small class="text-warning">
-                                <i class="bi bi-arrow-right"></i> Lanjutkan
-                            </small>
+                            <span class="badge bg-secondary">Tidak Tersedia</span>
                         @endif
                     </div>
                 </div>
