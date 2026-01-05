@@ -3,8 +3,9 @@
     <div class="card">
         <div class="card-header">
             <h4 class="card-title">Daftar Data Sertifikasi</h4>
-            <!-- <button class="btn btn-success mt-2" data-bs-toggle="modal" data-bs-target="#inlineForm">Tambah</button> -->
-            <a href="#" class="btn btn-success mt-2">Tambah</a>
+            <a href="{{ route('apl.manual.create') }}" class="btn btn-success mt-2">
+                <i class="bi bi-plus-circle me-1"></i> Tambah Data APL Manual
+            </a>
         </div>
         <div class="card-content">
             <!-- table head dark -->

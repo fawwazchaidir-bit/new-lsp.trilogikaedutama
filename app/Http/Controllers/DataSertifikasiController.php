@@ -7,11 +7,19 @@ use App\Models\DataSertifikasi;
 use App\Models\Schema;
 use App\Models\User;
 use App\Models\UserData;
+use App\Models\Province;
+use App\Models\Regency;
+use App\Models\District;
+use App\Models\Village;
+use App\Models\BuktiPersyaratan;
 use Barryvdh\DomPDF\Facade\Pdf;
 use Illuminate\Contracts\Encryption\DecryptException;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Crypt;
+use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\HtmlString;
+use Carbon\Carbon;
 
 class DataSertifikasiController extends Controller
 {
@@ -154,5 +162,136 @@ class DataSertifikasiController extends Controller
         $pdf = Pdf::loadView('dataSertifikasi.pdf', compact(['schema', 'user', 'dataSertif','dataKerja']));
         return $pdf->stream();
         // return view('dataSertifikasi.pdf', compact('data'));
+    }
+
+    /**
+     * Show form for admin to manually create APL data
+     */
+    public function createManual()
+    {
+        $provinces = Province::pluck('name', 'id');
+        $schemas = Schema::where('status', 'active')->get();
+        return view('dataSertifikasi.create-manual', compact('provinces', 'schemas'));
+    }
+
+    /**
+     * Store manually created APL data by admin
+     */
+    public function storeManual(Request $request)
+    {
+        // Validate all data
+        $request->validate([
+            // User credentials
+            'name' => 'required|string|max:255',
+            'email' => 'required|email|unique:users,email',
+            'password' => 'required|min:6',
+            
+            // Personal data
+            'nama' => 'required|string',
+            'alamat' => 'required|string',
+            'telepon' => 'required|string',
+            'nik' => 'required|string|unique:user_data,nik',
+            'provinsi' => 'required',
+            'kabupaten' => 'required',
+            'kecamatan' => 'required',
+            'kalurahan' => 'required',
+            'kode_pos' => 'required|string',
+            'pendidikan' => 'required|string',
+            'nama_sekolah' => 'required|string',
+            'jenis_kelamin' => 'required|in:Laki-laki,Perempuan',
+            'tempat_lahir' => 'required|string',
+            'tanggal_lahir' => 'required|date',
+            'warga_negara' => 'required|string',
+            
+            // Work data
+            'nama_institusi' => 'nullable|string',
+            'jabatan' => 'nullable|string',
+            'alamat_kantor' => 'nullable|string',
+            'tlp_kantor' => 'nullable|string',
+            'kode_pos_kantor' => 'nullable|string',
+            'fax_kantor' => 'nullable|string',
+            'email_kantor' => 'nullable|email',
+            
+            // Documents
+            'ijazah' => 'nullable|mimes:pdf,jpg,png|max:1024',
+            'sk_kerja' => 'nullable|mimes:pdf,jpg,png|max:1024',
+            'ktp' => 'nullable|mimes:pdf,jpg,png|max:1024',
+            'foto' => 'nullable|mimes:pdf,jpg,png|max:1024',
+            'cv' => 'nullable|mimes:pdf,jpg,png|max:1024',
+            
+            // Certification
+            'schema_id' => 'required|exists:schemas,id',
+            'tujuan' => 'required|string',
+        ]);
+
+        // Create user account
+        $user = User::create([
+            'name' => $request->name,
+            'email' => $request->email,
+            'password' => Hash::make($request->password),
+            'email_verified_at' => now(),
+        ]);
+
+        // Assign guest role
+        $user->assignRole('guest');
+
+        // Create user personal data
+        UserData::create([
+            'user_id' => $user->id,
+            'nama' => $request->nama,
+            'alamat' => $request->alamat,
+            'telepon' => $request->telepon,
+            'nik' => $request->nik,
+            'provinsi' => $request->provinsi,
+            'kabupaten' => $request->kabupaten,
+            'kecamatan' => $request->kecamatan,
+            'kalurahan' => $request->kalurahan,
+            'kode_pos' => $request->kode_pos,
+            'pendidikan' => $request->pendidikan,
+            'nama_sekolah' => $request->nama_sekolah,
+            'jenis_kelamin' => $request->jenis_kelamin,
+            'tempat_lahir' => $request->tempat_lahir,
+            'tanggal_lahir' => $request->tanggal_lahir,
+            'warga_negara' => $request->warga_negara,
+        ]);
+
+        // Create work data
+        DataPekerjaan::create([
+            'user_id' => $user->id,
+            'nama_institusi' => $request->nama_institusi,
+            'jabatan' => $request->jabatan,
+            'alamat_kantor' => $request->alamat_kantor,
+            'tlp_kantor' => $request->tlp_kantor,
+            'kode_pos_kantor' => $request->kode_pos_kantor,
+            'fax_kantor' => $request->fax_kantor,
+            'email_kantor' => $request->email_kantor,
+        ]);
+
+        // Upload documents
+        $documentTypes = ['ijazah', 'sk_kerja', 'ktp', 'foto', 'cv'];
+        foreach ($documentTypes as $type) {
+            if ($request->hasFile($type)) {
+                $file = $request->file($type);
+                $fileName = Carbon::now()->format('YmdHis') . '_' . $file->getClientOriginalName();
+                $path = Storage::disk('private')->putFileAs('bukti_persyaratan/' . $type, $file, $fileName);
+                
+                BuktiPersyaratan::create([
+                    'user_id' => $user->id,
+                    'path' => $path,
+                    'type' => $type,
+                ]);
+            }
+        }
+
+        // Create certification registration
+        DataSertifikasi::create([
+            'user_id' => $user->id,
+            'schema_id' => $request->schema_id,
+            'tujuan' => $request->tujuan,
+            'status' => 'daftar',
+        ]);
+
+        return redirect()->route('data-sertifikasi.index')
+            ->with('success', 'Data APL berhasil ditambahkan secara manual');
     }
 }

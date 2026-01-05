@@ -79,6 +79,7 @@ Route::middleware('auth')->group(function () {
     Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
 
+    Route::get('/apl', [GuestController::class, 'index'])->name('apl.index');
     Route::get('/apl-01', [GuestController::class, 'index'])->name('apl-01.index');
     Route::get('/from-app', [GuestController::class, 'formApp'])->name('form.app');
     Route::post('/form-app', [GuestController::class, 'formAppStore'])->name('form.app.store');
@@ -128,6 +129,10 @@ Route::middleware(['auth', 'role:admin'])->group(function () {
     Route::patch('/admin/update_status_sertifikasi', [DataSertifikasiController::class, 'updateStatus'])->name('update_status_sertifikasi');
     Route::get('/admin/getDataSertifikasi', [DataSertifikasiController::class, 'getDataSertifikasi'])->name('getdataSertifikasi');
     Route::get('/admin/downloadPdf/{id}', [DataSertifikasiController::class, 'downloadPdf'])->name('sertifikasi.pdf');
+    
+    // Admin Manual APL Entry
+    Route::get('/admin/apl-manual/create', [DataSertifikasiController::class, 'createManual'])->name('apl.manual.create');
+    Route::post('/admin/apl-manual/store', [DataSertifikasiController::class, 'storeManual'])->name('apl.manual.store');
 
     Route::get('/admin/unit-kompetensi/{schemaId}', [UnitKompetensiController::class, 'index'])->name('unit-kompetensi.index');
     Route::resource('/admin/unit-kompetensi', UnitKompetensiController::class)->except('index');
