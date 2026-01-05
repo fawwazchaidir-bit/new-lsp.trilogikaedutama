@@ -29,6 +29,7 @@ class DataSertifikasiController extends Controller
     public function index()
     {
         $datas = User::select(
+            'users.id as user_id',
             'users.*',
             'schemas.judul as judul_schema',
             'schemas.nomor as nomor_schema',
@@ -293,5 +294,81 @@ class DataSertifikasiController extends Controller
 
         return redirect()->route('data-sertifikasi.index')
             ->with('success', 'Data APL berhasil ditambahkan secara manual');
+    }
+
+    /**
+     * Get user documents for admin review
+     */
+    public function getUserDocuments(Request $request)
+    {
+        try {
+            $userId = $request->input('userId');
+            \Log::info('getUserDocuments called with userId: ' . $userId);
+            
+            if (!$userId) {
+                \Log::error('userId is empty!');
+                return redirect()->back()->with('error', 'User ID tidak ditemukan');
+            }
+
+            $documents = BuktiPersyaratan::where('user_id', $userId)->get();
+            $userData = UserData::where('user_id', $userId)->first();
+
+            \Log::info('Found ' . count($documents) . ' documents for user ' . $userId);
+
+            if (!$userData) {
+                \Log::error('UserData not found for user ' . $userId);
+                return redirect()->back()->with('error', 'Data pengguna tidak ditemukan');
+            }
+
+            $documentTypes = [
+                'ijazah' => 'Copy Ijazah Terakhir',
+                'sk_kerja' => 'Surat Pengalaman Kerja minimal 2 tahun',
+                'ktp' => 'Copy KTP',
+                'foto' => 'Pas Foto 3x4 sebanyak 3 (tiga) lembar',
+                'cv' => 'CV (Curriculum Vitae)'
+            ];
+
+            $result = [];
+            foreach ($documentTypes as $type => $label) {
+                $doc = $documents->firstWhere('type', $type);
+                $result[] = [
+                    'type' => $type,
+                    'label' => $label,
+                    'status' => $doc ? $doc->status : 'tidak_ada',
+                    'path' => $doc ? $doc->path : null,
+                    'id' => $doc ? $doc->id : null,
+                    'exists' => $doc ? true : false,
+                ];
+            }
+
+            return view('dataSertifikasi.documents-modal', [
+                'user_name' => $userData->nama ?? 'Unknown',
+                'documents' => $result
+            ]);
+        } catch (\Exception $e) {
+            \Log::error('Error in getUserDocuments: ' . $e->getMessage());
+            return redirect()->back()->with('error', 'Error: ' . $e->getMessage());
+        }
+    }
+
+    /**
+     * Update document status (approve/reject)
+     */
+    public function updateDocumentStatus(Request $request)
+    {
+        $request->validate([
+            'document_id' => 'required|exists:bukti_persyaratans,id',
+            'status' => 'required|in:memenuhi_syarat,tidak_memenuhi_syarat',
+        ]);
+
+        try {
+            $document = BuktiPersyaratan::findOrFail($request->document_id);
+            $document->status = $request->status;
+            $document->save();
+
+            return redirect()->route('data-sertifikasi.index')->with('success', 'Status dokumen berhasil diperbarui');
+        } catch (\Exception $e) {
+            return redirect()->route('data-sertifikasi.index')->with('error', 'Error: ' . $e->getMessage());
+        }
     }
 }

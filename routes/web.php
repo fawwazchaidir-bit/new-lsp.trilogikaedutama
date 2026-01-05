@@ -92,7 +92,6 @@ Route::middleware('auth')->group(function () {
     // Route::get('/berkas',[GuestController::class,'berkas'])->name('berkas');
     // Route::post('/berkas',[GuestController::class,'berkasStore'])->name('berkas.store');
     // Route::patch('/berkas/{buktiPersyaratan}',[GuestController::class,'berkasUpdate'])->name('berkas.update');
-    Route::get('/programs/{program}/edit', [ProgramController::class, 'edit'])->name('program.edit');
 
     Route::get('/daftar-sertifikasi', [GuestController::class, 'allSertifikasi'])->name('all.sertifikasi');
     Route::get('/show-sertifikasi/{id}', [GuestController::class, 'showSertifikasi'])->name('show.sertifikasi');
@@ -125,14 +124,18 @@ Route::middleware(['auth', 'role:admin'])->group(function () {
     Route::resource('/admin/schema', SchemaController::class);
     // END SCHEMA
 
-    Route::resource('/admin/data-sertifikasi', DataSertifikasiController::class);
-    Route::patch('/admin/update_status_sertifikasi', [DataSertifikasiController::class, 'updateStatus'])->name('update_status_sertifikasi');
-    Route::get('/admin/getDataSertifikasi', [DataSertifikasiController::class, 'getDataSertifikasi'])->name('getdataSertifikasi');
-    Route::get('/admin/downloadPdf/{id}', [DataSertifikasiController::class, 'downloadPdf'])->name('sertifikasi.pdf');
+    // Admin Document Review - Place before resource route
+    Route::post('/admin/get-user-documents', [DataSertifikasiController::class, 'getUserDocuments'])->name('get.user.documents');
+    Route::post('/admin/update-document-status', [DataSertifikasiController::class, 'updateDocumentStatus'])->name('update.document.status');
     
     // Admin Manual APL Entry
     Route::get('/admin/apl-manual/create', [DataSertifikasiController::class, 'createManual'])->name('apl.manual.create');
     Route::post('/admin/apl-manual/store', [DataSertifikasiController::class, 'storeManual'])->name('apl.manual.store');
+
+    Route::resource('/admin/data-sertifikasi', DataSertifikasiController::class);
+    Route::patch('/admin/update_status_sertifikasi', [DataSertifikasiController::class, 'updateStatus'])->name('update_status_sertifikasi');
+    Route::get('/admin/getDataSertifikasi', [DataSertifikasiController::class, 'getDataSertifikasi'])->name('getdataSertifikasi');
+    Route::get('/admin/downloadPdf/{id}', [DataSertifikasiController::class, 'downloadPdf'])->name('sertifikasi.pdf');
 
     Route::get('/admin/unit-kompetensi/{schemaId}', [UnitKompetensiController::class, 'index'])->name('unit-kompetensi.index');
     Route::resource('/admin/unit-kompetensi', UnitKompetensiController::class)->except('index');
@@ -140,8 +143,6 @@ Route::middleware(['auth', 'role:admin'])->group(function () {
     Route::get('/admin/get-user', [UserController::class, 'getUsers'])->name('getUsers');
     Route::resource('/admin/user', UserController::class);
 
-    Route::get('/admin/pesan-program', [PesanProgramController::class, 'index'])->name('pesan.program.index');
-    Route::resource('/admin/pesan-program', PesanProgramController::class);
     Route::patch('/admin/pesan-program/update-status/{pesanProgram}', [PesanProgramController::class, 'updateStatus'])->name('pesan-program.update-status');
 
     Route::resource('admin/partner', PartnerController::class);

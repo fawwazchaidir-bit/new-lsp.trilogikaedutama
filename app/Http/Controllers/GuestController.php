@@ -23,7 +23,36 @@ class GuestController extends Controller
 
     public function index()
     {
-        return view('guest.apl_01.index');
+        // Get all progress data for guest
+        $userId = auth()->user()->id;
+        
+        // Check form app status
+        $userData = UserData::where('user_id', $userId)->first();
+        $formAppStatus = $userData ? 'selesai' : 'belum';
+        
+        // Check bukti persyaratan status
+        $buktiPersyaratan = BuktiPersyaratan::where('user_id', $userId)->get();
+        $buktiPerlu = ['ijazah', 'sk_kerja', 'ktp', 'foto', 'cv'];
+        $buktiSelesai = $buktiPersyaratan->count();
+        $buktiStatus = ($buktiSelesai >= 3) ? 'selesai' : 'proses';
+        
+        // Check sertifikasi status
+        $dataSertifikasi = DataSertifikasi::where('user_id', $userId)->first();
+        $sertifikasiStatus = $dataSertifikasi ? ($dataSertifikasi->status ?? 'proses') : 'belum';
+        
+        // Get schema data for peserta
+        $schemas = Schema::where('status', 'active')->get();
+        
+        return view('guest.apl_01.index', compact([
+            'formAppStatus', 
+            'buktiStatus', 
+            'buktiSelesai',
+            'buktiPerlu',
+            'sertifikasiStatus',
+            'dataSertifikasi',
+            'userData',
+            'schemas'
+        ]));
     }
     public function formApp()
     {

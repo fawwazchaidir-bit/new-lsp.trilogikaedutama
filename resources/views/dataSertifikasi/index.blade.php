@@ -1,5 +1,31 @@
 @extends('layouts.admin.main')
 @section('content')
+    @if ($errors->any())
+        <div class="alert alert-danger alert-dismissible fade show" role="alert">
+            <h5 class="alert-heading">Error!</h5>
+            <ul class="mb-0">
+                @foreach ($errors->all() as $error)
+                    <li>{{ $error }}</li>
+                @endforeach
+            </ul>
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+    @endif
+    
+    @if (session('error'))
+        <div class="alert alert-danger alert-dismissible fade show" role="alert">
+            {{ session('error') }}
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+    @endif
+
+    @if (session('success'))
+        <div class="alert alert-success alert-dismissible fade show" role="alert">
+            {{ session('success') }}
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+    @endif
+
     <div class="card">
         <div class="card-header">
             <h4 class="card-title">Daftar Data Sertifikasi</h4>
@@ -37,8 +63,13 @@
                                             class="btn {{ $data->status == 'tidak diterima' ? 'btn-success' : 'btn-secondary' }}">Tidak
                                             Diterima</a>
                                     </div>
-                                    <a href="#" class="btn btn-primary" data-bs-toggle="modal"
-                                    data-bs-target="#exampleModalCenter">Berkas</a>
+                                    <form action="{{ route('get.user.documents') }}" method="POST" style="display:inline;">
+                                        @csrf
+                                        <input type="hidden" name="userId" value="{{ $data->user_id }}">
+                                        <button type="submit" class="btn btn-primary" title="User ID: {{ $data->user_id }}">
+                                            <i class="bi bi-file-earmark-check me-1"></i> Berkas
+                                        </button>
+                                    </form>
                                     {{-- @if ($data->status == 'daftar')
                             <a href="#" class="btn icon btn-secondary updateStatusBtn" data-id={{ $data->id }}><i class="bi bi-square"></i> Rekomendasi</a>
                             @elseif ($data->status == 'diterima')
@@ -63,8 +94,50 @@
     </div>
 
     <!-- Vertically Centered modal Modal -->
-    <div class="modal fade" id="exampleModalCenter" tabindex="-1" role="dialog" aria-labelledby="exampleModalCenterTitle"
+    <div class="modal fade" id="documentsModal" tabindex="-1" role="dialog" aria-labelledby="documentsModalTitle"
         aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-lg modal-dialog-scrollable" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="documentsModalTitle">
+                        <i class="bi bi-file-earmark-check me-2"></i> Validasi Dokumen Persyaratan
+                    </h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <div id="documentsLoading" class="text-center">
+                        <div class="spinner-border" role="status">
+                            <span class="visually-hidden">Loading...</span>
+                        </div>
+                    </div>
+                    <div id="documentsContent" style="display:none;">
+                        <h6 class="mb-3" id="userName"></h6>
+                        <div class="table-responsive">
+                            <table class="table table-hover">
+                                <thead class="bg-light">
+                                    <tr>
+                                        <th style="width: 35%;">Bukti Persyaratan</th>
+                                        <th style="width: 20%;" class="text-center">Ada</th>
+                                        <th style="width: 25%;" class="text-center">Memenuhi Syarat</th>
+                                        <th style="width: 20%;" class="text-center">Tidak Memenuhi</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="documentsList">
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Tutup</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Example modal (keep for compatibility) -->
+    <div class="modal fade" id="exampleModalCenter" tabindex="-1" role="dialog" aria-labelledby="exampleModalCenterTitle"
+        aria-hidden="true" style="display:none;">
         <div class="modal-dialog modal-dialog-centered modal-dialog-centered modal-dialog-scrollable" role="document">
             <div class="modal-content">
                 <div class="modal-header">
@@ -118,7 +191,7 @@
                         console.log(response);
                         location.reload();
                     }
-                });
+                })
             })
         });
     </script>
