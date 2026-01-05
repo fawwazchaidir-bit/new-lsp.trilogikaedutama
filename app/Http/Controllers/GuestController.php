@@ -102,16 +102,36 @@ class GuestController extends Controller
         ]);
         
         // Process signature
-        if ($request->has('signature')) {
-            $signature = $request->input('signature');
-            // Convert data URL to file
-            if (strpos($signature, 'data:image') === 0) {
-                $image_data = base64_decode(preg_replace('#^data:image/\w+;base64,#i', '', $signature));
-                $filename = 'signature_' . auth()->user()->id . '_' . time() . '.png';
-                Storage::disk('public')->put('signatures/' . $filename, $image_data);
-                $validate['signature_path'] = 'signatures/' . $filename;
+        // if ($request->has('signature')) {
+        //     $signature = $request->input('signature');
+        //     // Convert data URL to file
+        //     if (strpos($signature, 'data:image') === 0) {
+        //         $image_data = base64_decode(preg_replace('#^data:image/\w+;base64,#i', '', $signature));
+        //         $filename = 'signature_' . auth()->user()->id . '_' . time() . '.png';
+        //         Storage::disk('public')->put('signatures/' . $filename, $image_data);
+        //         $validate['signature_path'] = 'signatures/' . $filename;
+        //     }
+        // }
+
+        // ======================
+            $signaturePath = null;
+
+            if ($request->filled('signature')) {
+                $signature = $request->signature;
+
+                if (Str::startsWith($signature, 'data:image')) {
+                    $imageData = base64_decode(
+                        preg_replace('#^data:image/\w+;base64,#i', '', $signature)
+                    );
+
+                    $filename = 'signature_' . auth()->id() . '_' . time() . '.png';
+                    $path = 'signatures/' . $filename;
+
+                    Storage::disk('public')->put($path, $imageData);
+
+                    $signaturePath = $path;
+                }
             }
-        }
         
         // Validate program/schema selection
         $schemaId = $request->input('schema_id');
@@ -130,6 +150,7 @@ class GuestController extends Controller
         $validate['user_id'] = auth()->user()->id;
         $validate2['user_id'] = auth()->user()->id;
         
+        $validate['signature_path'] = $signaturePath;
         UserData::create($validate);
         DataPekerjaan::create($validate2);
         return redirect('dashboard')->with('success', 'Data anda berhasil di simpan');
@@ -156,6 +177,8 @@ class GuestController extends Controller
             'tanggal_lahir' => 'required',
             'warga_negara' => 'required',
         ]);
+
+
         $validate2 = $request->validate([
             'jabatan' => 'nullable|string',
             'nama_institusi' => 'nullable|string',
@@ -166,6 +189,31 @@ class GuestController extends Controller
             'email_kantor' => 'nullable|string',
 
         ]);
+
+        // coba start
+        if ($request->filled('signature')) {
+            if (Str::startsWith($request->signature, 'data:image')) {
+
+                // hapus signature lama jika ada
+                if ($userData->signature_path &&
+                    Storage::disk('public')->exists($userData->signature_path)) {
+                    Storage::disk('public')->delete($userData->signature_path);
+                }
+
+                $imageData = base64_decode(
+                    preg_replace('#^data:image/\w+;base64,#i', '', $request->signature)
+                );
+
+                $filename = 'signature_' . auth()->id() . '_' . time() . '.png';
+                $path = 'signatures/' . $filename;
+
+                Storage::disk('public')->put($path, $imageData);
+
+                $validate['signature_path'] = $path;
+            }
+        }
+        // coba end
+
         $userData->update($validate);
         $dataPekerjaan->update($validate2);
         return redirect('dashboard')->with('success', 'Data Anda berhasil di update');

@@ -44,7 +44,8 @@
                 </ul>
             </div>
             @endif
-            <form action="{{ route('form.app.store') }}" method="POST">
+            {{-- <form action="{{ route('form.app.store') }}" method="POST"> --}}
+            <form id="applicationForm" action="{{ route('form.app.store') }}" method="POST">
                 @csrf
                 <div class="row">
                     <div class="col-lg-10">
@@ -469,16 +470,31 @@
             }
 
             // Validate signature before form submit
-            document.addEventListener('submit', function(e) {
-                if (e.target.tagName === 'FORM') {
-                    const signatureInput = document.getElementById('signature');
-                    if (!signatureInput.value || signatureInput.value.trim() === '') {
-                        e.preventDefault();
-                        alert('Mohon tanda tangani di area tanda tangan sebelum menyimpan');
-                        return false;
-                    }
+            // document.addEventListener('submit', function(e) {
+            //     if (e.target.tagName === 'FORM') {
+            //         const signatureInput = document.getElementById('signature');
+            //         if (!signatureInput.value || signatureInput.value.trim() === '') {
+            //             e.preventDefault();
+            //             alert('Mohon tanda tangani di area tanda tangan sebelum menyimpan');
+            //             return false;
+            //         }
+            //     }
+            // }, true);
+
+            // coba start
+            // document.querySelector('form').addEventListener('submit', function (e) {
+            document.getElementById('applicationForm').addEventListener('submit', function (e) {
+                if (!signaturePad || signaturePad.isEmpty()) {
+                    e.preventDefault();
+                    alert('Mohon tanda tangani di area tanda tangan sebelum menyimpan');
+                    return false;
                 }
-            }, true);
+
+                // PAKSA simpan signature saat submit
+                const signatureData = signaturePad.toDataURL('image/png');
+                document.getElementById('signature').value = signatureData;
+            });
+            // coba end
         </script>
         {{-- <script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script> --}}
         {{-- <script>

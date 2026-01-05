@@ -26,6 +26,7 @@ class UserData extends Model
         'tanggal_lahir',
         'warga_negara',
         'nik',
+        'signature_path'
     ];
 
     public function user(){
