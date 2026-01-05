@@ -141,8 +141,7 @@ class DataSertifikasiController extends Controller
         $dataSertif = DataSertifikasi::find($id);
         $schema = Schema::with('unitKompetensis')->find($dataSertif->schema_id);
         $dataKerja = DataPekerjaan::where('user_id', $dataSertif->user_id)->first();
-        // $user = UserData::where('user_id',$dataSertif->user_id)->first();
-        // dd($schema);
+        
         $user = UserData::select(
             'user_data.*',
             'provinces.name as provinsi',
@@ -150,7 +149,6 @@ class DataSertifikasiController extends Controller
             'districts.name as kecamatan',
             'villages.name as kalurahan',
             'users.email as email',
-
         )
             ->join('provinces', 'user_data.provinsi', '=', 'provinces.id')
             ->join('regencies', 'user_data.kabupaten', '=', 'regencies.id')
@@ -159,10 +157,31 @@ class DataSertifikasiController extends Controller
             ->join('users', 'user_data.user_id', '=', 'users.id')
             ->where('user_id', $dataSertif->user_id)
             ->first();
-        // dd($user);
-        $pdf = Pdf::loadView('dataSertifikasi.pdf', compact(['schema', 'user', 'dataSertif','dataKerja']));
+        
+        // Get documents
+        $documents = BuktiPersyaratan::where('user_id', $dataSertif->user_id)->get();
+        $documentTypes = [
+            'ijazah' => 'Copy Ijazah Terakhir',
+            'sk_kerja' => 'Surat Pengalaman Kerja minimal 2 tahun',
+            'ktp' => 'Copy KTP',
+            'foto' => 'Pas Foto 3x4 sebanyak 3 (tiga) lembar',
+            'cv' => 'CV (Curriculum Vitae)'
+        ];
+
+        $buktiDocs = [];
+        foreach ($documentTypes as $type => $label) {
+            $doc = $documents->firstWhere('type', $type);
+            $buktiDocs[] = [
+                'label' => $label,
+                'status' => $doc ? $doc->status : 'tidak_ada',
+            ];
+        }
+
+        // Get admin info (user yang login/generate PDF)
+        $adminName = auth()->user()->name ?? 'Admin LSP';
+        
+        $pdf = Pdf::loadView('dataSertifikasi.pdf', compact(['schema', 'user', 'dataSertif','dataKerja', 'buktiDocs', 'adminName']));
         return $pdf->stream();
-        // return view('dataSertifikasi.pdf', compact('data'));
     }
 
     /**
@@ -369,6 +388,31 @@ class DataSertifikasiController extends Controller
             return redirect()->route('data-sertifikasi.index')->with('success', 'Status dokumen berhasil diperbarui');
         } catch (\Exception $e) {
             return redirect()->route('data-sertifikasi.index')->with('error', 'Error: ' . $e->getMessage());
+        }
+    }
+
+    /**
+     * View document file inline (not download)
+     */
+    public function downloadDocument($documentId)
+    {
+        try {
+            $document = BuktiPersyaratan::findOrFail($documentId);
+            
+            // Check if user is authorized (admin or owner)
+            if (auth()->user()->id != $document->user_id && !auth()->user()->hasRole('admin')) {
+                abort(403, 'Unauthorized access');
+            }
+
+            $path = $document->path;
+            if (!Storage::disk('private')->exists($path)) {
+                abort(404, 'File not found');
+            }
+
+            // View inline instead of download
+            return Storage::disk('private')->response($path);
+        } catch (\Exception $e) {
+            abort(404, 'File not found: ' . $e->getMessage());
         }
     }
 }

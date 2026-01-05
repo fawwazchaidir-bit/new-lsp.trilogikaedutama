@@ -297,41 +297,23 @@
                 <td><b>Memenuhi Syarat</b></td>
                 <td><b>Tidak Memenuhi Syarat</b></td>
             </tr>
+            @foreach ($buktiDocs as $index => $doc)
             <tr>
-                <td>1</td>
-                <td>Copy Ijazah Terakhir</td>
-                <td style="text-align: center"><input type="checkbox"></td>
-                <td style="text-align: center"><input type="checkbox"></td>
-                <td></td>
+                <td>{{ $index + 1 }}</td>
+                <td>{{ $doc['label'] }}</td>
+                <td style="text-align: center">
+                    <input type="checkbox" {{ $doc['status'] === 'memenuhi_syarat' ? 'checked' : '' }} disabled>
+                </td>
+                <td style="text-align: center">
+                    <input type="checkbox" {{ $doc['status'] === 'tidak_memenuhi_syarat' ? 'checked' : '' }} disabled>
+                </td>
+                <td style="text-align: center">
+                    @if ($doc['status'] === 'tidak_ada')
+                        ✓
+                    @endif
+                </td>
             </tr>
-            <tr>
-                <td>2</td>
-                <td>Surat keterangan pengalaman kerja minimal 2 tahun di bidangnya</td>
-                <td style="text-align: center"><input type="checkbox"></td>
-                <td style="text-align: center"><input type="checkbox"></td>
-                <td></td>
-            </tr>
-            <tr>
-                <td>3</td>
-                <td>Copy KTP</td>
-                <td style="text-align: center"><input type="checkbox"></td>
-                <td style="text-align: center"><input type="checkbox"></td>
-                <td></td>
-            </tr>
-            <tr>
-                <td>4</td>
-                <td>Pas Foto 3 x 4 sebanyak 3 (tiga) lembar</td>
-                <td style="text-align: center"><input type="checkbox"></td>
-                <td style="text-align: center"><input type="checkbox"></td>
-                <td></td>
-            </tr>
-            <tr>
-                <td>5</td>
-                <td>CV (Curriculum Vitae)</td>
-                <td style="text-align: center"><input type="checkbox"></td>
-                <td style="text-align: center"><input type="checkbox"></td>
-                <td></td>
-            </tr>
+            @endforeach
 
     </div>
     <div class="page-break"></div>
@@ -353,7 +335,7 @@
             </tr>
             <tr>
                 <td width="20%">Nama</td>
-                <td width="30%"></td>
+                <td width="30%"><b>{{ $user->nama ?? '-' }}</b></td>
             </tr>
             <tr>
                 <td>Tanda Tangan</td>
@@ -365,7 +347,7 @@
             </tr>
             <tr>
                 <td>Nama</td>
-                <td></td>
+                <td><b>{{ $adminName ?? '-' }}</b></td>
             </tr>
             <tr>
                 <td>Tanda Tangan</td>

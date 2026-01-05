@@ -127,6 +127,7 @@ Route::middleware(['auth', 'role:admin'])->group(function () {
     // Admin Document Review - Place before resource route
     Route::post('/admin/get-user-documents', [DataSertifikasiController::class, 'getUserDocuments'])->name('get.user.documents');
     Route::post('/admin/update-document-status', [DataSertifikasiController::class, 'updateDocumentStatus'])->name('update.document.status');
+    Route::get('/admin/download-document/{documentId}', [DataSertifikasiController::class, 'downloadDocument'])->name('download.document');
     
     // Admin Manual APL Entry
     Route::get('/admin/apl-manual/create', [DataSertifikasiController::class, 'createManual'])->name('apl.manual.create');

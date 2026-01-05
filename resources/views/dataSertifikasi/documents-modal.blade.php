@@ -23,8 +23,8 @@
                             <tr>
                                 <td>
                                     <strong>{{ $doc['label'] }}</strong>
-                                    @if ($doc['exists'] && $doc['path'])
-                                        <br><small><a href="/storage/{{ $doc['path'] }}" target="_blank" class="text-muted"><i class="bi bi-download"></i> View Document</a></small>
+                                    @if ($doc['exists'] && $doc['id'])
+                                        <br><small><a href="{{ route('download.document', $doc['id']) }}" target="_blank" class="text-muted"><i class="bi bi-download"></i> View Document</a></small>
                                     @endif
                                 </td>
                                 <td class="text-center">
