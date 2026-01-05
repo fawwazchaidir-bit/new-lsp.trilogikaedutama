@@ -11,7 +11,9 @@
             <div class="col-12 col-md-6 order-md-1 order-last">
                 <h3>Form Application 01 Permohonan Sertifikasi Kompetensi</h3>
                 <p class="text-subtitle text-muted">Rincian Data Pemohon Sertifikasi
-                    Pada bagian ini, cantumlan data pribadi, data pendidikan formal serta data pekerjaan anda pada saat ini.
+                    Pada bagian ini, upload bukti persyaratan dasar pemohon. seperti Copy Ijazah Terakhir, Surat keterangan pengalaman kerja
+minimal 2 tahun di bidangnya, Copy KTP, Pas Foto 3 x 4 sebanyak 3 (tiga)
+lembar, CV (Curriculum Vitae)
                     </p>
             </div>
         </div>
@@ -93,14 +95,14 @@
         </div>
     </div>
 </div>
-<div class="col-md-4">
+{{-- <div class="col-md-4">
     <div class="card">
         <div class="card-body">
             <div class="row">
             </div>
         </div>
     </div>
-</div>
+</div> --}}
 </div>
 </form>
 </section>
