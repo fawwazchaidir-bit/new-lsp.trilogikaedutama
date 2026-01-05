@@ -289,9 +289,9 @@
                                     </div>
 
                                     <div class="col-md-12 mt-3">
-                                        <div class="d-flex justify-content-end">
-                                            <input type="submit" class="btn btn-primary me-2" value="Simpan">
-                                            <button type="button" class="btn btn-primary">Next</button>
+                                        <div class="d-flex justify-content-end gap-2">
+                                            <input type="submit" class="btn btn-primary" value="Simpan">
+                                            <a href="{{ route('bukti.persyaratan') }}" class="btn btn-outline-primary">Next</a>
                                         </div>
                                     </div>
                                 </div>
