@@ -282,7 +282,7 @@
         </span>
     </div>
     
-    {{-- <div class="progress-item">
+    <div class="progress-item">
         <div class="progress-icon {{ $sertifikasiStatus }}">
             @if($sertifikasiStatus === 'diterima' || $sertifikasiStatus === 'selesai')
                 <i class="bi bi-check-circle"></i>
@@ -303,7 +303,7 @@
             @else ✗ Belum
             @endif
         </span>
-    </div> --}}
+    </div>
 </div>
 
 <!-- Panduan Langkah-Langkah -->
@@ -326,16 +326,16 @@
         </div>
     </div>
     
-    <div class="step-item">
+    {{-- <div class="step-item">
         <div class="step-number">3</div>
         <div class="step-content">
             <h5>Daftar Skema Sertifikasi</h5>
             <p>Pilih skema sertifikasi yang ingin Anda ikuti dan tentukan tujuan sertifikasi Anda. Admin akan meninjau dan mengkonfirmasi pendaftaran Anda.</p>
         </div>
-    </div>
+    </div> --}}
     
     <div class="step-item">
-        <div class="step-number">4</div>
+        <div class="step-number">3</div>
         <div class="step-content">
             <h5>Tunggu Konfirmasi Admin</h5>
             <p>Setelah Anda mengirimkan semua data, admin akan meninjau dokumen Anda. Status akan berubah menjadi "Diterima" atau "Tidak Diterima".</p>
@@ -394,7 +394,7 @@
     </div>
 
     <!-- Pendaftaran Sertifikasi -->
-    <div class="col-12 col-md-6 col-lg-4">
+    {{-- <div class="col-12 col-md-6 col-lg-4">
         <div class="card apl-card" style="opacity: 0.6; pointer-events: none; cursor: not-allowed;">
             <a href="{{ route('all.sertifikasi') }}" style="pointer-events: none;">
                 <div class="card-body text-center py-5">
@@ -415,7 +415,7 @@
                 </div>
             </a>
         </div>
-    </div>
+    </div> --}}
 </div>
 
 <!-- Summary Info -->
