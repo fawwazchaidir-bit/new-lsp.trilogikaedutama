@@ -282,7 +282,7 @@
         </span>
     </div>
     
-    <div class="progress-item">
+    {{-- <div class="progress-item">
         <div class="progress-icon {{ $sertifikasiStatus }}">
             @if($sertifikasiStatus === 'diterima' || $sertifikasiStatus === 'selesai')
                 <i class="bi bi-check-circle"></i>
@@ -303,7 +303,7 @@
             @else ✗ Belum
             @endif
         </span>
-    </div>
+    </div> --}}
 </div>
 
 <!-- Panduan Langkah-Langkah -->
