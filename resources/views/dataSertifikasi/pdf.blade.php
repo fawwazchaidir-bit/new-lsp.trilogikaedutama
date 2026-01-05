@@ -236,7 +236,7 @@
     </table>
     <div class="footer-red">
         <hr style="height:4px;border-width:0;background-color:rgb(29, 228, 145); ">
-        <div style="font-size: 0.7em;">LSP Pariwisata Indo Nusa {{ Carbon::now()->isoFormat('YYYY') }}</div>
+        <div style="font-size: 0.7em;">Trilogika Edutama {{ Carbon::now()->isoFormat('YYYY') }}</div>
     </div>
     {{-- bagian 2 --}}
     <div class="page-break"></div>
@@ -336,6 +336,7 @@
             <tr>
                 <td width="20%">Nama</td>
                 <td width="30%"><b>{{ $user->nama ?? '-' }}</b></td>
+
             </tr>
             <tr>
                 <td>Tanda Tangan</td>
