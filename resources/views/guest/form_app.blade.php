@@ -2,6 +2,24 @@
 @section('style')
     {{-- <link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet" /> --}}
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/choices.js/public/assets/styles/choices.min.css" />
+    <style>
+        .signature-pad {
+            border: 2px solid #ddd;
+            border-radius: 4px;
+            cursor: crosshair;
+            background: white;
+            display: block;
+            width: 100% !important;
+            height: 300px !important;
+            margin-bottom: 10px;
+        }
+        .signature-actions {
+            margin-top: 10px;
+        }
+        .signature-actions button {
+            margin-right: 5px;
+        }
+    </style>
 @endsection
 @section('content')
     <div class="page-heading">
@@ -32,6 +50,25 @@
                     <div class="col-lg-10">
                         <div class="card">
                             <div class="card-body">
+                                <!-- Program/Schema Selection -->
+                                <div class="row mb-4">
+                                    <div class="col-md-8">
+                                        <div class="form-group">
+                                            <label for="schema_id"><strong>Pilih Program Sertifikasi</strong></label>
+                                            <select id="schema_id" name="schema_id" class="form-control" required>
+                                                <option value="">-- Pilih Program --</option>
+                                                @foreach ($schemas as $schema)
+                                                    <option value="{{ $schema->id }}">
+                                                        {{ $schema->nomor }} - {{ $schema->judul }}
+                                                    </option>
+                                                @endforeach
+                                            </select>
+                                            <small class="form-text text-muted">Pilih program sertifikasi yang ingin Anda ikuti</small>
+                                        </div>
+                                    </div>
+                                </div>
+                                <hr>
+
                                 <div class="row">
                                     <div class="col-md-12">
                                         <div class="col-md-12 mt-5 mb-2">
@@ -230,6 +267,26 @@
                                         </div>
                                     </div>
 
+                                    <!-- Signature Pad Section -->
+                                    <div class="col-md-12 mt-5 mb-2">
+                                        <h6>Tanda Tangan Digital</h6>
+                                        <hr>
+                                    </div>
+                                    <div class="col-md-12">
+                                        <div class="form-group">
+                                            <label for="signature"><strong>Tanda Tangan</strong> <span class="text-danger">*</span></label>
+                                            <p class="text-muted small">Tanda tangani menggunakan mouse atau touchpad</p>
+                                            <canvas id="signaturePad" class="signature-pad"></canvas>
+                                            <input type="hidden" id="signature" name="signature" value="">
+                                            <div class="signature-actions">
+                                                <button type="button" class="btn btn-sm btn-outline-danger" id="clearSignature">
+                                                    <i class="bi bi-arrow-counterclockwise me-1"></i> Bersihkan
+                                                </button>
+                                                <small class="text-muted ms-2" id="signatureStatus">Belum ada tanda tangan</small>
+                                            </div>
+                                        </div>
+                                    </div>
+
                                     <div class="col-md-12 mt-3">
                                         <div class="d-flex justify-content-end">
                                             <input type="submit" class="btn btn-primary me-2" value="Simpan">
@@ -338,6 +395,90 @@
                     }
                 });
             });
+        </script>
+        
+        <!-- Signature Pad Library -->
+        <script src="https://cdn.jsdelivr.net/npm/signature_pad@4.1.5/dist/signature_pad.umd.min.js"></script>
+        <script>
+            let signaturePad;
+
+            function initSignaturePad() {
+                const canvas = document.getElementById('signaturePad');
+                const signatureInput = document.getElementById('signature');
+                const clearBtn = document.getElementById('clearSignature');
+                const statusText = document.getElementById('signatureStatus');
+
+                if (!canvas) return;
+
+                // Set canvas resolution properly
+                const ratio = Math.max(window.devicePixelRatio || 1, 1);
+                canvas.width = canvas.offsetWidth * ratio;
+                canvas.height = 300 * ratio;
+                canvas.getContext("2d").scale(ratio, ratio);
+
+                // Initialize signature pad
+                signaturePad = new SignaturePad(canvas, {
+                    backgroundColor: 'rgb(255, 255, 255)',
+                    penColor: 'rgb(0, 0, 0)',
+                    minWidth: 1,
+                    maxWidth: 3,
+                    throttle: 16,
+                    minDistance: 5,
+                    velocityFilterWeight: 0.7,
+                    onBegin: function() {
+                        console.log('Drawing started');
+                    },
+                    onEnd: function() {
+                        console.log('Drawing ended');
+                        updateSignatureStatus();
+                    }
+                });
+
+                function updateSignatureStatus() {
+                    if (signaturePad && !signaturePad.isEmpty()) {
+                        const signatureData = signaturePad.toDataURL('image/png');
+                        signatureInput.value = signatureData;
+                        statusText.textContent = 'Tanda tangan sudah diambil ✓';
+                        statusText.classList.remove('text-muted');
+                        statusText.classList.add('text-success');
+                        console.log('Signature saved, length:', signatureData.length);
+                    }
+                }
+
+                // Clear button handler
+                clearBtn.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    signaturePad.clear();
+                    signatureInput.value = '';
+                    statusText.textContent = 'Belum ada tanda tangan';
+                    statusText.classList.remove('text-success');
+                    statusText.classList.add('text-muted');
+                    console.log('Signature cleared');
+                });
+
+                // Listen for changes
+                canvas.addEventListener('mouseup', updateSignatureStatus);
+                canvas.addEventListener('touchend', updateSignatureStatus);
+            }
+
+            // Initialize when document is ready
+            if (document.readyState === 'loading') {
+                document.addEventListener('DOMContentLoaded', initSignaturePad);
+            } else {
+                initSignaturePad();
+            }
+
+            // Validate signature before form submit
+            document.addEventListener('submit', function(e) {
+                if (e.target.tagName === 'FORM') {
+                    const signatureInput = document.getElementById('signature');
+                    if (!signatureInput.value || signatureInput.value.trim() === '') {
+                        e.preventDefault();
+                        alert('Mohon tanda tangani di area tanda tangan sebelum menyimpan');
+                        return false;
+                    }
+                }
+            }, true);
         </script>
         {{-- <script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script> --}}
         {{-- <script>

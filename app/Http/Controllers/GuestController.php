@@ -58,14 +58,17 @@ class GuestController extends Controller
     {
         $userData = UserData::where('user_id', auth()->user()->id)->first();
         $dataPekerjaan = DataPekerjaan::where('user_id', auth()->user()->id)->first();
+        $dataSertifikasi = DataSertifikasi::where('user_id', auth()->user()->id)->first();
         $provinces = Province::pluck('name', 'id');
+        $schemas = Schema::where('status', 'active')->get(); // Get available programs/schemas
+        
         if ($userData) {
             $regencies = Regency::where('province_id', $userData->provinsi)->pluck('name', 'id');
             $districts = District::where('regency_id', $userData->kabupaten)->pluck('name', 'id');
             $villages = Village::where('district_id', $userData->kecamatan)->pluck('name', 'id');
-            return view('guest.form_app_edit', compact(['userData', 'dataPekerjaan', 'provinces', 'regencies', 'districts', 'villages']));
+            return view('guest.form_app_edit', compact(['userData', 'dataPekerjaan', 'provinces', 'regencies', 'districts', 'villages', 'schemas', 'dataSertifikasi']));
         } else {
-            return view('guest.form_app', compact('provinces'));
+            return view('guest.form_app', compact(['provinces', 'schemas']));
         }
     }
 
@@ -87,6 +90,7 @@ class GuestController extends Controller
             'tempat_lahir' => 'required',
             'tanggal_lahir' => 'required',
             'warga_negara' => 'required',
+            'signature' => 'required', // Validate signature exists
         ]);
         $validate2 = $request->validate([
             'nama_institusi' => 'nullable|string',
@@ -96,9 +100,36 @@ class GuestController extends Controller
             'fax_kantor' => 'nullable|string',
             'email_kantor' => 'nullable|string',
         ]);
+        
+        // Process signature
+        if ($request->has('signature')) {
+            $signature = $request->input('signature');
+            // Convert data URL to file
+            if (strpos($signature, 'data:image') === 0) {
+                $image_data = base64_decode(preg_replace('#^data:image/\w+;base64,#i', '', $signature));
+                $filename = 'signature_' . auth()->user()->id . '_' . time() . '.png';
+                Storage::disk('public')->put('signatures/' . $filename, $image_data);
+                $validate['signature_path'] = 'signatures/' . $filename;
+            }
+        }
+        
+        // Validate program/schema selection
+        $schemaId = $request->input('schema_id');
+        if ($schemaId) {
+            // Create data sertifikasi if program is selected
+            DataSertifikasi::updateOrCreate(
+                ['user_id' => auth()->user()->id],
+                [
+                    'schema_id' => $schemaId,
+                    'status' => 'daftar',
+                    'tujuan' => 'Mengikuti sertifikasi'
+                ]
+            );
+        }
+        
         $validate['user_id'] = auth()->user()->id;
         $validate2['user_id'] = auth()->user()->id;
-        // dd($validate2);
+        
         UserData::create($validate);
         DataPekerjaan::create($validate2);
         return redirect('dashboard')->with('success', 'Data anda berhasil di simpan');

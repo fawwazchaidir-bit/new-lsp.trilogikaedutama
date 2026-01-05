@@ -25,6 +25,25 @@
                     <div class="col-lg-10">
                         <div class="card">
                             <div class="card-body">
+                                <!-- Program/Schema Selection -->
+                                <div class="row mb-4">
+                                    <div class="col-md-8">
+                                        <div class="form-group">
+                                            <label for="schema_id"><strong>Program Sertifikasi</strong></label>
+                                            <select id="schema_id" name="schema_id" class="form-control">
+                                                <option value="">-- Tidak Ada Program --</option>
+                                                @foreach ($schemas as $schema)
+                                                    <option value="{{ $schema->id }}" {{ $dataSertifikasi && $dataSertifikasi->schema_id == $schema->id ? 'selected' : '' }}>
+                                                        {{ $schema->nomor }} - {{ $schema->judul }}
+                                                    </option>
+                                                @endforeach
+                                            </select>
+                                            <small class="form-text text-muted">Anda bisa mengubah pilihan program sertifikasi</small>
+                                        </div>
+                                    </div>
+                                </div>
+                                <hr>
+
                                 <div class="row">
                                     <div class="col-md-12">
                                         <div class="col-md-12 mt-5 mb-2">
