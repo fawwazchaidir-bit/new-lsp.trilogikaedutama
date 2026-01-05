@@ -22,14 +22,14 @@ class DatabaseSeeder extends Seeder
 
         $this->call([
             UserSeeder::class,
-            // CardSeeder::class,
+                // CardSeeder::class,
             ProgramSeeder::class,
             ArticleSeeder::class,
             SchemaSeeder::class,
             UnitKompetensiSeeder::class,
             PortofolioSeeder::class,
             PesanProgramSeeder::class,
-            // IndoRegionSeeder::class,
+            IndoRegionSeeder::class,
         ]);
     }
 }
