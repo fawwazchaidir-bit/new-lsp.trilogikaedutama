@@ -9,6 +9,7 @@
 
 <script src="{{asset('mazer')}}/assets/extensions/toastify-js/src/toastify.js"></script>
 @yield('script')
+@stack('scripts')
 </body>
 
 </html>

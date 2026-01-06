@@ -9,7 +9,7 @@
     <div class="page-title">
         <div class="row">
             <div class="col-12 col-md-12 order-md-1 order-last">
-                <h3>Form Application 01 Permohonan Sertifikasi Kompetensi</h3>
+                <h3>Form Application 01 <br>Permohonan Sertifikasi Kompetensi</h3>
                 <p class="text-subtitle text-muted">Rincian Data Pemohon Sertifikasi
                     Pada bagian ini, unggah scan Ijazah, Surat Pengalaman Kerja, KTP, Pas Foto 3x4, dan Curiculum Vitae pada form yang disediakan.
                     </p>

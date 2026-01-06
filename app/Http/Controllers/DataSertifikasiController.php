@@ -399,8 +399,23 @@ class DataSertifikasiController extends Controller
             $document->status = $request->status;
             $document->save();
 
+            // If AJAX or expecting JSON, return JSON response so front-end can handle without redirect
+            if ($request->ajax() || $request->wantsJson()) {
+                return response()->json([
+                    'success' => true,
+                    'message' => 'Status dokumen berhasil diperbarui',
+                ]);
+            }
+
             return redirect()->route('data-sertifikasi.index')->with('success', 'Status dokumen berhasil diperbarui');
         } catch (\Exception $e) {
+            if ($request->ajax() || $request->wantsJson()) {
+                return response()->json([
+                    'success' => false,
+                    'message' => 'Error: ' . $e->getMessage(),
+                ], 500);
+            }
+
             return redirect()->route('data-sertifikasi.index')->with('error', 'Error: ' . $e->getMessage());
         }
     }
