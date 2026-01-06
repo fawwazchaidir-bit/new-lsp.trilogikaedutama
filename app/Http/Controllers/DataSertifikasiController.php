@@ -106,11 +106,11 @@ class DataSertifikasiController extends Controller
 
             $counter = 1;
             return datatables()->of($datas)
-                ->addColumn('DT_RowIndex',  function () use (&$counter) {
+                ->addColumn('DT_RowIndex', function () use (&$counter) {
                     return $counter++;
                 })
                 ->addColumn('action', function ($row) {
-                    $button =  ($row->status == 'active') ?
+                    $button = ($row->status == 'active') ?
                         '<a href="javascript:void(0)" class="btn icon btn-primary updateStatusBtn" data-id=' . $row->id . '><i class="bi bi-eye"></i></a>' :
                         '<a href="javascript:void(0)" class="btn icon btn-secondary updateStatusBtn" data-id=' . $row->id . '><i class="bi bi-eye-slash"></i></a>';
 
@@ -141,7 +141,7 @@ class DataSertifikasiController extends Controller
         $dataSertif = DataSertifikasi::find($id);
         $schema = Schema::with('unitKompetensis')->find($dataSertif->schema_id);
         $dataKerja = DataPekerjaan::where('user_id', $dataSertif->user_id)->first();
-        
+
         $user = UserData::select(
             'user_data.*',
             'provinces.name as provinsi',
@@ -157,12 +157,13 @@ class DataSertifikasiController extends Controller
             ->join('users', 'user_data.user_id', '=', 'users.id')
             ->where('user_id', $dataSertif->user_id)
             ->first();
-        
+
+        // dd($user);
         // Refresh to get latest signature_path
         if ($user) {
             $user->refresh();
         }
-        
+
         // Get documents
         $documents = BuktiPersyaratan::where('user_id', $dataSertif->user_id)->get();
         $documentTypes = [
@@ -184,9 +185,11 @@ class DataSertifikasiController extends Controller
 
         // Get admin info (user yang login/generate PDF)
         $adminName = auth()->user()->name ?? 'Admin LSP';
-        
-        $pdf = Pdf::loadView('dataSertifikasi.pdf', compact(['schema', 'user', 'dataSertif','dataKerja', 'buktiDocs', 'adminName']));
+
+        $pdf = Pdf::loadView('dataSertifikasi.pdf', compact(['schema', 'user', 'dataSertif', 'dataKerja', 'buktiDocs', 'adminName']));
         return $pdf->stream();
+
+        // return view('dataSertifikasi.pdf', compact(['schema', 'user', 'dataSertif', 'dataKerja', 'buktiDocs', 'adminName']));
     }
 
     /**
@@ -210,7 +213,7 @@ class DataSertifikasiController extends Controller
             'name' => 'required|string|max:255',
             'email' => 'required|email|unique:users,email',
             'password' => 'required|min:6',
-            
+
             // Personal data
             'nama' => 'required|string',
             'alamat' => 'required|string',
@@ -227,7 +230,7 @@ class DataSertifikasiController extends Controller
             'tempat_lahir' => 'required|string',
             'tanggal_lahir' => 'required|date',
             'warga_negara' => 'required|string',
-            
+
             // Work data
             'nama_institusi' => 'nullable|string',
             'jabatan' => 'nullable|string',
@@ -236,14 +239,14 @@ class DataSertifikasiController extends Controller
             'kode_pos_kantor' => 'nullable|string',
             'fax_kantor' => 'nullable|string',
             'email_kantor' => 'nullable|email',
-            
+
             // Documents
             'ijazah' => 'nullable|mimes:pdf,jpg,png|max:1024',
             'sk_kerja' => 'nullable|mimes:pdf,jpg,png|max:1024',
             'ktp' => 'nullable|mimes:pdf,jpg,png|max:1024',
             'foto' => 'nullable|mimes:pdf,jpg,png|max:1024',
             'cv' => 'nullable|mimes:pdf,jpg,png|max:1024',
-            
+
             // Certification
             'schema_id' => 'required|exists:schemas,id',
             'tujuan' => 'required|string',
@@ -299,7 +302,7 @@ class DataSertifikasiController extends Controller
                 $file = $request->file($type);
                 $fileName = Carbon::now()->format('YmdHis') . '_' . $file->getClientOriginalName();
                 $path = Storage::disk('private')->putFileAs('bukti_persyaratan/' . $type, $file, $fileName);
-                
+
                 BuktiPersyaratan::create([
                     'user_id' => $user->id,
                     'path' => $path,
@@ -328,7 +331,7 @@ class DataSertifikasiController extends Controller
         try {
             $userId = $request->input('userId');
             \Log::info('getUserDocuments called with userId: ' . $userId);
-            
+
             if (!$userId) {
                 \Log::error('userId is empty!');
                 return redirect()->back()->with('error', 'User ID tidak ditemukan');
@@ -403,7 +406,7 @@ class DataSertifikasiController extends Controller
     {
         try {
             $document = BuktiPersyaratan::findOrFail($documentId);
-            
+
             // Check if user is authorized (admin or owner)
             if (auth()->user()->id != $document->user_id && !auth()->user()->hasRole('admin')) {
                 abort(403, 'Unauthorized access');
