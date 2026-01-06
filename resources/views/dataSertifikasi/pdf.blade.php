@@ -340,12 +340,14 @@
             <tr>
                 <td>Tanda Tangan</td>
                 <td height="60px">
-                    @if (!empty($signatureData))
+                    @if ($dataSertif->status == 'diterima' && !empty($signatureData))
                         <img src="{{ $signatureData }}" style="height:50px;">
-                    @elseif (!empty($user->signature_path))
-                        <small>Tanda tangan belum tersedia</small>
                     @endif
                 </td>
+            </tr>
+            <tr>
+                <td>Tanggal</td>
+                <td>{{ $createdAt ?? '-' }}</td>
             </tr>
             <tr>
                 <td rowspan="3" width="60%" style="vertical-align: baseline"><b>Catatan :</b></td>
@@ -358,6 +360,10 @@
             <tr>
                 <td>Tanda Tangan</td>
                 <td height="60px"></td>
+            </tr>
+            <tr>
+                <td>Tanggal</td>
+                <td>{{ $updatedAt ?? '-' }}</td>
             </tr>
         </table>
     </div>

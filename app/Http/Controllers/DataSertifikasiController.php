@@ -190,9 +190,15 @@ class DataSertifikasiController extends Controller
             ];
         }
 
-        $adminName = auth()->user()->name ?? 'Admin LSP';
+        // Get admin user with role admin
+        $adminUser = User::role('admin')->first();
+        $adminName = $adminUser->name ?? 'Admin LSP';
 
-        $pdf = Pdf::loadView('dataSertifikasi.pdf', compact(['schema', 'user', 'dataSertif', 'dataKerja', 'buktiDocs', 'adminName', 'signatureData']))
+        // Get timestamps for signing dates
+        $createdAt = $user->created_at ? $user->created_at->isoFormat('DD MMMM YYYY') : date('d F Y');
+        $updatedAt = $dataSertif->updated_at ? $dataSertif->updated_at->isoFormat('DD MMMM YYYY') : date('d F Y');
+
+        $pdf = Pdf::loadView('dataSertifikasi.pdf', compact(['schema', 'user', 'dataSertif', 'dataKerja', 'buktiDocs', 'adminName', 'signatureData', 'createdAt', 'updatedAt']))
             ->setPaper('a4', 'portrait');
 
         return $pdf->stream('APL01-' . $user->nama . '.pdf');
