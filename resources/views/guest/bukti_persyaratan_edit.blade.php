@@ -52,21 +52,24 @@
                                 </a>
                                 @endif --}}
 
-                                @if (!empty($datas[$key]->path))
-                                    <div class="mb-2">
-                                        {{-- <a href="{{ route('bukti.persyaratan.lihat', $datas[$key]->id) }}"
-                                        target="_blank"
-                                        class="btn btn-sm btn-outline-primary">
+                                @php($current = $datas[$key] ?? null)
+                                @if ($current && !empty($current->path))
+                                    <div class="mb-2 d-flex align-items-center gap-2">
+                                        <a href="{{ route('bukti.persyaratan.lihat', $current->id) }}" target="_blank" class="btn btn-sm btn-outline-primary">
                                             <i class="bi bi-eye"></i> Lihat Dokumen
-                                        </a> --}}
-
-                                        @if ($datas[$key]->status === 'pending')
-                                            <span class="badge bg-warning text-dark ms-2">Pending</span>
-                                        @elseif ($datas[$key]->status === 'memenuhi_syarat')
-                                            <span class="badge bg-success ms-2">Diterima</span>
-                                        @elseif ($datas[$key]->status === 'tidak_memenuhi_syarat')
-                                            <span class="badge bg-danger ms-2">Ditolak</span>
+                                        </a>
+                                        <span class="badge bg-success">Sudah diunggah</span>
+                                        @if ($current->status === 'pending')
+                                            <span class="badge bg-warning text-dark">Pending</span>
+                                        @elseif ($current->status === 'memenuhi_syarat')
+                                            <span class="badge bg-success">Diterima</span>
+                                        @elseif ($current->status === 'tidak_memenuhi_syarat')
+                                            <span class="badge bg-danger">Ditolak</span>
                                         @endif
+                                    </div>
+                                @else
+                                    <div class="mb-2">
+                                        <span class="badge bg-secondary">Belum diunggah</span>
                                     </div>
                                 @endif
 

@@ -138,8 +138,8 @@ class DataSertifikasiController extends Controller
 
     public function downloadPdf($id)
     {
-        $dataSertif = DataSertifikasi::find($id);
-        $schema = Schema::with('unitKompetensis')->find($dataSertif->schema_id);
+        $dataSertif = DataSertifikasi::findOrFail($id);
+        $schema = Schema::with('unitKompetensis')->findOrFail($dataSertif->schema_id);
         $dataKerja = DataPekerjaan::where('user_id', $dataSertif->user_id)->first();
 
         $user = UserData::select(
@@ -158,13 +158,20 @@ class DataSertifikasiController extends Controller
             ->where('user_id', $dataSertif->user_id)
             ->first();
 
-        // dd($user);
-        // Refresh to get latest signature_path
-        if ($user) {
-            $user->refresh();
+        if (!$user) {
+            abort(404, 'Data pengguna tidak ditemukan');
         }
 
-        // Get documents
+        $user->refresh();
+
+        // Embed signature as base64 so DomPDF tidak perlu fetch remote URL
+        $signatureData = null;
+        if (!empty($user->signature_path) && Storage::disk('public')->exists($user->signature_path)) {
+            $signatureBinary = Storage::disk('public')->get($user->signature_path);
+            $mime = mime_content_type(Storage::disk('public')->path($user->signature_path));
+            $signatureData = 'data:' . $mime . ';base64,' . base64_encode($signatureBinary);
+        }
+
         $documents = BuktiPersyaratan::where('user_id', $dataSertif->user_id)->get();
         $documentTypes = [
             'ijazah' => 'Copy Ijazah Terakhir',
@@ -183,13 +190,12 @@ class DataSertifikasiController extends Controller
             ];
         }
 
-        // Get admin info (user yang login/generate PDF)
         $adminName = auth()->user()->name ?? 'Admin LSP';
 
-        $pdf = Pdf::loadView('dataSertifikasi.pdf', compact(['schema', 'user', 'dataSertif', 'dataKerja', 'buktiDocs', 'adminName']));
-        return $pdf->stream();
+        $pdf = Pdf::loadView('dataSertifikasi.pdf', compact(['schema', 'user', 'dataSertif', 'dataKerja', 'buktiDocs', 'adminName', 'signatureData']))
+            ->setPaper('a4', 'portrait');
 
-        // return view('dataSertifikasi.pdf', compact(['schema', 'user', 'dataSertif', 'dataKerja', 'buktiDocs', 'adminName']));
+        return $pdf->stream('APL01-' . $user->nama . '.pdf');
     }
 
     /**

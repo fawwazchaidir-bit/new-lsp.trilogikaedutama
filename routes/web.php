@@ -89,8 +89,7 @@ Route::middleware('auth')->group(function () {
     Route::get('/bukti-persyaratan', [GuestController::class, 'buktiPersyaratan'])->name('bukti.persyaratan');
     Route::post('/bukti-persyaratan', [GuestController::class, 'buktiPersyaratanStore'])->name('bukti.persyaratan.store');
     Route::patch('/bukti-persyaratan', [GuestController::class, 'buktiPersyaratanUpdate'])->name('bukti.persyaratan.update');
-
-    // Route::get('/bukti-persyaratan/{id}/lihat', [BuktiPersyaratanController::class, 'lihat'])->name('bukti.persyaratan.lihat');
+    Route::get('/bukti-persyaratan/{id}/lihat', [BuktiPersyaratanController::class, 'lihat'])->name('bukti.persyaratan.lihat');
 
 
     // Route::get('/berkas',[GuestController::class,'berkas'])->name('berkas');

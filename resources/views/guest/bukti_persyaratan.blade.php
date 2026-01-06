@@ -45,6 +45,9 @@
                             <div class="form-group">
                                 <label for="">{{ $input->label }}</label><br>
                                 <small class="text-muted">{{ $input->description }}</small>
+                                <div class="mb-2">
+                                    <span class="badge bg-secondary">Belum diunggah</span>
+                                </div>
                                 {{-- @error($input->type)
                                     <small class="text-danger">{{ $message }}</small>
                                 @enderror --}}

@@ -340,8 +340,10 @@
             <tr>
                 <td>Tanda Tangan</td>
                 <td height="60px">
-                    @if (!empty($user->signature_path))
-                        <img src="{{ asset('storage/' . $user->signature_path) }}" style="height:50px;">
+                    @if (!empty($signatureData))
+                        <img src="{{ $signatureData }}" style="height:50px;">
+                    @elseif (!empty($user->signature_path))
+                        <small>Tanda tangan belum tersedia</small>
                     @endif
                 </td>
             </tr>

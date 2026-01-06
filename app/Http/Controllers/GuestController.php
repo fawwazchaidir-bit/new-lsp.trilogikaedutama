@@ -35,7 +35,7 @@ class GuestController extends Controller
         $buktiPerlu = ['ijazah', 'sk_kerja', 'ktp', 'foto', 'cv'];
         // $buktiSelesai = $buktiPersyaratan->count();
         $buktiSelesai = $buktiPersyaratan->whereNotNull('path')->count();
-        $buktiStatus = ($buktiSelesai >= 3) ? 'selesai' : 'proses';
+        $buktiStatus = ($buktiSelesai >= count($buktiPerlu)) ? 'selesai' : 'proses';
         
         // Check sertifikasi status
         $dataSertifikasi = DataSertifikasi::where('user_id', $userId)->first();
@@ -291,29 +291,32 @@ class GuestController extends Controller
         $request->validate([
             'type' => 'required|array',
             'type.*' => 'required|string',
-            'file' => 'required|array',
-            'file.*' => 'mimes:pdf,jpg,png|max:1024',
+            'file' => 'nullable|array',
+            'file.*' => 'nullable|mimes:pdf,jpg,png|max:1024',
         ]);
 
-        $files = $request->file;
+        $files = $request->file ?? [];
         $types = $request->type;
         // dd($files);
         foreach ($types as $key => $type) {
-            // $files[$key]->storeAs('private/bukti_persyaratan', $files[$key]->getClientOriginalName());
-            if (isset($files[$key])) {
-                $file = $files[$key];
-                $fileName = Carbon::now()->format('YmdHis') . '_' . $files[$key]->getClientOriginalName();
+            $file = $files[$key] ?? null;
+
+            if ($file) {
+                $fileName = Carbon::now()->format('YmdHis') . '_' . $file->getClientOriginalName();
                 $path = Storage::disk('private')->putFileAs('bukti_persyaratan/' . $type, $file, $fileName);
+
                 BuktiPersyaratan::create([
                     'user_id' => auth()->user()->id,
                     'path' => $path,
                     'type' => $type,
+                    'status' => 'pending',
                 ]);
             } else {
                 BuktiPersyaratan::create([
                     'user_id' => auth()->user()->id,
                     'path' => null,
                     'type' => $type,
+                    'status' => 'pending',
                 ]);
             }
         }
@@ -327,35 +330,42 @@ class GuestController extends Controller
         $request->validate([
             'type' => 'required|array',
             'type.*' => 'required|string',
-            'file' => 'required|array',
-            'file.*' => 'mimes:pdf,jpg,png|max:1024',
+            'file' => 'nullable|array',
+            'file.*' => 'nullable|mimes:pdf,jpg,png|max:1024',
         ]);
-        $files = $request->file;
-        $types = $request->type;
-        foreach ($types as $key => $type) {
-            if (isset($files[$key])) {
-                $file = $files[$key];
-                $fileExist = $buktiPersyaratan[$key]->path ?? 'null';
-                if (Storage::disk('private')->exists($fileExist)) {
-                    Storage::disk('private')->delete($buktiPersyaratan[$key]->path);
-                }
-                $fileName = Carbon::now()->format('YmdHis') . '_' . $files[$key]->getClientOriginalName();
-                $path = Storage::disk('private')->putFileAs('bukti_persyaratan/' . $type, $file, $fileName);
 
-                if ($buktiPersyaratan[$key]->path == null) {
-                    $path = Storage::disk('private')->putFileAs('bukti_persyaratan/' . $type, $file, $fileName);
-                    BuktiPersyaratan::where('user_id', auth()->user()->id)
-                        ->where('type', $type)
-                        ->update([
-                            'path' => $path,
-                        ]);
-                } else {
-                    BuktiPersyaratan::where('user_id', auth()->user()->id)
-                        ->where('type', $type)
-                        ->update([
-                            'path' => $path,
-                        ]);
-                }
+        $files = $request->file ?? [];
+        $types = $request->type;
+        $existingByType = $buktiPersyaratan->keyBy('type');
+
+        foreach ($types as $key => $type) {
+            $file = $files[$key] ?? null;
+            if (!$file) {
+                continue;
+            }
+
+            $record = $existingByType[$type] ?? null;
+            $oldPath = $record->path ?? null;
+
+            if ($oldPath && Storage::disk('private')->exists($oldPath)) {
+                Storage::disk('private')->delete($oldPath);
+            }
+
+            $fileName = Carbon::now()->format('YmdHis') . '_' . $file->getClientOriginalName();
+            $path = Storage::disk('private')->putFileAs('bukti_persyaratan/' . $type, $file, $fileName);
+
+            if ($record) {
+                $record->update([
+                    'path' => $path,
+                    'status' => 'pending',
+                ]);
+            } else {
+                BuktiPersyaratan::create([
+                    'user_id' => auth()->user()->id,
+                    'type' => $type,
+                    'path' => $path,
+                    'status' => 'pending',
+                ]);
             }
         }
         return redirect('dashboard')->with('success', 'Data Anda berhasil di update');

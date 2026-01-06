@@ -73,12 +73,12 @@ class BuktiPersyaratanController extends Controller
             abort(403);
         }
 
-        if (!$bukti->path || !Storage::disk('local')->exists($bukti->path)) {
+        if (!$bukti->path || !Storage::disk('private')->exists($bukti->path)) {
             abort(404, 'File tidak ditemukan');
         }
 
         return response()->file(
-            storage_path('app/' . $bukti->path)
+            Storage::disk('private')->path($bukti->path)
         );
     }
 }
