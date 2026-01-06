@@ -22,7 +22,7 @@
                 <div class="col-12 col-md-6 order-md-1 order-last">
                     <h3>Form Application 01 Permohonan Sertifikasi Kompetensi</h3>
                     <p class="text-subtitle text-muted">Rincian Data Pemohon Sertifikasi
-                        Pada bagian ini, cantumlan data pribadi, data pendidikan formal serta data pekerjaan anda pada saat
+                        Pada bagian ini, cantumkan data pribadi, data pendidikan formal serta data pekerjaan anda pada saat
                         ini.
                     </p>
                 </div>
@@ -34,12 +34,12 @@
                 @method('PATCH')
                 @csrf
                 <div class="row">
-                    <div class="col-lg-10">
+                    <div class="col-lg-12">
                         <div class="card">
                             <div class="card-body">
                                 <!-- Program/Schema Selection -->
                                 <div class="row mb-4">
-                                    <div class="col-md-8">
+                                    <div class="col-md-12">
                                         <div class="form-group">
                                             <label for="schema_id"><strong>Program Sertifikasi</strong></label>
                                             <select id="schema_id" name="schema_id" class="form-control">
@@ -286,8 +286,9 @@
                                   
                                     <div class="col-md-12 mt-3">
                                         <div class="d-flex justify-content-end">
+                                            <a href="{{ route('apl-01.index') }}" class="btn btn-outline-secondary me-2">Kembali</a>
                                             <input type="submit" class="btn btn-primary me-2" value="Simpan">
-                                            <a href="{{ route('apl-01.index') }}" class="btn btn-primary">Kembali</a>
+                                            
                                         </div>
                                     </div>
                                 </div>

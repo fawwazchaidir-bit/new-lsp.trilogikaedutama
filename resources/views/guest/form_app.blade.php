@@ -28,7 +28,7 @@
                 <div class="col-12 col-md-6 order-md-1 order-last">
                     <h3>Form Application 01 Permohonan Sertifikasi Kompetensi</h3>
                     <p class="text-subtitle text-muted">Rincian Data Pemohon Sertifikasi
-                        Pada bagian ini, cantumlan data pribadi, data pendidikan formal serta data pekerjaan anda pada saat
+                        Pada bagian ini, cantumkan data pribadi, data pendidikan formal serta data pekerjaan anda pada saat
                         ini.
                     </p>
                 </div>

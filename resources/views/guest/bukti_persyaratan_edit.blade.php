@@ -8,10 +8,10 @@
 <div class="page-heading">
     <div class="page-title">
         <div class="row">
-            <div class="col-12 col-md-6 order-md-1 order-last">
+            <div class="col-12 col-md-12 order-md-1 order-last">
                 <h3>Form Application 01 Permohonan Sertifikasi Kompetensi</h3>
                 <p class="text-subtitle text-muted">Rincian Data Pemohon Sertifikasi
-                    Pada bagian ini, cantumlan data pribadi, data pendidikan formal serta data pekerjaan anda pada saat ini.
+                    Pada bagian ini, unggah scan Ijazah, Surat Pengalaman Kerja, KTP, Pas Foto 3x4, dan Curiculum Vitae pada form yang disediakan.
                     </p>
             </div>
         </div>
@@ -22,7 +22,7 @@
     @csrf
     @method('PATCH')
 <div class="row">
-<div class="col-lg-8">
+<div class="col-lg-12">
     @if ($errors->any())
     <div class="alert alert-danger">
         <ul>
@@ -46,11 +46,30 @@
                             <div class="form-group">
                                 <label for="">{{ $input->label }}</label><br>
                                 <small class="text-muted">{{ $input->description }}</small><br>
-                                @if ($datas[$key]->path != null)
+                                {{-- @if ($datas[$key]->path != null)
                                 <a href="#">
                                     <span class="badge bg-primary">{{ $input->type }}</span>
                                 </a>
+                                @endif --}}
+
+                                @if (!empty($datas[$key]->path))
+                                    <div class="mb-2">
+                                        {{-- <a href="{{ route('bukti.persyaratan.lihat', $datas[$key]->id) }}"
+                                        target="_blank"
+                                        class="btn btn-sm btn-outline-primary">
+                                            <i class="bi bi-eye"></i> Lihat Dokumen
+                                        </a> --}}
+
+                                        @if ($datas[$key]->status === 'pending')
+                                            <span class="badge bg-warning text-dark ms-2">Pending</span>
+                                        @elseif ($datas[$key]->status === 'memenuhi_syarat')
+                                            <span class="badge bg-success ms-2">Diterima</span>
+                                        @elseif ($datas[$key]->status === 'tidak_memenuhi_syarat')
+                                            <span class="badge bg-danger ms-2">Ditolak</span>
+                                        @endif
+                                    </div>
                                 @endif
+
                                 {{-- @error($input->type)
                                     <small class="text-danger">{{ $message }}</small>
                                 @enderror --}}
@@ -64,6 +83,7 @@
                 
                 <div class="col-md-12 mt-3">
                     <div class="d-flex justify-content-end">
+                         <a href="{{ route('apl-01.index') }}" class="btn btn-outline-secondary me-2">Kembali</a>
                         <input type="submit" class="btn btn-primary me-2" value="Simpan">
                     </div>
                 </div>
@@ -71,14 +91,14 @@
         </div>
     </div>
 </div>
-<div class="col-md-4">
+{{-- <div class="col-md-4">
     <div class="card">
         <div class="card-body">
             <div class="row">
             </div>
         </div>
     </div>
-</div>
+</div> --}}
 </div>
 </form>
 </section>

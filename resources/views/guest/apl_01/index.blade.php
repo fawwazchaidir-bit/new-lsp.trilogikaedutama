@@ -45,17 +45,17 @@
     }
     
     .progress-icon.selesai {
-        background-color: rgba(255,255,255,0.3);
+        /* background-color: rgba(255,255,255,0.3); */
         color: #4caf50;
     }
     
     .progress-icon.proses {
-        background-color: rgba(255,193,7,0.3);
+        /* background-color: rgba(255,193,7,0.3); */
         color: #fff59d;
     }
     
     .progress-icon.belum {
-        background-color: rgba(244,67,54,0.3);
+        /* background-color: rgba(244,67,54,0.3); */
         color: #ef5350;
     }
     
@@ -221,6 +221,110 @@
         background: #fff9c4;
         border-color: #fbc02d;
     }
+
+    /* coba start */
+    @media (max-width: 576px) {
+
+        .progress-card {
+            padding: 1.25rem;
+            border-radius: 14px;
+        }
+
+        .progress-item {
+            align-items: flex-start;
+            gap: 12px;
+        }
+
+        .progress-icon {
+            width: 34px;
+            height: 34px;
+            font-size: 1rem;
+            margin-right: 0;
+            flex-shrink: 0;
+        }
+
+        .progress-text strong {
+            font-size: 0.95rem;
+        }
+
+        .progress-text small {
+            font-size: 0.8rem;
+            line-height: 1.4;
+        }
+
+        .badge-status {
+            margin-top: 6px;
+            align-self: flex-start;
+            font-size: 0.75rem;
+            padding: 0.35rem 0.75rem;
+        }
+
+        .progress-item {
+            flex-direction: column;
+            padding-left: 44px;
+            position: relative;
+        }
+
+        .progress-icon {
+            position: absolute;
+            left: 0;
+            top: 0;
+        }
+
+        /* Step guide lebih ringkas */
+        .step-guide {
+            padding: 1.25rem;
+        }
+
+        .step-item {
+            margin-bottom: 1rem;
+        }
+
+        .step-number {
+            width: 32px;
+            height: 32px;
+            font-size: 0.85rem;
+            margin-right: 1rem;
+        }
+
+        .step-content h5 {
+            font-size: 0.95rem;
+        }
+
+        .step-content p {
+            font-size: 0.8rem;
+            line-height: 1.4;
+        }
+
+        /* Action card lebih compact */
+        .apl-card .card-body {
+            padding: 1.5rem 1rem;
+        }
+
+        .card-icon {
+            font-size: 2rem;
+            margin-bottom: 0.75rem;
+        }
+
+        .card-title {
+            font-size: 1rem;
+        }
+
+        .card-subtitle {
+            font-size: 0.8rem;
+        }
+
+        /* Header */
+        .apl-header h2 {
+            font-size: 1.25rem;
+        }
+
+        .info-banner {
+            padding: 1rem;
+            font-size: 0.85rem;
+        }
+    }
+    /* coba end */
 </style>
 
 <div class="apl-header">
@@ -250,7 +354,7 @@
         </div>
         <div class="progress-text">
             <strong>1. Form Aplikasi</strong>
-            <small>Data pribadi dan informasi pendidikan</small>
+            <small>Pilih program & lengkapi data diri</small>
         </div>
         <span class="badge-status badge-{{ $formAppStatus }}">
             @if($formAppStatus === 'selesai') ✓ Selesai
@@ -272,7 +376,7 @@
         </div>
         <div class="progress-text">
             <strong>2. Bukti Persyaratan</strong>
-            <small>Upload dokumen yang diperlukan ({{ $buktiSelesai }}/{{ count($buktiPerlu) }} dokumen)</small>
+            <small>Upload dokumen ({{ $buktiSelesai }}/{{ count($buktiPerlu) }} )</small>
         </div>
         <span class="badge-status badge-{{ $buktiStatus }}">
             @if($buktiStatus === 'selesai') ✓ Selesai
@@ -293,8 +397,8 @@
             @endif
         </div>
         <div class="progress-text">
-            <strong>3. Pendaftaran Sertifikasi</strong>
-            <small>Daftar untuk program sertifikasi</small>
+            <strong>3. Status Pendaftaran Sertifikasi</strong>
+            <small>Menunggu verifikasi admin</small>
         </div>
         <span class="badge-status badge-{{ $sertifikasiStatus === 'diterima' || $sertifikasiStatus === 'selesai' ? 'selesai' : ($sertifikasiStatus === 'daftar' || $sertifikasiStatus === 'proses' ? 'proses' : 'belum') }}">
             @if($sertifikasiStatus === 'diterima' || $sertifikasiStatus === 'selesai') ✓ Diterima
@@ -346,7 +450,7 @@
 <!-- Action Cards -->
 <div class="row g-4">
     <!-- Form Aplikasi -->
-    <div class="col-12 col-md-6 col-lg-4">
+    <div class="col-12 col-md-6 col-lg-6">
         <div class="card apl-card">
             <a href="{{ route('form.app') }}">
                 <div class="card-body text-center py-5">
@@ -370,7 +474,7 @@
     </div>
 
     <!-- Bukti Persyaratan -->
-    <div class="col-12 col-md-6 col-lg-4">
+    <div class="col-12 col-md-6 col-lg-6">
         <div class="card apl-card">
             <a href="{{ route('bukti.persyaratan') }}">
                 <div class="card-body text-center py-5">
@@ -432,5 +536,6 @@
         </div>
     </div>
 </div>
+
 
 @endsection

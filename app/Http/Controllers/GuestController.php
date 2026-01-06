@@ -33,7 +33,8 @@ class GuestController extends Controller
         // Check bukti persyaratan status
         $buktiPersyaratan = BuktiPersyaratan::where('user_id', $userId)->get();
         $buktiPerlu = ['ijazah', 'sk_kerja', 'ktp', 'foto', 'cv'];
-        $buktiSelesai = $buktiPersyaratan->count();
+        // $buktiSelesai = $buktiPersyaratan->count();
+        $buktiSelesai = $buktiPersyaratan->whereNotNull('path')->count();
         $buktiStatus = ($buktiSelesai >= 3) ? 'selesai' : 'proses';
         
         // Check sertifikasi status

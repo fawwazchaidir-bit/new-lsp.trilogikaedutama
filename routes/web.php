@@ -15,6 +15,7 @@ use App\Http\Controllers\PortofolioController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\ProgramController;
 use App\Http\Controllers\FbAdsController;
+use App\Http\Controllers\BuktiPersyaratanController;
 
 use App\Http\Controllers\SchemaController;
 use App\Http\Controllers\UnitKompetensiController;
@@ -89,6 +90,9 @@ Route::middleware('auth')->group(function () {
     Route::post('/bukti-persyaratan', [GuestController::class, 'buktiPersyaratanStore'])->name('bukti.persyaratan.store');
     Route::patch('/bukti-persyaratan', [GuestController::class, 'buktiPersyaratanUpdate'])->name('bukti.persyaratan.update');
 
+    // Route::get('/bukti-persyaratan/{id}/lihat', [BuktiPersyaratanController::class, 'lihat'])->name('bukti.persyaratan.lihat');
+
+
     // Route::get('/berkas',[GuestController::class,'berkas'])->name('berkas');
     // Route::post('/berkas',[GuestController::class,'berkasStore'])->name('berkas.store');
     // Route::patch('/berkas/{buktiPersyaratan}',[GuestController::class,'berkasUpdate'])->name('berkas.update');
@@ -153,7 +157,5 @@ Route::get('/program/{slug}', [PageController::class, 'programSlug'])->name('pro
 Route::get('/article/{slug}', [PageController::class, 'articleSlug'])->name('article.slug');
 Route::get('/portofolio/{slug}', [PageController::class, 'portofolioSlug'])->name('portofolio.slug');
 // Route::get('/data/create', 'DataController@create')->name('data.create');
-
-
 
 require __DIR__ . '/auth.php';

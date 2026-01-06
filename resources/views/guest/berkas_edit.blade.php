@@ -11,7 +11,7 @@
             <div class="col-12 col-md-6 order-md-1 order-last">
                 <h3>Form Perubahan Bukti Persyaratan</h3>
                 <p class="text-subtitle text-muted">Rincian Data Pemohon Sertifikasi
-                    Pada bagian ini, cantumlan data pribadi, data pendidikan formal serta data pekerjaan anda pada saat ini.
+                    Pada bagian ini, cantumkan data pribadi, data pendidikan formal serta data pekerjaan anda pada saat ini.
                     </p>
             </div>
         </div>
