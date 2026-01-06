@@ -88,9 +88,7 @@
 </head>
 @php
     use Carbon\Carbon;
-    $tanggal_lahir = Carbon::parse($user->tanggal_lahir)
-        ->locale('id')
-        ->isoFormat('DD MMMM YYYY');
+    $tanggal_lahir = Carbon::parse($user->tanggal_lahir)->locale('id')->isoFormat('DD MMMM YYYY');
 @endphp
 
 <body>
@@ -298,21 +296,22 @@
                 <td><b>Tidak Memenuhi Syarat</b></td>
             </tr>
             @foreach ($buktiDocs as $index => $doc)
-            <tr>
-                <td>{{ $index + 1 }}</td>
-                <td>{{ $doc['label'] }}</td>
-                <td style="text-align: center">
-                    <input type="checkbox" {{ $doc['status'] === 'memenuhi_syarat' ? 'checked' : '' }} disabled>
-                </td>
-                <td style="text-align: center">
-                    <input type="checkbox" {{ $doc['status'] === 'tidak_memenuhi_syarat' ? 'checked' : '' }} disabled>
-                </td>
-                <td style="text-align: center">
-                    @if ($doc['status'] === 'tidak_ada')
-                        ✓
-                    @endif
-                </td>
-            </tr>
+                <tr>
+                    <td>{{ $index + 1 }}</td>
+                    <td>{{ $doc['label'] }}</td>
+                    <td style="text-align: center">
+                        <input type="checkbox" {{ $doc['status'] === 'memenuhi_syarat' ? 'checked' : '' }} disabled>
+                    </td>
+                    <td style="text-align: center">
+                        <input type="checkbox" {{ $doc['status'] === 'tidak_memenuhi_syarat' ? 'checked' : '' }}
+                            disabled>
+                    </td>
+                    <td style="text-align: center">
+                        @if ($doc['status'] === 'tidak_ada')
+                            ✓
+                        @endif
+                    </td>
+                </tr>
             @endforeach
 
     </div>
@@ -341,11 +340,8 @@
             <tr>
                 <td>Tanda Tangan</td>
                 <td height="60px">
-                    @if(!empty($user->signature_path))
-                        <img 
-                            src="{{ public_path('storage/' . $user->signature_path) }}" 
-                            style="height:50px;"
-                        >
+                    @if (!empty($user->signature_path))
+                        <img src="{{ asset('storage/' . $user->signature_path) }}" style="height:50px;">
                     @endif
                 </td>
             </tr>
