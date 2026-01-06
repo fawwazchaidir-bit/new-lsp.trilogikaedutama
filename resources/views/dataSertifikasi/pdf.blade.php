@@ -38,7 +38,7 @@
         th {
             /* border: 1px solid #dddddd; */
             text-align: left;
-            padding: 8px;
+            padding: 4px;
         }
 
 
@@ -238,20 +238,18 @@
     </div>
     {{-- bagian 2 --}}
     <div class="page-break"></div>
-    <div class="flex-container">
+    <div class="flex-container" style="font-size: 12px;">
         <div class="bg-image"></div>
-        <b>Bagian 2 : Data Sertifikasi</b>
-        <p>Tuliskan judul dan nomor skema sertifikasi yang anda ajukan berikut daftar Unit Kompetensi sesuai kemasan
-            pada skema sertifikasi untuk mendapatkan pengakuan sesuai dengan latar belakang pendidikan, pelatihan serta
-            pengalaman kerja yang anda miliki.</p>
-        <table class="table-border">
+        <b>Bagian 2 : Data Skema</b>
+        <p>Daftar Unit Kompetensi sesuai kemasan pada skema Uji Kompetensi untuk mendapatkan pengakuan sesuai dengan latar belakang pendidikan, pelatihan serta pengalaman kerja yang anda miliki.</p>
+        <table class="table-border" style="font-size: 12px;">
             <tr>
                 <td rowspan="2">Skema Sertifikasi <br>
                     <p class="uppercase">( {{ $schema->jenis }} )</p>
                 </td>
                 <td>Judul</td>
                 <td>:</td>
-                <td>{{ $schema->judul }}</td>
+                <td><b>{{ $schema->judul }}</b></td>
             </tr>
             <tr>
                 <td>Nomor</td>
@@ -261,7 +259,7 @@
                 <td colspan="2">Tujuan Asesmen</td>
 
                 <td>:</td>
-                <td class="capitalize">{{ $dataSertif->tujuan }}</td>
+                <td class="capitalize"><b>{{ $dataSertif->tujuan }}</b></td>
             </tr>
         </table>
         <br>
@@ -275,7 +273,7 @@
             </tr>
             @foreach ($schema->unitKompetensis as $unit)
                 <tr>
-                    <td>{{ $loop->iteration }}</td>
+                    <td style="text-align: center">{{ $loop->iteration }}</td>
                     <td>{{ $unit->kode }}</td>
                     <td>{{ $unit->judul }}</td>
                     <td>{{ $unit->jenis_standar }}</td>
@@ -287,7 +285,7 @@
         <table class="table-border">
             <tr class="text-center bg-cyan-white">
                 <th rowspan="2" width="5%">No</th>
-                <th rowspan="2" width="40%">Bukti Persyaratan dasar</th>
+                <th rowspan="2" width="40%">Bukti Persyaratan Dasar</th>
                 <th colspan="2" width="30%">Ada</th>
                 <th rowspan="2" width="25%">Tidak Ada</th>
             </tr>
@@ -297,7 +295,7 @@
             </tr>
             @foreach ($buktiDocs as $index => $doc)
                 <tr>
-                    <td>{{ $index + 1 }}</td>
+                    <td style="text-align: center">{{ $index + 1 }}</td>
                     <td>{{ $doc['label'] }}</td>
                     <td style="text-align: center">
                         <input type="checkbox" {{ $doc['status'] === 'memenuhi_syarat' ? 'checked' : '' }} disabled>
@@ -313,9 +311,58 @@
                     </td>
                 </tr>
             @endforeach
+        </table>
+        <br>
+        <table class="table-border">
+            <tr>
+                <td rowspan="3" width="50%" style="vertical-align: baseline"><b>Rekomendasi (diisi oleh LSP):</b><br>
+                    Berdasarkan ketentuan persyaratan dasar, <br>maka pemohon:<br>
+                    @if ($dataSertif->status == 'diterima')
+                        <b>Diterima / <del>Tidak diterima</del></b>
+                    @else
+                        <b><del>Diterima</del> / Tidak Diterima</b>
+                    @endif
+                    sebagai peserta sertifikasi
+                </td>
+                <td colspan="2"><b>Pemohon / Kandidat</b></td>
+            </tr>
+            <tr>
+                <td width="20%">Nama</td>
+                <td width="30%" style="font-size: 12px;"><b>{{ $user->nama ?? '-' }}</b></td>
 
+            </tr>
+            <tr>
+                <td>Tanda Tangan/ Tanggal</td>
+                <td height="60px" style="text-align: center">
+                    @if ($dataSertif->status == 'diterima' && !empty($signatureData))
+                        <img src="{{ $signatureData }}" style="height:50px;">
+                    @endif
+                    <br>
+                    <a style="font-size: 10px;" >{{ $createdAt ?? '-' }}</a>
+                </td>
+            </tr>
+            
+            <tr>
+                <td rowspan="3" width="60%" style="vertical-align: baseline"><b>Catatan :</b></td>
+                <td colspan="2"><b>Admin</b></td>
+            </tr>
+            <tr>
+                <td>Nama</td>
+                {{-- <td><b>{{ $adminName ?? '-' }}</b></td> --}}
+                <td style="font-size: 12px;"><b>Ariska Hanum Pramesti, S.Si.</b></td>
+            </tr>
+            <tr>
+                <td>Tanda Tangan/ Tanggal</td>
+                <td height="60px" style="text-align: center">
+                    <img src="{{ $signatureData }}" style="height:50px;">
+                <br>
+                    <a style="font-size: 10px; ">{{ $updatedAt ?? '-' }}</a>
+                </td>
+            </tr>
+            
+        </table>
     </div>
-    <div class="page-break"></div>
+    {{-- <div class="page-break"></div>
     <div class="flex-container">
         <div class="bg-image"></div>
         </table>
@@ -334,7 +381,7 @@
             </tr>
             <tr>
                 <td width="20%">Nama</td>
-                <td width="30%"><b>{{ $user->nama ?? '-' }}</b></td>
+                <td width="30%" style="font-size: 12px;"><b>{{ $user->nama ?? '-' }}</b></td>
 
             </tr>
             <tr>
@@ -343,30 +390,30 @@
                     @if ($dataSertif->status == 'diterima' && !empty($signatureData))
                         <img src="{{ $signatureData }}" style="height:50px;">
                     @endif
+                    <br>
+                    <a style="font-size: 10px;" >{{ $createdAt ?? '-' }}</a>
                 </td>
             </tr>
-            <tr>
-                <td>Tanggal</td>
-                <td>{{ $createdAt ?? '-' }}</td>
-            </tr>
+            
             <tr>
                 <td rowspan="3" width="60%" style="vertical-align: baseline"><b>Catatan :</b></td>
-                <td colspan="2"><b>Admin LSP</b></td>
+                <td colspan="2"><b>Admin</b></td>
             </tr>
             <tr>
                 <td>Nama</td>
-                <td><b>{{ $adminName ?? '-' }}</b></td>
+               
+                <td style="font-size: 12px;"><b>Ariska Hanum Pramesti, S.Si.</b></td>
             </tr>
             <tr>
                 <td>Tanda Tangan</td>
-                <td height="60px"></td>
+                <td height="60px">
+                <br>
+                    <a style="font-size: 10px; ">{{ $updatedAt ?? '-' }}</a>
+                </td>
             </tr>
-            <tr>
-                <td>Tanggal</td>
-                <td>{{ $updatedAt ?? '-' }}</td>
-            </tr>
+            
         </table>
-    </div>
+    </div> --}}
 </body>
 
 </html>
