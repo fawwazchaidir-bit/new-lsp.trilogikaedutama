@@ -65,7 +65,7 @@
                         <div class="col-md-6">
                             <div class="form-group">
                                 <label for="">Pas Foto 3x4</label><br>
-                                <small class="text-muted">File Maksimal 1 MB format pdf <a href="#" class="badge bg-primary">{{ Str::substr($berkas->pas_foto, 16)  }}</a></small>
+                                <small class="text-muted"><b>File Maksimal 1 MB format pdf</b><a href="#" class="badge bg-primary">{{ Str::substr($berkas->pas_foto, 16)  }}</a></small>
                                 <input class="form-control" type="file" id="" name="pas_foto">
                             </div>
                         </div>

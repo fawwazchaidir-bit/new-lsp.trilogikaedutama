@@ -23,7 +23,7 @@ lembar, CV (Curriculum Vitae)
 <form action="{{ route('berkas.store') }}" method="POST" enctype="multipart/form-data">
     @csrf
 <div class="row">
-<div class="col-lg-8">
+<div class="col-lg-12">
     @if ($errors->any())
     <div class="alert alert-danger">
         <ul>
@@ -72,7 +72,7 @@ lembar, CV (Curriculum Vitae)
                         <div class="col-md-6">
                             <div class="form-group">
                                 <label for="">Pas Foto 3x4</label><br>
-                                <small class="text-muted">File Maksimal 1 MB format jpg,jpeg,png</small>
+                                <small class="text-muted"><b>File Maksimal 1 MB format jpg,jpeg,png</b></small>
                                 <input class="form-control" type="file" id="" name="pas_foto">
                             </div>
                         </div>

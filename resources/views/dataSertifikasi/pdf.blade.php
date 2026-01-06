@@ -354,7 +354,7 @@
             <tr>
                 <td>Tanda Tangan/ Tanggal</td>
                 <td height="60px" style="text-align: center">
-                    <img src="{{ $signatureData }}" style="height:50px;">
+                    <img src="{{ public_path('front/assets/images/ttd-ariska.png') }}" style="height:50px;">
                 <br>
                     <a style="font-size: 10px; ">{{ $updatedAt ?? '-' }}</a>
                 </td>

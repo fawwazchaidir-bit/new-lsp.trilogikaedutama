@@ -175,9 +175,9 @@ class DataSertifikasiController extends Controller
         $documents = BuktiPersyaratan::where('user_id', $dataSertif->user_id)->get();
         $documentTypes = [
             'ijazah' => 'Copy Ijazah Terakhir',
-            'sk_kerja' => 'Surat Pengalaman Kerja minimal 2 tahun',
+            'sk_kerja' => 'Surat Rekomendasi/ Pengalaman Kerja',
             'ktp' => 'Copy KTP',
-            'foto' => 'Pas Foto 3x4 sebanyak 3 (tiga) lembar',
+            'foto' => 'Pas Foto 3x4 Background Merah',
             'cv' => 'CV (Curriculum Vitae)'
         ];
 

@@ -253,7 +253,7 @@ class GuestController extends Controller
                 [
                     'type' => 'sk_kerja',
                     'name' => 'sk_kerja',
-                    'label' => 'Surat Pengalaman Kerja',
+                    'label' => 'Surat Rekomendasi/ Pengalaman Kerja',
                     'description' => 'File Maksimal 1 MB format pdf',
                 ],
                 [
@@ -265,8 +265,8 @@ class GuestController extends Controller
                 [
                     'type' => 'foto',
                     'name' => 'foto',
-                    'label' => 'Pas Foto 3x4',
-                    'description' => 'File Maksimal 1 MB format pdf',
+                    'label' => 'Pas Foto 3x4 Background Merah',
+                    'description' => 'File Maksimal 1 MB format pdf / jpg',
                 ],
                 [
                     'type' => 'cv',
