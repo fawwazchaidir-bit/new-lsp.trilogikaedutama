@@ -25,8 +25,8 @@
     <div class="page-heading">
         <div class="page-title">
             <div class="row">
-                <div class="col-12 col-md-6 order-md-1 order-last">
-                    <h3>Form Application 01 Permohonan Sertifikasi Kompetensi</h3>
+                <div class="col-12 col-md-12 order-md-1 order-last">
+                    <h3>Form Application 01 <br>Permohonan Sertifikasi Kompetensi</h3>
                     <p class="text-subtitle text-muted">Rincian Data Pemohon Sertifikasi
                         Pada bagian ini, cantumkan data pribadi, data pendidikan formal serta data pekerjaan anda pada saat
                         ini.
@@ -48,12 +48,12 @@
             <form id="applicationForm" action="{{ route('form.app.store') }}" method="POST">
                 @csrf
                 <div class="row">
-                    <div class="col-lg-10">
+                    <div class="col-lg-12">
                         <div class="card">
                             <div class="card-body">
                                 <!-- Program/Schema Selection -->
                                 <div class="row mb-4">
-                                    <div class="col-md-8">
+                                    <div class="col-md-12">
                                         <div class="form-group">
                                             <label for="schema_id"><strong>Pilih Program Sertifikasi</strong></label>
                                             <select id="schema_id" name="schema_id" class="form-control" required>
@@ -304,8 +304,9 @@
 
                                     <div class="col-md-12 mt-3">
                                         <div class="d-flex justify-content-end gap-2">
+                                            <a href="{{ route('apl-01.index') }}" class="btn btn-outline-secondary me-2">Kembali</a>
                                             <input type="submit" class="btn btn-primary" value="Simpan">
-                                            <a href="{{ route('bukti.persyaratan') }}" class="btn btn-outline-primary">Next</a>
+                                            {{-- <a href="{{ route('bukti.persyaratan') }}" class="btn btn-outline-primary">Next</a> --}}
                                         </div>
                                     </div>
                                 </div>
