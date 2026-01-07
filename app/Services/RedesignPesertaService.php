@@ -54,8 +54,11 @@ class RedesignPesertaService
                 'program_id' => $programId,
             ];
 
-            // Send to redesign API
+            // Send to redesign API with API Key header
             $response = Http::timeout(10)
+                ->withHeaders([
+                    'X-API-Key' => config('app.peserta_api_key'),
+                ])
                 ->post(config('app.redesign_api_url') . '/api/peserta/from-apl', $payload);
 
             if ($response->successful()) {
@@ -94,6 +97,9 @@ class RedesignPesertaService
     {
         try {
             $response = Http::timeout(5)
+                ->withHeaders([
+                    'X-API-Key' => config('app.peserta_api_key'),
+                ])
                 ->get(config('app.redesign_api_url') . '/api/peserta/check-email', [
                     'email' => $userData->user->email
                 ]);
