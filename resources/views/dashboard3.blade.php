@@ -269,7 +269,7 @@
                                                                     pesan</span>
                                                             </td>
                                                             <td>
-                                                                <a href="{{ route('fbads.show', $fb->id) }}"
+                                                                <a href="{{ route('fbAds.show', $fb->id) }}"
                                                                     class="btn btn-xs btn-outline-primary">
                                                                     <i class="bi bi-eye"></i>
                                                                 </a>
