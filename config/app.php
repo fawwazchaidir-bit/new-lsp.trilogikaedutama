@@ -17,6 +17,16 @@ return [
     */
 
     'name' => env('APP_NAME', 'Laravel'),
+    
+    /*
+    |--------------------------------------------------------------------------
+    | Redesign API URL
+    |--------------------------------------------------------------------------
+    |
+    | The URL of the redesign branch API for sending peserta data
+    |
+    */
+    'redesign_api_url' => env('REDESIGN_API_URL', 'http://localhost'),
 
     /*
     |--------------------------------------------------------------------------

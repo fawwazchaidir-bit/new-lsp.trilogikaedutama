@@ -12,6 +12,7 @@ use App\Models\Regency;
 use App\Models\District;
 use App\Models\Village;
 use App\Models\BuktiPersyaratan;
+use App\Services\RedesignPesertaService;
 use Barryvdh\DomPDF\Facade\Pdf;
 use Illuminate\Contracts\Encryption\DecryptException;
 use Illuminate\Http\Request;
@@ -127,11 +128,18 @@ class DataSertifikasiController extends Controller
 
     public function updateStatus(Request $request)
     {
-        // $data = DataSertifikasi::find($id);
         if (request()->ajax()) {
             $data = DataSertifikasi::find($request->id);
+            $oldStatus = $data->status;
             $data->status = $request->status;
             $data->save();
+
+            // Send peserta data to redesign when status changes to "diterima"
+            if ($request->status === 'diterima' && $oldStatus !== 'diterima') {
+                $pesertaService = new RedesignPesertaService();
+                $pesertaService->sendPesertaToRedesign($data);
+            }
+
             return response()->json(['success' => true]);
         }
     }
