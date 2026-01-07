@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\API\PesertaController;
+use App\Http\Middleware\ValidateApiKey;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 
@@ -19,8 +20,8 @@ Route::middleware('auth:sanctum')->get('/user', function (Request $request) {
     return $request->user();
 });
 
-// Public API endpoints for receiving data from APL (revive-apl branch)
-Route::prefix('peserta')->group(function () {
+// Protected API endpoints for receiving data from APL (revive-apl branch)
+Route::prefix('peserta')->middleware(ValidateApiKey::class)->group(function () {
     // Receive peserta data from APL when status changes to "diterima"
     Route::post('/from-apl', [PesertaController::class, 'storeFromApl']);
     
