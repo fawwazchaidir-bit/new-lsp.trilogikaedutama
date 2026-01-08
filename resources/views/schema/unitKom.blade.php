@@ -51,7 +51,7 @@
                             <td>
                                 
                                 <a href="javascript:void(0)" class="btn icon btn-success" id="btn-edit-unit" data-id="{{ $unit->id }}"><i class="bi bi-pencil"></i></a>
-                                <a href="#" class="btn icon btn-danger" onclick="deleteUnit('{{ $unit->id }}')"><i class="bi bi-trash"></a>
+                                <a href="#" class="btn icon btn-danger" onclick="deleteUnit('{{ $unit->id }}')"><i class="bi bi-trash"></i></a>
                             </td>
                         </tr>
                         @endforeach
