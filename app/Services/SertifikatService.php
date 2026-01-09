@@ -167,7 +167,7 @@ class SertifikatService
             'hasil_en' => $sertifikat->predikat_en ?? 'COMPETENT',
 
             'gelar_non_akademik' => $gelar_non_akademik,
-            'acuan_skkni' => 'SKKNI Nomor 299 Tahun 2014',
+            'acuan_skkni' => 'SKKNI Nomor 126 Tahun 2023',
 
             // 'total_jpl' => $sertifikat->schema->unitKompetensis->count() * 8,
             'total_jpl' => $sertifikat->schema->unitKompetensis->sum('jpl'),
@@ -515,7 +515,7 @@ class SertifikatService
             'hasil_en' => $sertifikat->predikat_en ?? 'COMPETENT',
 
             'gelar_non_akademik' => $gelar_non_akademik,
-            'acuan_skkni' => 'SKKNI Nomor 299 Tahun 2014',
+            'acuan_skkni' => 'SKKNI Nomor 126 Tahun 2023',
 
             'total_jpl' => $sertifikat->schema->unitKompetensis->sum('jpl'),
             'qr_code_url' => Storage::url($sertifikat->qr_code_path),

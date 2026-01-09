@@ -280,6 +280,7 @@
     </table>
 
     <table style="font-size:12px; width: 85%" align="center">
+        @if($esertif->schema?->use_jpl)
         <tr>
             <td align="left" style="width: 60%"><a>Durasi / </a><a style="color:#484848; font-style:italic;">Duration</a> :
             {{ \Carbon\Carbon::parse($esertif->program->start_date)->translatedFormat('d') }} -
@@ -288,6 +289,7 @@
             </td>
             <td align="right" style="width: 40%"></td>
         </tr>
+        @endif
     </table>
     <br>
 
@@ -297,7 +299,9 @@
             <th style="font-size:12px; width: 5%; height: 30px; border: solid 1px #0e0e0e; background: #ededed"><strong>No</strong></th>
             <th style="font-size:12px; width: 25%; border: solid 1px #0e0e0e; background: #ededed"><strong>Kode Unit</strong><br><a style="color:#484848; font-style:italic;">Unit Code</a></th>
             <th style="font-size:12px; width: 60%; border: solid 1px #0e0e0e; background: #ededed"><strong>Judul Unit Kompetensi</strong><br><a style="color:#484848; font-style:italic;">Title of Competency Unit</a></th>
+            @if($esertif->schema?->use_jpl)
             <th style="font-size:12px; width: 10%; border: solid 1px #0e0e0e; background: #ededed"><strong>JPL</strong></th>
+            @endif
         </tr>
         </thead>
         <tbody>
@@ -307,16 +311,20 @@
                     <td align="center" style="font-size:10px; width: 5%; border: solid 1px #0e0e0e">{{ $i + 1 }}</td>
                     <td width="20mm" style="font-size:10px; width: 25%; border: solid 1px #0e0e0e">{{ $unit->kode }}</td>
                     <td align="left" style="font-size:10px; width: 60%; border: solid 1px #0e0e0e; padding-left: 5px;padding-right: 5px">{{ $unit->judul }}<br><a style="color:#484848; font-style:italic;" >{{ $unit->judul_en }}</a></td>
+                    @if($esertif->schema?->use_jpl)
                     <td align="center" style="font-size:10px; width: 10%; border: solid 1px #0e0e0e">{{ $unit->jpl }}</td>
+                    @endif
                 </tr>
         @endforeach
         </tbody>
+        @if($esertif->schema?->use_jpl)
         <tfoot>
         <tr>
             <th colspan="3" align="center" style="font-size:12px; height: 20px; border: solid 1px #0e0e0e; background: #ededed"><strong>TOTAL</strong></th>
             <th align="center" style="font-size:12px; border: solid 1px #0e0e0e; background: #ededed"><strong>{{ $total_jpl }}</strong></th>
         </tr>
         </tfoot>
+        @endif
         
     </table>
     <br>

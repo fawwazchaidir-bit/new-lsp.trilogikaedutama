@@ -116,7 +116,8 @@ class SertifikatKompetensiController extends Controller
         $data = $this->sertifikatService->getSertifikatKompetensiData($id);
         $data['is_pdf'] = false;
         // Reusing the same template for now as requested
-        return view('certificates.sertif-preview', $data);
+        return view('certificates.sertif-kompetensi-preview', $data);
+        // return view('certificates.coba', $data);
     }
 
     public function download($id)
