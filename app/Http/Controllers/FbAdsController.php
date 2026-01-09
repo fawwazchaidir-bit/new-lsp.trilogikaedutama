@@ -89,6 +89,19 @@ class FbAdsController extends Controller
     }
 
     /**
+     * Display the specified resource.
+     */
+    public function show(FbAds $fbAd)
+    {
+        // If there's a dedicated show view, render it. Otherwise redirect to edit as a fallback.
+        if (view()->exists('fbAds.show')) {
+            return view('fbAds.show', compact('fbAd'));
+        }
+
+        return redirect()->route('fbAds.edit', $fbAd->id);
+    }
+
+    /**
      * Show the form for editing the specified resource.
      */
     public function edit(FbAds $fbAd)
