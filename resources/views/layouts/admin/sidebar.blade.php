@@ -283,6 +283,12 @@
                             <span>E-Sertifikat</span>
                         </a>
                     </li>
+                    <li class="sidebar-item {{ request()->is('admin/sertifikat-kompetensi*') ? 'active' : '' }}">
+                        <a href="{{ route('sertifikat-kompetensi.index') }}" class='sidebar-link {{ request()->is('admin/sertifikat-kompetensi*') ? 'active' : '' }}'>
+                            <i class="bi bi-patch-check-fill"></i>
+                            <span>Sertifikat Kompetensi</span>
+                        </a>
+                    </li>
                 @endrole
                 <li class="sidebar-item  ">
                     <form action="{{ route('logout') }}" method="post">

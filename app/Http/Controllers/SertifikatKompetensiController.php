@@ -130,7 +130,7 @@ class SertifikatKompetensiController extends Controller
         $data = $this->sertifikatService->getSertifikatKompetensiData($id);
         $data['is_pdf'] = true;
 
-        $html = view('certificates.sertif-pdf-spipu', $data)->render();
+        $html = view('certificates.sertif-kompetensi-pdf', $data)->render();
 
         $noSertifikat = $data['sertifikat']->no_sertifikat ?? 'unknown';
         // Clean filename
