@@ -122,6 +122,70 @@
             </div>
         </div>
     </div>
+
+    <!-- Modal Pengajuan Sertifikat Kompetensi -->
+    <div class="modal fade text-left" id="modal-submit-sertif-kompetensi" tabindex="-1" role="dialog" aria-labelledby="modalSubmitSertifKompetensiLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered" role="document">
+            <div class="modal-content">
+                <div class="modal-header bg-primary">
+                    <h4 class="modal-title text-white" id="modalSubmitSertifKompetensiLabel">Pengajuan Sertifikat Kompetensi</h4>
+                    <button type="button" class="close" data-bs-dismiss="modal" aria-label="Close">
+                        <i data-feather="x"></i>
+                    </button>
+                </div>
+                <form id="formSubmitSertifKompetensi">
+                    <div class="modal-body">
+                        <input type="hidden" name="peserta_id" id="sertif_kompetensi_peserta_id">
+                        
+                        <div class="form-group">
+                            <label>Nama Peserta</label>
+                            <input type="text" class="form-control" id="sertif_kompetensi_peserta_nama" readonly>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="sertif_kompetensi_program_id" class="form-label">Program <span class="text-danger">*</span></label>
+                            <select name="program_id" id="sertif_kompetensi_program_id" class="form-select" required>
+                                <option value="">Pilih Program</option>
+                                @foreach($programs as $prog)
+                                    <option value="{{ $prog->id }}" data-schema="{{ $prog->schema_id }}">{{ $prog->title }}</option>
+                                @endforeach
+                            </select>
+                            <small class="text-muted" id="kompetensi_program_info" style="display:none;">Program sudah ditentukan dari data pendaftaran.</small>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="sertif_kompetensi_schema_id" class="form-label">Skema <span class="text-danger">*</span></label>
+                            <select name="schema_id" id="sertif_kompetensi_schema_id" class="form-select" required>
+                                <option value="">Pilih Skema</option>
+                                @foreach($schemas as $schema)
+                                    <option value="{{ $schema->id }}">{{ $schema->judul }} ({{ $schema->nomor }})</option>
+                                @endforeach
+                            </select>
+                            <small class="text-muted">Otomatis terpilih jika Program memiliki relasi Skema.</small>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="sertif_kompetensi_predikat" class="form-label">Predikat <span class="text-danger">*</span></label>
+                            <select name="predikat" id="sertif_kompetensi_predikat" class="form-select" required>
+                                <option value="">Pilih Predikat</option>
+                                <option value="KOMPETEN" data-en="COMPETENT">KOMPETEN</option>
+                                <option value="BELUM KOMPETEN" data-en="NOT YET COMPETENT">BELUM KOMPETEN</option>
+                            </select>
+                            <input type="hidden" name="predikat_en" id="sertif_kompetensi_predikat_en">
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-light-secondary" data-bs-dismiss="modal">
+                            <span class="d-none d-sm-block">Batal</span>
+                        </button>
+                        <button type="submit" class="btn btn-primary ms-1">
+                            <span class="d-none d-sm-block">Ajukan</span>
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
 @endsection
 
 @section('script')
@@ -282,6 +346,85 @@
                         if (json.success) {
                             showToast(json.message, true);
                             $('#modal-submit-sertif').modal('hide');
+                        } else {
+                            showToast(json.message || 'Gagal mengajukan sertifikat', false);
+                        }
+                    } catch (err) {
+                        console.error(err);
+                        showToast('Terjadi kesalahan sistem', false);
+                    }
+                });
+
+                // =================================================================
+                // SERTIFIKAT KOMPETENSI
+                // =================================================================
+                
+                // Handler click "Ajukan Sertifikat Kompetensi"
+                $(document).on('click', '.btn-submit-sertif-kompetensi', function() {
+                    const id = $(this).data('id');
+                    const nama = $(this).data('nama');
+                    const programId = $(this).data('program-id');
+                    
+                    $('#sertif_kompetensi_peserta_id').val(id);
+                    $('#sertif_kompetensi_peserta_nama').val(nama);
+                    
+                    // Auto-select program if available
+                    if (programId) {
+                        $('#sertif_kompetensi_program_id').val(programId).trigger('change');
+                        $('#sertif_kompetensi_program_id').prop('disabled', true);
+                        $('#kompetensi_program_info').show();
+                    } else {
+                        $('#sertif_kompetensi_program_id').val('').trigger('change');
+                        $('#sertif_kompetensi_program_id').prop('disabled', false);
+                        $('#kompetensi_program_info').hide();
+                    }
+                    
+                    $('#modal-submit-sertif-kompetensi').modal('show');
+                });
+
+                // Handler Program change (Kompetensi)
+                $('#sertif_kompetensi_program_id').on('change', function() {
+                    const selectedOption = $(this).find('option:selected');
+                    const schemaId = selectedOption.data('schema');
+                    if (schemaId) {
+                        $('#sertif_kompetensi_schema_id').val(schemaId).trigger('change');
+                    }
+                });
+
+                // Handler Predikat change (Kompetensi)
+                $('#sertif_kompetensi_predikat').on('change', function() {
+                    const selectedOption = $(this).find('option:selected');
+                    const predikatEn = selectedOption.data('en');
+                    $('#sertif_kompetensi_predikat_en').val(predikatEn || '');
+                });
+
+                // Submit Form (Kompetensi)
+                $('#formSubmitSertifKompetensi').on('submit', async function(e) {
+                    e.preventDefault();
+                    
+                    const programSelect = $('#sertif_kompetensi_program_id');
+                    const wasDisabled = programSelect.prop('disabled');
+                    programSelect.prop('disabled', false);
+                    
+                    const formData = new FormData(this);
+                    
+                    if (wasDisabled) programSelect.prop('disabled', true);
+                    
+                    try {
+                        const res = await fetch("{{ route('sertifikat-kompetensi.store') }}", {
+                            method: 'POST',
+                            headers: {
+                                'X-CSRF-TOKEN': csrfToken,
+                                'Accept': 'application/json',
+                            },
+                            body: formData
+                        });
+                        
+                        const json = await res.json();
+                        
+                        if (json.success) {
+                            showToast(json.message, true);
+                            $('#modal-submit-sertif-kompetensi').modal('hide');
                         } else {
                             showToast(json.message || 'Gagal mengajukan sertifikat', false);
                         }

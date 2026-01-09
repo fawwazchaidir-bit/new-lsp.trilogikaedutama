@@ -39,7 +39,7 @@ class SertifikatPublicController extends Controller
      */
     public function validasi($uuid)
     {
-        $sertifikat = $this->sertifikatService->validateSertifikat($uuid);
+        $sertifikat = $this->sertifikatService->validateAnySertifikat($uuid);
 
         if (!$sertifikat) {
             return view('certificates.validasi', [
@@ -49,7 +49,7 @@ class SertifikatPublicController extends Controller
         }
 
         // Ambil data lengkap
-        $data = $this->sertifikatService->getSertifikatData($sertifikat->id);
+        $data = $this->sertifikatService->getSertifikatDataByModel($sertifikat);
 
         return view('certificates.validasi', array_merge($data, [
             'valid' => true,
@@ -70,7 +70,7 @@ class SertifikatPublicController extends Controller
      */
     public function validateApi($uuid)
     {
-        $sertifikat = $this->sertifikatService->validateSertifikat($uuid);
+        $sertifikat = $this->sertifikatService->validateAnySertifikat($uuid);
 
         if (!$sertifikat) {
             return response()->json([

@@ -29,6 +29,7 @@ use App\Http\Controllers\TestimonialController;
 // use App\Http\Controllers\CertificateController;
 
 use App\Http\Controllers\ESertifController;
+use App\Http\Controllers\SertifikatKompetensiController;
 use App\Http\Controllers\SertifikatPublicController;
 
 use App\Models\FbMessage;
@@ -200,11 +201,17 @@ Route::middleware(['auth', 'role:admin|super-admin'])->group(function () {
     Route::get('/admin/esertif/{id}/download', [ESertifController::class, 'download'])->name('esertif.download');
     Route::get('/admin/esertif/bulk/create', [ESertifController::class, 'bulkCreate'])->name('esertif.bulk.create');
     Route::post('/admin/esertif/bulk/store', [ESertifController::class, 'bulkStore'])->name('esertif.bulk.store');
+
+    // Sertifikat Kompetensi Management
+    Route::resource('/admin/sertifikat-kompetensi', SertifikatKompetensiController::class);
+    Route::get('/admin/sertifikat-kompetensi/{id}/preview', [SertifikatKompetensiController::class, 'preview'])->name('sertifikat-kompetensi.preview');
+    Route::get('/admin/sertifikat-kompetensi/{id}/download', [SertifikatKompetensiController::class, 'download'])->name('sertifikat-kompetensi.download');
 });
 
 // Super Admin Only - ACC/Publish Sertifikat
 Route::middleware(['auth', 'role:super-admin'])->group(function () {
     Route::post('/admin/esertif/{id}/publish', [ESertifController::class, 'publish'])->name('esertif.publish');
+    Route::post('/admin/sertifikat-kompetensi/{id}/publish', [SertifikatKompetensiController::class, 'publish'])->name('sertifikat-kompetensi.publish');
 });
 
 // Public Certificate Routes (no auth required)

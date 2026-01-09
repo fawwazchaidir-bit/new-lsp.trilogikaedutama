@@ -400,4 +400,155 @@ class SertifikatService
 
         return $query->orderBy('tanggal_terbit', 'desc')->paginate(10);
     }
+
+    // =========================================================================
+    // SERTIFIKAT KOMPETENSI
+    // =========================================================================
+
+    /**
+     * Generate Nomor Sertifikat Kompetensi
+     * Format: No. XXX/TE-SKOM/002/I/2026
+     * Mulai dari 084
+     */
+    public function generateNomorSertifikatKompetensi()
+    {
+        // Format: No. {number}/TE-SKOM/002/I/2026
+        // Part dinamis yang kita tracking adalah {number} (XXX)
+        // Bagian belakang sementara hardcoded sesuai requirement user atau bisa dibuat dinamis per bulan/tahun jika perlu.
+        // Request: "No. 084/TE-SKOM/002/I/2026"
+
+        $suffix = "/TE-SKOM/002/I/2026"; // Bisa disesuaikan logicnya nanti jika perlu bulan/tahun berjalan
+
+        // Ambil sertifikat kompetensi terakhir
+        // Kita perlu parse nomor dari string "No. XXX/TE-SKOM..."
+        // Cara paling aman, urutkan berdasarkan ID desc, lalu parse.
+        // Atau simpan sequence number di tabel terpisah?
+        // Untuk simpelnya, kita ambil record terakhir dan regex nomor depannya.
+
+        $lastSertif = \App\Models\SertifikatKompetensi::whereNotNull('no_sertifikat')
+            ->orderBy('id', 'desc')
+            ->first();
+
+        // Default start defined by user
+        $nextNumber = 84; 
+
+        if ($lastSertif) {
+            // Coba ambil angka di antara "No. " dan "/" pertama
+            if (preg_match('/No\.\s*(\d+)\//', $lastSertif->no_sertifikat, $matches)) {
+                $lastNumber = (int) $matches[1];
+                $nextNumber = $lastNumber + 1;
+            }
+        }
+
+        $paddedNumber = str_pad($nextNumber, 3, '0', STR_PAD_LEFT);
+        
+        return "No. {$paddedNumber}{$suffix}";
+    }
+
+    public function createSertifikatKompetensi(array $data)
+    {
+        $peserta = Peserta::findOrFail($data['peserta_id']);
+        $program = Program::findOrFail($data['program_id']);
+        $schema = Schema::findOrFail($data['schema_id']);
+
+        $sertifikat = \App\Models\SertifikatKompetensi::create([
+            'peserta_id' => $peserta->id,
+            'program_id' => $program->id,
+            'schema_id' => $schema->id,
+            'status' => 'draft',
+            'predikat' => $data['predikat'] ?? null,
+            'predikat_en' => $data['predikat_en'] ?? null,
+        ]);
+
+        return $sertifikat;
+    }
+
+    public function publishSertifikatKompetensi($id)
+    {
+        $sertifikat = \App\Models\SertifikatKompetensi::findOrFail($id);
+        
+        if ($sertifikat->status !== 'draft') {
+             return $sertifikat;
+        }
+
+        $nomorSertifikat = $this->generateNomorSertifikatKompetensi();
+        $uuid = $this->generateUUID();
+        $qrCodePath = $this->generateQRCode($uuid); // Reuse QR generator (validasi URL might need adjustment if logic differs)
+
+        // Note on QR: URL validasi saat ini /sertifikat/validasi/{uuid}
+        // Kita harus pastikan Controller validasi bisa cek ke tabel sertifikat_kompetensi juga.
+
+        $sertifikat->update([
+            'no_sertifikat' => $nomorSertifikat,
+            'tanggal_terbit' => Carbon::now(),
+            'uuid' => $uuid,
+            'qr_code_path' => $qrCodePath,
+            'status' => 'published',
+        ]);
+
+        return $sertifikat;
+    }
+
+    public function getSertifikatKompetensiData($id)
+    {
+        $sertifikat = \App\Models\SertifikatKompetensi::with(['peserta', 'program', 'schema.unitKompetensis'])->findOrFail($id);
+
+        $program = $sertifikat->program;
+        if ($sertifikat->schema && $sertifikat->schema->judul) {
+            $program->title = $sertifikat->schema->judul;
+        }
+
+        $gelar_non_akademik = $sertifikat->schema->gelar_non_akademik ?? null;
+
+        return [
+            'sertifikat' => $sertifikat,
+            'esertif' => $sertifikat, // Alias for View compatibility if reusing template
+            'peserta' => $sertifikat->peserta,
+            'program' => $program,
+            'schema' => $sertifikat->schema,
+            'unit_kompetensis' => $sertifikat->schema->unitKompetensis,
+
+            'lembaga' => 'TRILOGIKA EDUTAMA',
+            'direktur_nama' => 'Susanto, S.Kom',
+            'direktur_nip' => '123456789',
+            'hasil' => $sertifikat->predikat ?? 'KOMPETEN',
+            'hasil_en' => $sertifikat->predikat_en ?? 'COMPETENT',
+
+            'gelar_non_akademik' => $gelar_non_akademik,
+            'acuan_skkni' => 'SKKNI Nomor 299 Tahun 2014',
+
+            'total_jpl' => $sertifikat->schema->unitKompetensis->sum('jpl'),
+            'qr_code_url' => Storage::url($sertifikat->qr_code_path),
+            'qr_code_base64' => $this->qrToBase64($sertifikat->qr_code_path),
+            'validation_url' => url("/sertifikat/validasi/{$sertifikat->uuid}"),
+        ];
+    }
+
+    public function validateSertifikatKompetensi($uuid)
+    {
+         return \App\Models\SertifikatKompetensi::where('uuid', $uuid)
+            ->with(['peserta', 'program', 'schema'])
+            ->first();
+    }
+
+    // Overload or update generic validate to check both tables?
+    public function validateAnySertifikat($uuid)
+    {
+        $esertif = $this->validateSertifikat($uuid);
+        if ($esertif) return $esertif;
+
+        return $this->validateSertifikatKompetensi($uuid);
+    }
+
+    /**
+     * Helper to get data based on model instance
+     */
+    public function getSertifikatDataByModel($sertifikat)
+    {
+        if ($sertifikat instanceof \App\Models\SertifikatKompetensi) {
+            return $this->getSertifikatKompetensiData($sertifikat->id);
+        }
+        // Default to ESertif
+        return $this->getSertifikatData($sertifikat->id);
+    }
 }
