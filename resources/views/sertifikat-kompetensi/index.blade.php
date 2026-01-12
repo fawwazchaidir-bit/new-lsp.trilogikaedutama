@@ -53,7 +53,7 @@
             <div class="card-header">
                 <h3>Daftar Sertifikat Kompetensi</h3>
                     <hr style="border: 2px solid #94bde9;">
-                    <a href="{{ route('esertif.create') }}" class="btn btn-primary">
+                    <a href="{{ route('sertifikat-kompetensi.create') }}" class="btn btn-primary">
                             <i class="bi bi-plus-circle"></i> Buat Sertifikat
                         </a>
 

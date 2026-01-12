@@ -215,7 +215,7 @@
                 <img src="{{ asset('image/certif/lalpk-akre.png') }}" class="lalpk-img" style="width: 120px; height:120px; margin-left: 20px;">
             </td>
 
-            <td align="center" style="font-size:16px; font-weight:bold; width:40%;">
+            <td align="center" style="font-size:16px; font-weight:bold; width:40%; vertical-align:bottom;">
                 Yogyakarta, {{ \Carbon\Carbon::parse($esertif->tanggal_terbit)->translatedFormat('d F Y') }}
                 <br>
             {{ $lembaga }}</td>

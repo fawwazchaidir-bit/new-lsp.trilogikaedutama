@@ -104,26 +104,28 @@
 
         
     </table>
-  
+
+
     <table align="center" style="margin-top: 30px; width: 90%;">
+
         <tr>
-            <td align="center" style="width:25%;"></td>
-            <td align="center" style="font-size:14px; height:20px; width:40%;">
-            Yogyakarta, {{ \Carbon\Carbon::parse($esertif->tanggal_terbit)->translatedFormat('d F Y') }}
+            <td align="center" style="width:25%;">
+                <img src="{{ public_path('image/certif/lalpk-akre.png') }}" class="lalpk-img" style="width: 120px; height:120px; margin-left: 20px;">
             </td>
-            <td align="center" style="width:25%;"></td>
-            
-        </tr>
-        <tr>
-            <td align="center" style="width:25%;"></td>
-            <td align="center" style="font-size:16px; font-weight:bold; width:40%;">
+
+            <td align="center" style="font-size:16px; font-weight:bold; width:40%; vertical-align:bottom;">
+                Yogyakarta, {{ \Carbon\Carbon::parse($esertif->tanggal_terbit)->translatedFormat('d F Y') }}
+                <br>
             {{ $lembaga }}</td>
-            <td align="center" style="width:25%;"></td>
-            
+            <td style="width:25%;">
+            </td>
         </tr>
+
         <tr>
-            <td align="left" style="width:25%;">
-                <img src="{{ public_path('image/certif/lalpk-akre.png') }}" style="width: 120px; height:120px;">
+            <td align="center" style="width:25%;">
+                {{-- <img src="{{ public_path('image/certif/lalpk-akre.png') }}" style="width: 120px; height:120px;"> --}}
+               <img src="{{ public_path('image/certif/qr-3logika.png') }}" class="lalpk-img" style="width: 120px; height:120px; margin-left: 20px;">
+            
             </td>
 
             <td align="center" style="width:40%;">
@@ -145,6 +147,7 @@
             <td></td>
         </tr>
     </table>
+
 </page>
 
 
@@ -177,6 +180,7 @@
     </table>
 
     <table style="font-size:12px; width: 85%" align="center">
+        @if($esertif->schema?->use_jpl)
         <tr>
             <td align="left" style="width: 60%; text-decoration: none;">Durasi / <a style="color:#484848; font-style:italic; text-decoration: none;">Duration</a> :
             {{ \Carbon\Carbon::parse($esertif->program->start_date)->translatedFormat('d') }} -
@@ -185,35 +189,66 @@
             </td>
             <td align="right" style="width: 40%"></td>
         </tr>
+        @endif
     </table>
     <br>
 
     <table style="text-align: center; width: 85%; border: solid 1px #0e0e0e; border-collapse: collapse" align="center">
+
         <thead>
+
         <tr>
-            <th style="font-size:12px; width: 5%; height: 30px; border: solid 1px #0e0e0e; background: #ededed"><strong>No</strong></th>
-            <th style="font-size:12px; width: 25%; border: solid 1px #0e0e0e; background: #ededed"><strong>Kode Unit</strong><br><a style="color:#484848; font-style:italic; text-decoration: none;">Unit Code</a></th>
-            <th style="font-size:12px; width: 60%; border: solid 1px #0e0e0e; background: #ededed"><strong>Judul Unit Kompetensi</strong><br><a style="color:#484848; font-style:italic; text-decoration: none;">Title of Competency Unit</a></th>
-            <th style="font-size:12px; width: 10%; border: solid 1px #0e0e0e; background: #ededed"><strong>JPL</strong></th>
+            <th style="font-size:12px; width:5%; border:1px solid #0e0e0e; background:#ededed;">
+                No
+            </th>
+
+            <th style="font-size:12px; width:25%; border:1px solid #0e0e0e; background:#ededed;">
+                Kode Unit<br>
+                <span style="font-style:italic; color:#484848;">Unit Code</span>
+            </th>
+
+            @if($esertif->schema?->use_jpl)
+                <th style="font-size:12px; width:60%; border:1px solid #0e0e0e; background:#ededed;">
+                    Judul Unit Kompetensi<br>
+                    <span style="font-style:italic; color:#484848;">Title of Competency Unit</span>
+                </th>
+
+                <th style="font-size:12px; width:10%; border:1px solid #0e0e0e; background:#ededed;">
+                    JPL
+                </th>
+            @else
+                <th style="font-size:12px; width:70%; border:1px solid #0e0e0e; background:#ededed;">
+                    Judul Unit Kompetensi<br>
+                    <span style="font-style:italic; color:#484848;">Title of Competency Unit</span>
+                </th>
+            @endif
         </tr>
         </thead>
+
         <tbody>
 
         @foreach ($unit_kompetensis as $i => $unit)
+
                 <tr>
                     <td align="center" style="font-size:10px; width: 5%; border: solid 1px #0e0e0e">{{ $i + 1 }}</td>
                     <td width="20mm" style="font-size:10px; width: 25%; border: solid 1px #0e0e0e">{{ $unit->kode }}</td>
-                    <td align="left" style="font-size:10px; width: 60%; border: solid 1px #0e0e0e; padding-left: 5px;padding-right: 5px">{{ $unit->judul }}<br><a style="color:#484848; font-style:italic; text-decoration: none;" >({{ $unit->judul_en }})</a></td>
+                    <td align="left" style="font-size:10px; width: 60%; border: solid 1px #0e0e0e; padding-left: 5px;padding-right: 5px">{{ $unit->judul }}<br><a style="color:#484848; font-style:italic; text-decoration: none;" >{{ $unit->judul_en }}</a></td>
+                    @if($esertif->schema?->use_jpl)
                     <td align="center" style="font-size:10px; width: 10%; border: solid 1px #0e0e0e">{{ $unit->jpl }}</td>
+                    @endif
                 </tr>
+
         @endforeach
         </tbody>
+
+        @if($esertif->schema?->use_jpl)
         <tfoot>
         <tr>
             <th colspan="3" align="center" style="font-size:12px; height: 20px; border: solid 1px #0e0e0e; background: #ededed"><strong>TOTAL</strong></th>
             <th align="center" style="font-size:12px; border: solid 1px #0e0e0e; background: #ededed"><strong>{{ $total_jpl }}</strong></th>
         </tr>
         </tfoot>
+        @endif
         
     </table>
     <br>

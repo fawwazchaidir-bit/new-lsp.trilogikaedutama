@@ -210,24 +210,22 @@
   
     <table align="center" style="margin-top: 30px; width: 90%;">
         <tr>
-            <td align="center" style="width:25%;"></td>
-            <td align="center" style="font-size:14px; height:20px; width:40%;">
-            Yogyakarta, {{ \Carbon\Carbon::parse($esertif->tanggal_terbit)->translatedFormat('d F Y') }}
-            </td>
-            <td align="center" style="width:25%;"></td>
-            
-        </tr>
-        <tr>
-            <td align="center" style="width:25%;"></td>
-            <td align="center" style="font-size:16px; font-weight:bold; width:40%;">
-            {{ $lembaga }}</td>
-            <td align="center" style="width:25%;"></td>
-            
-        </tr>
-        <tr>
             <td align="center" style="width:25%;">
                 <img src="{{ asset('image/certif/lalpk-akre.png') }}" class="lalpk-img" style="width: 120px; height:120px; margin-left: 20px;">
-               
+            </td>
+
+            <td align="center" style="font-size:16px; font-weight:bold; width:40%; vertical-align:bottom;">
+                Yogyakarta, {{ \Carbon\Carbon::parse($esertif->tanggal_terbit)->translatedFormat('d F Y') }}
+                <br>
+            {{ $lembaga }}</td>
+            <td style="width:25%;">
+            </td>
+        </tr>
+
+        <tr>
+            <td align="center" style="width:25%;">
+                {{-- <img src="{{ asset('image/certif/lalpk-akre.png') }}" class="lalpk-img" style="width: 120px; height:120px; margin-left: 20px;"> --}}
+                <img src="{{ asset('image/certif/qr-3logika.png') }}" class="lalpk-img" style="width: 120px; height:120px; margin-left: 20px;">
             </td>
 
             <td align="center" style="width:40%;">

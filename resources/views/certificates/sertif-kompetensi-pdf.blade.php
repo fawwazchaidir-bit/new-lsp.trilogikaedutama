@@ -106,28 +106,13 @@
     </table>
   
     <table align="center" style="margin-top: 30px; width: 90%;">
-        <tr>
-            <td align="center" style="width:25%;"></td>
-            <td align="center" style="font-size:14px; height:20px; width:40%;">
-            Yogyakarta, {{ \Carbon\Carbon::parse($esertif->tanggal_terbit)->translatedFormat('d F Y') }}
-            </td>
-            <td align="center" style="width:25%;"></td>
-            
-        </tr>
-        {{-- <tr>
-            <td align="center" style="width:25%;"></td>
-            <td align="center" style="font-size:16px; font-weight:bold; width:40%;">
-            {{ $lembaga }}</td>
-            <td align="center" style="width:25%;"></td>
-            
-        </tr> --}}
 
         <tr>
             <td align="center" style="width:25%;">
                 <img src="{{ public_path('image/certif/lalpk-akre.png') }}" class="lalpk-img" style="width: 120px; height:120px; margin-left: 20px;">
             </td>
 
-            <td align="center" style="font-size:16px; font-weight:bold; width:40%;">
+            <td align="center" style="font-size:16px; font-weight:bold; width:40%; vertical-align:bottom;">
                 Yogyakarta, {{ \Carbon\Carbon::parse($esertif->tanggal_terbit)->translatedFormat('d F Y') }}
                 <br>
             {{ $lembaga }}</td>
@@ -262,28 +247,7 @@
         
     </table>
     <br>
-    {{-- <table style="font-size:14px; width: 85%; margin-top:10mm;" align="center">
-            <tr>
-                <td align="left" style="width: 20%">
-                    <div style="text-align: center; vertical-align: middle; width:28mm; height:38mm;  border:1px solid #000; font-size:11px;">
-                Pas Foto<br>3x4
-                    </div>
-                </td>
-                <td align="left" style="width:40%; font-weight:bold; text-decoration:underline; vertical-align: bottom;">
-                    {{ $esertif->peserta->nama }} <br>
-                </td>
-                <td style="width:40%;">
-                     <div align="center" style=" height:38mm; font-weight:bold;"> Yogyakarta, {{ \Carbon\Carbon::parse($esertif->tanggal_terbit)->translatedFormat('d F Y') }} </div>
-                </td>
-            </tr>
-            <tr>
-                <td align="left" style="width: 20%"></td>
-                <td align="left" style="width: 40%;">Tanda Tangan Pemilik<br><a style="color:#484848; font-style:italic; text-decoration: none;">Signature of Holder</a></td>
-
-                <td align="center" style="width:40%; font-weight:bold; text-decoration:underline; vertical-align: bottom;">Nama manajer kurikulum<br><a style="color:#484848; text-decoration: none">Manajer Kurikulum</a><br><a style="color:#484848; font-style:italic; text-decoration:none; font-weight:normal;">Signature of Holder</a>
-                </td>
-            </tr>
-    </table> --}}
+    
 
     <table style="font-size:14px; width: 85%; margin-top:10mm;" align="center">
             <tr>
