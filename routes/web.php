@@ -144,6 +144,12 @@ Route::middleware(['auth', 'role:admin'])->group(function () {
     Route::get('/admin/unit-kompetensi/{schemaId}', [UnitKompetensiController::class, 'index'])->name('unit-kompetensi.index');
     Route::resource('/admin/unit-kompetensi', UnitKompetensiController::class)->except('index');
 
+    Route::get('/admin/unit-kompetensi/{unitId}/elemen', [App\Http\Controllers\ElemenKompetensiController::class, 'index'])->name('elemen-kompetensi.index');
+    Route::resource('/admin/elemen-kompetensi', App\Http\Controllers\ElemenKompetensiController::class)->except('index');
+
+    Route::get('/admin/elemen-kompetensi/{elemenId}/kuk', [App\Http\Controllers\KriteriaUnjukKerjaController::class, 'index'])->name('kuk.index');
+    Route::resource('/admin/kuk', App\Http\Controllers\KriteriaUnjukKerjaController::class)->except('index');
+
     Route::get('/admin/get-user', [UserController::class, 'getUsers'])->name('getUsers');
     Route::resource('/admin/user', UserController::class);
 
