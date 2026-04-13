@@ -4,12 +4,13 @@
             <div class="d-flex justify-content-between align-items-center">
                 <div class="logo">
                     <a href="{{ route('dashboard') }}">
-                        <img src="{{ asset('image/logoadmin.png') }}" alt="Logo" srcset=""></a>
+                        <img src="{{ asset('image/logoplustext.png') }}" alt="Logo" srcset=""
+                            style="width: 120px; height: auto;;"></a>
                 </div>
                 <div class="theme-toggle d-flex gap-2  align-items-center mt-2">
                     <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
-                        aria-hidden="true" role="img" class="iconify iconify--system-uicons" width="20"
-                        height="20" preserveAspectRatio="xMidYMid meet" viewBox="0 0 21 21">
+                        aria-hidden="true" role="img" class="iconify iconify--system-uicons" width="20" height="20"
+                        preserveAspectRatio="xMidYMid meet" viewBox="0 0 21 21">
                         <g fill="none" fill-rule="evenodd" stroke="currentColor" stroke-linecap="round"
                             stroke-linejoin="round">
                             <path
@@ -42,103 +43,101 @@
         <div class="sidebar-menu">
             <ul class="menu">
                 @role('guest')
-                    <li class="sidebar-title">Menu</li>
-                    <li class="sidebar-item">
-                        <a href="{{ route('apl-01.index') }}" class='sidebar-link'>
-                            <i class="bi bi-grid-fill"></i>
-                            <span>Form APL 01</span>
-                            @if (session('check'))
-                                <div class="badge bg-success ms-auto">
-                                    <small class="bi bi-check"></small>
-                                </div>
-                            @endif
-                        </a>
-                    </li>
+                <li class="sidebar-title">Menu</li>
+                <li class="sidebar-item">
+                    <a href="{{ route('apl-01.index') }}" class='sidebar-link'>
+                        <i class="bi bi-grid-fill"></i>
+                        <span>Form APL 01</span>
+                        @if (session('check'))
+                            <div class="badge bg-success ms-auto">
+                                <small class="bi bi-check"></small>
+                            </div>
+                        @endif
+                    </a>
+                </li>
 
 
                 @endrole
                 @role('admin')
-                    <li class="sidebar-title">Menu</li>
-                    <li class="sidebar-item active ">
-                        <a href="{{ route('dashboard') }}" class='sidebar-link'>
-                            <i class="bi bi-grid-fill"></i>
-                            <span>Dashboard</span>
-                        </a>
-                    </li>
-                    {{-- <li class="sidebar-title">Pendaftaran</li>
+                <li class="sidebar-title">Menu</li>
+                <li class="sidebar-item active ">
+                    <a href="{{ route('dashboard') }}" class='sidebar-link'>
+                        <i class="bi bi-grid-fill"></i>
+                        <span>Dashboard</span>
+                    </a>
+                </li>
+                {{-- <li class="sidebar-title">Pendaftaran</li>
                 </li> --}}
 
-                    <li class="sidebar-item  ">
-                        <a href="{{ route('pesan-program.index') }}" class="sidebar-link">
-                            <i class="bi bi-life-preserver"></i>
-                            <span>Pendaftaran Langsung</span>
-                        </a>
-                    </li>
-                    <li class="sidebar-item  has-sub">
-                        <a href="#" class='sidebar-link'>
-                            <i class="bi bi-gear"></i>
-                            <span>Pages Feature</span>
-                        </a>
-                        <ul class="submenu">
-                            <li class="submenu-item ">
-                                <a href="{{ route('card.index') }}">Cards</a>
-                            </li>
-                            <li class="submenu-item ">
-                                <a href="{{ route('program.index') }}">Programs</a>
-                            </li>
-                            <li class="submenu-item ">
-                                <a href="{{ route('article.index') }}">Article</a>
-                            </li>
-                            <li class="submenu-item ">
-                                <a href="{{ route('portofolio.index') }}">Portofolio</a>
-                            </li>
-                            <li class="submenu-item ">
-                                <a href="{{ route('partner.index') }}">Partner</a>
-                            </li>
+                <li class="sidebar-item  ">
+                    <a href="{{ route('pesan-program.index') }}" class="sidebar-link">
+                        <i class="bi bi-life-preserver"></i>
+                        <span>Pendaftaran Langsung</span>
+                    </a>
+                </li>
+                <li class="sidebar-item  has-sub">
+                    <a href="#" class='sidebar-link'>
+                        <i class="bi bi-gear"></i>
+                        <span>Pages Feature</span>
+                    </a>
+                    <ul class="submenu">
+                        <li class="submenu-item ">
+                            <a href="{{ route('card.index') }}">Cards</a>
+                        </li>
+                        <li class="submenu-item ">
+                            <a href="{{ route('program.index') }}">Programs</a>
+                        </li>
+                        <li class="submenu-item ">
+                            <a href="{{ route('article.index') }}">Article</a>
+                        </li>
+                        <li class="submenu-item ">
+                            <a href="{{ route('portofolio.index') }}">Portofolio</a>
+                        </li>
+                        <li class="submenu-item ">
+                            <a href="{{ route('partner.index') }}">Partner</a>
+                        </li>
 
-                        </ul>
-                    </li>
+                    </ul>
+                </li>
 
-                    <li class="sidebar-item  has-sub">
-                        <a href="#" class='sidebar-link'>
-                            <i class="bi bi-facebook"></i>
-                            <span>Form Fb Ads</span>
-                        </a>
-                        <ul class="submenu">
-                            <li class="submenu-item ">
-                                <a href="{{ route('fbAds.index') }}">Ads</a>
-                            </li>
-                            <li class="submenu-item ">
-                                <a href="{{ route('fbMessage.index') }}">Message</a>
-                            </li>
-                        </ul>
-                    </li>
+                <li class="sidebar-item  has-sub">
+                    <a href="#" class='sidebar-link'>
+                        <i class="bi bi-facebook"></i>
+                        <span>Form Fb Ads</span>
+                    </a>
+                    <ul class="submenu">
+                        <li class="submenu-item ">
+                            <a href="{{ route('fbAds.index') }}">Ads</a>
+                        </li>
+                        <li class="submenu-item ">
+                            <a href="{{ route('fbMessage.index') }}">Message</a>
+                        </li>
+                    </ul>
+                </li>
 
-                    <li class="sidebar-item  has-sub">
-                        <a href="#" class='sidebar-link'>
-                            <i class="bi bi-gear"></i>
-                            <span>APL 01 Feature</span>
-                        </a>
-                        <ul class="submenu">
-                            <li class="submenu-item ">
-                                <a href="{{ route('schema.index') }}">Schema</a>
-                            </li>
-                            <li class="submenu-item ">
-                                <a href="{{ route('user.index') }}">Peserta</a>
-                            </li>
-                            <li class="submenu-item ">
-                                <a href="{{ route('data-sertifikasi.index') }}">Sertifikasi</a>
-                            </li>
-                        </ul>
-                    </li>
+                <li class="sidebar-item  has-sub">
+                    <a href="#" class='sidebar-link'>
+                        <i class="bi bi-gear"></i>
+                        <span>APL 01 Feature</span>
+                    </a>
+                    <ul class="submenu">
+                        <li class="submenu-item ">
+                            <a href="{{ route('schema.index') }}">Schema</a>
+                        </li>
+                        <li class="submenu-item ">
+                            <a href="{{ route('user.index') }}">Peserta</a>
+                        </li>
+                        <li class="submenu-item ">
+                            <a href="{{ route('data-sertifikasi.index') }}">Sertifikasi</a>
+                        </li>
+                    </ul>
+                </li>
                 @endrole
                 <li class="sidebar-item  ">
                     <form action="{{ route('logout') }}" method="post">
                         @csrf
-                        <a href="#" class='sidebar-link'
-                            onclick="event.preventDefault();
-                                this.closest('form').submit();"><i
-                                class="bi bi-box-arrow-left"></i>
+                        <a href="#" class='sidebar-link' onclick="event.preventDefault();
+                                this.closest('form').submit();"><i class="bi bi-box-arrow-left"></i>
                             <span>Logout</span></a>
                     </form>
                 </li>
