@@ -20,15 +20,17 @@ class PageController extends Controller
 {
     //
 
-    public function __construct() {}
+    public function __construct()
+    {
+    }
     public function home()
     {
         // $cards = Card::all();
-        $programs = Program::orderBy('created_at', 'desc')->take(3)->get();
+        // $programs = Program::orderBy('created_at', 'desc')->take(3)->get();
         // $articles = Article::orderBy('created_at', 'desc')->take(6)->get();
         // $portofolios = Portofolio::orderBy('created_at', 'desc')->take(3)->get();
 
-        return view('guest.home', compact(['programs']));
+        return view('home');
     }
 
     public function contact()
@@ -61,9 +63,10 @@ class PageController extends Controller
         // $ads = Program::inRandomOrder()->first();
         return view('guest.category_program', compact(['programs']));
     }
-    public function categoryProgram($category){
+    public function categoryProgram($category)
+    {
         $programs = Program::where('category', $category)->orderBy('created_at', 'desc')->paginate(6);
-        return view ('guest.category_program', compact('programs'));
+        return view('guest.category_program', compact('programs'));
         // dd($programs);
     }
     public function programSlug($slug)
@@ -228,11 +231,11 @@ class PageController extends Controller
 
     public function paySuccess(PesanProgram $pesanProgram)
     {
-        if($pesanProgram->status == 'process_full') {
+        if ($pesanProgram->status == 'process_full') {
             $pesanProgram->update([
                 'status' => 'paid_full',
             ]);
-        }else{
+        } else {
             $pesanProgram->update([
                 'status' => 'paid_dp',
             ]);
@@ -242,16 +245,18 @@ class PageController extends Controller
         // ]);
     }
 
-    public function paymentMethod(){
+    public function paymentMethod()
+    {
         return view('guest.payment_method');
     }
-    public function gallery(){
+    public function gallery()
+    {
         $gallery = Portofolio::orderBy('created_at', 'desc')->paginate(12);
         // dd($images);
-        return view('guest.gallery',compact('gallery'));
+        return view('guest.gallery', compact('gallery'));
     }
 
-    
+
 
     public function history()
     {
@@ -308,8 +313,8 @@ class PageController extends Controller
     {
         $data = FbAds::where('link', $link)->firstOrFail();
 
-    // Kirim data ke view
-    return view('layouts.meta.fb_ads', compact('data'));
+        // Kirim data ke view
+        return view('layouts.meta.fb_ads', compact('data'));
 
     }
 
