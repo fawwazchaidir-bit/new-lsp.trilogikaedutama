@@ -15,15 +15,19 @@
         <div class="row h-100">
             <div class="col-lg-7 d-none d-lg-block">
                 <div id="auth-right"
-                    style="background: url('{{ asset('image/1x1-hero.jpeg') }}'); background-size: cover; background-position: center;">
+                    style="background: url('{{ asset('image/lsp-hero.jpeg') }}'); background-size: cover; background-position: center;">
+                    <div class="auth-logo">
+                        <a href="{{ route('page.home') }}"><img src="{{ asset('image/logoplustext.png') }}" alt="Logo"
+                                style="width: 8rem; height: auto; left: 50px; top: 50px; position: absolute;"></a>
+                    </div>
                 </div>
             </div>
             <div class="col-lg-5 col-12">
                 <div id="auth-left">
-                    <div class="auth-logo">
+                    <!-- <div class="auth-logo">
                         <a href="{{ route('page.home') }}"><img src="{{ asset('image/logoplustext.png') }}"
                                 alt="Logo"></a>
-                    </div>
+                    </div> -->
                     <h1 class="auth-title">Sign Up</h1>
                     <p class="auth-subtitle mb-5">Input your data to register to our website.</p>
 

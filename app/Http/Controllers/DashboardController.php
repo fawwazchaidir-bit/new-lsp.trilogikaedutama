@@ -42,3 +42,5 @@ class DashboardController extends Controller
 
         // Redirect ke form Livewire yang baru saja kita buat menggunakan Asesmen_id
         return redirect()->route('asesmen.apl02', ['asesmen_id' => $asesmen->id]);
+    }
+}
