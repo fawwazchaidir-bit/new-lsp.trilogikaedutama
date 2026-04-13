@@ -39,7 +39,7 @@
             position: relative;
             height: 100vh;
             width: 100vw;
-            background-image: url('{{ asset("image/lsp-hero.jpeg") }}');
+            background-image: url('{{ asset('image/lsp-hero.jpeg') }}');
             background-size: cover;
             background-position: center;
             background-repeat: no-repeat;
@@ -188,10 +188,16 @@
         <div class="hero-content">
             <h1>Manajemen Sertifikasi</h1>
             <p>Sistem Informasi dan Manajemen Ujian Sertifikasi Kompetensi Online. Buktikan kompetensi Anda sekarang.</p>
-            <div class="cta-buttons">
-                <a href="{{ route('login') }}" class="btn-hero btn-login">Login</a>
-                <a href="{{ route('register') }}" class="btn-hero btn-register">Register</a>
-            </div>
+            @if (Auth::user())
+                <div class="cta-buttons">
+                    <a href="{{ route('dashboard') }}" class="btn-hero btn-login">Dashboard</a>
+                </div>
+            @else
+                <div class="cta-buttons">
+                    <a href="{{ route('login') }}" class="btn-hero btn-login">Login</a>
+                    <a href="{{ route('register') }}" class="btn-hero btn-register">Register</a>
+                </div>
+            @endif
         </div>
     </section>
 @endsection

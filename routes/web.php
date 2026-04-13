@@ -36,21 +36,19 @@ use Illuminate\Support\Facades\Route;
 */
 
 Route::get('/', [PageController::class, 'home'])->name('page.home');
-Route::get('/contact', [PageController::class, 'contact'])->name('page.contact');
-Route::get('/list_portofolio', [PageController::class, 'list_portofolio'])->name('page.list.portofolio');
-Route::get('/privacy-policy', [PageController::class, 'privacy_policy'])->name('page.privacy_policy');
-// Route::get('/delivery-policy', [PageController::class, 'delivery_policy'])->name('page.delivery_policy');
-// Route::get('/refund-policy', [PageController::class, 'refund_policy'])->name('page.refund_policy');
+// Route::get('/contact', [PageController::class, 'contact'])->name('page.contact');
+// Route::get('/list_portofolio', [PageController::class, 'list_portofolio'])->name('page.list.portofolio');
+// Route::get('/privacy-policy', [PageController::class, 'privacy_policy'])->name('page.privacy_policy');
 
-Route::get('/programs', [PageController::class, 'programs'])->name('page.programs');
-Route::get('/category-program/{category}',[PageController::class,'categoryProgram'])->name('page.category.program');
-Route::get('/articles', [PageController::class, 'articles'])->name('page.articles');
-Route::get('/visi-misi', [PageController::class, 'visiMisi'])->name('page.visi-misi');
-Route::get('/history', [PageController::class, 'history'])->name('page.history');
+// Route::get('/programs', [PageController::class, 'programs'])->name('page.programs');
+// Route::get('/category-program/{category}', [PageController::class, 'categoryProgram'])->name('page.category.program');
+// Route::get('/articles', [PageController::class, 'articles'])->name('page.articles');
+// Route::get('/visi-misi', [PageController::class, 'visiMisi'])->name('page.visi-misi');
+// Route::get('/history', [PageController::class, 'history'])->name('page.history');
 
 // route meta
 Route::get('/meta/{link}', [PageController::class, 'meta'])->name('page.meta');
-    
+
 
 Route::post('/meta/sukses', [PageController::class, 'metaStore'])->name('meta.store');
 
@@ -63,8 +61,8 @@ Route::get('/daftar/{link}', [PageController::class, 'mendaftarProgram'])->name(
 Route::post('/pesan-program/store', [PageController::class, 'pesanProgramStore'])->name('pesan.program.store');
 Route::get('/pay-program/{uuid}', [PageController::class, 'payProgram'])->name('pay.program');
 Route::post('/pay-success/{pesanProgram}', [PageController::class, 'paySuccess'])->name('pay.success');
-Route::get('/payment-method',[PageController::class,'paymentMethod'])->name('payment.method');
-Route::get('/gallery',[PageController::class,'gallery'])->name('page.gallery');
+Route::get('/payment-method', [PageController::class, 'paymentMethod'])->name('payment.method');
+Route::get('/gallery', [PageController::class, 'gallery'])->name('page.gallery');
 // Route::patch('/pay-dp/{pesanProgram}', [PageController::class, 'payDP'])->name('down.payment.program');
 
 // Route::get('/pesan-program/{slug}', [PageController::class, 'pesanProgram'])->name('pesan.program');
@@ -91,13 +89,8 @@ Route::middleware('auth')->group(function () {
     Route::patch('/bukti-persyaratan', [GuestController::class, 'buktiPersyaratanUpdate'])->name('bukti.persyaratan.update');
     Route::get('/bukti-persyaratan/{id}/lihat', [BuktiPersyaratanController::class, 'lihat'])->name('bukti.persyaratan.lihat');
 
-    // APL-02 Asesmen
-    Route::get('/asesmen/{asesmen_id}/apl02', \App\Livewire\Asesmen\AsesmenForm::class)->name('asesmen.apl02');
 
     // Route::get('/berkas',[GuestController::class,'berkas'])->name('berkas');
-    
-    // Rute masuk APL-02 Peserta
-    Route::get('/peserta/apl-02', [DashboardController::class, 'apl02Peserta'])->name('peserta.apl02');
     // Route::post('/berkas',[GuestController::class,'berkasStore'])->name('berkas.store');
     // Route::patch('/berkas/{buktiPersyaratan}',[GuestController::class,'berkasUpdate'])->name('berkas.update');
 
@@ -136,7 +129,7 @@ Route::middleware(['auth', 'role:admin'])->group(function () {
     Route::post('/admin/get-user-documents', [DataSertifikasiController::class, 'getUserDocuments'])->name('get.user.documents');
     Route::post('/admin/update-document-status', [DataSertifikasiController::class, 'updateDocumentStatus'])->name('update.document.status');
     Route::get('/admin/download-document/{documentId}', [DataSertifikasiController::class, 'downloadDocument'])->name('download.document');
-    
+
     // Admin Manual APL Entry
     Route::get('/admin/apl-manual/create', [DataSertifikasiController::class, 'createManual'])->name('apl.manual.create');
     Route::post('/admin/apl-manual/store', [DataSertifikasiController::class, 'storeManual'])->name('apl.manual.store');
@@ -148,12 +141,6 @@ Route::middleware(['auth', 'role:admin'])->group(function () {
 
     Route::get('/admin/unit-kompetensi/{schemaId}', [UnitKompetensiController::class, 'index'])->name('unit-kompetensi.index');
     Route::resource('/admin/unit-kompetensi', UnitKompetensiController::class)->except('index');
-
-    Route::get('/admin/unit-kompetensi/{unitId}/elemen', [App\Http\Controllers\ElemenKompetensiController::class, 'index'])->name('elemen-kompetensi.index');
-    Route::resource('/admin/elemen-kompetensi', App\Http\Controllers\ElemenKompetensiController::class)->except('index');
-
-    Route::get('/admin/elemen-kompetensi/{elemenId}/kuk', [App\Http\Controllers\KriteriaUnjukKerjaController::class, 'index'])->name('kuk.index');
-    Route::resource('/admin/kuk', App\Http\Controllers\KriteriaUnjukKerjaController::class)->except('index');
 
     Route::get('/admin/get-user', [UserController::class, 'getUsers'])->name('getUsers');
     Route::resource('/admin/user', UserController::class);

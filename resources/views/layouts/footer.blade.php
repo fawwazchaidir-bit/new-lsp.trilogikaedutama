@@ -8,63 +8,7 @@
     <!-- Section: Social media -->
 
     <!-- Section: Links  -->
-    <section class="">
-        <div class="container mt-5">
-            <!-- Grid row -->
-            <div class="row mt-3 justify-content-center">
-                <!-- Grid column -->
-                <div class="col-6 col-md-2 col-lg-2 col-xl-2 mb-4">
-                    <!-- Links -->
-                    <h6 class="text-uppercase fw-bold mb-4 text-white">Tentang Kami</h6>
-                    <p><a class="text-white" href="{{ route('page.visi-misi') }}"> Visi & Misi</a></p>
-                    <p><a class="text-white" href="{{ route('page.history') }}">History</a></p>
-                    <p><a class="text-white" href="#">Patner</a></p>
-                    <p><a class="text-white" href="#">Career</a></p>
-                    <p><a class="text-white" href="#">Pricing</a></p>
-                    <p><a class="text-white" href="#">About us</a></p>
-                </div>
-                <!-- Grid column -->
 
-                <!-- Grid column -->
-                <div class="col-6 col-md-4 col-lg-3 col-xl-3 mb-md-0 mb-4">
-                    <!-- Links -->
-                    <h6 class="text-uppercase fw-bold mb-4 text-white">Contact</h6>
-                    <p class="contact-item"><i class="fas fa-home text-white"></i><span class="text-white">Jl. Nogosaren
-                            Kidul, Nogosaren, Nogotirto, Gamping, Sleman, DI Yogyakarta 55592</span></p>
-                    <p class="contact-item text-break"><i class="fas fa-envelope text-white"></i><a
-                            href="mailto:info@trilogikaedutama.id" class="text-white"> info@trilogikaedutama.id</a></p>
-                    <p class="contact-item"><i class="fas fa-phone-alt text-white"></i><span class="text-white">
-                            0857-0124-6319</span></p>
-                </div>
-                <!-- Grid column -->
-
-                <!-- Grid column -->
-                <div class="col-6 col-md-3 col-lg-2 col-xl-2 mb-4">
-                    <!-- Links -->
-                    <h6 class="text-uppercase fw-bold mb-4 text-white">Jam Kerja</h6>
-                    <p class="text-white">Senin - Jumat</p>
-                    <p class="text-white">08.00 - 16.30</p>
-                </div>
-
-                <!-- Grid column -->
-                <div class="col-6 col-md-4 col-lg-3 col-xl-3 mb-md-0 mb-4">
-                    <!-- Links -->
-                    <h6 class="text-uppercase fw-bold mb-4 text-white">Follow Us</h6>
-                    <a href="https://www.facebook.com/trilogikaedutama?locale=id_ID" type="button"
-                        class="btn btn-floating btn-danger btn-lg"><i class="fab fa-facebook-f"></i></a>
-                    <a href="https://www.instagram.com/trilogikaedutama" type="button"
-                        class="btn btn-floating btn-danger btn-lg"><i class="fab fa-instagram"></i></a>
-                    <h6 class="text-uppercase fw-bold mb-4 text-white"></h6>
-                    <a href="https://www.tiktok.com/@trilogikaedutama" type="button"
-                        class="btn btn-floating btn-danger btn-lg"><i class="fab fa-tiktok"></i></a>
-                    <a href="https://www.youtube.com/@TrilogikaEdutama" type="button"
-                        class="btn btn-floating btn-danger btn-lg"><i class="fab fa-youtube"></i></a>
-                </div>
-                <!-- Grid column -->
-            </div>
-            <!-- Grid row -->
-        </div>
-    </section>
     <!-- Section: Links  -->
 
     <!-- Copyright -->
