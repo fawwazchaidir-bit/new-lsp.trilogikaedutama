@@ -1,62 +1,94 @@
-<x-guest-layout>
-    <!-- Session Status -->
-    <x-auth-session-status class="mb-4" :status="session('status')" />
+<!DOCTYPE html>
+<html lang="en">
 
-    <form method="POST" action="{{ route('login') }}">
-        @csrf
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - Manajemen Sertifikasi</title>
+    <link rel="stylesheet" crossorigin href="{{ asset('mazer/assets/compiled/css/app.css') }}">
+    <link rel="stylesheet" crossorigin href="{{ asset('mazer/assets/compiled/css/app-dark.css') }}">
+    <link rel="stylesheet" crossorigin href="{{ asset('mazer/assets/compiled/css/auth.css') }}">
+</head>
 
-        <!-- Email Address -->
-        <div>
-            <x-input-label for="email" :value="__('Email')" />
-            <x-text-input id="email" class="block w-full mt-1" type="email" name="email" :value="old('email')" required
-                autofocus autocomplete="username" />
-            <x-input-error :messages="$errors->get('email')" class="mt-2" />
-        </div>
+<body>
+    <!-- <script src="assets/static/js/initTheme.js"></script> -->
+    <div id="auth">
 
-        <!-- Password -->
-        <div class="mt-4">
-            <x-input-label for="password" :value="__('Password')" />
+        <div class="row h-100">
+            <div class="col-lg-7 d-none d-lg-block">
+                <div id="auth-right"
+                    style="background: url('{{ asset('image/1x1-hero.jpeg') }}'); background-size: cover; background-position: center;">
+                </div>
+            </div>
+            <div class="col-lg-5 col-12">
+                <div id="auth-left">
+                    <div class="auth-logo">
+                        <a href="{{ route('page.home') }}"><img src="{{ asset('image/logoplustext.png') }}"
+                                alt="Logo"></a>
+                    </div>
+                    <h1 class="auth-title">Log in.</h1>
+                    <p class="auth-subtitle mb-5">Log in with your data that you entered during registration.</p>
 
-            <x-text-input id="password" class="block w-full mt-1" type="password" name="password" required
-                autocomplete="current-password" />
+                    <!-- Session Status -->
+                    <x-auth-session-status class="mb-4" :status="session('status')" />
 
-            <x-input-error :messages="$errors->get('password')" class="mt-2" />
-        </div>
+                    <form method="POST" action="{{ route('login') }}">
+                        @csrf
+                        <div class="form-group position-relative has-icon-left mb-4">
+                            <input type="email"
+                                class="form-control form-control-xl @error('email') is-invalid @enderror"
+                                placeholder="Email" name="email" value="{{ old('email') }}" required autofocus
+                                autocomplete="username">
+                            <div class="form-control-icon">
+                                <i class="bi bi-person"></i>
+                            </div>
+                            @error('email')
+                                <span class="invalid-feedback" role="alert">
+                                    <strong>{{ $message }}</strong>
+                                </span>
+                            @enderror
+                        </div>
+                        <div class="form-group position-relative has-icon-left mb-4">
+                            <input type="password"
+                                class="form-control form-control-xl @error('password') is-invalid @enderror"
+                                placeholder="Password" name="password" required autocomplete="current-password">
+                            <div class="form-control-icon">
+                                <i class="bi bi-shield-lock"></i>
+                            </div>
+                            @error('password')
+                                <span class="invalid-feedback" role="alert">
+                                    <strong>{{ $message }}</strong>
+                                </span>
+                            @enderror
+                        </div>
+                        <div class="form-check form-check-lg d-flex align-items-end">
+                            <input class="form-check-input me-2" type="checkbox" name="remember" id="remember_me">
+                            <label class="form-check-label text-gray-600" for="remember_me">
+                                Keep me logged in
+                            </label>
+                        </div>
+                        <button class="btn btn-primary btn-block btn-lg shadow-lg mt-5">Log in</button>
+                    </form>
+                    <div class="text-center mt-5 text-base fs-8">
+                        <p class="text-gray-600">Don't have an account? <a
+                                href="{{ route('register') }}" class="font-bold">Sign
+                                up</a>.</p>
+                        @if (Route::has('password.request'))
+                            <p><a class="font-bold" href="{{ route('password.request') }}">Forgot password?</a></p>
+                        @endif
 
-        <!-- Remember Me -->
-        <div class="flex justify-between block mt-4">
-            <label for="remember_me" class="inline-flex items-center">
-                <input id="remember_me" type="checkbox"
-                    class="text-indigo-600 border-gray-300 rounded shadow-sm dark:bg-gray-900 dark:border-gray-700 focus:ring-indigo-500 dark:focus:ring-indigo-600 dark:focus:ring-offset-gray-800"
-                    name="remember">
-                <span class="ml-2 text-sm text-gray-600 dark:text-gray-400">{{ __('Remember me') }}</span>
-            </label>
-            <a href="{{ route('register') }}">
-                <span class="ml-2 text-sm text-gray-600 dark:text-gray-400">{{ __('Register now') }}</span>
-            </a>
-        </div>
-
-        <div class="flex items-center justify-end mt-4">
-            @if (Route::has('password.request'))
-                <a class="text-sm text-gray-600 underline rounded-md dark:text-gray-400 hover:text-gray-900 dark:hover:text-gray-100 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500 dark:focus:ring-offset-gray-800"
-                    href="{{ route('password.request') }}">
-                    {{ __('Forgot your password?') }}
-                </a>
-            @endif
-            <div class="flex items-center justify-end mt-4">
-
-                <x-primary-button class="ml-3">
-                    {{ __('Log in') }}
-                </x-primary-button>
+                        <div class="mt-4">
+                            <a href="/auth/google" class="btn btn-outline-danger btn-block btn-lg shadow-sm">
+                                <i class="bi bi-google"></i> Login with Google
+                            </a>
+                        </div>
+                    </div>
+                </div>
             </div>
 
         </div>
-        <div class="flex items-center justify-center mt-4">
-            <a href="/auth/google"
-                class="items-center inline-block px-4 py-2 mr-2 text-xs font-semibold tracking-widest text-white uppercase transition duration-150 ease-in-out bg-blue-600 border border-transparent rounded-md hover:bg-blue-400 active:bg-gray-900 focus:outline-none focus:border-gray-900 focus:ring ring-gray-300 disabled:opacity-25">
-                Login Google
-            </a>
-            <br>
-        </div>
-    </form>
-</x-guest-layout>
+
+    </div>
+</body>
+
+</html>

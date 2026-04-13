@@ -20,7 +20,8 @@
 
 
         /* Hide footer and WhatsApp widget to make it a full landing page block */
-        footer, #WhatsApp {
+        footer,
+        #WhatsApp {
             display: none !important;
         }
 
@@ -167,11 +168,13 @@
 
         .hero-logo {
             position: absolute;
-            top: 30px;
+            top: 50px;
             left: 50px;
             z-index: 10;
-            width: 120px;
-            height: auto;
+            /* width: 120px; */
+            /* height: auto; */
+            height: 3rem;
+            width: auto;
             filter: brightness(0) invert(1);
         }
     </style>
