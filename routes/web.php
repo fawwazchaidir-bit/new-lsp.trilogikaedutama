@@ -91,6 +91,8 @@ Route::middleware('auth')->group(function () {
     Route::patch('/bukti-persyaratan', [GuestController::class, 'buktiPersyaratanUpdate'])->name('bukti.persyaratan.update');
     Route::get('/bukti-persyaratan/{id}/lihat', [BuktiPersyaratanController::class, 'lihat'])->name('bukti.persyaratan.lihat');
 
+    // APL-02 Asesmen
+    Route::get('/asesmen/{asesmen_id}/apl02', \App\Livewire\Asesmen\AsesmenForm::class)->name('asesmen.apl02');
 
     // Route::get('/berkas',[GuestController::class,'berkas'])->name('berkas');
     // Route::post('/berkas',[GuestController::class,'berkasStore'])->name('berkas.store');
