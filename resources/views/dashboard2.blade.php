@@ -27,6 +27,22 @@
             </div>
             <div class="col-12 col-lg-8">
                 <div class="row">
+                    @if(auth()->user()->hasRole('guest') || auth()->user()->hasRole('peserta') || !auth()->user()->hasRole('admin'))
+                        @if(isset($data) && $data->status == 'diterima')
+                        <div class="col-12 mb-4">
+                            <div class="card bg-success text-white shadow-sm">
+                                <div class="card-body">
+                                    <h4 class="text-white"><i class="bi bi-check-circle me-2"></i> Pendaftaran Sertifikasi Diterima!</h4>
+                                    <p class="mb-3">Anda telah diterima oleh admin untuk mengikuti sertifikasi. Langkah selanjutnya adalah mengisi Formulir Asesmen Mandiri (APL-02).</p>
+                                    <a href="{{ route('peserta.apl02') }}" class="btn btn-light px-4 py-2 fw-bold">
+                                        <i class="bi bi-clipboard-check"></i> Mulai / Lanjutkan Isi APL-02
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                        @endif
+                    @endif
+
                     {{--
                     @role('guest')
                     <div class="col-6 col-lg-3 col-md-6">
