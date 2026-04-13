@@ -39,9 +39,11 @@ Route::get('/', [PageController::class, 'home'])->name('page.home');
 // Route::get('/contact', [PageController::class, 'contact'])->name('page.contact');
 // Route::get('/list_portofolio', [PageController::class, 'list_portofolio'])->name('page.list.portofolio');
 // Route::get('/privacy-policy', [PageController::class, 'privacy_policy'])->name('page.privacy_policy');
+// Route::get('/delivery-policy', [PageController::class, 'delivery_policy'])->name('page.delivery_policy');
+// Route::get('/refund-policy', [PageController::class, 'refund_policy'])->name('page.refund_policy');
 
 // Route::get('/programs', [PageController::class, 'programs'])->name('page.programs');
-// Route::get('/category-program/{category}', [PageController::class, 'categoryProgram'])->name('page.category.program');
+// Route::get('/category-program/{category}',[PageController::class,'categoryProgram'])->name('page.category.program');
 // Route::get('/articles', [PageController::class, 'articles'])->name('page.articles');
 // Route::get('/visi-misi', [PageController::class, 'visiMisi'])->name('page.visi-misi');
 // Route::get('/history', [PageController::class, 'history'])->name('page.history');
@@ -89,8 +91,13 @@ Route::middleware('auth')->group(function () {
     Route::patch('/bukti-persyaratan', [GuestController::class, 'buktiPersyaratanUpdate'])->name('bukti.persyaratan.update');
     Route::get('/bukti-persyaratan/{id}/lihat', [BuktiPersyaratanController::class, 'lihat'])->name('bukti.persyaratan.lihat');
 
+    // APL-02 Asesmen
+    Route::get('/asesmen/{asesmen_id}/apl02', \App\Livewire\Asesmen\AsesmenForm::class)->name('asesmen.apl02');
 
     // Route::get('/berkas',[GuestController::class,'berkas'])->name('berkas');
+
+    // Rute masuk APL-02 Peserta
+    Route::get('/peserta/apl-02', [DashboardController::class, 'apl02Peserta'])->name('peserta.apl02');
     // Route::post('/berkas',[GuestController::class,'berkasStore'])->name('berkas.store');
     // Route::patch('/berkas/{buktiPersyaratan}',[GuestController::class,'berkasUpdate'])->name('berkas.update');
 
@@ -141,6 +148,12 @@ Route::middleware(['auth', 'role:admin'])->group(function () {
 
     Route::get('/admin/unit-kompetensi/{schemaId}', [UnitKompetensiController::class, 'index'])->name('unit-kompetensi.index');
     Route::resource('/admin/unit-kompetensi', UnitKompetensiController::class)->except('index');
+
+    Route::get('/admin/unit-kompetensi/{unitId}/elemen', [App\Http\Controllers\ElemenKompetensiController::class, 'index'])->name('elemen-kompetensi.index');
+    Route::resource('/admin/elemen-kompetensi', App\Http\Controllers\ElemenKompetensiController::class)->except('index');
+
+    Route::get('/admin/elemen-kompetensi/{elemenId}/kuk', [App\Http\Controllers\KriteriaUnjukKerjaController::class, 'index'])->name('kuk.index');
+    Route::resource('/admin/kuk', App\Http\Controllers\KriteriaUnjukKerjaController::class)->except('index');
 
     Route::get('/admin/get-user', [UserController::class, 'getUsers'])->name('getUsers');
     Route::resource('/admin/user', UserController::class);
