@@ -72,6 +72,10 @@ class Apl02ReviewController extends Controller
             ->pluck('status_kompeten', 'kriteria_unjuk_kerja_id')
             ->toArray();
 
+        $buktiByKukId = $asesmen->detailKuks
+            ->pluck('bukti_pendukung', 'kriteria_unjuk_kerja_id')
+            ->toArray();
+
         $totalKuk = 0;
         foreach ($asesmen->schema->unitKompetensis as $unit) {
             foreach ($unit->elemenKompetensis as $elemen) {
@@ -95,7 +99,7 @@ class Apl02ReviewController extends Controller
             'belum_diisi' => max($totalKuk - $totalFilled, 0),
         ];
 
-        return view('asesmen.admin.show', compact('asesmen', 'statusByKukId', 'summary'));
+        return view('asesmen.admin.show', compact('asesmen', 'statusByKukId', 'buktiByKukId', 'summary'));
     }
 
     public function review(Request $request, Asesmen $asesmen)
