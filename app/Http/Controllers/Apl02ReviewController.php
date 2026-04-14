@@ -122,6 +122,15 @@ class Apl02ReviewController extends Controller
                 : 'tidak_dilanjutkan',
         ]);
 
+        // Jika hasil asesmen APL-02 adalah "kompeten", kirim data pendaftaran ke web utama (dev)
+        if ($validated['hasil_asesmen'] === 'kompeten') {
+            $dataSertifikasi = \App\Models\DataSertifikasi::where('user_id', $asesmen->user_id)->latest()->first();
+            if ($dataSertifikasi) {
+                // Mengirim payload peserta ke sistem utama agar otomatis masuk ke fitur Sertifikasi
+                app(\App\Services\RedesignPesertaService::class)->sendPesertaToRedesign($dataSertifikasi);
+            }
+        }
+
         return redirect()
             ->route('admin.apl02.show', $asesmen)
             ->with('success', 'Review APL-02 berhasil disimpan.');

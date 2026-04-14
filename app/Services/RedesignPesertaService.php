@@ -52,6 +52,8 @@ class RedesignPesertaService
                 'kode_pos' => $userData->kode_pos,
                 'nama_sekolah' => $userData->nama_sekolah,
                 'program_id' => $programId,
+                'schema_id' => $schema ? $schema->id : null,
+                'is_kompeten' => true, // Flag menandakan bahwa peserta sudah lulus APL-02
             ];
 
             // Send to redesign API with API Key header
