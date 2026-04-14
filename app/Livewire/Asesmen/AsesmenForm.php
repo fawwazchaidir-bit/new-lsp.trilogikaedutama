@@ -20,13 +20,21 @@ class AsesmenForm extends Component
     
     // UI state
     public $isSaved = false;
+    public $isLockedByAsesor = false;
 
     public function mount($asesmen_id)
     {
         $this->asesmen_id = $asesmen_id;
         $this->asesmen = Asesmen::with('schema.unitKompetensis.elemenKompetensis.kriteriaUnjukKerjas', 'detailKuks')->findOrFail($asesmen_id);
+
+        $isAdmin = auth()->user()->hasAnyRole(['admin', 'co-admin']);
+        if (!$isAdmin && (int) $this->asesmen->user_id !== (int) auth()->id()) {
+            abort(403, 'Anda tidak memiliki akses ke formulir APL-02 ini.');
+        }
+
         $this->schema_id = $this->asesmen->schema_id;
         $this->rekomendasi_asesi = $this->asesmen->rekomendasi_asesi;
+        $this->isLockedByAsesor = !is_null($this->asesmen->tgl_asesor_setuju);
 
         // Load existing selections
         foreach ($this->asesmen->detailKuks as $detail) {
@@ -44,6 +52,11 @@ class AsesmenForm extends Component
 
     public function simpan()
     {
+        if ($this->isLockedByAsesor) {
+            $this->dispatch('toast-error', message: 'APL-02 sudah ditinjau asesor dan tidak dapat diubah lagi.');
+            return;
+        }
+
         // Save to detail kuks
         foreach ($this->pilihanKuk as $kuk_id => $status) {
             if ($status) {
@@ -61,9 +74,11 @@ class AsesmenForm extends Component
 
         // Simpan field tambahan ke asesmens table (APL-02 persetujuan)
         $this->asesmen->update([
+            'status' => 'berjalan',
             'rekomendasi_asesi' => $this->rekomendasi_asesi,
             'tgl_asesi_setuju' => now(), // Automatically set timestamp when asesi submits
         ]);
+        $this->asesmen->refresh();
 
         $this->isSaved = true;
         
@@ -75,6 +90,6 @@ class AsesmenForm extends Component
     {
         return view('livewire.asesmen.asesmen-form', [
             'units' => $this->asesmen->schema->unitKompetensis
-        ])->extends('layouts.admin.main')->section('content');
+        ]);
     }
 }

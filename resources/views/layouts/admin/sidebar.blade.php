@@ -130,6 +130,9 @@
                         <li class="submenu-item ">
                             <a href="{{ route('data-sertifikasi.index') }}">Sertifikasi</a>
                         </li>
+                        <li class="submenu-item ">
+                            <a href="{{ route('admin.apl02.index') }}">Review APL 02</a>
+                        </li>
                     </ul>
                 </li>
                 @endrole

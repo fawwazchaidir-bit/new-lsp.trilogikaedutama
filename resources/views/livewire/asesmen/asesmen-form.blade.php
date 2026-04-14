@@ -1,7 +1,11 @@
+@extends('layouts.admin.main')
+
+@section('content')
 <div class="container-fluid" style="position: relative;">
     @php
         // Inject toastify script and standard styles if needed
         $hasBK = in_array('BK', $pilihanKuk);
+        $isLocked = !empty($asesmen->tgl_asesor_setuju);
     @endphp
 
     <div class="row">
@@ -16,6 +20,14 @@
                         Panduan Asesmen Mandiri:
                         <br>Instruksi: Baca dan pelajari setiap kriteria unjuk kerja (KUK), lalu centang (K) jika Anda merasa kompeten dan (BK) jika Anda merasa belum kompeten. Setelah semua Unit Kompetensi selesai, isilah rekomendasi persetujuan di akhir halaman.
                     </p>
+
+                    @if($isLocked)
+                        <div class="alert alert-warning">
+                            Formulir APL-02 ini sudah ditinjau asesor pada
+                            <strong>{{ \Carbon\Carbon::parse($asesmen->tgl_asesor_setuju)->format('d F Y / H:i') }}</strong>
+                            sehingga tidak dapat diubah lagi.
+                        </div>
+                    @endif
 
                     @foreach($units as $index => $unit)
                         <div class="mb-4">
@@ -64,11 +76,11 @@
                                                 </td>
                                                 <td class="text-center align-middle border-top-0 border-bottom-0">
                                                     <input class="form-check-input" style="width: 1.5em; height: 1.5em;" type="radio" 
-                                                        wire:model.live="pilihanKuk.{{ $kuk->id }}" name="kuk_{{ $kuk->id }}" value="K">
+                                                        wire:model.live="pilihanKuk.{{ $kuk->id }}" name="kuk_{{ $kuk->id }}" value="K" @disabled($isLocked)>
                                                 </td>
                                                 <td class="text-center align-middle border-top-0 border-bottom-0">
                                                     <input class="form-check-input" style="width: 1.5em; height: 1.5em;" type="radio" 
-                                                        wire:model.live="pilihanKuk.{{ $kuk->id }}" name="kuk_{{ $kuk->id }}" value="BK">
+                                                        wire:model.live="pilihanKuk.{{ $kuk->id }}" name="kuk_{{ $kuk->id }}" value="BK" @disabled($isLocked)>
                                                 </td>
                                             </tr>
                                         @endforeach
@@ -89,13 +101,13 @@
                                         <strong>Rekomendasi Untuk Asesi:</strong>
                                         <br><br>
                                         <div class="form-check mb-2">
-                                            <input class="form-check-input" type="radio" wire:model="rekomendasi_asesi" name="rekomendasi" id="rek_lanjut" value="dilanjutkan">
+                                            <input class="form-check-input" type="radio" wire:model="rekomendasi_asesi" name="rekomendasi" id="rek_lanjut" value="dilanjutkan" @disabled($isLocked)>
                                             <label class="form-check-label" for="rek_lanjut">
                                                 Asesmen dapat dilanjutkan
                                             </label>
                                         </div>
                                         <div class="form-check">
-                                            <input class="form-check-input" type="radio" wire:model="rekomendasi_asesi" name="rekomendasi" id="rek_tidak" value="tidak_dilanjutkan">
+                                            <input class="form-check-input" type="radio" wire:model="rekomendasi_asesi" name="rekomendasi" id="rek_tidak" value="tidak_dilanjutkan" @disabled($isLocked)>
                                             <label class="form-check-label" for="rek_tidak">
                                                 Asesmen tidak dapat dilanjutkan
                                             </label>
@@ -137,6 +149,18 @@
                                                     @endif
                                                 </td>
                                             </tr>
+                                            @if(!empty($asesmen->hasil_asesmen))
+                                                <tr>
+                                                    <td class="bg-light">Hasil Asesmen</td>
+                                                    <td>
+                                                        @if($asesmen->hasil_asesmen === 'kompeten')
+                                                            <span class="badge bg-success">Kompeten (Lulus)</span>
+                                                        @else
+                                                            <span class="badge bg-danger">Belum Kompeten (Belum Lulus)</span>
+                                                        @endif
+                                                    </td>
+                                                </tr>
+                                            @endif
                                         </table>
                                     </td>
                                 </tr>
@@ -146,19 +170,23 @@
 
                     <!-- Action Buttons -->
                     <div class="mt-4 text-end">
-                        <button type="button" wire:click="hitungRekomendasi" class="btn btn-info me-2">
-                            <i class="bi bi-magic"></i> Auto-Hitung Rekomendasi
-                        </button>
+                        @if($isLocked)
+                            <span class="text-muted fst-italic">APL-02 telah final setelah review asesor.</span>
+                        @else
+                            <button type="button" wire:click="hitungRekomendasi" class="btn btn-info me-2">
+                                <i class="bi bi-magic"></i> Auto-Hitung Rekomendasi
+                            </button>
 
-                        <button wire:click="simpan" class="btn btn-primary px-4" wire:loading.attr="disabled">
-                            <span wire:loading.remove wire:target="simpan">
-                                <i class="bi bi-save me-1"></i> Simpan & Kirim APL-02
-                            </span>
-                            <span wire:loading wire:target="simpan">
-                                <span class="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span>
-                                Menyimpan...
-                            </span>
-                        </button>
+                            <button wire:click="simpan" class="btn btn-primary px-4" wire:loading.attr="disabled">
+                                <span wire:loading.remove wire:target="simpan">
+                                    <i class="bi bi-save me-1"></i> Simpan & Kirim APL-02
+                                </span>
+                                <span wire:loading wire:target="simpan">
+                                    <span class="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span>
+                                    Menyimpan...
+                                </span>
+                            </button>
+                        @endif
                     </div>
 
                 </div>
@@ -187,6 +215,25 @@
                     alert(message);
                 }
             });
+
+            Livewire.on('toast-error', (event) => {
+                const message = event.message || event[0].message || 'Terjadi kesalahan';
+                if(typeof Toastify === 'function') {
+                    Toastify({
+                        text: message,
+                        duration: 3000,
+                        close: true,
+                        gravity: "top",
+                        position: "right",
+                        style: {
+                            background: "linear-gradient(to right, #b00020, #ff6b6b)",
+                        }
+                    }).showToast();
+                } else {
+                    alert(message);
+                }
+            });
         });
     </script>
 </div>
+@endsection

@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\ArticleController;
+use App\Http\Controllers\Apl02ReviewController;
 use App\Http\Controllers\Auth\SocialiteController;
 use App\Http\Controllers\CardController;
 use App\Http\Controllers\DashboardController;
@@ -140,6 +141,11 @@ Route::middleware(['auth', 'role:admin'])->group(function () {
     // Admin Manual APL Entry
     Route::get('/admin/apl-manual/create', [DataSertifikasiController::class, 'createManual'])->name('apl.manual.create');
     Route::post('/admin/apl-manual/store', [DataSertifikasiController::class, 'storeManual'])->name('apl.manual.store');
+
+    // Admin APL-02 Review
+    Route::get('/admin/apl-02', [Apl02ReviewController::class, 'index'])->name('admin.apl02.index');
+    Route::get('/admin/apl-02/{asesmen}', [Apl02ReviewController::class, 'show'])->name('admin.apl02.show');
+    Route::patch('/admin/apl-02/{asesmen}', [Apl02ReviewController::class, 'review'])->name('admin.apl02.review');
 
     Route::resource('/admin/data-sertifikasi', DataSertifikasiController::class);
     Route::patch('/admin/update_status_sertifikasi', [DataSertifikasiController::class, 'updateStatus'])->name('update_status_sertifikasi');

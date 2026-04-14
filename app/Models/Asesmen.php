@@ -11,6 +11,11 @@ class Asesmen extends Model
 
     protected $guarded = ['id'];
 
+    protected $casts = [
+        'tgl_asesi_setuju' => 'datetime',
+        'tgl_asesor_setuju' => 'datetime',
+    ];
+
     public function user()
     {
         return $this->belongsTo(User::class);
@@ -24,5 +29,10 @@ class Asesmen extends Model
     public function detailKuks()
     {
         return $this->hasMany(AsesmenDetailKuk::class);
+    }
+
+    public function asesor()
+    {
+        return $this->belongsTo(User::class, 'asesor_id');
     }
 }
