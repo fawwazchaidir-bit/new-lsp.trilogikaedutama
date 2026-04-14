@@ -146,6 +146,7 @@ Route::middleware(['auth', 'role:admin'])->group(function () {
     Route::get('/admin/apl-02', [Apl02ReviewController::class, 'index'])->name('admin.apl02.index');
     Route::get('/admin/apl-02/{asesmen}', [Apl02ReviewController::class, 'show'])->name('admin.apl02.show');
     Route::patch('/admin/apl-02/{asesmen}', [Apl02ReviewController::class, 'review'])->name('admin.apl02.review');
+    Route::get('/admin/apl-02/{asesmen}/pdf', [Apl02ReviewController::class, 'pdf'])->name('admin.apl02.pdf');
 
     Route::resource('/admin/data-sertifikasi', DataSertifikasiController::class);
     Route::patch('/admin/update_status_sertifikasi', [DataSertifikasiController::class, 'updateStatus'])->name('update_status_sertifikasi');

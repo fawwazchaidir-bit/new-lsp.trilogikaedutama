@@ -126,4 +126,43 @@ class Apl02ReviewController extends Controller
             ->route('admin.apl02.show', $asesmen)
             ->with('success', 'Review APL-02 berhasil disimpan.');
     }
+
+    public function pdf(Asesmen $asesmen)
+    {
+        $asesmen->load([
+            'user.userData',
+            'asesor.userData',
+            'schema.unitKompetensis.elemenKompetensis.kriteriaUnjukKerjas',
+            'detailKuks',
+        ]);
+
+        $signatureData = null;
+        if ($asesmen->user && $asesmen->user->userData && !empty($asesmen->user->userData->signature_path)) {
+            $path = $asesmen->user->userData->signature_path;
+            if (\Illuminate\Support\Facades\Storage::disk('public')->exists($path)) {
+                $signatureBinary = \Illuminate\Support\Facades\Storage::disk('public')->get($path);
+                $fullPath = \Illuminate\Support\Facades\Storage::disk('public')->path($path);
+                if (file_exists($fullPath)) {
+                    $mime = mime_content_type($fullPath);
+                    $signatureData = 'data:' . $mime . ';base64,' . base64_encode($signatureBinary);
+                }
+            }
+        }
+
+        $asesorSignatureData = null;
+        if ($asesmen->asesor && $asesmen->asesor->userData && !empty($asesmen->asesor->userData->signature_path)) {
+            $path = $asesmen->asesor->userData->signature_path;
+            if (\Illuminate\Support\Facades\Storage::disk('public')->exists($path)) {
+                $signatureBinary = \Illuminate\Support\Facades\Storage::disk('public')->get($path);
+                $fullPath = \Illuminate\Support\Facades\Storage::disk('public')->path($path);
+                if (file_exists($fullPath)) {
+                    $mime = mime_content_type($fullPath);
+                    $asesorSignatureData = 'data:' . $mime . ';base64,' . base64_encode($signatureBinary);
+                }
+            }
+        }
+
+        $pdf = \Barryvdh\DomPDF\Facade\Pdf::loadView('asesmen.admin.pdf', compact('asesmen', 'signatureData', 'asesorSignatureData'));
+        return $pdf->stream('APL-02 ' . ($asesmen->user->nama ?? $asesmen->user->name ?? 'User') . '.pdf');
+    }
 }
