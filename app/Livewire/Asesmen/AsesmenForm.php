@@ -16,6 +16,7 @@ class AsesmenForm extends Component
     
     // State form
     public $pilihanKuk = [];
+    public $buktiKuk = [];
     public $rekomendasi_asesi;
     
     // UI state
@@ -39,16 +40,11 @@ class AsesmenForm extends Component
         // Load existing selections
         foreach ($this->asesmen->detailKuks as $detail) {
             $this->pilihanKuk[$detail->kriteria_unjuk_kerja_id] = $detail->status_kompeten;
+            $this->buktiKuk[$detail->kriteria_unjuk_kerja_id] = $detail->bukti_pendukung;
         }
     }
 
-    public function hitungRekomendasi()
-    {
-        // Simple logic: if any is BK, recommend "tidak_dilanjutkan", otherwise "dilanjutkan"
-        // But users can override it, so we might just auto-select it if not set
-        $hasBK = in_array('BK', $this->pilihanKuk);
-        $this->rekomendasi_asesi = $hasBK ? 'tidak_dilanjutkan' : 'dilanjutkan';
-    }
+
 
     public function simpan()
     {
@@ -66,7 +62,8 @@ class AsesmenForm extends Component
                         'kriteria_unjuk_kerja_id' => $kuk_id
                     ],
                     [
-                        'status_kompeten' => $status
+                        'status_kompeten' => $status,
+                        'bukti_pendukung' => $this->buktiKuk[$kuk_id] ?? null,
                     ]
                 );
             }
@@ -90,6 +87,6 @@ class AsesmenForm extends Component
     {
         return view('livewire.asesmen.asesmen-form', [
             'units' => $this->asesmen->schema->unitKompetensis
-        ]);
+        ])->extends('layouts.admin.main')->section('content');
     }
 }
