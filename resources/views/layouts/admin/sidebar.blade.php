@@ -44,9 +44,15 @@
             <ul class="menu">
                 @role('guest')
                 <li class="sidebar-title">Menu</li>
-                <li class="sidebar-item">
-                    <a href="{{ route('apl-01.index') }}" class='sidebar-link'>
+                <li class="sidebar-item {{ request()->routeIs('dashboard') ? 'active' : '' }}">
+                    <a href="{{ route('dashboard') }}" class='sidebar-link'>
                         <i class="bi bi-grid-fill"></i>
+                        <span>Dashboard</span>
+                    </a>
+                </li>
+                <li class="sidebar-item {{ request()->routeIs('apl-01.*') ? 'active' : '' }}">
+                    <a href="{{ route('apl-01.index') }}" class='sidebar-link'>
+                        <i class="bi bi-file-earmark-text"></i>
                         <span>Form APL 01</span>
                         @if (session('check'))
                             <div class="badge bg-success ms-auto">
@@ -60,7 +66,7 @@
                 @endrole
                 @role('admin')
                 <li class="sidebar-title">Menu</li>
-                <li class="sidebar-item active ">
+                <li class="sidebar-item {{ request()->routeIs('dashboard') ? 'active' : '' }} ">
                     <a href="{{ route('dashboard') }}" class='sidebar-link'>
                         <i class="bi bi-grid-fill"></i>
                         <span>Dashboard</span>
@@ -69,65 +75,69 @@
                 {{-- <li class="sidebar-title">Pendaftaran</li>
                 </li> --}}
 
-                <li class="sidebar-item  ">
+                <!-- <li class="sidebar-item {{ request()->routeIs('pesan-program.*') ? 'active' : '' }}">
                     <a href="{{ route('pesan-program.index') }}" class="sidebar-link">
                         <i class="bi bi-life-preserver"></i>
                         <span>Pendaftaran Langsung</span>
                     </a>
-                </li>
-                <li class="sidebar-item  has-sub">
+                </li> -->
+                <!-- <li
+                    class="sidebar-item has-sub {{ request()->routeIs('card.*', 'program.*', 'article.*', 'portofolio.*', 'partner.*') ? 'active' : '' }}">
                     <a href="#" class='sidebar-link'>
                         <i class="bi bi-gear"></i>
                         <span>Pages Feature</span>
                     </a>
-                    <ul class="submenu">
-                        <li class="submenu-item ">
+                    <ul
+                        class="submenu {{ request()->routeIs('card.*', 'program.*', 'article.*', 'portofolio.*', 'partner.*') ? 'active' : '' }}">
+                        <li class="submenu-item {{ request()->routeIs('card.*') ? 'active' : '' }}">
                             <a href="{{ route('card.index') }}">Cards</a>
                         </li>
-                        <li class="submenu-item ">
+                        <li class="submenu-item {{ request()->routeIs('program.*') ? 'active' : '' }}">
                             <a href="{{ route('program.index') }}">Programs</a>
                         </li>
-                        <li class="submenu-item ">
+                        <li class="submenu-item {{ request()->routeIs('article.*') ? 'active' : '' }}">
                             <a href="{{ route('article.index') }}">Article</a>
                         </li>
-                        <li class="submenu-item ">
+                        <li class="submenu-item {{ request()->routeIs('portofolio.*') ? 'active' : '' }}">
                             <a href="{{ route('portofolio.index') }}">Portofolio</a>
                         </li>
-                        <li class="submenu-item ">
+                        <li class="submenu-item {{ request()->routeIs('partner.*') ? 'active' : '' }}">
                             <a href="{{ route('partner.index') }}">Partner</a>
                         </li>
 
                     </ul>
-                </li>
+                </li> -->
 
-                <li class="sidebar-item  has-sub">
+                <!-- <li class="sidebar-item has-sub {{ request()->routeIs('fbAds.*', 'fbMessage.*') ? 'active' : '' }}">
                     <a href="#" class='sidebar-link'>
                         <i class="bi bi-facebook"></i>
                         <span>Form Fb Ads</span>
                     </a>
-                    <ul class="submenu">
-                        <li class="submenu-item ">
+                    <ul class="submenu {{ request()->routeIs('fbAds.*', 'fbMessage.*') ? 'active' : '' }}">
+                        <li class="submenu-item {{ request()->routeIs('fbAds.*') ? 'active' : '' }}">
                             <a href="{{ route('fbAds.index') }}">Ads</a>
                         </li>
-                        <li class="submenu-item ">
+                        <li class="submenu-item {{ request()->routeIs('fbMessage.*') ? 'active' : '' }}">
                             <a href="{{ route('fbMessage.index') }}">Message</a>
                         </li>
                     </ul>
-                </li>
+                </li> -->
 
-                <li class="sidebar-item  has-sub">
+                <li
+                    class="sidebar-item has-sub {{ request()->routeIs('schema.*', 'user.*', 'data-sertifikasi.*') ? 'active' : '' }}">
                     <a href="#" class='sidebar-link'>
                         <i class="bi bi-gear"></i>
                         <span>APL 01 Feature</span>
                     </a>
-                    <ul class="submenu">
-                        <li class="submenu-item ">
+                    <ul
+                        class="submenu {{ request()->routeIs('schema.*', 'user.*', 'data-sertifikasi.*') ? 'active' : '' }}">
+                        <li class="submenu-item {{ request()->routeIs('schema.*') ? 'active' : '' }}">
                             <a href="{{ route('schema.index') }}">Schema</a>
                         </li>
-                        <li class="submenu-item ">
+                        <li class="submenu-item {{ request()->routeIs('user.*') ? 'active' : '' }}">
                             <a href="{{ route('user.index') }}">Peserta</a>
                         </li>
-                        <li class="submenu-item ">
+                        <li class="submenu-item {{ request()->routeIs('data-sertifikasi.*') ? 'active' : '' }}">
                             <a href="{{ route('data-sertifikasi.index') }}">Sertifikasi</a>
                         </li>
                     </ul>
