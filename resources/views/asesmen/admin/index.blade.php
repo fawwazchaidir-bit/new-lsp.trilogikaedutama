@@ -109,10 +109,10 @@
                                     <a href="{{ route('admin.apl02.show', $asesmen) }}" class="btn btn-sm btn-primary">
                                         Review
                                     </a>
-                                    <a href="{{ route('admin.apl02.pdf', $asesmen) }}" class="btn btn-sm btn-danger ms-1" target="_blank">
-                                        <i class="bi bi-file-earmark-pdf"></i> Cetak PDF
+                                    <a href="{{ route('admin.apl02.pdf', $asesmen) }}" class="btn btn-sm btn-info ms-1" target="_blank">
+                                        <i class="bi bi-file-earmark-pdf"></i>
                                     </a>
-                                    
+
                                 </td>
                             </tr>
                         @empty
