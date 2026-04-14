@@ -3,8 +3,10 @@
     <meta name="csrf-token" content="{{ csrf_token() }}">
 @endsection
 @section('style')
-    {{-- <link  href="https://cdn.datatables.net/1.10.16/css/jquery.dataTables.min.css" rel="stylesheet"> --}}
-    <link rel="stylesheet" href="{{ asset('mazer') }}/assets/extensions/datatables.net-bs5/css/dataTables.bootstrap5.min.css">
+    {{--
+    <link href="https://cdn.datatables.net/1.10.16/css/jquery.dataTables.min.css" rel="stylesheet"> --}}
+    <link rel="stylesheet"
+        href="{{ asset('mazer') }}/assets/extensions/datatables.net-bs5/css/dataTables.bootstrap5.min.css">
     <link rel="stylesheet" href="{{ asset('mazer') }}/assets/compiled/css/table-datatable-jquery.css">
     <style>
         body.theme-dark p {
@@ -17,10 +19,13 @@
     <div class="row justify-content-center">
         <div class="col-md-12">
             <div class="card">
-                <div class="card-header">Daftar User</div>
+                <div class="card-header">
+                    <h4 class="card-title">Daftar User</h4>
+                </div>
                 <div class="card-body">
-                    <a href="#" class="btn btn-sm btn-success mb-2" data-bs-toggle="modal"
-                        data-bs-target="#large">Tambah Data</a>
+                    <a href="#" class="btn btn-sm btn-success mb-4" data-bs-toggle="modal" data-bs-target="#large">
+                        <i class="bi bi-plus-circle me-1"></i> Tambah
+                        Data</a>
                     <table id="tbl_list" class="table table-striped" cellspacing="0" width="100%">
                         <thead>
                             <tr>
@@ -127,13 +132,15 @@
     </div>
 @endsection
 @section('script')
-    {{-- <script src="{{asset('mazer')}}/assets/extensions/datatables.net/js/jquery.dataTables.min.js"></script> --}}
+    {{--
+    <script src="{{asset('mazer')}}/assets/extensions/datatables.net/js/jquery.dataTables.min.js"></script> --}}
     <script src="https://cdn.datatables.net/1.10.16/js/jquery.dataTables.min.js"></script>
     <script src="{{ asset('mazer') }}/assets/extensions/datatables.net-bs5/js/dataTables.bootstrap5.min.js"></script>
-    {{-- <script src="{{asset('mazer')}}/assets/static/js/pages/datatables.js"></script> --}}
+    {{--
+    <script src="{{asset('mazer')}}/assets/static/js/pages/datatables.js"></script> --}}
     <script>
-        $(document).ready(function() {
-            $('body').on('click', '.updateStatusBtn', function() {
+        $(document).ready(function () {
+            $('body').on('click', '.updateStatusBtn', function () {
                 event.preventDefault(); // Mencegah tindakan default dari link
                 var id = $(this).data('id');
                 // Kirim permintaan AJAX untuk memperbarui status
@@ -148,7 +155,7 @@
                         // Kirim data apa pun yang Anda butuhkan untuk menentukan status
                         _method: 'PATCH', // Menggunakan metode PUT
                     },
-                    success: function(response) {
+                    success: function (response) {
                         // Toggle kelas-kelas untuk tombol
                         $(this).toggleClass('btn-primary btn-secondary');
                         // Toggle ikon tombol
@@ -156,7 +163,7 @@
                         // Tampilkan pesan sukses atau perbarui tampilan jika perlu
                         // console.log(response);
                     }.bind(this), // Mengikat konteks klik tombol
-                    error: function(xhr, status, error) {
+                    error: function (xhr, status, error) {
                         console.error('There has been a problem with your AJAX request:',
                             error);
                     }
@@ -164,7 +171,7 @@
             });
         });
 
-        $(document).ready(function() {
+        $(document).ready(function () {
             $('#tbl_list').DataTable({
                 processing: true,
                 serverSide: true,
@@ -176,23 +183,23 @@
                     [0, "desc"]
                 ],
                 columns: [{
-                        data: "DT_RowIndex"
-                    },
-                    {
-                        data: 'name'
-                    },
-                    {
-                        data: 'email'
-                    },
-                    {
-                        data: 'action'
-                    },
+                    data: "DT_RowIndex"
+                },
+                {
+                    data: 'name'
+                },
+                {
+                    data: 'email'
+                },
+                {
+                    data: 'action'
+                },
                 ]
             });
         });
 
 
-        $('body').on('click', '#btn-edit-post', function() {
+        $('body').on('click', '#btn-edit-post', function () {
 
             let id = $(this).data('id');
 
@@ -201,13 +208,13 @@
                 url: `/admin/schema/${id}/edit`,
                 type: "GET",
                 cache: false,
-                success: function(response) {
+                success: function (response) {
 
                     //fill data to form
                     $('#formEdit').attr('action', `/admin/schema/${response.data.id}`)
                     $('#judul').val(response.data.judul);
                     $('#nomor').val(response.data.nomor);
-                    $('#jenis option').each(function() {
+                    $('#jenis option').each(function () {
                         // Jika nilai opsi cocok dengan nilai yang diterima dari respons JSON
                         if ($(this).val() == response.data.jenis) {
                             // Atur opsi tersebut sebagai yang dipilih
@@ -225,7 +232,7 @@
         });
 
 
-        document.addEventListener('DOMContentLoaded', function() {
+        document.addEventListener('DOMContentLoaded', function () {
             if ("{{ session('success') }}") {
                 Toastify({
                     text: "{{ session('success') }}",
@@ -242,11 +249,11 @@
             if (confirm('Apakah Anda yakin ingin menghapus user ini?')) {
                 // Menggunakan Fetch API untuk mengirim permintaan DELETE
                 fetch('/admin/user/' + id, {
-                        method: 'DELETE',
-                        headers: {
-                            'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').getAttribute('content'),
-                        },
-                    })
+                    method: 'DELETE',
+                    headers: {
+                        'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').getAttribute('content'),
+                    },
+                })
                     .then(response => {
                         if (response.ok) {
                             // Handle respons dari server jika diperlukan
