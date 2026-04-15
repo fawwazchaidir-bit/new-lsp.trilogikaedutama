@@ -61,12 +61,6 @@
                         @endif
                     </a>
                 </li>
-                <li class="sidebar-item {{ request()->routeIs('peserta.apl02', 'asesmen.*', ) ? 'active' : '' }}">
-                    <a href="{{ route('peserta.apl02') }}" class='sidebar-link'>
-                        <i class="bi bi-card-checklist"></i>
-                        <span>Form APL 02</span>
-                    </a>
-                </li>
 
 
                 @endrole
@@ -130,23 +124,23 @@
                 </li> -->
 
                 <li
-                    class="sidebar-item has-sub {{ request()->routeIs('schema.*', 'user.*', 'data-sertifikasi.*', 'admin.apl02.*') ? 'active' : '' }}">
+                    class="sidebar-item has-sub {{ request()->routeIs('schema.*', 'user.*', 'data-sertifikasi.*') ? 'active' : '' }}">
                     <a href="#" class='sidebar-link'>
                         <i class="bi bi-gear"></i>
-                        <span>Sertifikasi</span>
+                        <span>APL 01 Feature</span>
                     </a>
                     <ul
-                        class="submenu {{ request()->routeIs('schema.*', 'user.*', 'data-sertifikasi.*', 'admin.apl02.*') ? 'active' : '' }}">
+                        class="submenu {{ request()->routeIs('schema.*', 'user.*', 'data-sertifikasi.*') ? 'active' : '' }}">
                         <li class="submenu-item {{ request()->routeIs('schema.*') ? 'active' : '' }}">
-                            <a href="{{ route('schema.index') }}">Skema</a>
+                            <a href="{{ route('schema.index') }}">Schema</a>
                         </li>
                         <li class="submenu-item {{ request()->routeIs('user.*') ? 'active' : '' }}">
                             <a href="{{ route('user.index') }}">Peserta</a>
                         </li>
                         <li class="submenu-item {{ request()->routeIs('data-sertifikasi.*') ? 'active' : '' }}">
-                            <a href="{{ route('data-sertifikasi.index') }}">Review APL 01</a>
+                            <a href="{{ route('data-sertifikasi.index') }}">Sertifikasi</a>
                         </li>
-                        <li class="submenu-item {{ request()->routeIs('admin.apl02.*') ? 'active' : '' }}">
+                        <li class="submenu-item ">
                             <a href="{{ route('admin.apl02.index') }}">Review APL 02</a>
                         </li>
                     </ul>
