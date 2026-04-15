@@ -3,7 +3,8 @@
         <div class="card">
             <div class="card-header">
                 <h4>FR.IA.01 Ceklis Observasi Praktik</h4>
-                <p>Asesi: <strong>{{ $asesi->name ?? 'Nama Peserta' }}</strong></p>
+                <p>Asesi: <strong>{{ $asesmen->user->name ?? 'Nama Peserta' }}</strong></p>
+                <p>Skema: <strong>{{ $asesmen->schema->judul ?? '-' }}</strong></p>
             </div>
             
             <div class="card-body">
@@ -11,7 +12,7 @@
                     <div class="alert alert-success">{{ session('success') }}</div>
                 @endif
 
-                <form action="{{ route('admin.fr-ia-01.store', $asesi->id) }}" method="POST">
+                <form action="{{ route('admin.fr-ia-01.store', $asesmen->id) }}" method="POST">
                     @csrf
                     
                     <div class="mb-3">

@@ -13,14 +13,15 @@ return new class extends Migration
     {
         Schema::create('fr_ia_01s', function (Blueprint $table) {
             $table->id();
-            $table->unsignedBigInteger('user_id'); // Link to User representing Asesi
+            $table->unsignedBigInteger('asesmen_id'); // Link to Asesmen (APL-01/02 Record)
             $table->unsignedBigInteger('asesor_id')->nullable(); // Link to User (Asesor)
-            $table->unsignedBigInteger('schema_id')->nullable(); // Target schema
             $table->string('tuk_name')->nullable();
             $table->date('tanggal_asesmen')->nullable();
             $table->text('catatan_asesor')->nullable();
             $table->boolean('is_kompeten')->nullable(); // Final result
             $table->timestamps();
+            
+            $table->foreign('asesmen_id')->references('id')->on('asesmens')->onDelete('cascade');
         });
 
         Schema::create('fr_ia_01_details', function (Blueprint $table) {

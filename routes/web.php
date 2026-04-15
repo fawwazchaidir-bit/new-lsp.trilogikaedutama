@@ -162,8 +162,8 @@ Route::middleware(['auth', 'role:admin'])->group(function () {
     Route::resource('/admin/kuk', App\Http\Controllers\KriteriaUnjukKerjaController::class)->except('index');
 
     // Admin FR.IA.01 (Checklist Observasi)
-    Route::get('/admin/user/{id}/fr-ia-01', [\App\Http\Controllers\Admin\FrIa01Controller::class, 'create'])->name('admin.fr-ia-01.create');
-    Route::post('/admin/user/{id}/fr-ia-01', [\App\Http\Controllers\Admin\FrIa01Controller::class, 'store'])->name('admin.fr-ia-01.store');
+    Route::get('/admin/asesmen/{asesmen}/fr-ia-01', [\App\Http\Controllers\Admin\FrIa01Controller::class, 'create'])->name('admin.fr-ia-01.create');
+    Route::post('/admin/asesmen/{asesmen}/fr-ia-01', [\App\Http\Controllers\Admin\FrIa01Controller::class, 'store'])->name('admin.fr-ia-01.store');
 
     Route::get('/admin/get-user', [UserController::class, 'getUsers'])->name('getUsers');
     Route::resource('/admin/user', UserController::class);

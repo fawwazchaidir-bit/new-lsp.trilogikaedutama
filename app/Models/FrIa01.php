@@ -11,9 +11,9 @@ class FrIa01 extends Model
 
     protected $guarded = ['id'];
 
-    public function user() // Usually Asesi is represented by User in this codebase
+    public function asesmen()
     {
-        return $this->belongsTo(User::class);
+        return $this->belongsTo(Asesmen::class);
     }
 
     public function asesor()

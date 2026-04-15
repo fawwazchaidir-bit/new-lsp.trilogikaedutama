@@ -4,34 +4,30 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
-use App\Models\User;
+use App\Models\Asesmen;
 use App\Models\FrIa01;
 use App\Models\FrIa01Detail;
-use App\Models\Schema;
-use App\Models\UnitKompetensi;
 
 class FrIa01Controller extends Controller
 {
     /**
      * Show form to fill FR.IA.01
      */
-    public function create($userId)
+    public function create($asesmenId)
     {
-        $asesi = User::findOrFail($userId);
+        $asesmen = Asesmen::with(['user', 'schema.unitKompetensis.elemenKompetensis.kriteriaUnjukKerjas'])->findOrFail($asesmenId);
         
-        // Load all units that the Asesi might be assessed against.
-        // Usually, would map user's selected Schema -> Units
-        $units = UnitKompetensi::with('elemenKompetensis.kriteriaUnjukKerjas')->get();
+        $units = $asesmen->schema ? $asesmen->schema->unitKompetensis : collect();
 
-        return view('admin.fr_ia_01.create', compact('asesi', 'units'));
+        return view('admin.fr_ia_01.create', compact('asesmen', 'units'));
     }
 
     /**
      * Store the assessment results
      */
-    public function store(Request $request, $userId)
+    public function store(Request $request, $asesmenId)
     {
-        $asesi = User::findOrFail($userId);
+        $asesmen = Asesmen::findOrFail($asesmenId);
 
         $request->validate([
             'tuk_name' => 'required|string',
@@ -41,9 +37,8 @@ class FrIa01Controller extends Controller
         ]);
 
         $frIa01 = FrIa01::create([
-            'user_id' => $asesi->id,
+            'asesmen_id' => $asesmen->id,
             'asesor_id' => auth()->id() ?? 1,
-            'schema_id' => null, // Provide default or selected schema if applicable
             'tuk_name' => $request->tuk_name,
             'tanggal_asesmen' => $request->tanggal_asesmen,
             'catatan_asesor' => $request->catatan_asesor,
