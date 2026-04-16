@@ -234,7 +234,12 @@ class GuestController extends Controller
         }
 
         $userData->update($validate);
-        $dataPekerjaan->update($validate2);
+        
+        DataPekerjaan::updateOrCreate(
+            ['user_id' => auth()->user()->id],
+            $validate2
+        );
+
         return redirect('dashboard')->with('success', 'Data Anda berhasil di update');
     }
 

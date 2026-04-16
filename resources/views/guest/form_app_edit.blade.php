@@ -217,49 +217,49 @@
                                         <div class="col-md-6">
                                             <div class="form-group">
                                                 <label for="">Nama Institusi / Perusahaan</label>
-                                                <input type="text" name="nama_institusi" id="" value="{{ $dataPekerjaan->nama_institusi }}"
+                                                <input type="text" name="nama_institusi" id="" value="{{ $dataPekerjaan->nama_institusi ?? '' }}"
                                                     class="form-control" placeholder="PT Maju Indonesia">
                                             </div>
                                         </div>
                                         <div class="col-md-6">
                                             <div class="form-group">
                                                 <label for="">Jabatan</label>
-                                                <input type="text" name="jabatan" id="" value="{{ $dataPekerjaan->jabatan }}"
+                                                <input type="text" name="jabatan" id="" value="{{ $dataPekerjaan->jabatan ?? '' }}"
                                                     class="form-control" placeholder="">
                                             </div>
                                         </div>
                                         <div class="col-md-12">
                                             <div class="form-group">
                                                 <label for="">Alamat Kantor</label>
-                                                <input type="text" name="alamat_kantor" id="" value="{{ $dataPekerjaan->alamat_kantor }}"
+                                                <input type="text" name="alamat_kantor" id="" value="{{ $dataPekerjaan->alamat_kantor ?? '' }}"
                                                     class="form-control" placeholder="">
                                             </div>
                                         </div>
                                         <div class="col-md-3">
                                             <div class="form-group">
                                                 <label for="">Kode Pos</label>
-                                                <input type="text" name="kode_pos_kantor" id="" value="{{ $dataPekerjaan->kode_pos_kantor }}"
+                                                <input type="text" name="kode_pos_kantor" id="" value="{{ $dataPekerjaan->kode_pos_kantor ?? '' }}"
                                                     class="form-control" placeholder="">
                                             </div>
                                         </div>
                                         <div class="col-md-3">
                                             <div class="form-group">
                                                 <label for="">Nomor Telepon</label>
-                                                <input type="text" name="tlp_kantor" id="" value="{{ $dataPekerjaan->tlp_kantor }}"
+                                                <input type="text" name="tlp_kantor" id="" value="{{ $dataPekerjaan->tlp_kantor ?? '' }}"
                                                     class="form-control" placeholder="">
                                             </div>
                                         </div>
                                         <div class="col-md-3">
                                             <div class="form-group">
                                                 <label for="">Email</label>
-                                                <input type="text" name="email_kantor" id="" value="{{ $dataPekerjaan->email_kantor }}"
+                                                <input type="text" name="email_kantor" id="" value="{{ $dataPekerjaan->email_kantor ?? '' }}"
                                                     class="form-control" placeholder="">
                                             </div>
                                         </div>
                                         <div class="col-md-3">
                                             <div class="form-group">
                                                 <label for="">Fax</label>
-                                                <input type="text" name="fax_kantor" id="" value="{{ $dataPekerjaan->fax_kantor }}"
+                                                <input type="text" name="fax_kantor" id="" value="{{ $dataPekerjaan->fax_kantor ?? '' }}"
                                                     class="form-control" placeholder="">
                                             </div>
                                         </div>

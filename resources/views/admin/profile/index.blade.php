@@ -200,31 +200,29 @@
 @endsection
 
 @section('script')
-<script src="https://cdn.jsdelivr.net/npm/signature_pad@4.0.0/dist/signature_pad.umd.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/signature_pad@4.1.5/dist/signature_pad.umd.min.js"></script>
 <script>
     document.addEventListener("DOMContentLoaded", function () {
         var canvas = document.getElementById('signature-pad');
         
-        // Handle canvas resize well
-        function resizeCanvas() {
-            var ratio =  Math.max(window.devicePixelRatio || 1, 1);
-            // This part causes the canvas to be cleared
-            canvas.width = canvas.offsetWidth * ratio;
-            canvas.height = canvas.offsetHeight * ratio;
-            canvas.getContext("2d").scale(ratio, ratio);
-            
-            // clear it initially
-            signaturePad.clear();
-        }
+        if (!canvas) return;
 
+        // Set canvas resolution properly to prevent zoomed/misaligned pen
+        var ratio =  Math.max(window.devicePixelRatio || 1, 1);
+        canvas.width = canvas.offsetWidth * ratio;
+        canvas.height = 250 * ratio; // Using 250 as set in inline style
+        canvas.getContext("2d").scale(ratio, ratio);
+
+        // Initialize signature pad with parameters matching /from-app
         var signaturePad = new SignaturePad(canvas, {
-            backgroundColor: 'rgba(255, 255, 255, 0)',
-            penColor: 'rgb(0, 0, 0)'
+            backgroundColor: 'rgb(255, 255, 255)',
+            penColor: 'rgb(0, 0, 0)',
+            minWidth: 1,
+            maxWidth: 3,
+            throttle: 16,
+            minDistance: 5,
+            velocityFilterWeight: 0.7
         });
-
-        // Uncomment this to handle responsive resize if necessary
-        // window.onresize = resizeCanvas;
-        // resizeCanvas();
 
         document.getElementById('clear-signature').addEventListener('click', function () {
             signaturePad.clear();
