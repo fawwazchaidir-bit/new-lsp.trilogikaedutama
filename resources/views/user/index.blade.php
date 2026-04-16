@@ -23,15 +23,16 @@
                     <h4 class="card-title">Daftar User</h4>
                 </div>
                 <div class="card-body">
-                    <a href="#" class="btn btn-sm btn-success mb-4" data-bs-toggle="modal" data-bs-target="#large">
-                        <i class="bi bi-plus-circle me-1"></i> Tambah
-                        Data</a>
+                    <!-- <a href="#" class="btn btn-sm btn-success mb-4" data-bs-toggle="modal" data-bs-target="#large">
+                                <i class="bi bi-plus-circle me-1"></i> Tambah
+                                Data</a> -->
                     <table id="tbl_list" class="table table-striped" cellspacing="0" width="100%">
                         <thead>
                             <tr>
                                 <th>No</th>
                                 <th>Nama</th>
                                 <th>Email</th>
+                                <th>Role</th>
                                 <th>Aksi</th>
                             </tr>
                         </thead>
@@ -47,44 +48,44 @@
     <div class="me-1 mb-1 d-inline-block">
         <!-- Button trigger for large size modal -->
         <!--large size Modal -->
-        <form action="#" method="post" id="">
-            @csrf
-            <div class="modal fade text-left" id="large" tabindex="-1" role="dialog" aria-labelledby="myModalLabel17"
-                aria-hidden="true">
-                <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable modal-lg" role="document">
-                    <div class="modal-content">
-                        <div class="modal-header">
-                            <h4 class="modal-title" id="myModalLabel17">Large Modal</h4>
-                            <button type="button" class="close" data-bs-dismiss="modal" aria-label="Close">
-                                <i data-feather="x"></i>
-                            </button>
-                        </div>
-                        <div class="modal-body">
-                            <label for="">Judul</label>
-                            <input type="text" name="judul" class="form-control">
-                            <label for="">Nomor</label>
-                            <input type="text" name="nomor" class="form-control">
-                            <label for="">Jenis</label>
-                            <select name="jenis" id="jenis" class="form-control">
-                                <option value="kkni">KKNI</option>
-                                <option value="klaster">Klaster</option>
-                                <option value="okupasi">Okupasi</option>
-                            </select>
-                        </div>
-                        <div class="modal-footer">
-                            <button type="button" class="btn btn-light-secondary" data-bs-dismiss="modal">
-                                <i class="bx bx-x d-block d-sm-none"></i>
-                                <span class="d-none d-sm-block">Close</span>
-                            </button>
-                            <button type="submit" class="btn btn-primary ms-1" data-bs-dismiss="modal">
-                                <i class="bx bx-check d-block d-sm-none"></i>
-                                <span class="d-none d-sm-block">Simpan</span>
-                            </button>
+        <!-- <form action="#" method="post" id="">
+                @csrf
+                <div class="modal fade text-left" id="large" tabindex="-1" role="dialog" aria-labelledby="myModalLabel17"
+                    aria-hidden="true">
+                    <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable modal-lg" role="document">
+                        <div class="modal-content">
+                            <div class="modal-header">
+                                <h4 class="modal-title" id="myModalLabel17">Edit User</h4>
+                                <button type="button" class="close" data-bs-dismiss="modal" aria-label="Close">
+                                    <i data-feather="x"></i>
+                                </button>
+                            </div>
+                            <div class="modal-body">
+                                <label for="">Judul</label>
+                                <input type="text" name="judul" class="form-control">
+                                <label for="">Nomor</label>
+                                <input type="text" name="nomor" class="form-control">
+                                <label for="">Jenis</label>
+                                <select name="jenis" id="jenis" class="form-control">
+                                    <option value="kkni">KKNI</option>
+                                    <option value="klaster">Klaster</option>
+                                    <option value="okupasi">Okupasi</option>
+                                </select>
+                            </div>
+                            <div class="modal-footer">
+                                <button type="button" class="btn btn-light-secondary" data-bs-dismiss="modal">
+                                    <i class="bx bx-x d-block d-sm-none"></i>
+                                    <span class="d-none d-sm-block">Close</span>
+                                </button>
+                                <button type="submit" class="btn btn-primary ms-1" data-bs-dismiss="modal">
+                                    <i class="bx bx-check d-block d-sm-none"></i>
+                                    <span class="d-none d-sm-block">Simpan</span>
+                                </button>
+                            </div>
                         </div>
                     </div>
                 </div>
-            </div>
-        </form>
+            </form> -->
     </div>
 
     <div class="me-1 mb-1 d-inline-block">
@@ -98,21 +99,21 @@
                 <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable modal-lg" role="document">
                     <div class="modal-content">
                         <div class="modal-header">
-                            <h4 class="modal-title" id="myModalLabel17">Large Modal</h4>
+                            <h4 class="modal-title" id="myModalLabel17">Edit Role User</h4>
                             <button type="button" class="close" data-bs-dismiss="modal" aria-label="Close">
                                 <i data-feather="x"></i>
                             </button>
                         </div>
                         <div class="modal-body">
-                            <label for="">Judul</label>
-                            <input type="text" name="judul" class="form-control" id="judul">
-                            <label for="">Nomor</label>
-                            <input type="text" name="nomor" class="form-control" id="nomor">
-                            <label for="">Jenis</label>
-                            <select name="jenis" id="jenis" class="form-control ">
-                                <option value="kkni">KKNI</option>
-                                <option value="klaster">Klaster</option>
-                                <option value="okupasi">Okupasi</option>
+                            <label for="">Nama</label>
+                            <input type="text" name="nama" class="form-control" id="nama" readonly>
+                            <label for="">Email</label>
+                            <input type="text" name="email" class="form-control" id="email" readonly>
+                            <label for="">Role</label>
+                            <select name="role" id="role" class="form-control">
+                                @foreach($roles as $role)
+                                    <option value="{{ $role->name }}">{{ ucfirst($role->name) }}</option>
+                                @endforeach
                             </select>
                         </div>
                         <div class="modal-footer">
@@ -192,6 +193,9 @@
                     data: 'email'
                 },
                 {
+                    data: 'role'
+                },
+                {
                     data: 'action'
                 },
                 ]
@@ -205,18 +209,18 @@
 
             //fetch detail post with ajax
             $.ajax({
-                url: `/admin/schema/${id}/edit`,
+                url: `/admin/user/${id}/edit`,
                 type: "GET",
                 cache: false,
                 success: function (response) {
 
                     //fill data to form
-                    $('#formEdit').attr('action', `/admin/schema/${response.data.id}`)
-                    $('#judul').val(response.data.judul);
-                    $('#nomor').val(response.data.nomor);
-                    $('#jenis option').each(function () {
+                    $('#formEdit').attr('action', `/admin/user/${response.data.id}`);
+                    $('#nama').val(response.data.name);
+                    $('#email').val(response.data.email);
+                    $('#role option').each(function () {
                         // Jika nilai opsi cocok dengan nilai yang diterima dari respons JSON
-                        if ($(this).val() == response.data.jenis) {
+                        if ($(this).val() == response.data.role) {
                             // Atur opsi tersebut sebagai yang dipilih
                             $(this).prop('selected', true);
                         } else {

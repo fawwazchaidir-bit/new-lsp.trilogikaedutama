@@ -26,10 +26,20 @@ class UserController extends Controller
                 $button = '<a href="javascript:void(0)" id="btn-edit-post" class="btn icon btn-primary btn-edit" data-id=' .$row->id.'><i class="bi bi-diagram-2"></i></a>';
                 return new HtmlString($button);
             })
+            ->addColumn('role', function ($row) {
+                $roles = $row->getRoleNames()->toArray();
+                $badges = array_map(function($role) {
+                    return '<span class="badge bg-secondary">' . ucfirst($role) . '</span>';
+                }, $roles);
+                
+                return empty($badges) ? '<span class="badge bg-light text-dark">No Role</span>' : implode(' ', $badges);
+            })
+            ->rawColumns(['role', 'action'])
             ->make(true);
             
         }
-        return view('user.index');
+        $roles = Role::all();
+        return view('user.index', compact('roles'));
     }
 
     /**
@@ -61,7 +71,18 @@ class UserController extends Controller
      */
     public function edit(string $id)
     {
-        //
+        $user = User::findOrFail($id);
+        
+        return response()->json([
+            'status' => 200,
+            'message' => 'Success',
+            'data' => [
+                'id' => $user->id,
+                'name' => $user->name,
+                'email' => $user->email,
+                'role' => $user->roles->first()->name ?? ''
+            ]
+        ]);
     }
 
     /**
@@ -69,7 +90,14 @@ class UserController extends Controller
      */
     public function update(Request $request, string $id)
     {
-        //
+        $user = User::findOrFail($id);
+        $request->validate([
+            'role' => 'required'
+        ]);
+
+        $user->syncRoles([$request->role]);
+
+        return redirect()->back()->with('success', 'Role user berhasil diubah');
     }
 
     /**
