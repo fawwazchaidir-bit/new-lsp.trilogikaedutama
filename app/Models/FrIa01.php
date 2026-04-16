@@ -9,6 +9,8 @@ class FrIa01 extends Model
 {
     use HasFactory;
 
+    protected $table = 'fr_ia_01s';
+    
     protected $guarded = ['id'];
 
     public function asesmen()
