@@ -27,9 +27,11 @@ class DatabaseSeeder extends Seeder
             ArticleSeeder::class,
             SchemaSeeder::class,
             UnitKompetensiSeeder::class,
+            ElemenKukSeeder::class,
             PortofolioSeeder::class,
             PesanProgramSeeder::class,
             IndoRegionSeeder::class,
+            UserAsesmenSeeder::class,
         ]);
     }
 }

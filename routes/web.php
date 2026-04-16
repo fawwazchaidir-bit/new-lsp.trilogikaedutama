@@ -165,6 +165,10 @@ Route::middleware(['auth', 'role:admin'])->group(function () {
     Route::get('/admin/asesmen/{asesmen}/fr-ia-01', [\App\Http\Controllers\Admin\FrIa01Controller::class, 'create'])->name('admin.fr-ia-01.create');
     Route::post('/admin/asesmen/{asesmen}/fr-ia-01', [\App\Http\Controllers\Admin\FrIa01Controller::class, 'store'])->name('admin.fr-ia-01.store');
 
+    // Admin FR.IA.03 (Pertanyaan Mendukung Observasi)
+    Route::get('/admin/asesmen/{asesmen}/fr-ia-03', [\App\Http\Controllers\Admin\FrIa03Controller::class, 'create'])->name('admin.fr-ia-03.create');
+    Route::post('/admin/asesmen/{asesmen}/fr-ia-03', [\App\Http\Controllers\Admin\FrIa03Controller::class, 'store'])->name('admin.fr-ia-03.store');
+
     Route::get('/admin/get-user', [UserController::class, 'getUsers'])->name('getUsers');
     Route::resource('/admin/user', UserController::class);
 
