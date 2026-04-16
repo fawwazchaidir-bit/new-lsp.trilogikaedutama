@@ -129,19 +129,23 @@
                     </ul>
                 </li> -->
 
+                <!-- <li class="sidebar-item {{ request()->routeIs('user.*') ? 'active' : '' }} ">
+                    <a href="{{ route('user.index') }}" class='sidebar-link'>
+                        <i class="bi bi-people-fill"></i>
+                        <span>Manajemen User</span>
+                    </a>
+                </li> -->
+
                 <li
-                    class="sidebar-item has-sub {{ request()->routeIs('schema.*', 'user.*', 'data-sertifikasi.*', 'admin.apl02.*') ? 'active' : '' }}">
+                    class="sidebar-item has-sub {{ request()->routeIs('schema.*', 'data-sertifikasi.*', 'admin.apl02.*') ? 'active' : '' }}">
                     <a href="#" class='sidebar-link'>
                         <i class="bi bi-gear"></i>
                         <span>Sertifikasi</span>
                     </a>
                     <ul
-                        class="submenu {{ request()->routeIs('schema.*', 'user.*', 'data-sertifikasi.*', 'admin.apl02.*') ? 'active' : '' }}">
+                        class="submenu {{ request()->routeIs('schema.*', 'data-sertifikasi.*', 'admin.apl02.*') ? 'active' : '' }}">
                         <li class="submenu-item {{ request()->routeIs('schema.*') ? 'active' : '' }}">
                             <a href="{{ route('schema.index') }}">Skema</a>
-                        </li>
-                        <li class="submenu-item {{ request()->routeIs('user.*') ? 'active' : '' }}">
-                            <a href="{{ route('user.index') }}">Peserta</a>
                         </li>
                         <li class="submenu-item {{ request()->routeIs('data-sertifikasi.*') ? 'active' : '' }}">
                             <a href="{{ route('data-sertifikasi.index') }}">Review APL 01</a>
@@ -151,7 +155,20 @@
                         </li>
                     </ul>
                 </li>
+
+                <li class="sidebar-item {{ request()->routeIs('user.*') ? 'active' : '' }} ">
+                    <a href="{{ route('user.index') }}" class='sidebar-link'>
+                        <i class="bi bi-people-fill"></i>
+                        <span>Manajemen User</span>
+                    </a>
+                </li>
                 @endrole
+                <li class="sidebar-item {{ request()->routeIs('admin.profile.*') ? 'active' : '' }} ">
+                    <a href="{{ route('admin.profile.edit') }}" class='sidebar-link'>
+                        <i class="bi bi-person-badge-fill"></i>
+                        <span>Profil</span>
+                    </a>
+                </li>
                 <li class="sidebar-item  ">
                     <form action="{{ route('logout') }}" method="post">
                         @csrf

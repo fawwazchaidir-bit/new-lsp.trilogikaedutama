@@ -183,6 +183,7 @@
                         <thead>
                             <tr>
                                 <th>Pernyataan KUK</th>
+                                <th width="35%">Bukti Pendukung</th>
                                 <th width="15%" class="text-center">Status</th>
                             </tr>
                         </thead>
@@ -192,15 +193,19 @@
                                     $elemenTitle = $elemen->judul ?? $elemen->nama_elemen ?? '-';
                                 @endphp
                                 <tr>
-                                    <td colspan="2" class="bg-light fw-bold">
+                                    <td colspan="3" class="bg-light fw-bold">
                                         {{ $elemenIndex + 1 }}. Elemen: {{ $elemenTitle }}
                                     </td>
                                 </tr>
 
                                 @foreach($elemen->kriteriaUnjukKerjas as $kukIndex => $kuk)
-                                    @php $status = $statusByKukId[$kuk->id] ?? null; @endphp
+                                    @php 
+                                        $status = $statusByKukId[$kuk->id] ?? null; 
+                                        $bukti = $buktiByKukId[$kuk->id] ?? '-';
+                                    @endphp
                                     <tr>
                                         <td>{{ $elemenIndex + 1 }}.{{ $kukIndex + 1 }} {{ $kuk->pernyataan }}</td>
+                                        <td class="text-muted"><small>{{ $bukti ?: '-' }}</small></td>
                                         <td class="text-center">
                                             @if($status === 'K')
                                                 <span class="badge bg-success">K</span>
