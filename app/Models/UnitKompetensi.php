@@ -20,4 +20,14 @@ class UnitKompetensi extends Model
     {
         return $this->belongsTo(Schema::class);
     }
+
+    public function elemenKompetensis()
+    {
+        return $this->hasMany(ElemenKompetensi::class);
+    }
+
+    public function frIa03Pertanyaans()
+    {
+        return $this->hasMany(FrIa03Pertanyaan::class, 'unit_kompetensi_id');
+    }
 }

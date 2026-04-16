@@ -38,9 +38,9 @@
                             <td>{{ $unit->judul }}</td>
                             <td class="text-bold-500">{{ $unit->jenis_standar }}</td>
                             <td>
-                                
-                                <a href="javascript:void(0)" class="btn icon btn-success" id="btn-edit-unit" data-id="{{ $unit->id }}"><i class="bi bi-pencil"></i></a>
-                                <a href="#" class="btn icon btn-danger" onclick="deleteUnit('{{ $unit->id }}')"><i class="bi bi-trash"></a>
+                                <a href="{{ url('admin/unit-kompetensi/'.$unit->id.'/elemen') }}" class="btn icon btn-primary" title="Lihat Elemen"><i class="bi bi-list-task"></i></a>
+                                <a href="javascript:void(0)" class="btn icon btn-success" id="btn-edit-unit" data-id="{{ $unit->id }}" title="Edit"><i class="bi bi-pencil"></i></a>
+                                <a href="#" class="btn icon btn-danger" onclick="deleteUnit('{{ $unit->id }}')" title="Hapus"><i class="bi bi-trash"></i></a>
                             </td>
                         </tr>
                         @endforeach

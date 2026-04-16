@@ -11,7 +11,7 @@
             <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
         </div>
     @endif
-    
+
     @if (session('error'))
         <div class="alert alert-danger alert-dismissible fade show" role="alert">
             {{ session('error') }}
@@ -55,8 +55,7 @@
                                 <td class="text-bold-500">{{ $data->judul_schema }}</td>
                                 <td>
                                     <div class="btn-group" role="group" aria-label="Basic example">
-                                        <a href="#" id="btnDiterima" data-id="{{ $data->data_id }}"
-                                            data-status="diterima"
+                                        <a href="#" id="btnDiterima" data-id="{{ $data->data_id }}" data-status="diterima"
                                             class="btn {{ $data->status == 'diterima' ? 'btn-success' : 'btn-secondary' }}">Diterima</a>
                                         <a href="#" id="btnTidakDiterima" data-id="{{ $data->data_id }}"
                                             data-status="tidak diterima"
@@ -71,18 +70,22 @@
                                         </button>
                                     </form>
                                     {{-- @if ($data->status == 'daftar')
-                            <a href="#" class="btn icon btn-secondary updateStatusBtn" data-id={{ $data->id }}><i class="bi bi-square"></i> Rekomendasi</a>
-                            @elseif ($data->status == 'diterima')
-                            <a href="#" class="btn icon btn-success updateStatusBtn "  data-id={{ $data->id }}><i class="bi bi-eye"></i></a>
-                            @else
-                            <a href="#" class="btn icon btn-danger updateStatusBtn "  data-id={{ $data->id }}><i class="bi bi-eye"></i></a>
-                            @endif --}}
+                                    <a href="#" class="btn icon btn-secondary updateStatusBtn" data-id={{ $data->id }}><i
+                                            class="bi bi-square"></i> Rekomendasi</a>
+                                    @elseif ($data->status == 'diterima')
+                                    <a href="#" class="btn icon btn-success updateStatusBtn " data-id={{ $data->id }}><i
+                                            class="bi bi-eye"></i></a>
+                                    @else
+                                    <a href="#" class="btn icon btn-danger updateStatusBtn " data-id={{ $data->id }}><i
+                                            class="bi bi-eye"></i></a>
+                                    @endif --}}
                                     {{-- <a href="#" class="btn icon btn-primary"><i class="bi bi-eye"></i></a> --}}
                                     <a href="{{ route('sertifikasi.pdf', $data->data_id) }}"
-                                        class="btn icon btn-primary {{ $data->status == 'diterima' ? '' : 'disabled' }}"><i
-                                            class="bi bi-printer"></i></a>
-                                    <a href="" class="btn icon btn-danger"
-                                        onclick="deletePost('{{ $data->id }}')"><i class="bi bi-trash"></i></a>
+                                        class="btn icon btn-info {{ $data->status == 'diterima' ? '' : 'disabled' }}"
+                                        target="_blank">
+                                        <i class="bi bi-file-earmark-pdf"></i></a>
+                                    <a href="" class="btn icon btn-danger" onclick="deletePost('{{ $data->id }}')"><i
+                                            class="bi bi-trash"></i></a>
                                 </td>
                             </tr>
                         @endforeach
@@ -170,8 +173,8 @@
     <script src="{{ asset('mazer') }}/assets/extensions/datatables.net-bs5/js/dataTables.bootstrap5.min.js"></script>
 
     <script>
-        $(document).ready(function() {
-            $('#btnDiterima, #btnTidakDiterima').on('click', function() {
+        $(document).ready(function () {
+            $('#btnDiterima, #btnTidakDiterima').on('click', function () {
                 var id = $(this).data('id');
                 var status = $(this).data('status');
 
@@ -187,7 +190,7 @@
                         id: id,
                         status: status
                     },
-                    success: function(response) {
+                    success: function (response) {
                         console.log(response);
                         location.reload();
                     }
