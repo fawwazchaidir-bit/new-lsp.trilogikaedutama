@@ -39,7 +39,12 @@
             <h4 class="mb-0">Review APL-02</h4>
             <small class="text-muted">Evaluasi detail jawaban asesmen mandiri peserta</small>
         </div>
-        <a href="{{ route('admin.apl02.index') }}" class="btn btn-secondary">Kembali</a>
+        <div>
+            <a href="{{ route('admin.fr-ia-01.create', $asesmen->id) }}" class="btn btn-primary me-2">
+                <i class="bi bi-file-earmark-check"></i> Isi FR.IA.01
+            </a>
+            <a href="{{ route('admin.apl02.index') }}" class="btn btn-secondary">Kembali</a>
+        </div>
     </div>
 
     <div class="row g-3 mb-3">
