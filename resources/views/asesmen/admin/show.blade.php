@@ -43,6 +43,9 @@
             <a href="{{ route('admin.fr-ia-01.create', $asesmen->id) }}" class="btn btn-primary me-2">
                 <i class="bi bi-file-earmark-check"></i> Isi FR.IA.01
             </a>
+            <a href="{{ route('admin.fr-ia-03.create', $asesmen->id) }}" class="btn btn-info text-white me-2">
+                <i class="bi bi-patch-question"></i> Isi FR.IA.03
+            </a>
             <a href="{{ route('admin.apl02.index') }}" class="btn btn-secondary">Kembali</a>
         </div>
     </div>
