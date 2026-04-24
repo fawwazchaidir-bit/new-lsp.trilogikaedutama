@@ -17,7 +17,8 @@
                 <div id="auth-right"
                     style="background: url('{{ asset('image/lsp-hero.jpeg') }}'); background-size: cover; background-position: center;">
                     <div class="auth-logo">
-                        <a href="{{ route('page.home') }}"><img src="{{ asset('image/logoplustext.png') }}" alt="Logo"
+                        <a href="{{ route('page.home') }}"><img src="{{ asset('image/logoplustext.png') }}"
+                                alt="Logo"
                                 style="width: 8rem; height: auto; left: 50px; top: 50px; position: absolute;"></a>
                     </div>
                 </div>
@@ -34,7 +35,8 @@
                     <form method="POST" action="{{ route('register') }}">
                         @csrf
                         <div class="form-group position-relative has-icon-left mb-4">
-                            <input type="text" class="form-control form-control-xl @error('name') is-invalid @enderror"
+                            <input type="text"
+                                class="form-control form-control-xl @error('name') is-invalid @enderror"
                                 placeholder="Name" name="name" value="{{ old('name') }}" required autofocus
                                 autocomplete="name">
                             <div class="form-control-icon">
@@ -91,14 +93,14 @@
                                 class="font-bold">Log
                                 in</a>.</p>
 
-                        <div class="mt-4 gap-2 d-flex flex-column">
+                        {{-- <div class="mt-4 gap-2 d-flex flex-column">
                             <a href="/auth/google" class="btn btn-outline-danger btn-block btn-lg shadow-sm">
                                 <i class="bi bi-google"></i> Register with Google
                             </a>
-                            <!-- <a href="/auth/github" class="btn btn-outline-dark btn-block btn-lg shadow-sm">
+                            <a href="/auth/github" class="btn btn-outline-dark btn-block btn-lg shadow-sm">
                                 <i class="bi bi-github"></i> Register with GitHub
-                            </a> -->
-                        </div>
+                            </a>
+                        </div> --}}
                     </div>
                 </div>
             </div>
