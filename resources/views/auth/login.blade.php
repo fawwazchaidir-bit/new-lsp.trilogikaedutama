@@ -20,7 +20,8 @@
                     style="background: url('{{ asset('image/lsp-hero.jpeg') }}'); background-size: cover; background-position: center;">
                     <div class="auth-logo">
                         <a href="{{ route('page.home') }}"><img src="{{ asset('image/logoplustext.png') }}"
-                                alt="Logo" style="width: 8rem; height: auto; left: 50px; top: 50px; position: absolute;"></a>
+                                alt="Logo"
+                                style="width: 8rem; height: auto; left: 50px; top: 50px; position: absolute;"></a>
                     </div>
                 </div>
             </div>
@@ -74,18 +75,18 @@
                         <button class="btn btn-primary btn-block btn-lg shadow-lg mt-5">Log in</button>
                     </form>
                     <div class="text-center mt-5 text-base fs-8">
-                        <p class="text-gray-600">Don't have an account? <a
-                                href="{{ route('register') }}" class="font-bold">Sign
+                        <p class="text-gray-600">Don't have an account? <a href="{{ route('register') }}"
+                                class="font-bold">Sign
                                 up</a>.</p>
                         @if (Route::has('password.request'))
                             <p><a class="font-bold" href="{{ route('password.request') }}">Forgot password?</a></p>
                         @endif
 
-                        <div class="mt-4">
+                        {{-- <div class="mt-4">
                             <a href="/auth/google" class="btn btn-outline-danger btn-block btn-lg shadow-sm">
                                 <i class="bi bi-google"></i> Login with Google
                             </a>
-                        </div>
+                        </div> --}}
                     </div>
                 </div>
             </div>
