@@ -53,7 +53,7 @@ Route::get('/', [PageController::class, 'home'])->name('page.home');
 Route::get('/meta/{link}', [PageController::class, 'meta'])->name('page.meta');
 
 
-Route::post('/meta/sukses', [PageController::class, 'metaStore'])->name('meta.store');
+Route::post('/meta/sukses', [PageController::class, 'metaStore'])->middleware('throttle:20,1')->name('meta.store');
 
 Route::get('/metamassage', function () {
     return view('layouts/meta/fb_massage');
@@ -61,9 +61,9 @@ Route::get('/metamassage', function () {
 // end
 
 Route::get('/daftar/{link}', [PageController::class, 'mendaftarProgram'])->name('mendaftar.program');
-Route::post('/pesan-program/store', [PageController::class, 'pesanProgramStore'])->name('pesan.program.store');
+Route::post('/pesan-program/store', [PageController::class, 'pesanProgramStore'])->middleware('throttle:20,1')->name('pesan.program.store');
 Route::get('/pay-program/{uuid}', [PageController::class, 'payProgram'])->name('pay.program');
-Route::post('/pay-success/{pesanProgram}', [PageController::class, 'paySuccess'])->name('pay.success');
+Route::post('/pay-success/{pesanProgram}', [PageController::class, 'paySuccess'])->middleware('throttle:20,1')->name('pay.success');
 Route::get('/payment-method', [PageController::class, 'paymentMethod'])->name('payment.method');
 Route::get('/gallery', [PageController::class, 'gallery'])->name('page.gallery');
 // Route::patch('/pay-dp/{pesanProgram}', [PageController::class, 'payDP'])->name('down.payment.program');

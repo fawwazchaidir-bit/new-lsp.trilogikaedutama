@@ -5,10 +5,26 @@ namespace App\Exports;
 use App\Models\PesanProgram;
 use Carbon\Carbon;
 use Maatwebsite\Excel\Concerns\FromCollection;
+use Maatwebsite\Excel\Concerns\WithCustomValueBinder;
 use Maatwebsite\Excel\Concerns\WithHeadings;
+use PhpOffice\PhpSpreadsheet\Cell\Cell;
+use PhpOffice\PhpSpreadsheet\Cell\DataType;
+use PhpOffice\PhpSpreadsheet\Cell\DefaultValueBinder;
 
-class PesanProgramExport implements FromCollection, WithHeadings
+class PesanProgramExport extends DefaultValueBinder implements FromCollection, WithCustomValueBinder, WithHeadings
 {
+    /** Isian formulir publik tidak boleh menjadi rumus saat file dibuka admin. */
+    public function bindValue(Cell $cell, $value)
+    {
+        if (is_string($value) && str_starts_with($value, '=')) {
+            $cell->setValueExplicit($value, DataType::TYPE_STRING);
+
+            return true;
+        }
+
+        return parent::bindValue($cell, $value);
+    }
+
     /**
     * @return \Illuminate\Support\Collection
     */
@@ -34,13 +50,13 @@ class PesanProgramExport implements FromCollection, WithHeadings
                 'nama'=>$data->nama,
                 'email'=> $data->email,
                 'no_hp'=>$data->no_hp,
-                'program'=>$data->program->title,
+                'program'=>$data->program?->title,
                 'tempat_lahir'=>$data->tempat_lahir,
                 'tgl_lahir'=>$data->tgl_lahir,
                 'jenis_kelamin'=>$data->jenis_kelamin,
                 'profesi'=>$data->profesi,
                 'instansi'=>$data->instansi,
-                'pedidikan'=>$data->pedidikan,
+                'pendidikan'=>$data->pendidikan,
                 'nama_sekolah'=>$data->nama_sekolah,
                 'harga'=>$data->harga,
                 'tanggal'=>$data->created_at,

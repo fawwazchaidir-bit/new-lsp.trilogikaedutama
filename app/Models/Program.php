@@ -11,6 +11,9 @@ class Program extends Model
 {
     use HasFactory, Sluggable;
 
+    /** harga_dp sampai nilai ini berarti program tidak menawarkan DP (ditagih penuh). */
+    public const BATAS_TANPA_DP = 100;
+
     protected $fillable = ['title', 'content', 'image', 'slug', 'status', 'start_date', 'end_date', 'harga', 'link', 'rundown','harga_dp'];
 
     public function pesanProgram()

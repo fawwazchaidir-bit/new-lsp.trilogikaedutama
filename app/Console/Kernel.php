@@ -12,7 +12,10 @@ class Kernel extends ConsoleKernel
      */
     protected function schedule(Schedule $schedule): void
     {
-        // $schedule->command('inspire')->hourly();
+        // Server wajib menjalankan cron tiap menit: php artisan schedule:run
+        $schedule->command('payments:sync-pending')
+            ->everyTenMinutes()
+            ->withoutOverlapping();
     }
 
     /**

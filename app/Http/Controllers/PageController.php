@@ -11,9 +11,8 @@ use App\Models\FbAds;
 use App\Models\FbMessage;
 use App\Models\Portofolio;
 use Illuminate\Support\Facades\View;
-use Midtrans\Snap;
-use Midtrans\Config as MidtransConfig;
-use Midtrans\Transaction as MidtransTransaction;
+use Illuminate\Validation\Rule;
+use App\Services\Payment\MidtransPaymentService;
 use App\Models\Notification;
 
 class PageController extends Controller
@@ -71,10 +70,8 @@ class PageController extends Controller
     }
     public function programSlug($slug)
     {
-        $program = Program::where('slug', $slug)->first();
-        if (!$program) {
-            abort(404);
-        }
+        $program = Program::where('slug', $slug)->firstOrFail();
+
         return view('guest.show_program', compact('program'));
     }
 
@@ -86,7 +83,7 @@ class PageController extends Controller
 
     public function articleSlug($slug)
     {
-        $article = Article::where('slug', $slug)->first();
+        $article = Article::where('slug', $slug)->firstOrFail();
         $related = Article::whereDate('created_at', '<=', $article->created_at)
             ->where('id', '!=', $article->id)
             ->orderBy('created_at', 'desc')
@@ -98,10 +95,6 @@ class PageController extends Controller
                 ->take(3)->get();
         }
 
-        // dd($related);
-        if (!$article) {
-            abort(404);
-        }
         return view('guest.article-show', compact(['article', 'related']));
     }
     public function visiMisi()
@@ -111,7 +104,7 @@ class PageController extends Controller
 
     public function mendaftarProgram($link)
     {
-        $program = Program::where('link', $link)->first();
+        $program = Program::where('link', $link)->firstOrFail();
         if ($program->status == 'active') {
             return view('guest.form_daftar_program', compact('program'));
             // return view('pesan_program', compact('program'));
@@ -125,47 +118,32 @@ class PageController extends Controller
         return 404;
     }
 
-    public function pesanProgramStore(Request $request)
+    public function pesanProgramStore(Request $request, MidtransPaymentService $payments)
     {
-
-        // dd($request->all());
         $validate = $request->validate([
-            'nama' => 'required',
-            'email' => 'required|email',
-            'no_hp' => 'required',
-            'tempat_lahir' => 'required',
-            'tgl_lahir' => 'required',
-            'jenis_kelamin' => 'required',
-            'profesi' => 'required',
-            'instansi' => 'required',
-            'alamat_ktp' => 'required',
-            'alamat_domisili' => 'required',
-            'pendidikan' => 'required',
-            'nama_sekolah' => 'required',
-            'id_program' => 'required',
+            'nama' => 'required|string|max:255',
+            'email' => 'required|email|max:255',
+            'no_hp' => 'required|string|max:30',
+            'tempat_lahir' => 'required|string|max:255',
+            'tgl_lahir' => 'required|date',
+            'jenis_kelamin' => 'required|string|max:30',
+            'profesi' => 'required|string|max:255',
+            'instansi' => 'required|string|max:255',
+            'alamat_ktp' => 'required|string|max:255',
+            'alamat_domisili' => 'required|string|max:255',
+            'pendidikan' => 'required|string|max:255',
+            'nama_sekolah' => 'required|string|max:255',
+            'id_program' => ['required', Rule::exists('programs', 'id')->where('status', 'active')],
             'harga' => 'required|in:DP,FULL',
         ]);
-        $program = Program::where('id', $validate['id_program'])->first();
+        $program = Program::findOrFail($validate['id_program']);
 
-        $harga = 0;
-        $status = '';
-        if ($request->input('harga') == 'DP') {
-            if ($program->harga_dp > 100) {
-                $harga = $program->harga_dp;
-                $status = 'process_dp';
-            } else {
-                $harga = $program->harga;
-                $status = 'process_full';
-            }
-        } else if ($request->input('harga') == 'FULL') {
-            $harga = $program->harga;
-            $status = 'process_full';
-        }
-
-        MidtransConfig::$serverKey = env('MIDTRANS_SERVER_KEY');
-        MidtransConfig::$isProduction = env('MIDTRANS_IS_PRODUCTION');
-        MidtransConfig::$isSanitized = env('MIDTRANS_IS_SANITIZED');
-        MidtransConfig::$is3ds = env('MIDTRANS_IS_3DS');
+        $pakaiDp = $validate['harga'] === 'DP' && $program->harga_dp > Program::BATAS_TANPA_DP;
+        // Midtrans menerima rupiah bulat.
+        $harga = (int) round((float) ($pakaiDp ? $program->harga_dp : $program->harga));
+        $status = $pakaiDp
+            ? MidtransPaymentService::STATUS_PROCESS_DP
+            : MidtransPaymentService::STATUS_PROCESS_FULL;
 
         $pesanProgram = PesanProgram::create([
             'nama' => $validate['nama'],
@@ -208,41 +186,39 @@ class PageController extends Controller
                 )
             ),
         );
-        $snapToken = Snap::getSnapToken($params);
-        $pesanProgram->harga = $harga;
+        $notificationUrl = config('midtrans.notification_url') ?: route('midtrans.notification');
 
-        $pesanProgram->snap_token = $snapToken;
+        $pesanProgram->snap_token = $payments->createSnapToken(
+            $params,
+            // Midtrans hanya bisa mengirim ke alamat https publik.
+            str_starts_with($notificationUrl, 'https://') ? $notificationUrl : null
+        );
         $pesanProgram->status = $status;
         $pesanProgram->order_id = $params['transaction_details']['order_id'];
         $pesanProgram->save();
 
         return redirect()->route('pay.program', $pesanProgram->uuid)->with([
-            'success' => 'pendaftaran program ' . $request->program . ' berhasil dikirim',
+            'success' => 'pendaftaran program ' . $program->title . ' berhasil dikirim',
         ]);
     }
 
     public function payProgram($uuid)
     {
-        $pesanProgram = PesanProgram::where('uuid', $uuid)->first();
-        $program = Program::where('id', $pesanProgram->id_program)->first();
-        // dd($pesanProgram);
+        $pesanProgram = PesanProgram::where('uuid', $uuid)->firstOrFail();
+        $program = Program::findOrFail($pesanProgram->id_program);
+
         return view('guest.payment', compact(['pesanProgram', 'program']));
     }
 
-    public function paySuccess(PesanProgram $pesanProgram)
+    /**
+     * Dipanggil browser setelah popup Snap selesai. Browser tidak dipercaya: ini hanya meminta
+     * server mengecek ulang status transaksi langsung ke Midtrans.
+     */
+    public function paySuccess(PesanProgram $pesanProgram, MidtransPaymentService $payments)
     {
-        if ($pesanProgram->status == 'process_full') {
-            $pesanProgram->update([
-                'status' => 'paid_full',
-            ]);
-        } else {
-            $pesanProgram->update([
-                'status' => 'paid_dp',
-            ]);
-        }
-        // $pesanProgram->update([
-        //     'status' => $pesanProgram->status == 'process_dp' ? 'paid_dp' : 'paid_full',
-        // ]);
+        $payments->sync($pesanProgram);
+
+        return response()->json(['received' => true]);
     }
 
     public function paymentMethod()
