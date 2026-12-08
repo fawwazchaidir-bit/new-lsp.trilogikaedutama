@@ -20,6 +20,17 @@ Pakai PHP 8 dengan path lengkap bila `php` bawaan server bukan versi 8 (contoh c
 6. `php artisan config:cache`
 7. `php artisan route:cache`
 
+## Sekali saja: pindahkan tanda tangan lama
+
+Tanda tangan sekarang disimpan di `storage/app/private`. Pindahkan file lama dari folder publik:
+
+```bash
+php artisan signatures:move-to-private
+```
+
+Bila perintah menyebut file **bukan gambar**, itu tanda insiden: file dipindahkan ke
+`storage/app/private/karantina-signatures`. Jangan dihapus; laporkan ke pemilik proyek.
+
 ## Periksa setelah deploy
 
 - Gambar di situs tetap tampil.

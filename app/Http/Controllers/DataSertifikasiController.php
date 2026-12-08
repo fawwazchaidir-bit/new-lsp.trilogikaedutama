@@ -13,13 +13,13 @@ use App\Models\District;
 use App\Models\Village;
 use App\Models\BuktiPersyaratan;
 use App\Services\RedesignPesertaService;
+use App\Support\Signatures;
 use Barryvdh\DomPDF\Facade\Pdf;
 use Illuminate\Contracts\Encryption\DecryptException;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Crypt;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Storage;
-use Carbon\Carbon;
 
 class DataSertifikasiController extends Controller
 {
@@ -142,24 +142,12 @@ class DataSertifikasiController extends Controller
         $user->refresh();
 
         // Embed signature as base64 so DomPDF tidak perlu fetch remote URL
-        $signatureData = null;
-        if (!empty($user->signature_path) && Storage::disk('public')->exists($user->signature_path)) {
-            $signatureBinary = Storage::disk('public')->get($user->signature_path);
-            $mime = mime_content_type(Storage::disk('public')->path($user->signature_path));
-            $signatureData = 'data:' . $mime . ';base64,' . base64_encode($signatureBinary);
-        }
+        $signatureData = Signatures::dataUri($user->signature_path);
 
-        $documents = BuktiPersyaratan::where('user_id', $dataSertif->user_id)->get();
-        $documentTypes = [
-            'ijazah' => 'Copy Ijazah Terakhir',
-            'sk_kerja' => 'Surat Rekomendasi/ Pengalaman Kerja',
-            'ktp' => 'Copy KTP',
-            'foto' => 'Pas Foto 3x4 Background Merah',
-            'cv' => 'CV (Curriculum Vitae)'
-        ];
+        $documents = BuktiPersyaratan::where('user_id', $dataSertif->user_id)->orderByDesc('id')->get();
 
         $buktiDocs = [];
-        foreach ($documentTypes as $type => $label) {
+        foreach (BuktiPersyaratan::JENIS as $type => $label) {
             $doc = $documents->firstWhere('type', $type);
             $buktiDocs[] = [
                 'label' => $label,
@@ -229,17 +217,10 @@ class DataSertifikasiController extends Controller
             'fax_kantor' => 'nullable|string',
             'email_kantor' => 'nullable|email',
 
-            // Documents
-            'ijazah' => 'nullable|mimes:pdf,jpg,png|max:1024',
-            'sk_kerja' => 'nullable|mimes:pdf,jpg,png|max:1024',
-            'ktp' => 'nullable|mimes:pdf,jpg,png|max:1024',
-            'foto' => 'nullable|mimes:pdf,jpg,png|max:1024',
-            'cv' => 'nullable|mimes:pdf,jpg,png|max:1024',
-
             // Certification
             'schema_id' => 'required|exists:schemas,id',
             'tujuan' => 'required|string',
-        ]);
+        ] + array_fill_keys(array_keys(BuktiPersyaratan::JENIS), BuktiPersyaratan::ATURAN_FILE));
 
         // Create user account
         $user = User::create([
@@ -285,12 +266,9 @@ class DataSertifikasiController extends Controller
         ]);
 
         // Upload documents
-        $documentTypes = ['ijazah', 'sk_kerja', 'ktp', 'foto', 'cv'];
-        foreach ($documentTypes as $type) {
+        foreach (array_keys(BuktiPersyaratan::JENIS) as $type) {
             if ($request->hasFile($type)) {
-                $file = $request->file($type);
-                $fileName = Carbon::now()->format('YmdHis') . '_' . $file->getClientOriginalName();
-                $path = Storage::disk('private')->putFileAs('bukti_persyaratan/' . $type, $file, $fileName);
+                $path = $request->file($type)->store('bukti_persyaratan/' . $type, 'private');
 
                 BuktiPersyaratan::create([
                     'user_id' => $user->id,
@@ -326,7 +304,7 @@ class DataSertifikasiController extends Controller
                 return redirect()->back()->with('error', 'User ID tidak ditemukan');
             }
 
-            $documents = BuktiPersyaratan::where('user_id', $userId)->get();
+            $documents = BuktiPersyaratan::where('user_id', $userId)->orderByDesc('id')->get();
             $userData = UserData::where('user_id', $userId)->first();
 
             \Log::info('Found ' . count($documents) . ' documents for user ' . $userId);
@@ -336,16 +314,8 @@ class DataSertifikasiController extends Controller
                 return redirect()->back()->with('error', 'Data pengguna tidak ditemukan');
             }
 
-            $documentTypes = [
-                'ijazah' => 'Copy Ijazah Terakhir',
-                'sk_kerja' => 'Surat Pengalaman Kerja minimal 2 tahun',
-                'ktp' => 'Copy KTP',
-                'foto' => 'Pas Foto 3x4 sebanyak 3 (tiga) lembar',
-                'cv' => 'CV (Curriculum Vitae)'
-            ];
-
             $result = [];
-            foreach ($documentTypes as $type => $label) {
+            foreach (BuktiPersyaratan::JENIS as $type => $label) {
                 $doc = $documents->firstWhere('type', $type);
                 $result[] = [
                     'type' => $type,

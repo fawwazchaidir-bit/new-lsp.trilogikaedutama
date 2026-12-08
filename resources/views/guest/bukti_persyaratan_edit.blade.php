@@ -52,7 +52,7 @@
                                 </a>
                                 @endif --}}
 
-                                @php($current = $datas[$key] ?? null)
+                                @php($current = $datas[$input->type] ?? null)
                                 @if ($current && !empty($current->path))
                                     <div class="mb-2 d-flex align-items-center gap-2">
                                         <a href="{{ route('bukti.persyaratan.lihat', $current->id) }}" target="_blank" class="btn btn-sm btn-outline-primary">

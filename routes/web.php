@@ -88,7 +88,8 @@ Route::middleware('auth')->group(function () {
     Route::get('/apl-01', [GuestController::class, 'index'])->name('apl-01.index');
     Route::get('/form-app', [GuestController::class, 'formApp'])->name('form.app');
     Route::post('/form-app', [GuestController::class, 'formAppStore'])->name('form.app.store');
-    Route::patch('/form-app/{userData}', [GuestController::class, 'formAppUpdate'])->name('form.app.update');
+    Route::patch('/form-app', [GuestController::class, 'formAppUpdate'])->name('form.app.update');
+    Route::get('/tanda-tangan/{user}', [\App\Http\Controllers\SignatureController::class, 'show'])->name('signature.show');
 
     Route::get('/bukti-persyaratan', [GuestController::class, 'buktiPersyaratan'])->name('bukti.persyaratan');
     Route::post('/bukti-persyaratan', [GuestController::class, 'buktiPersyaratanStore'])->name('bukti.persyaratan.store');

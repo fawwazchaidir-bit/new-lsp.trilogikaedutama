@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Asesmen;
+use App\Support\Signatures;
 use Illuminate\Http\Request;
 
 class Apl02ReviewController extends Controller
@@ -140,31 +141,8 @@ class Apl02ReviewController extends Controller
             'detailKuks',
         ]);
 
-        $signatureData = null;
-        if ($asesmen->user && $asesmen->user->userData && !empty($asesmen->user->userData->signature_path)) {
-            $path = $asesmen->user->userData->signature_path;
-            if (\Illuminate\Support\Facades\Storage::disk('public')->exists($path)) {
-                $signatureBinary = \Illuminate\Support\Facades\Storage::disk('public')->get($path);
-                $fullPath = \Illuminate\Support\Facades\Storage::disk('public')->path($path);
-                if (file_exists($fullPath)) {
-                    $mime = mime_content_type($fullPath);
-                    $signatureData = 'data:' . $mime . ';base64,' . base64_encode($signatureBinary);
-                }
-            }
-        }
-
-        $asesorSignatureData = null;
-        if ($asesmen->asesor && $asesmen->asesor->userData && !empty($asesmen->asesor->userData->signature_path)) {
-            $path = $asesmen->asesor->userData->signature_path;
-            if (\Illuminate\Support\Facades\Storage::disk('public')->exists($path)) {
-                $signatureBinary = \Illuminate\Support\Facades\Storage::disk('public')->get($path);
-                $fullPath = \Illuminate\Support\Facades\Storage::disk('public')->path($path);
-                if (file_exists($fullPath)) {
-                    $mime = mime_content_type($fullPath);
-                    $asesorSignatureData = 'data:' . $mime . ';base64,' . base64_encode($signatureBinary);
-                }
-            }
-        }
+        $signatureData = Signatures::dataUri($asesmen->user?->userData?->signature_path);
+        $asesorSignatureData = Signatures::dataUri($asesmen->asesor?->userData?->signature_path);
 
         $pdf = \Barryvdh\DomPDF\Facade\Pdf::loadView('asesmen.admin.pdf', compact('asesmen', 'signatureData', 'asesorSignatureData'));
         return $pdf->stream('APL-02 ' . ($asesmen->user->nama ?? $asesmen->user->name ?? 'User') . '.pdf');

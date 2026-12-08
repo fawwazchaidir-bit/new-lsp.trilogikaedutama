@@ -413,6 +413,24 @@
         </div>
     </div>
 
+    @if ($registrasi->count() > 1)
+        <div class="card mb-4">
+            <div class="card-body">
+                <h5 class="mb-3">Pendaftaran Anda</h5>
+                <ul class="list-group">
+                    @foreach ($registrasi as $item)
+                        <li class="list-group-item d-flex justify-content-between align-items-center">
+                            <span>{{ $item->schema?->judul ?? 'Skema tidak ditemukan' }}</span>
+                            <span class="badge bg-{{ $item->status === 'diterima' ? 'success' : ($item->status === 'daftar' ? 'warning text-dark' : 'secondary') }}">
+                                {{ $item->status === 'daftar' ? 'Menunggu Konfirmasi' : ucwords($item->status) }}
+                            </span>
+                        </li>
+                    @endforeach
+                </ul>
+            </div>
+        </div>
+    @endif
+
     <!-- Panduan Langkah-Langkah -->
     <div class="step-guide">
         <h4 class="mb-3"><i class="bi bi-book me-2"></i>Panduan Lengkap Mendaftar APL</h4>

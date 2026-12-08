@@ -15,18 +15,9 @@ function penggunaBerperan(string $peran): User
     return $user;
 }
 
-/** Data URL berisi PNG 2x2 sungguhan. */
-function tandaTanganContoh(string $mime = 'image/png'): string
-{
-    $gambar = imagecreatetruecolor(2, 2);
-    ob_start();
-    imagepng($gambar);
-
-    return "data:{$mime};base64,".base64_encode(ob_get_clean());
-}
-
 beforeEach(function () {
     Storage::fake('public');
+    Storage::fake('private');
 });
 
 it('tidak menyimpan file .php dari data URL image/php', function () {
@@ -36,7 +27,8 @@ it('tidak menyimpan file .php dari data URL image/php', function () {
         ->post('/admin/my-profile/signature', ['signature' => $isi])
         ->assertSessionHasErrors('signature');
 
-    expect(Storage::disk('public')->allFiles())->toBe([]);
+    expect(Storage::disk('public')->allFiles())->toBe([])
+        ->and(Storage::disk('private')->allFiles())->toBe([]);
 });
 
 it('mengabaikan MIME klien dan membuang muatan yang menumpang di gambar', function () {
@@ -47,10 +39,10 @@ it('mengabaikan MIME klien dan membuang muatan yang menumpang di gambar', functi
         ->post('/admin/my-profile/signature', ['signature' => $isi])
         ->assertSessionHasNoErrors();
 
-    $file = Storage::disk('public')->allFiles('signatures');
+    $file = Storage::disk('private')->allFiles('signatures');
     expect($file)->toHaveCount(1)
         ->and($file[0])->toEndWith('.png')
-        ->and(Storage::disk('public')->get($file[0]))->toStartWith("\x89PNG")
+        ->and(Storage::disk('private')->get($file[0]))->toStartWith("\x89PNG")
         ->not->toContain('<?php');
 });
 
@@ -69,8 +61,8 @@ it('menyimpan tanda tangan asesor yang belum punya data diri dan mengganti yang 
 
     $this->actingAs($asesor->fresh())->post('/admin/my-profile/signature', ['signature' => tandaTanganContoh()]);
 
-    Storage::disk('public')->assertMissing($lama);
-    Storage::disk('public')->assertExists(UserData::where('user_id', $asesor->id)->sole()->signature_path);
+    Storage::disk('private')->assertMissing($lama);
+    Storage::disk('private')->assertExists(UserData::where('user_id', $asesor->id)->sole()->signature_path);
 });
 
 it('menolak peran lain di rute tanda tangan admin', function () {

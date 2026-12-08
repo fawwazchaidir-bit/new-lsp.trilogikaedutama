@@ -2,44 +2,12 @@
 
 use App\Exports\PesanProgramExport;
 use App\Models\PesanProgram;
-use App\Models\Program;
 use App\Models\User;
 use Maatwebsite\Excel\Facades\Excel;
 use Midtrans\MT_Tests;
 use Spatie\Permission\Models\Role;
 
 // Seluruh data di file ini rekaan (CONTOH).
-
-function programBayar(array $atribut = []): Program
-{
-    return Program::create(array_merge([
-        'title' => 'Program CONTOH '.uniqid(),
-        'content' => 'Isi',
-        'status' => 'active',
-        'harga' => 1500000,
-        'harga_dp' => 500000,
-    ], $atribut));
-}
-
-function formulirDaftar(Program $program, array $ubah = []): array
-{
-    return array_merge([
-        'nama' => 'Peserta CONTOH',
-        'email' => 'contoh@example.com',
-        'no_hp' => '080000000000',
-        'tempat_lahir' => 'Kota CONTOH',
-        'tgl_lahir' => '2000-01-01',
-        'jenis_kelamin' => 'Perempuan',
-        'profesi' => 'CONTOH',
-        'instansi' => 'CONTOH',
-        'alamat_ktp' => 'Alamat CONTOH',
-        'alamat_domisili' => 'Alamat CONTOH',
-        'pendidikan' => 'S1',
-        'nama_sekolah' => 'CONTOH',
-        'id_program' => $program->id,
-        'harga' => 'FULL',
-    ], $ubah);
-}
 
 function adminPesanan(): User
 {

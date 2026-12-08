@@ -30,7 +30,17 @@
         </div>
         <section class="section">
 
-            <form action="{{ route('form.app.update', $userData->id) }}" method="POST">
+            @if ($errors->any())
+                <div class="alert alert-danger">
+                    <ul class="mb-0">
+                        @foreach ($errors->all() as $error)
+                            <li>{{ $error }}</li>
+                        @endforeach
+                    </ul>
+                </div>
+            @endif
+
+            <form action="{{ route('form.app.update') }}" method="POST">
                 @method('PATCH')
                 @csrf
                 <div class="row">
