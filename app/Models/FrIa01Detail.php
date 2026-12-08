@@ -15,7 +15,7 @@ class FrIa01Detail extends Model
 
     public function frIa01()
     {
-        return $this->belongsTo(FrIa01::class);
+        return $this->belongsTo(FrIa01::class, 'fr_ia_01_id');
     }
 
     public function unitKompetensi()

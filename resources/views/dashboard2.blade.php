@@ -5,6 +5,9 @@
     <div class="page-heading">
         <h3 class="text-capitalize">{{ Auth::user()->name }} Dashboard</h3>
     </div>
+    @if (session('error'))
+        <div class="alert alert-warning">{{ session('error') }}</div>
+    @endif
     <div class="page-content">
 
         <section class="row">
