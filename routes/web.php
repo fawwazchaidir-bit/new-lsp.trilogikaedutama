@@ -85,9 +85,8 @@ Route::middleware('auth')->group(function () {
     Route::put('/admin/my-profile', [\App\Http\Controllers\AdminProfileController::class, 'update'])->name('admin.profile.update');
     Route::post('/admin/my-profile/signature', [\App\Http\Controllers\AdminProfileController::class, 'updateSignature'])->name('admin.profile.signature');
 
-    Route::get('/apl', [GuestController::class, 'index'])->name('apl.index');
     Route::get('/apl-01', [GuestController::class, 'index'])->name('apl-01.index');
-    Route::get('/from-app', [GuestController::class, 'formApp'])->name('form.app');
+    Route::get('/form-app', [GuestController::class, 'formApp'])->name('form.app');
     Route::post('/form-app', [GuestController::class, 'formAppStore'])->name('form.app.store');
     Route::patch('/form-app/{userData}', [GuestController::class, 'formAppUpdate'])->name('form.app.update');
 
@@ -113,10 +112,11 @@ Route::middleware('auth')->group(function () {
     Route::post('/regence', [IndoRegionController::class, 'getRegencies'])->name('get_regencies');
     Route::post('/district', [IndoRegionController::class, 'getDistricts'])->name('get_districts');
     Route::post('/village', [IndoRegionController::class, 'getVillages'])->name('get_villages');
-
-    Route::get('/test/form', [GuestController::class, 'testForm'])->name('test.form');
-    Route::post('/test/form', [GuestController::class, 'testFormStore'])->name('test.form.store');
 });
+
+// Alamat lama, dipertahankan supaya tautan/bookmark peserta tetap berfungsi.
+Route::redirect('/apl', '/apl-01');
+Route::redirect('/from-app', '/form-app');
 
 Route::middleware(['auth', 'role:admin'])->group(function () {
     Route::resource('/admin/card', CardController::class);
@@ -127,7 +127,7 @@ Route::middleware(['auth', 'role:admin'])->group(function () {
     Route::post('/admin/pesan-program/export', [PesanProgramController::class, 'export'])->name('pesan.program.export');
     Route::resource('/admin/pesan-program', PesanProgramController::class);
 
-    Route::resource('/admin/fbAds', FbAdsController::class);
+    Route::resource('/admin/fbAds', FbAdsController::class)->except('show');
     Route::resource('/admin/fbMessage', FbMessageController::class);
     Route::post('/admin/fbMessage/update-status/{id}', [FbMessageController::class, 'updateStatus'])->name('fbMessage.update.status');
 
@@ -154,17 +154,17 @@ Route::middleware(['auth', 'role:admin'])->group(function () {
 
     Route::resource('/admin/data-sertifikasi', DataSertifikasiController::class);
     Route::patch('/admin/update_status_sertifikasi', [DataSertifikasiController::class, 'updateStatus'])->name('update_status_sertifikasi');
-    Route::get('/admin/getDataSertifikasi', [DataSertifikasiController::class, 'getDataSertifikasi'])->name('getdataSertifikasi');
     Route::get('/admin/downloadPdf/{id}', [DataSertifikasiController::class, 'downloadPdf'])->name('sertifikasi.pdf');
 
-    Route::get('/admin/unit-kompetensi/{schemaId}', [UnitKompetensiController::class, 'index'])->name('unit-kompetensi.index');
+    // Daftar unit per skema. Sengaja di bawah /admin/schema supaya tidak menutup unit-kompetensi/create dan /{id}.
+    Route::get('/admin/schema/{schemaId}/unit-kompetensi', [UnitKompetensiController::class, 'index'])->name('unit-kompetensi.index');
     Route::resource('/admin/unit-kompetensi', UnitKompetensiController::class)->except('index');
 
     Route::get('/admin/unit-kompetensi/{unitId}/elemen', [App\Http\Controllers\ElemenKompetensiController::class, 'index'])->name('elemen-kompetensi.index');
-    Route::resource('/admin/elemen-kompetensi', App\Http\Controllers\ElemenKompetensiController::class)->except('index');
+    Route::resource('/admin/elemen-kompetensi', App\Http\Controllers\ElemenKompetensiController::class)->except(['index', 'create', 'show']);
 
     Route::get('/admin/elemen-kompetensi/{elemenId}/kuk', [App\Http\Controllers\KriteriaUnjukKerjaController::class, 'index'])->name('kuk.index');
-    Route::resource('/admin/kuk', App\Http\Controllers\KriteriaUnjukKerjaController::class)->except('index');
+    Route::resource('/admin/kuk', App\Http\Controllers\KriteriaUnjukKerjaController::class)->except(['index', 'create', 'show']);
 
     // Admin FR.IA.01 (Checklist Observasi)
     Route::get('/admin/asesmen/{asesmen}/fr-ia-01', [\App\Http\Controllers\Admin\FrIa01Controller::class, 'create'])->name('admin.fr-ia-01.create');
@@ -179,7 +179,7 @@ Route::middleware(['auth', 'role:admin'])->group(function () {
 
     Route::patch('/admin/pesan-program/update-status/{pesanProgram}', [PesanProgramController::class, 'updateStatus'])->name('pesan-program.update-status');
 
-    Route::resource('admin/partner', PartnerController::class);
+    Route::resource('admin/partner', PartnerController::class)->except('show');
 });
 
 Route::get('/program/{slug}', [PageController::class, 'programSlug'])->name('program.slug');
