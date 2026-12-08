@@ -83,7 +83,7 @@ Route::middleware('auth')->group(function () {
 
     Route::get('/admin/my-profile', [\App\Http\Controllers\AdminProfileController::class, 'edit'])->name('admin.profile.edit');
     Route::put('/admin/my-profile', [\App\Http\Controllers\AdminProfileController::class, 'update'])->name('admin.profile.update');
-    Route::post('/admin/my-profile/signature', [\App\Http\Controllers\AdminProfileController::class, 'updateSignature'])->name('admin.profile.signature');
+    Route::post('/admin/my-profile/signature', [\App\Http\Controllers\AdminProfileController::class, 'updateSignature'])->middleware('role:admin|asesor')->name('admin.profile.signature');
 
     Route::get('/apl-01', [GuestController::class, 'index'])->name('apl-01.index');
     Route::get('/form-app', [GuestController::class, 'formApp'])->name('form.app');

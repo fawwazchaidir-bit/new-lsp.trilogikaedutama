@@ -84,13 +84,13 @@ class ProgramController extends Controller
 
         if ($request->hasFile('image')) {
             $file = $request->file('image');
-            $fileName = $date . '_' . $file->getClientOriginalName();
+            $fileName = $file->hashName();
             $filePath = public_path() . '/image/program/';
             $file->move($filePath, $fileName);
         }
         if ($request->hasFile('rundown')) {
             $fileRundown = $request->file('rundown');
-            $fileNameRundown = $date . '_' . 'RD' . '_' . $fileRundown->getClientOriginalName();
+            $fileNameRundown = $fileRundown->hashName();
             $filePathRundown = public_path() . '/image/program/';
             $fileRundown->move($filePathRundown, $fileNameRundown);
         }
@@ -154,7 +154,7 @@ class ProgramController extends Controller
             if (file_exists(public_path('image/program/' . $program->image))) {
                 unlink(public_path('image/program/' . $program->image));
             }
-            $newImage = $date . '_' . $image->getClientOriginalName();
+            $newImage = $image->hashName();
             $image->move(public_path('image/program'), $newImage);
             $validatedData['image'] = $newImage;
         } else {
@@ -168,7 +168,7 @@ class ProgramController extends Controller
                     unlink(public_path('image/program/' . $program->rundown));
                 }
             }
-            $newRundown = $date . '_' . 'RD' . '_' . $rundown->getClientOriginalName();
+            $newRundown = $rundown->hashName();
             $rundown->move(public_path('image/program'), $newRundown);
             $validatedData['rundown'] = $newRundown;
         } else {

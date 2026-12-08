@@ -33,7 +33,7 @@ class PartnerController extends Controller
 {
     $request->validate([
         'title'   => 'required',
-        'image'   => 'required|image|mimes:jpeg,jpg,png,gif,svg|max:2048',
+        'image'   => 'required|image|mimes:jpeg,jpg,png,gif|max:2048',
         'slug'    => 'required',
         'content' => 'required'
     ]);
@@ -67,7 +67,7 @@ class PartnerController extends Controller
     {
         $request->validate([
             'title'   => 'required',
-            'image'   => 'sometimes|image|mimes:jpeg,jpg,png,gif,svg|max:2048',
+            'image'   => 'sometimes|image|mimes:jpeg,jpg,png,gif|max:2048',
             'slug'    => 'required',
             'content' => 'required'
         ]);

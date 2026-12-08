@@ -71,6 +71,10 @@
                             </div>
                         @endif
 
+                        @error('signature')
+                            <div class="alert alert-danger">{{ $message }}</div>
+                        @enderror
+
                         <label class="form-label fw-bold">Gambar Tanda Tangan:</label>
                         <div class="mb-2">
                             <canvas id="signature-pad" class="signature-pad border rounded w-100" style="height: 250px; background-color: #f9f9fa; cursor: crosshair; touch-action: none;"></canvas>

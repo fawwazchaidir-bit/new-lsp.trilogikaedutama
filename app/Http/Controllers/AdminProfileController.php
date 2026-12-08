@@ -5,7 +5,10 @@ namespace App\Http\Controllers;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\Str;
+use Illuminate\Validation\ValidationException;
 use App\Models\UserData;
+use App\Support\SignatureImage;
 
 class AdminProfileController extends Controller
 {
@@ -35,28 +38,28 @@ class AdminProfileController extends Controller
     }
 
     public function updateSignature(Request $request) {
-        $user = Auth::user();
-        $userData = $user->userData ?? new UserData(['user_id' => $user->id]);
-
         $request->validate([
-            'signature' => 'required|string' // this will be base64
+            'signature' => 'required|string|max:' . SignatureImage::MAX_LENGTH,
         ]);
 
-        $image_parts = explode(";base64,", $request->signature);
-        $image_type_aux = explode("image/", $image_parts[0]);
-        $image_type = $image_type_aux[1];
-        $image_base64 = base64_decode($image_parts[1]);
-        $file_name = 'signature_' . time() . '_' . $user->id . '.' . $image_type;
-        $path = 'signatures/' . $file_name;
-
-        // Delete old signature if exists
-        if ($userData->signature_path && Storage::disk('public')->exists($userData->signature_path)) {
-            Storage::disk('public')->delete($userData->signature_path);
+        $png = SignatureImage::toPng($request->input('signature'));
+        if ($png === null) {
+            throw ValidationException::withMessages(['signature' => 'Tanda tangan harus berupa gambar.']);
         }
 
-        Storage::disk('public')->put($path, $image_base64);
+        $user = Auth::user();
+        $userData = $user->userData ?? new UserData(['user_id' => $user->id]);
+        $oldPath = $userData->signature_path;
+
+        // Nama dan ekstensi ditentukan server.
+        $path = 'signatures/' . Str::random(40) . '.png';
+        Storage::disk('public')->put($path, $png);
         $userData->signature_path = $path;
         $userData->save();
+
+        if ($oldPath) {
+            Storage::disk('public')->delete($oldPath);
+        }
 
         return redirect()->back()->with('success_signature', 'Tanda tangan berhasil diperbarui.');
     }

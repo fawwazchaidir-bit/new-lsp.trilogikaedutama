@@ -68,7 +68,7 @@ class FbAdsController extends Controller
         // Menyimpan gambar yang diupload
         if($request->hasFile('image')) {
             $file = $request->file('image');
-            $fileName = $date. '_' . $file->getClientOriginalName();
+            $fileName = $file->hashName();
             $filePath = public_path() . '/image/fbadds/';
             $file->move($filePath, $fileName);
         }
@@ -122,7 +122,7 @@ class FbAdsController extends Controller
 
             // Menyimpan gambar baru
             $file = $request->file('image');
-            $fileName = $date. '_' . $file->getClientOriginalName();
+            $fileName = $file->hashName();
             $filePath = public_path() . '/image/fbadds/';
             $file->move($filePath, $fileName);
         }
