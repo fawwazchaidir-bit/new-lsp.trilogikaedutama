@@ -33,10 +33,11 @@ return [
     | Peserta API Key
     |--------------------------------------------------------------------------
     |
-    | API Key untuk authenticate ke redesign peserta endpoint
+    | API Key untuk authenticate ke redesign peserta endpoint. Sengaja tanpa
+    | nilai bawaan: bila kosong, pengiriman data ke web utama tidak dijalankan.
     |
     */
-    'peserta_api_key' => env('PESERTA_API_KEY', 'apl_secret_key_12345'),
+    'peserta_api_key' => env('PESERTA_API_KEY'),
 
     /*
     |--------------------------------------------------------------------------
@@ -189,9 +190,7 @@ return [
         App\Providers\EventServiceProvider::class,
         App\Providers\RouteServiceProvider::class,
         Spatie\Permission\PermissionServiceProvider::class,
-        Spatie\Analytics\AnalyticsServiceProvider::class,
         Spatie\Html\HtmlServiceProvider::class,
-        Barryvdh\Debugbar\ServiceProvider::class,
         Maatwebsite\Excel\ExcelServiceProvider::class,
     ])->toArray(),
 
@@ -208,7 +207,6 @@ return [
 
     'aliases' => Facade::defaultAliases()->merge([
         // 'Example' => App\Facades\Example::class,
-        // 'Analytics' => Spatie\Analytics\AnalyticsFacade::class,
         'Excel' => Maatwebsite\Excel\Facades\Excel::class,
     ])->toArray(),
 

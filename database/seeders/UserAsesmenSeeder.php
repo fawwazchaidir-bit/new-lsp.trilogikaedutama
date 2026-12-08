@@ -19,35 +19,59 @@ class UserAsesmenSeeder extends Seeder
     /**
      * Run the database seeds.
      *
+     * Data CONTOH untuk pengembangan; tidak pernah dijalankan di production.
+     *
      * @return void
      */
     public function run()
     {
+        if (app()->isProduction()) {
+            $this->command?->warn('UserAsesmenSeeder dilewati: data contoh tidak dibuat di production.');
+
+            return;
+        }
+
         $faker = Faker::create('id_ID');
 
         // Pastikan role asesor dan guest ada
         Role::firstOrCreate(['name' => 'asesor']);
         Role::firstOrCreate(['name' => 'guest']);
 
+        // Password asesor contoh: dari SEED_ASESOR_PASSWORD, atau acak dan dicetak sekali.
+        $passwordAsesor = (string) config('seeding.passwords.asesor');
+        $passwordAcak = trim($passwordAsesor) === '';
+        if ($passwordAcak) {
+            $passwordAsesor = Str::random(20);
+        }
+
         // Buat 2 Asesor Simulasi
         $asesors = collect();
+        $asesorBaru = [];
         for ($i = 1; $i <= 2; $i++) {
             $user = User::firstOrCreate(
                 ['email' => "asesor{$i}@gmail.com"],
                 [
                     'name' => 'Asesor ' . $i,
                     'email_verified_at' => now(),
-                    'password' => Hash::make('password'),
+                    'password' => Hash::make($passwordAsesor),
                     'remember_token' => Str::random(10)
                 ]
             );
-            
+
+            if ($user->wasRecentlyCreated) {
+                $asesorBaru[] = $user->email;
+            }
+
             // Bypass existing role if assigned
             if (!$user->hasRole('asesor')) {
                 $user->assignRole('asesor');
             }
-            
+
             $asesors->push($user);
+        }
+
+        if ($passwordAcak && $asesorBaru !== []) {
+            $this->command?->warn('Password acak asesor contoh, dicetak SEKALI ini saja: ' . $passwordAsesor);
         }
 
         // Ambil Skema yang aktif (termasuk relasinya)
@@ -66,7 +90,8 @@ class UserAsesmenSeeder extends Seeder
                 'name' => $faker->name,
                 'email' => $faker->unique()->safeEmail,
                 'email_verified_at' => now(),
-                'password' => Hash::make('password'),
+                // Peserta contoh tidak dipakai untuk login (pakai akun guest dari UserSeeder).
+                'password' => Hash::make(Str::random(32)),
                 'remember_token' => Str::random(10)
             ]);
             $user->assignRole('guest');
