@@ -71,8 +71,8 @@ Route::get('/gallery', [PageController::class, 'gallery'])->name('page.gallery')
 // Route::get('/pesan-program/{slug}', [PageController::class, 'pesanProgram'])->name('pesan.program');
 
 // socialite auth
-Route::get('auth/{provider}', [SocialiteController::class, 'redirectToProvider']);
-Route::get('auth/{provider}/callback', [SocialiteController::class, 'handleProvideCallback']);
+Route::get('auth/{provider}', [SocialiteController::class, 'redirectToProvider'])->whereIn('provider', ['google', 'github']);
+Route::get('auth/{provider}/callback', [SocialiteController::class, 'handleProvideCallback'])->whereIn('provider', ['google', 'github']);
 
 Route::get('/dashboard', [DashboardController::class, 'index'])->middleware(['auth', 'verified'])->name('dashboard');
 
