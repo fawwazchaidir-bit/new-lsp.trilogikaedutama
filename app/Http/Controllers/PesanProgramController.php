@@ -6,25 +6,17 @@ use App\Exports\PesanProgramExport;
 use App\Models\PesanProgram;
 use App\Models\Program;
 use App\Models\Tag;
+use App\Services\Payment\MidtransPaymentService;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
 use Illuminate\Support\HtmlString;
 use Illuminate\Support\Facades\Storage;
+use Illuminate\Validation\Rule;
 use Maatwebsite\Excel\Facades\Excel;
-use Midtrans\Transaction;
-use Midtrans\Config as MidtransConfig;
-use Midtrans\CoreApi as MidtransCoreApi;
 
 class PesanProgramController extends Controller
 {
     private $index = 0;
-
-    public function __construct(){
-        MidtransConfig::$serverKey = env('MIDTRANS_SERVER_KEY');
-        MidtransConfig::$isProduction = env('MIDTRANS_IS_PRODUCTION');
-        MidtransConfig::$isSanitized = env('MIDTRANS_IS_SANITIZED');
-        MidtransConfig::$is3ds = env('MIDTRANS_IS_3DS');
-    }
 
     /**
      * Display a listing of the resource.
@@ -98,13 +90,9 @@ class PesanProgramController extends Controller
     /**
      * Display the specified resource.
      */
-    public function show(PesanProgram $pesanProgram)
+    public function show(PesanProgram $pesanProgram, MidtransPaymentService $payments)
     {
-        try{
-            $midtransStatus =  Transaction::status($pesanProgram->order_id)->transaction_status;
-        }catch (\Exception $e) {
-            $midtransStatus = 'empty';
-        }
+        $midtransStatus = $this->midtransStatus($pesanProgram, $payments) ?? 'empty';
 
         $program = Program::where('id', $pesanProgram->id_program)->first();
         return view('pesan_program.show', compact(['pesanProgram', 'program', 'midtransStatus']));
@@ -114,23 +102,29 @@ class PesanProgramController extends Controller
     /**
      * Show the form for editing the specified resource.
      */
-    public function edit(PesanProgram $pesanProgram)
+    public function edit(PesanProgram $pesanProgram, MidtransPaymentService $payments)
     {
         // Check if tags relationship is not null
         // $tags = $pesanProgram->tags ? $pesanProgram->tags->pluck('name')->toArray() : [];
         // $tags = implode(',', $tags);
 
-        try {
-            $transaction =  Transaction::status($pesanProgram->order_id);
-            $status = $transaction->transaction_status;
-            // dd($transaction);
-        } catch (\Exception $e) {
-            $status = 'not found';
-        }
-
-        // dd($transaction->transaction_status);
+        $status = $this->midtransStatus($pesanProgram, $payments) ?? 'not found';
 
         return view('pesan_program.edit', compact(['pesanProgram', 'status']));
+    }
+
+    /** Status transaksi di Midtrans untuk ditampilkan ke admin; null bila tidak ada atau gagal diambil. */
+    private function midtransStatus(PesanProgram $pesanProgram, MidtransPaymentService $payments): ?string
+    {
+        if (empty($pesanProgram->order_id)) {
+            return null;
+        }
+
+        try {
+            return $payments->fetchStatus($pesanProgram->order_id)?->transaction_status;
+        } catch (\Throwable $e) {
+            return null;
+        }
     }
 
     /**
@@ -140,7 +134,7 @@ class PesanProgramController extends Controller
     {
         // Validasi data
         $validatedData = $request->validate([
-            'status' => 'required'
+            'status' => ['required', Rule::in(MidtransPaymentService::STATUSES)],
         ]);
 
         // Handle file image jika ada
@@ -173,26 +167,38 @@ class PesanProgramController extends Controller
 
         return redirect()->route('pesan-program.index')->with('success', 'Program berhasil diperbarui');
     }
+    public function updateStatus(Request $request, PesanProgram $pesanProgram)
+    {
+        $validated = $request->validate([
+            'status' => ['required', Rule::in(MidtransPaymentService::STATUSES)],
+        ]);
+
+        $pesanProgram->update($validated);
+
+        if ($request->expectsJson()) {
+            return response()->json(['success' => true]);
+        }
+
+        return redirect()->route('pesan-program.index')->with('success', 'Status pesanan diperbarui');
+    }
+
     public function destroy(PesanProgram $pesanProgram)
     {
         $pesanProgram->delete();
-        return redirect()->route('home')->with('success', 'Program berhasil di hapus');
+
+        // 303 supaya fetch() mengikuti pengalihan dengan GET, bukan DELETE.
+        return redirect()->route('pesan-program.index', [], 303)->with('success', 'Program berhasil di hapus');
     }
 
     public function export(Request $request){
 
-        $startDate = $request->start_date;
-        $endDate = $request->end_date;
-        // $data = PesanProgram::with('program')
-        // ->whereBetween('created_at', [$startDate, $endDate])
-        // ->get();
-        // dd($data);
-        // $request->validate([
-        //     'start_date' => 'required|date',
-        //     'end_date' => 'required|date|after_or_equal:start_date',
-        // ]);
-        $date = $startDate.'_'.$endDate;
+        $validated = $request->validate([
+            'start_date' => 'required|date_format:Y-m-d',
+            'end_date' => 'required|date_format:Y-m-d|after_or_equal:start_date',
+        ]);
 
-        return Excel::download(new PesanProgramExport($startDate, $endDate), 'pesan_program'.$date.'.xlsx');
+        $date = $validated['start_date'].'_'.$validated['end_date'];
+
+        return Excel::download(new PesanProgramExport($validated['start_date'], $validated['end_date']), 'pesan_program'.$date.'.xlsx');
     }
 }

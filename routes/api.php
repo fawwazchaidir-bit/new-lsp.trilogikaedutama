@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\Payment\MidtransNotificationController;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 
@@ -17,3 +18,9 @@ use Illuminate\Support\Facades\Route;
 Route::middleware('auth:sanctum')->get('/user', function (Request $request) {
     return $request->user();
 });
+
+// Notifikasi Midtrans: tanpa session/CSRF, diverifikasi dengan signature_key lalu status diambil
+// ulang dari API Midtrans. Tanpa throttle supaya notifikasi tidak tertahan saat ramai.
+Route::post('/payments/midtrans/notification', MidtransNotificationController::class)
+    ->withoutMiddleware('throttle:api')
+    ->name('midtrans.notification');

@@ -233,17 +233,16 @@ aria-labelledby="myModalLabel1" aria-hidden="true">
                     },
                 })
                 .then(response => {
-                    if (response.ok) {
-                        console.log(response);
-                    } else {
+                    if (!response.ok) {
                         console.error('Terjadi kesalahan:', response.statusText);
                     }
+                    // Muat ulang SETELAH permintaan selesai, supaya penghapusan tidak terputus.
+                    location.reload();
                 })
                 .catch(error => {
                     console.error(error);
                 });
         }
-        location.reload();
     }
 </script>
 @endsection

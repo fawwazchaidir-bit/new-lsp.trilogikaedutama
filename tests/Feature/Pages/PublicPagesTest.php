@@ -110,6 +110,5 @@ it('hanya merujuk method controller yang ada', function () {
         }
     }
 
-    // PesanProgramController@updateStatus dibuat di Paket 3.
-    expect(array_diff($hilang, ['PesanProgramController@updateStatus']))->toBe([]);
+    expect($hilang)->toBe([]);
 });
