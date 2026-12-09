@@ -66,7 +66,7 @@ class ArticleController extends Controller
 
         if ($request->hasFile('image')) {
             $file = $request->file('image');
-            $fileName = $date . '_' . $file->getClientOriginalName();
+            $fileName = $file->hashName();
             $filePath = public_path() . '/image/article/'; 
             $file->move($filePath, $fileName);
         }
@@ -146,11 +146,11 @@ class ArticleController extends Controller
 
 
         if ($request->hasFile('image')) {
-            $image = $request->file();
+            $image = $request->file('image');
             if (file_exists(public_path('image/article/' . $article->image))) {
                 unlink(public_path('image/article/' . $article->image));
             }
-            $newImage = $date . '_' . $image->getClientOriginalName();
+            $newImage = $image->hashName();
             $image->move(public_path('image/article'), $newImage);
             $validatedData['image'] = $newImage;
         } else {
