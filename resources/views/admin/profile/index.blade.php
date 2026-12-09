@@ -99,7 +99,7 @@
                             <div class="mt-4 pt-3 border-top">
                                 <p class="mb-2 fw-bold">Tanda Tangan Tersimpan:</p>
                                 <div class="bg-white p-2 d-inline-block rounded" style="border: 1px solid #ccc;">
-                                    <img src="{{ asset('storage/' . $userData->signature_path) }}" alt="Signature" style="max-height: 100px;">
+                                    <img src="{{ route('signature.show', $user) }}" alt="Signature" style="max-height: 100px;">
                                 </div>
                             </div>
                         @endif

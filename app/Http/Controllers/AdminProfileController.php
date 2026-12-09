@@ -4,11 +4,10 @@ namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
-use Illuminate\Support\Facades\Storage;
-use Illuminate\Support\Str;
 use Illuminate\Validation\ValidationException;
 use App\Models\UserData;
 use App\Support\SignatureImage;
+use App\Support\Signatures;
 
 class AdminProfileController extends Controller
 {
@@ -51,15 +50,11 @@ class AdminProfileController extends Controller
         $userData = $user->userData ?? new UserData(['user_id' => $user->id]);
         $oldPath = $userData->signature_path;
 
-        // Nama dan ekstensi ditentukan server.
-        $path = 'signatures/' . Str::random(40) . '.png';
-        Storage::disk('public')->put($path, $png);
-        $userData->signature_path = $path;
+        // Nama dan ekstensi ditentukan server; file disimpan di disk private.
+        $userData->signature_path = Signatures::store($png);
         $userData->save();
 
-        if ($oldPath) {
-            Storage::disk('public')->delete($oldPath);
-        }
+        Signatures::delete($oldPath);
 
         return redirect()->back()->with('success_signature', 'Tanda tangan berhasil diperbarui.');
     }

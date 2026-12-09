@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Requests\FormAppRequest;
 use App\Models\BuktiPersyaratan;
 use App\Models\DataPekerjaan;
 use App\Models\DataSertifikasi;
@@ -9,409 +10,265 @@ use App\Models\District;
 use App\Models\Province;
 use App\Models\Regency;
 use App\Models\Schema;
+use App\Models\User;
 use App\Models\UserData;
 use App\Models\Village;
-use Carbon\Carbon;
+use App\Support\SignatureImage;
+use App\Support\Signatures;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Storage;
-use Illuminate\Support\Facades\Validator;
-use Illuminate\Support\Str;
-
+use Illuminate\Validation\Rule;
+use Illuminate\Validation\ValidationException;
 
 class GuestController extends Controller
 {
-
     public function index()
     {
         // Get all progress data for guest
-        $userId = auth()->user()->id;
-        
+        $userId = auth()->id();
+
         // Check form app status
         $userData = UserData::where('user_id', $userId)->first();
         $formAppStatus = $userData ? 'selesai' : 'belum';
-        
-        // Check bukti persyaratan status
-        $buktiPersyaratan = BuktiPersyaratan::where('user_id', $userId)->get();
-        $buktiPerlu = ['ijazah', 'sk_kerja', 'ktp', 'foto', 'cv'];
-        // $buktiSelesai = $buktiPersyaratan->count();
-        $buktiSelesai = $buktiPersyaratan->whereNotNull('path')->count();
+
+        // Check bukti persyaratan status: dihitung per jenis, bukan per baris.
+        $buktiPerlu = array_keys(BuktiPersyaratan::JENIS);
+        $buktiSelesai = BuktiPersyaratan::where('user_id', $userId)
+            ->whereIn('type', $buktiPerlu)
+            ->whereNotNull('path')
+            ->distinct()
+            ->count('type');
         $buktiStatus = ($buktiSelesai >= count($buktiPerlu)) ? 'selesai' : 'proses';
-        
-        // Check sertifikasi status
-        $dataSertifikasi = DataSertifikasi::where('user_id', $userId)->first();
+
+        // Check sertifikasi status (satu pendaftaran per skema)
+        $registrasi = DataSertifikasi::with('schema')->where('user_id', $userId)->latest('id')->get();
+        $dataSertifikasi = $registrasi->first();
         $sertifikasiStatus = $dataSertifikasi ? ($dataSertifikasi->status ?? 'proses') : 'belum';
-        
+
         // Get schema data for peserta
         $schemas = Schema::where('status', 'active')->get();
-        
+
         return view('guest.apl_01.index', compact([
-            'formAppStatus', 
-            'buktiStatus', 
+            'formAppStatus',
+            'buktiStatus',
             'buktiSelesai',
             'buktiPerlu',
             'sertifikasiStatus',
             'dataSertifikasi',
+            'registrasi',
             'userData',
-            'schemas'
+            'schemas',
         ]));
     }
+
     public function formApp()
     {
-        $userData = UserData::where('user_id', auth()->user()->id)->first();
-        $dataPekerjaan = DataPekerjaan::where('user_id', auth()->user()->id)->first();
-        $dataSertifikasi = DataSertifikasi::where('user_id', auth()->user()->id)->first();
+        $userData = UserData::where('user_id', auth()->id())->first();
+        $dataPekerjaan = DataPekerjaan::where('user_id', auth()->id())->first();
+        $dataSertifikasi = DataSertifikasi::where('user_id', auth()->id())->latest('id')->first();
         $provinces = Province::pluck('name', 'id');
         $schemas = Schema::where('status', 'active')->get(); // Get available programs/schemas
-        
+
         if ($userData) {
             $regencies = Regency::where('province_id', $userData->provinsi)->pluck('name', 'id');
             $districts = District::where('regency_id', $userData->kabupaten)->pluck('name', 'id');
             $villages = Village::where('district_id', $userData->kecamatan)->pluck('name', 'id');
+
             return view('guest.form_app_edit', compact(['userData', 'dataPekerjaan', 'provinces', 'regencies', 'districts', 'villages', 'schemas', 'dataSertifikasi']));
-        } else {
-            return view('guest.form_app', compact(['provinces', 'schemas']));
         }
+
+        return view('guest.form_app', compact(['provinces', 'schemas']));
     }
 
-    public function formAppStore(Request $request)
+    public function formAppStore(FormAppRequest $request)
     {
-        $validate = $request->validate([
-            'nama' => 'required',
-            'alamat' => 'required',
-            'telepon' => 'required',
-            'nik' => 'required',
-            'provinsi' => 'required',
-            'kabupaten' => 'required',
-            'kecamatan' => 'required',
-            'kalurahan' => 'required',
-            'kode_pos' => 'required',
-            'pendidikan' => 'required',
-            'nama_sekolah' => 'required',
-            'jenis_kelamin' => 'required',
-            'tempat_lahir' => 'required',
-            'tanggal_lahir' => 'required',
-            'warga_negara' => 'required',
-            'signature' => 'required', // Validate signature exists
-        ]);
-        $validate2 = $request->validate([
-            'nama_institusi' => 'nullable|string',
-            'alamat_kantor' => 'nullable|string',
-            'tlp_kantor' => 'nullable|string',
-            'kode_pos_kantor' => 'nullable|string',
-            'fax_kantor' => 'nullable|string',
-            'email_kantor' => 'nullable|string',
-        ]);
-        
-        // Process signature
-        // if ($request->has('signature')) {
-        //     $signature = $request->input('signature');
-        //     // Convert data URL to file
-        //     if (strpos($signature, 'data:image') === 0) {
-        //         $image_data = base64_decode(preg_replace('#^data:image/\w+;base64,#i', '', $signature));
-        //         $filename = 'signature_' . auth()->user()->id . '_' . time() . '.png';
-        //         Storage::disk('public')->put('signatures/' . $filename, $image_data);
-        //         $validate['signature_path'] = 'signatures/' . $filename;
-        //     }
-        // }
+        $this->simpanApl01($request);
 
-        // ======================
-            $signaturePath = null;
-
-            if ($request->filled('signature')) {
-                $signature = $request->signature;
-
-                if (Str::startsWith($signature, 'data:image')) {
-                    $imageData = base64_decode(
-                        preg_replace('#^data:image/\w+;base64,#i', '', $signature)
-                    );
-
-                    $filename = 'signature_' . auth()->id() . '_' . time() . '.png';
-                    $path = 'signatures/' . $filename;
-
-                    Storage::disk('public')->put($path, $imageData);
-
-                    $signaturePath = $path;
-                }
-            }
-        
-        // Validate program/schema selection
-        $schemaId = $request->input('schema_id');
-        $tujuanAssessment = $request->input('tujuan_assessment');
-        
-        if ($schemaId) {
-            // Create data sertifikasi if program is selected
-            DataSertifikasi::updateOrCreate(
-                ['user_id' => auth()->user()->id],
-                [
-                    'schema_id' => $schemaId,
-                    'status' => 'daftar',
-                    'tujuan' => $tujuanAssessment ?? 'Sertifikasi'
-                ]
-            );
-        }
-        
-        $validate['user_id'] = auth()->user()->id;
-        $validate2['user_id'] = auth()->user()->id;
-        
-        $validate['signature_path'] = $signaturePath;
-        UserData::create($validate);
-        DataPekerjaan::create($validate2);
         return redirect('dashboard')->with('success', 'Data anda berhasil di simpan');
     }
 
-    public function formAppupdate(UserData $userData, Request $request)
+    public function formAppUpdate(FormAppRequest $request)
     {
-        // dd($request->all());
-        $dataPekerjaan = DataPekerjaan::where('user_id', auth()->user()->id)->first();
-        $validate = $request->validate([
-            'nama' => 'required',
-            'alamat' => 'required',
-            'telepon' => 'required',
-            'nik' => 'required',
-            'provinsi' => 'required',
-            'kabupaten' => 'required',
-            'kecamatan' => 'required',
-            'kalurahan' => 'required',
-            'kode_pos' => 'required',
-            'pendidikan' => 'required',
-            'nama_sekolah' => 'required',
-            'jenis_kelamin' => 'required',
-            'tempat_lahir' => 'required',
-            'tanggal_lahir' => 'required',
-            'warga_negara' => 'required',
-        ]);
-
-
-        $validate2 = $request->validate([
-            'jabatan' => 'nullable|string',
-            'nama_institusi' => 'nullable|string',
-            'alamat_kantor' => 'nullable|string',
-            'tlp_kantor' => 'nullable|string',
-            'kode_pos_kantor' => 'nullable|string',
-            'fax_kantor' => 'nullable|string',
-            'email_kantor' => 'nullable|string',
-
-        ]);
-
-        // Process signature update
-        if ($request->filled('signature')) {
-            $signature = $request->signature;
-            
-            if (Str::startsWith($signature, 'data:image')) {
-                // Delete old signature file if exists
-                if ($userData->signature_path && Storage::disk('public')->exists($userData->signature_path)) {
-                    Storage::disk('public')->delete($userData->signature_path);
-                }
-
-                // Decode and save new signature
-                $imageData = base64_decode(
-                    preg_replace('#^data:image/\w+;base64,#i', '', $signature)
-                );
-
-                $filename = 'signature_' . auth()->id() . '_' . time() . '.png';
-                $path = 'signatures/' . $filename;
-
-                Storage::disk('public')->put($path, $imageData);
-
-                // Add signature path to validate array
-                $validate['signature_path'] = $path;
-            }
-        }
-
-        // Update program and tujuan if changed
-        $schemaId = $request->input('schema_id');
-        $tujuanAssessment = $request->input('tujuan_assessment');
-        
-        if ($schemaId) {
-            DataSertifikasi::updateOrCreate(
-                ['user_id' => auth()->user()->id],
-                [
-                    'schema_id' => $schemaId,
-                    'tujuan' => $tujuanAssessment ?? 'Sertifikasi',
-                    'status' => 'daftar'
-                ]
-            );
-        }
-
-        $userData->update($validate);
-        
-        DataPekerjaan::updateOrCreate(
-            ['user_id' => auth()->user()->id],
-            $validate2
-        );
+        $this->simpanApl01($request);
 
         return redirect('dashboard')->with('success', 'Data Anda berhasil di update');
     }
 
+    /**
+     * Simpan APL-01 milik user yang sedang login. Setiap penyimpanan mengembalikan seluruh
+     * pendaftarannya ke "daftar" supaya admin menyetujui ulang data yang baru.
+     */
+    private function simpanApl01(FormAppRequest $request): void
+    {
+        $png = null;
+        if ($request->filled('signature')) {
+            $png = SignatureImage::toPng($request->input('signature'));
+            if ($png === null) {
+                throw ValidationException::withMessages(['signature' => 'Tanda tangan harus berupa gambar.']);
+            }
+        }
+
+        $userId = auth()->id();
+        $oldSignature = null;
+
+        DB::transaction(function () use ($request, $png, $userId, &$oldSignature) {
+            // Kunci baris user supaya dua kiriman bersamaan tidak membuat data ganda.
+            User::whereKey($userId)->lockForUpdate()->first();
+
+            $userData = UserData::firstOrNew(['user_id' => $userId]);
+            $userData->fill($request->pribadi());
+            if ($png !== null) {
+                $oldSignature = $userData->signature_path;
+                $userData->signature_path = Signatures::store($png);
+            }
+            $userData->save();
+
+            DataPekerjaan::updateOrCreate(['user_id' => $userId], $request->pekerjaan());
+
+            DataSertifikasi::where('user_id', $userId)->update(['status' => 'daftar']);
+
+            if ($request->filled('schema_id')) {
+                DataSertifikasi::updateOrCreate(
+                    ['user_id' => $userId, 'schema_id' => $request->input('schema_id')],
+                    [
+                        'status' => 'daftar',
+                        'tujuan' => $request->input('tujuan_assessment') ?? 'Sertifikasi',
+                    ]
+                );
+            }
+        });
+
+        Signatures::delete($oldSignature);
+    }
+
     public function buktiPersyaratan()
     {
-        $datas = BuktiPersyaratan::where('user_id', auth()->user()->id)->get();
+        // Dikunci per jenis agar view tidak bergantung pada urutan/jumlah baris.
+        $datas = BuktiPersyaratan::where('user_id', auth()->id())->orderBy('id')->get()->keyBy('type');
 
-        $inputs = collect(
-            [
-                [
-                    'type' => 'ijazah',
-                    'name' => 'ijazah',
-                    'label' => 'Ijazah',
-                    'description' => 'File Maksimal 1 MB format pdf',
-                ],
-                [
-                    'type' => 'sk_kerja',
-                    'name' => 'sk_kerja',
-                    'label' => 'Surat Rekomendasi/ Pengalaman Kerja',
-                    'description' => 'File Maksimal 1 MB format pdf',
-                ],
-                [
-                    'type' => 'ktp',
-                    'name' => 'ktp',
-                    'label' => 'KTP',
-                    'description' => 'File Maksimal 1 MB format pdf',
-                ],
-                [
-                    'type' => 'foto',
-                    'name' => 'foto',
-                    'label' => 'Pas Foto 3x4 Background Merah',
-                    'description' => 'File Maksimal 1 MB format pdf / jpg',
-                ],
-                [
-                    'type' => 'cv',
-                    'name' => 'cv',
-                    'label' => 'Curiculum Vitae ',
-                    'description' => 'File Maksimal 1 MB format pdf',
-                ],
-            ]
-        )->map(function ($item) {
-            return (object) $item;
-        });
+        $inputs = collect(BuktiPersyaratan::JENIS)->map(fn (string $label, string $type) => (object) [
+            'type' => $type,
+            'name' => $type,
+            'label' => $label,
+            'description' => BuktiPersyaratan::KETERANGAN_FILE,
+        ])->values();
 
         if ($datas->count() > 0) {
             return view('guest.bukti_persyaratan_edit', compact(['datas', 'inputs']));
-        } else {
-            return view('guest.bukti_persyaratan', compact('inputs'));
         }
+
+        return view('guest.bukti_persyaratan', compact('inputs'));
     }
 
     public function buktiPersyaratanStore(Request $request)
     {
-        $request->validate([
-            'type' => 'required|array',
-            'type.*' => 'required|string',
-            'file' => 'nullable|array',
-            'file.*' => 'nullable|mimes:pdf,jpg,png|max:1024',
-        ]);
+        $this->simpanBuktiPersyaratan($request);
 
-        $files = $request->file ?? [];
-        $types = $request->type;
-        // dd($files);
-        foreach ($types as $key => $type) {
-            $file = $files[$key] ?? null;
-
-            if ($file) {
-                $fileName = Carbon::now()->format('YmdHis') . '_' . $file->getClientOriginalName();
-                $path = Storage::disk('private')->putFileAs('bukti_persyaratan/' . $type, $file, $fileName);
-
-                BuktiPersyaratan::create([
-                    'user_id' => auth()->user()->id,
-                    'path' => $path,
-                    'type' => $type,
-                    'status' => 'pending',
-                ]);
-            } else {
-                BuktiPersyaratan::create([
-                    'user_id' => auth()->user()->id,
-                    'path' => null,
-                    'type' => $type,
-                    'status' => 'pending',
-                ]);
-            }
-        }
         return redirect('dashboard')->with('success', 'Data Anda berhasil di simpan');
     }
 
     public function buktiPersyaratanUpdate(Request $request)
     {
-        $buktiPersyaratan = BuktiPersyaratan::where('user_id', auth()->user()->id)->get();
-        // dd($buktiPersyaratan);
+        $this->simpanBuktiPersyaratan($request);
+
+        return redirect('dashboard')->with('success', 'Data Anda berhasil di update');
+    }
+
+    /**
+     * - 'type' wajib ada di daftar (tidak pernah jadi nama folder dari input bebas).
+     * - Satu record per (user, type); file disimpan dengan nama acak di disk private.
+     * - Jenis tanpa file tetap dibuatkan record (path null) bila belum ada.
+     */
+    private function simpanBuktiPersyaratan(Request $request): void
+    {
         $request->validate([
             'type' => 'required|array',
-            'type.*' => 'required|string',
+            'type.*' => ['required', 'string', 'distinct', Rule::in(array_keys(BuktiPersyaratan::JENIS))],
             'file' => 'nullable|array',
-            'file.*' => 'nullable|mimes:pdf,jpg,png|max:1024',
+            'file.*' => BuktiPersyaratan::ATURAN_FILE,
         ]);
 
-        $files = $request->file ?? [];
-        $types = $request->type;
-        $existingByType = $buktiPersyaratan->keyBy('type');
+        $userId = auth()->id();
 
-        foreach ($types as $key => $type) {
-            $file = $files[$key] ?? null;
-            if (!$file) {
+        foreach ($request->input('type') as $i => $type) {
+            $record = BuktiPersyaratan::where(['user_id' => $userId, 'type' => $type])->latest('id')->first()
+                ?? new BuktiPersyaratan(['user_id' => $userId, 'type' => $type]);
+            $file = $request->file('file')[$i] ?? null;
+
+            if ($file === null) {
+                if (! $record->exists) {
+                    $record->fill(['path' => null, 'status' => 'pending'])->save();
+                }
+
                 continue;
             }
 
-            $record = $existingByType[$type] ?? null;
-            $oldPath = $record->path ?? null;
+            $pathLama = $record->path;
+            $record->fill([
+                'path' => $file->store('bukti_persyaratan/'.$type, 'private'),
+                'status' => 'pending',
+            ])->save();
 
-            if ($oldPath && Storage::disk('private')->exists($oldPath)) {
-                Storage::disk('private')->delete($oldPath);
-            }
-
-            $fileName = Carbon::now()->format('YmdHis') . '_' . $file->getClientOriginalName();
-            $path = Storage::disk('private')->putFileAs('bukti_persyaratan/' . $type, $file, $fileName);
-
-            if ($record) {
-                $record->update([
-                    'path' => $path,
-                    'status' => 'pending',
-                ]);
-            } else {
-                BuktiPersyaratan::create([
-                    'user_id' => auth()->user()->id,
-                    'type' => $type,
-                    'path' => $path,
-                    'status' => 'pending',
-                ]);
+            if ($pathLama) {
+                Storage::disk('private')->delete($pathLama);
             }
         }
-        return redirect('dashboard')->with('success', 'Data Anda berhasil di update');
     }
 
     public function allSertifikasi()
     {
-        $schemas = Schema::all();
+        $schemas = Schema::where('status', 'active')->get();
+
         return view('guest.daftar_sertifikasi', compact('schemas'));
     }
 
     public function showSertifikasi($id)
     {
-        $data = DataSertifikasi::where('user_id', auth()->user()->id)->first();
-        // dd($data);
-        if ($data == null) {
-            $schemas = Schema::with('unitKompetensis')->where('id', $id)->first();
-            return view('guest.show_sertifikasi', compact('schemas'));
-        } else if ($data->status == 'daftar') {
-            return redirect('dashboard')->with('success', 'anda sudah mendaftar sertifikasi tunggu konfirmasi dari admin');
-        } else {
-            $schemas = Schema::with('unitKompetensis')->where('id', $id)->first();
-            return view('guest.show_sertifikasi', compact('schemas'));
+        $schemas = Schema::with('unitKompetensis')->findOrFail($id);
+
+        if ($this->sudahTerdaftar($schemas->id)) {
+            return redirect('dashboard')->with('success', 'Anda sudah mendaftar skema ini, lihat statusnya di halaman APL-01');
         }
+
+        return view('guest.show_sertifikasi', compact('schemas'));
     }
 
     public function daftarSertifikasi(Request $request)
     {
-        $sertifikasi = $request->validate([
-            'tujuan' => 'required',
+        $validated = $request->validate([
+            'schema_id' => ['required', Rule::exists('schemas', 'id')->where('status', 'active')],
+            'tujuan' => 'required|string|max:255',
         ]);
 
-        $sertifikasi['user_id'] = auth()->user()->id;
-        $sertifikasi['schema_id'] = $request->schema_id;
-        $sertifikasi['status'] = 'daftar';
+        $schema = Schema::findOrFail($validated['schema_id']);
 
-        $schema = Schema::findOrFail($request->schema_id)->first();
-        // dd($sertifikasi);
-        DataSertifikasi::create($sertifikasi);
-        return redirect('dashboard')->with('success', 'berhasil mendaftar sertifikasi ' . $schema->judul);
+        $terdaftar = DB::transaction(function () use ($schema, $validated) {
+            User::whereKey(auth()->id())->lockForUpdate()->first();
+
+            if ($this->sudahTerdaftar($schema->id)) {
+                return false;
+            }
+
+            // Pendaftaran yang "tidak diterima" diajukan ulang di baris yang sama.
+            DataSertifikasi::updateOrCreate(
+                ['user_id' => auth()->id(), 'schema_id' => $schema->id],
+                ['tujuan' => $validated['tujuan'], 'status' => 'daftar']
+            );
+
+            return true;
+        });
+
+        return redirect('dashboard')->with('success', $terdaftar
+            ? 'berhasil mendaftar sertifikasi '.$schema->judul
+            : 'Anda sudah mendaftar sertifikasi '.$schema->judul);
     }
 
-
+    /** Satu pendaftaran per skema; yang ditolak boleh diajukan lagi. */
+    private function sudahTerdaftar(int $schemaId): bool
+    {
+        return DataSertifikasi::where(['user_id' => auth()->id(), 'schema_id' => $schemaId])
+            ->where('status', '!=', 'tidak diterima')
+            ->exists();
+    }
 }
