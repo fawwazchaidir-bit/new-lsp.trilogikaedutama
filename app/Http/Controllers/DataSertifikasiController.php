@@ -166,7 +166,8 @@ class DataSertifikasiController extends Controller
         $pdf = Pdf::loadView('dataSertifikasi.pdf', compact(['schema', 'user', 'dataSertif', 'dataKerja', 'buktiDocs', 'adminName', 'signatureData', 'createdAt', 'updatedAt']))
             ->setPaper('a4', 'portrait');
 
-        return $pdf->stream('APL01-' . $user->nama . '.pdf');
+        // dompdf 3 menolak "/" dan "\" (juga karakter kontrol) pada nama file.
+        return $pdf->stream(preg_replace('#[/\\\\\x00-\x1F\x7F]+#', '-', 'APL01-' . $user->nama . '.pdf'));
     }
 
     /**
