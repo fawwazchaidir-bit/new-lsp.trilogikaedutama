@@ -9,7 +9,6 @@
                 <nav class="breadcrumbs">
                     <ol>
                         <li><a href="{{ route('page.home') }}">Home</a></li>
-                        <li class=""><a href="{{ route('page.articles') }}">Articles</a></li>
                         <li class="current">Article Show</li>
                     </ol>
                 </nav>
