@@ -118,7 +118,7 @@ class UserAsesmenSeeder extends Seeder
 
             // APL-01: Pendaftaran Sertifikasi
             $schema = $schemas->random();
-            $statusSertifikasi = $faker->randomElement(['disetujui', 'menunggu', 'ditolak']);
+            $statusSertifikasi = $faker->randomElement(['diterima', 'daftar', 'tidak diterima']);
 
             $dataSertifikasi = DataSertifikasi::create([
                 'user_id' => $user->id,
@@ -127,8 +127,8 @@ class UserAsesmenSeeder extends Seeder
                 'status' => $statusSertifikasi,
             ]);
 
-            // APL-02: Jika APL-01 disetujui, maka buat APL-02 (Asesmen Mandiri)
-            if ($statusSertifikasi === 'disetujui') {
+            // APL-02: Jika APL-01 diterima, maka buat APL-02 (Asesmen Mandiri)
+            if ($statusSertifikasi === 'diterima') {
                 $asesor = $asesors->random();
                 $isSubmitted = $faker->boolean(80); // 80% asesi sudah men-submit APL-02
                 

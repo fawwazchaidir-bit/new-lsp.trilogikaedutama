@@ -25,6 +25,6 @@ class FrIa01 extends Model
 
     public function details()
     {
-        return $this->hasMany(FrIa01Detail::class);
+        return $this->hasMany(FrIa01Detail::class, 'fr_ia_01_id');
     }
 }
