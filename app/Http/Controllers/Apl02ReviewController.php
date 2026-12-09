@@ -145,6 +145,9 @@ class Apl02ReviewController extends Controller
         $asesorSignatureData = Signatures::dataUri($asesmen->asesor?->userData?->signature_path);
 
         $pdf = \Barryvdh\DomPDF\Facade\Pdf::loadView('asesmen.admin.pdf', compact('asesmen', 'signatureData', 'asesorSignatureData'));
-        return $pdf->stream('APL-02 ' . ($asesmen->user->nama ?? $asesmen->user->name ?? 'User') . '.pdf');
+        $namaFile = 'APL-02 ' . ($asesmen->user->nama ?? $asesmen->user->name ?? 'User') . '.pdf';
+
+        // dompdf 3 menolak "/" dan "\" (juga karakter kontrol) pada nama file.
+        return $pdf->stream(preg_replace('#[/\\\\\x00-\x1F\x7F]+#', '-', $namaFile));
     }
 }

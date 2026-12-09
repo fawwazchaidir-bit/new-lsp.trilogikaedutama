@@ -18,6 +18,23 @@ beforeEach(function () {
     DB::table('villages')->insert(['id' => '1101010001', 'district_id' => '1101010', 'name' => 'KALURAHAN CONTOH']);
 });
 
+it('tetap membuat PDF bila nama peserta mengandung garis miring', function () {
+    $user = peserta();
+    $skema = skema();
+    $this->actingAs($user)->post('/form-app', formApl01([
+        'nama' => 'Peserta CONTOH a/l Uji \\ Dua',
+        'provinsi' => '11', 'kabupaten' => '1101', 'kecamatan' => '1101010', 'kalurahan' => '1101010001',
+        'schema_id' => $skema->id,
+    ]));
+    DataSertifikasi::query()->update(['status' => 'diterima']);
+    $user->update(['name' => 'Peserta CONTOH a/l Uji']);
+    $asesmen = Asesmen::create(['user_id' => $user->id, 'schema_id' => $skema->id]);
+
+    $this->actingAs(peserta('admin'));
+    $this->get('/admin/downloadPdf/'.DataSertifikasi::sole()->id)->assertOk();
+    $this->get("/admin/apl-02/{$asesmen->id}/pdf")->assertOk();
+});
+
 it('membuat PDF APL-01 dan APL-02 dengan tanda tangan dari disk private', function () {
     $user = peserta();
     $skema = skema();
