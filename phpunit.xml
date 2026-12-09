@@ -18,14 +18,22 @@
         </include>
     </source>
     <php>
-        <env name="APP_ENV" value="testing"/>
+        <env name="APP_ENV" value="testing" force="true"/>
         <env name="BCRYPT_ROUNDS" value="4"/>
         <env name="CACHE_DRIVER" value="array"/>
-        <!-- <env name="DB_CONNECTION" value="sqlite"/> -->
-        <!-- <env name="DB_DATABASE" value=":memory:"/> -->
-        <env name="MAIL_MAILER" value="array"/>
+        <!-- Test mengosongkan database aktif: paksa SQLite di memori, apa pun isi .env. -->
+        <env name="DB_CONNECTION" value="sqlite" force="true"/>
+        <env name="DB_DATABASE" value=":memory:" force="true"/>
+        <env name="DATABASE_URL" value="" force="true"/>
+        <env name="MAIL_MAILER" value="array" force="true"/>
         <env name="QUEUE_CONNECTION" value="sync"/>
         <env name="SESSION_DRIVER" value="array"/>
         <env name="TELESCOPE_ENABLED" value="false"/>
+        <!-- Test tidak boleh memakai kredensial nyata dari .env. Nilai di bawah ini rekaan. -->
+        <env name="PESERTA_API_KEY" value="" force="true"/>
+        <env name="REDESIGN_API_URL" value="http://web-utama.test" force="true"/>
+        <env name="MIDTRANS_SERVER_KEY" value="SB-Mid-server-CONTOH" force="true"/>
+        <env name="MIDTRANS_CLIENT_KEY" value="SB-Mid-client-CONTOH" force="true"/>
+        <env name="MIDTRANS_IS_PRODUCTION" value="false" force="true"/>
     </php>
 </phpunit>

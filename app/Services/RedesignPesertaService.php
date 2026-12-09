@@ -10,12 +10,25 @@ use Illuminate\Support\Facades\Log;
 
 class RedesignPesertaService
 {
+    private function hasApiKey(): bool
+    {
+        return trim((string) config('app.peserta_api_key')) !== '';
+    }
+
     /**
      * Send peserta data to redesign branch via API
      * Called when DataSertifikasi status changes to "diterima"
      */
     public function sendPesertaToRedesign(DataSertifikasi $dataSertifikasi)
     {
+        if (! $this->hasApiKey()) {
+            Log::warning('PESERTA_API_KEY kosong: data peserta tidak dikirim ke web utama.', [
+                'data_sertifikasi_id' => $dataSertifikasi->id,
+            ]);
+
+            return false;
+        }
+
         try {
             // Get user data
             $userData = UserData::where('user_id', $dataSertifikasi->user_id)->first();
@@ -95,6 +108,12 @@ class RedesignPesertaService
      */
     public function checkPesertaExists(UserData $userData)
     {
+        if (! $this->hasApiKey()) {
+            Log::warning('PESERTA_API_KEY kosong: pemeriksaan peserta ke web utama tidak dijalankan.');
+
+            return false;
+        }
+
         try {
             $response = Http::timeout(5)
                 ->withHeaders([
