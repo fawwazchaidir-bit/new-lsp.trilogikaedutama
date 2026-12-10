@@ -30,7 +30,7 @@
             </div>
             <div class="col-12 col-lg-8">
                 <div class="row">
-                    @if(auth()->user()->hasRole('guest') || auth()->user()->hasRole('peserta') || !auth()->user()->hasRole('admin'))
+                    @if(auth()->user()->hasRole('guest'))
                         @if(isset($data) && $data->status == 'diterima')
                         <div class="col-12 mb-4">
                             <div class="card bg-success text-white shadow-sm">
@@ -129,7 +129,7 @@
                     </div>
                     @endrole
                     --}}
-                    @role('admin')
+                    @hasanyrole('super-admin|admin')
                     <div class="col-6 col-lg-4">
                         <a href="{{ route('data-sertifikasi.index') }}">
                             <div class="card">
@@ -150,7 +150,7 @@
                             </div>
                         </a>
                     </div>
-                    @endrole
+                    @endhasanyrole
                   
                 </div>
                 {{-- row profile visit --}}

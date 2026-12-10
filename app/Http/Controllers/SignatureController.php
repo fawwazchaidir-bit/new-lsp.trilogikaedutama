@@ -7,11 +7,11 @@ use App\Support\Signatures;
 
 class SignatureController extends Controller
 {
-    /** Tampilkan tanda tangan kepada pemiliknya, atau kepada admin dan asesor. */
+    /** Tampilkan tanda tangan kepada pemiliknya, atau kepada super-admin, admin, dan asesor. */
     public function show(User $user)
     {
         abort_unless(
-            auth()->id() === $user->id || auth()->user()->hasAnyRole(['admin', 'asesor']),
+            auth()->id() === $user->id || auth()->user()->hasAnyRole(['super-admin', 'admin', 'asesor']),
             403
         );
 

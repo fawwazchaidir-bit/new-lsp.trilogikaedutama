@@ -119,7 +119,7 @@ class AsesmenForm extends Component
     }
 
     /**
-     * Admin boleh membuka asesmen siapa pun. Peserta hanya miliknya, dan hanya selama
+     * Admin dan asesor boleh membuka asesmen siapa pun. Peserta hanya miliknya, dan hanya selama
      * pendaftaran skema itu berstatus "diterima".
      */
     private function asesmenYangBolehDiakses(int $id): Asesmen
@@ -127,7 +127,7 @@ class AsesmenForm extends Component
         $asesmen = Asesmen::with('schema.unitKompetensis.elemenKompetensis.kriteriaUnjukKerjas', 'detailKuks')
             ->findOrFail($id);
 
-        if (auth()->user()->hasAnyRole(['admin', 'co-admin'])) {
+        if (auth()->user()->hasAnyRole(['super-admin', 'admin', 'asesor'])) {
             return $asesmen;
         }
 

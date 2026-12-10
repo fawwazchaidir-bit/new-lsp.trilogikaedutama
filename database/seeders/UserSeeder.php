@@ -7,7 +7,6 @@ use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Str;
 use RuntimeException;
-use Spatie\Permission\Models\Role;
 
 class UserSeeder extends Seeder
 {
@@ -34,9 +33,7 @@ class UserSeeder extends Seeder
 
         $this->assertPasswordsAvailable($missing);
 
-        foreach (['admin', 'co-admin', 'guest'] as $role) {
-            Role::firstOrCreate(['name' => $role]);
-        }
+        $this->callSilent(RoleSeeder::class);
 
         $generated = [];
 

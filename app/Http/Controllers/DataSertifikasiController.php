@@ -154,7 +154,7 @@ class DataSertifikasiController extends Controller
         }
 
         // Get admin user with role admin
-        $adminUser = User::role('admin')->first();
+        $adminUser = User::role('admin')->first() ?? User::role('super-admin')->first();
         $adminName = $adminUser->name ?? 'Admin LSP';
 
         // Get timestamps for signing dates
@@ -342,7 +342,7 @@ class DataSertifikasiController extends Controller
 
         // Check if user is authorized (admin or owner)
         abort_unless(
-            auth()->id() === (int) $document->user_id || auth()->user()->hasRole('admin'),
+            auth()->id() === (int) $document->user_id || auth()->user()->hasAnyRole(['super-admin', 'admin']),
             403,
             'Unauthorized access'
         );
