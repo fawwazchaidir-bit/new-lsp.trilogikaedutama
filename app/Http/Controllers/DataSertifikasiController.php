@@ -2,22 +2,19 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Requests\FormAppRequest;
+use App\Models\BuktiPersyaratan;
 use App\Models\DataPekerjaan;
 use App\Models\DataSertifikasi;
+use App\Models\Province;
 use App\Models\Schema;
 use App\Models\User;
 use App\Models\UserData;
-use App\Models\Province;
-use App\Models\Regency;
-use App\Models\District;
-use App\Models\Village;
-use App\Models\BuktiPersyaratan;
 use App\Services\RedesignPesertaService;
 use App\Support\Signatures;
 use Barryvdh\DomPDF\Facade\Pdf;
-use Illuminate\Contracts\Encryption\DecryptException;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Crypt;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Storage;
 
@@ -28,6 +25,7 @@ class DataSertifikasiController extends Controller
      */
     public function index()
     {
+        // leftJoin user_data: pendaftar yang belum mengisi data diri tetap terlihat.
         $datas = User::select(
             'users.id as user_id',
             'users.*',
@@ -40,10 +38,10 @@ class DataSertifikasiController extends Controller
         )
             ->join('data_sertifikasis', 'users.id', '=', 'data_sertifikasis.user_id')
             ->join('schemas', 'data_sertifikasis.schema_id', '=', 'schemas.id')
-            ->join('user_data', 'users.id', '=', 'user_data.user_id')
+            ->leftJoin('user_data', 'users.id', '=', 'user_data.user_id')
             ->orderBy('data_sertifikasis.created_at', 'desc')
             ->get();
-        // dd($datas);
+
         return view('dataSertifikasi.index', compact('datas'));
     }
 
@@ -119,6 +117,8 @@ class DataSertifikasiController extends Controller
         $schema = Schema::with('unitKompetensis')->findOrFail($dataSertif->schema_id);
         $dataKerja = DataPekerjaan::where('user_id', $dataSertif->user_id)->first();
 
+        // Alias di bawah menimpa kode wilayah dengan namanya. Jangan refresh() model ini: aliasnya hilang.
+        // leftJoin: kode wilayah yang tidak dikenal mengosongkan namanya, bukan menggagalkan PDF.
         $user = UserData::select(
             'user_data.*',
             'provinces.name as provinsi',
@@ -127,19 +127,17 @@ class DataSertifikasiController extends Controller
             'villages.name as kalurahan',
             'users.email as email',
         )
-            ->join('provinces', 'user_data.provinsi', '=', 'provinces.id')
-            ->join('regencies', 'user_data.kabupaten', '=', 'regencies.id')
-            ->join('districts', 'user_data.kecamatan', '=', 'districts.id')
-            ->join('villages', 'user_data.kalurahan', '=', 'villages.id')
+            ->leftJoin('provinces', 'user_data.provinsi', '=', 'provinces.id')
+            ->leftJoin('regencies', 'user_data.kabupaten', '=', 'regencies.id')
+            ->leftJoin('districts', 'user_data.kecamatan', '=', 'districts.id')
+            ->leftJoin('villages', 'user_data.kalurahan', '=', 'villages.id')
             ->join('users', 'user_data.user_id', '=', 'users.id')
             ->where('user_id', $dataSertif->user_id)
             ->first();
 
         if (!$user) {
-            abort(404, 'Data pengguna tidak ditemukan');
+            abort(404, 'Peserta belum mengisi data diri (APL-01).');
         }
-
-        $user->refresh();
 
         // Embed signature as base64 so DomPDF tidak perlu fetch remote URL
         $signatureData = Signatures::dataUri($user->signature_path);
@@ -189,103 +187,84 @@ class DataSertifikasiController extends Controller
         $request->validate([
             // User credentials
             'name' => 'required|string|max:255',
-            'email' => 'required|email|unique:users,email',
+            'email' => 'required|email|max:255|unique:users,email',
             'password' => 'required|min:6',
 
             // Personal data
-            'nama' => 'required|string',
-            'alamat' => 'required|string',
-            'telepon' => 'required|string',
-            'nik' => 'required|string|unique:user_data,nik',
-            'provinsi' => 'required',
-            'kabupaten' => 'required',
-            'kecamatan' => 'required',
-            'kalurahan' => 'required',
-            'kode_pos' => 'required|string',
-            'pendidikan' => 'required|string',
-            'nama_sekolah' => 'required|string',
-            'jenis_kelamin' => 'required|in:Laki-laki,Perempuan',
-            'tempat_lahir' => 'required|string',
+            'nama' => 'required|string|max:255',
+            'alamat' => 'required|string|max:255',
+            'telepon' => 'required|string|max:255',
+            'nik' => 'required|string|max:255|unique:user_data,nik',
+            'provinsi' => 'required|string|max:255',
+            'kabupaten' => 'required|string|max:255',
+            'kecamatan' => 'required|string|max:255',
+            'kalurahan' => 'required|string|max:255',
+            'kode_pos' => 'required|string|max:255',
+            'pendidikan' => 'required|string|max:255',
+            'nama_sekolah' => 'required|string|max:255',
+            'jenis_kelamin' => 'required|in:L,P',
+            'tempat_lahir' => 'required|string|max:255',
             'tanggal_lahir' => 'required|date',
-            'warga_negara' => 'required|string',
+            'warga_negara' => 'required|string|max:255',
 
             // Work data
-            'nama_institusi' => 'nullable|string',
-            'jabatan' => 'nullable|string',
-            'alamat_kantor' => 'nullable|string',
-            'tlp_kantor' => 'nullable|string',
-            'kode_pos_kantor' => 'nullable|string',
-            'fax_kantor' => 'nullable|string',
-            'email_kantor' => 'nullable|email',
+            'nama_institusi' => 'nullable|string|max:255',
+            'jabatan' => 'nullable|string|max:255',
+            'alamat_kantor' => 'nullable|string|max:255',
+            'tlp_kantor' => 'nullable|string|max:255',
+            'kode_pos_kantor' => 'nullable|string|max:255',
+            'fax_kantor' => 'nullable|string|max:255',
+            'email_kantor' => 'nullable|email|max:255',
 
             // Certification
             'schema_id' => 'required|exists:schemas,id',
-            'tujuan' => 'required|string',
+            'tujuan' => 'required|string|max:255',
         ] + array_fill_keys(array_keys(BuktiPersyaratan::JENIS), BuktiPersyaratan::ATURAN_FILE));
 
-        // Create user account
-        $user = User::create([
-            'name' => $request->name,
-            'email' => $request->email,
-            'password' => Hash::make($request->password),
-            'email_verified_at' => now(),
-        ]);
+        // Semua atau tidak sama sekali: kegagalan di tengah tidak boleh meninggalkan akun setengah jadi.
+        $tersimpan = [];
 
-        // Assign guest role
-        $user->assignRole('guest');
-
-        // Create user personal data
-        UserData::create([
-            'user_id' => $user->id,
-            'nama' => $request->nama,
-            'alamat' => $request->alamat,
-            'telepon' => $request->telepon,
-            'nik' => $request->nik,
-            'provinsi' => $request->provinsi,
-            'kabupaten' => $request->kabupaten,
-            'kecamatan' => $request->kecamatan,
-            'kalurahan' => $request->kalurahan,
-            'kode_pos' => $request->kode_pos,
-            'pendidikan' => $request->pendidikan,
-            'nama_sekolah' => $request->nama_sekolah,
-            'jenis_kelamin' => $request->jenis_kelamin,
-            'tempat_lahir' => $request->tempat_lahir,
-            'tanggal_lahir' => $request->tanggal_lahir,
-            'warga_negara' => $request->warga_negara,
-        ]);
-
-        // Create work data
-        DataPekerjaan::create([
-            'user_id' => $user->id,
-            'nama_institusi' => $request->nama_institusi,
-            'jabatan' => $request->jabatan,
-            'alamat_kantor' => $request->alamat_kantor,
-            'tlp_kantor' => $request->tlp_kantor,
-            'kode_pos_kantor' => $request->kode_pos_kantor,
-            'fax_kantor' => $request->fax_kantor,
-            'email_kantor' => $request->email_kantor,
-        ]);
-
-        // Upload documents
-        foreach (array_keys(BuktiPersyaratan::JENIS) as $type) {
-            if ($request->hasFile($type)) {
-                $path = $request->file($type)->store('bukti_persyaratan/' . $type, 'private');
-
-                BuktiPersyaratan::create([
-                    'user_id' => $user->id,
-                    'path' => $path,
-                    'type' => $type,
+        try {
+            DB::transaction(function () use ($request, &$tersimpan) {
+                $user = (new User)->forceFill([
+                    'name' => $request->name,
+                    'email' => $request->email,
+                    'password' => Hash::make($request->password),
+                    'email_verified_at' => now(),
                 ]);
-            }
-        }
+                $user->save();
+                $user->assignRole('guest');
 
-        // Create certification registration
-        DataSertifikasi::create([
-            'user_id' => $user->id,
-            'schema_id' => $request->schema_id,
-            'tujuan' => $request->tujuan,
-            'status' => 'daftar',
-        ]);
+                UserData::create(['user_id' => $user->id] + $request->only(FormAppRequest::PRIBADI));
+                DataPekerjaan::create(['user_id' => $user->id] + $request->only(FormAppRequest::PEKERJAAN));
+
+                foreach (array_keys(BuktiPersyaratan::JENIS) as $type) {
+                    if ($request->hasFile($type)) {
+                        $path = $request->file($type)->store('bukti_persyaratan/' . $type, 'private');
+                        $tersimpan[] = $path;
+
+                        BuktiPersyaratan::create([
+                            'user_id' => $user->id,
+                            'path' => $path,
+                            'type' => $type,
+                            'status' => 'pending',
+                        ]);
+                    }
+                }
+
+                DataSertifikasi::create([
+                    'user_id' => $user->id,
+                    'schema_id' => $request->schema_id,
+                    'tujuan' => $request->tujuan,
+                    'status' => 'daftar',
+                ]);
+            });
+        } catch (\Throwable $e) {
+            // Database sudah di-rollback; file yang terlanjur tersimpan ikut dibuang.
+            Storage::disk('private')->delete($tersimpan);
+
+            throw $e;
+        }
 
         return redirect()->route('data-sertifikasi.index')
             ->with('success', 'Data APL berhasil ditambahkan secara manual');
@@ -296,46 +275,37 @@ class DataSertifikasiController extends Controller
      */
     public function getUserDocuments(Request $request)
     {
-        try {
-            $userId = $request->input('userId');
-            \Log::info('getUserDocuments called with userId: ' . $userId);
+        $mintaJson = $request->ajax() || $request->wantsJson();
+        $user = User::find($request->input('userId'));
 
-            if (!$userId) {
-                \Log::error('userId is empty!');
-                return redirect()->back()->with('error', 'User ID tidak ditemukan');
-            }
-
-            $documents = BuktiPersyaratan::where('user_id', $userId)->orderByDesc('id')->get();
-            $userData = UserData::where('user_id', $userId)->first();
-
-            \Log::info('Found ' . count($documents) . ' documents for user ' . $userId);
-
-            if (!$userData) {
-                \Log::error('UserData not found for user ' . $userId);
-                return redirect()->back()->with('error', 'Data pengguna tidak ditemukan');
-            }
-
-            $result = [];
-            foreach (BuktiPersyaratan::JENIS as $type => $label) {
-                $doc = $documents->firstWhere('type', $type);
-                $result[] = [
-                    'type' => $type,
-                    'label' => $label,
-                    'status' => $doc ? $doc->status : 'tidak_ada',
-                    'path' => $doc ? $doc->path : null,
-                    'id' => $doc ? $doc->id : null,
-                    'exists' => $doc && !empty($doc->path) ? true : false,
-                ];
-            }
-
-            return view('dataSertifikasi.documents-modal', [
-                'user_name' => $userData->nama ?? 'Unknown',
-                'documents' => $result
-            ]);
-        } catch (\Exception $e) {
-            \Log::error('Error in getUserDocuments: ' . $e->getMessage());
-            return redirect()->back()->with('error', 'Error: ' . $e->getMessage());
+        if ($user === null) {
+            return $mintaJson
+                ? response()->json(['success' => false, 'message' => 'Data pengguna tidak ditemukan'], 404)
+                : redirect()->route('data-sertifikasi.index')->with('error', 'Data pengguna tidak ditemukan');
         }
+
+        $documents = BuktiPersyaratan::where('user_id', $user->id)->orderByDesc('id')->get();
+
+        $result = [];
+        foreach (BuktiPersyaratan::JENIS as $type => $label) {
+            $doc = $documents->firstWhere('type', $type);
+            $result[] = [
+                'type' => $type,
+                'label' => $label,
+                'status' => $doc ? $doc->status : 'tidak_ada',
+                'id' => $doc?->id,
+                'exists' => $doc && ! empty($doc->path),
+            ];
+        }
+
+        $data = [
+            'user_name' => $user->userData?->nama ?? $user->name,
+            'documents' => $result,
+        ];
+
+        return $mintaJson
+            ? response()->json(['success' => true] + $data)
+            : view('dataSertifikasi.documents-modal', $data);
     }
 
     /**
@@ -348,30 +318,19 @@ class DataSertifikasiController extends Controller
             'status' => 'required|in:memenuhi_syarat,tidak_memenuhi_syarat',
         ]);
 
-        try {
-            $document = BuktiPersyaratan::findOrFail($request->document_id);
-            $document->status = $request->status;
-            $document->save();
+        $document = BuktiPersyaratan::findOrFail($request->document_id);
+        $document->status = $request->status;
+        $document->save();
 
-            // If AJAX or expecting JSON, return JSON response so front-end can handle without redirect
-            if ($request->ajax() || $request->wantsJson()) {
-                return response()->json([
-                    'success' => true,
-                    'message' => 'Status dokumen berhasil diperbarui',
-                ]);
-            }
-
-            return redirect()->route('data-sertifikasi.index')->with('success', 'Status dokumen berhasil diperbarui');
-        } catch (\Exception $e) {
-            if ($request->ajax() || $request->wantsJson()) {
-                return response()->json([
-                    'success' => false,
-                    'message' => 'Error: ' . $e->getMessage(),
-                ], 500);
-            }
-
-            return redirect()->route('data-sertifikasi.index')->with('error', 'Error: ' . $e->getMessage());
+        // If AJAX or expecting JSON, return JSON response so front-end can handle without redirect
+        if ($request->ajax() || $request->wantsJson()) {
+            return response()->json([
+                'success' => true,
+                'message' => 'Status dokumen berhasil diperbarui',
+            ]);
         }
+
+        return redirect()->route('data-sertifikasi.index')->with('success', 'Status dokumen berhasil diperbarui');
     }
 
     /**
@@ -379,23 +338,22 @@ class DataSertifikasiController extends Controller
      */
     public function downloadDocument($documentId)
     {
-        try {
-            $document = BuktiPersyaratan::findOrFail($documentId);
+        $document = BuktiPersyaratan::findOrFail($documentId);
 
-            // Check if user is authorized (admin or owner)
-            if (auth()->user()->id != $document->user_id && !auth()->user()->hasRole('admin')) {
-                abort(403, 'Unauthorized access');
-            }
+        // Check if user is authorized (admin or owner)
+        abort_unless(
+            auth()->id() === (int) $document->user_id || auth()->user()->hasRole('admin'),
+            403,
+            'Unauthorized access'
+        );
 
-            $path = $document->path;
-            if (!Storage::disk('private')->exists($path)) {
-                abort(404, 'File not found');
-            }
+        abort_if(
+            ! $document->path || ! Storage::disk('private')->exists($document->path),
+            404,
+            'File tidak ditemukan'
+        );
 
-            // View inline instead of download
-            return Storage::disk('private')->response($path);
-        } catch (\Exception $e) {
-            abort(404, 'File not found: ' . $e->getMessage());
-        }
+        // View inline instead of download
+        return Storage::disk('private')->response($document->path);
     }
 }

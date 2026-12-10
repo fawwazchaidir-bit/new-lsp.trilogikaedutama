@@ -5,6 +5,7 @@ use App\Models\DataSertifikasi;
 use App\Models\UserData;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\Facades\View;
 
 // Seluruh data di file ini rekaan (CONTOH).
 
@@ -33,6 +34,31 @@ it('tetap membuat PDF bila nama peserta mengandung garis miring', function () {
     $this->actingAs(peserta('admin'));
     $this->get('/admin/downloadPdf/'.DataSertifikasi::sole()->id)->assertOk();
     $this->get("/admin/apl-02/{$asesmen->id}/pdf")->assertOk();
+});
+
+it('menampilkan nama wilayah dan e-mail peserta di PDF APL-01', function () {
+    $user = peserta();
+    $this->actingAs($user)->post('/form-app', formApl01([
+        'provinsi' => '11', 'kabupaten' => '1101', 'kecamatan' => '1101010', 'kalurahan' => '1101010001',
+        'schema_id' => skema()->id,
+    ]));
+
+    // Tangkap data yang dikirim controller ke template PDF.
+    $data = [];
+    View::composer('dataSertifikasi.pdf', function ($view) use (&$data) {
+        $data = $view->getData();
+    });
+
+    $this->actingAs(peserta('admin'));
+    $this->get('/admin/downloadPdf/'.DataSertifikasi::sole()->id)->assertOk();
+
+    expect(view('dataSertifikasi.pdf', $data)->render())->toContain(
+        '<td>KALURAHAN CONTOH</td>',
+        '<td>KECAMATAN CONTOH</td>',
+        '<td>KABUPATEN CONTOH</td>',
+        '<td>PROVINSI CONTOH</td>',
+        "<td>{$user->email}</td>",
+    )->and($data['signatureData'])->toStartWith('data:image/png;base64,');
 });
 
 it('membuat PDF APL-01 dan APL-02 dengan tanda tangan dari disk private', function () {

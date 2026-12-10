@@ -15,9 +15,7 @@ class UnitKompetensiController extends Controller
     {
         $schema = Schema::findOrFail($schemaId);
         $units = UnitKompetensi::where('schema_id', $schemaId)->get();
-        if (!$units) {
-            return view('schema.unitKom');
-        }
+
         return view('schema.unitKom', compact(['units','schema']));
     }
 
@@ -34,13 +32,10 @@ class UnitKompetensiController extends Controller
      */
     public function store(Request $request)
     {
-        $validate = $request->validate([
-            'kode' => 'required',
-            'judul' => 'required',
-            'jenis_standar' => 'required',
+        $validate = $request->validate($this->aturan() + [
+            'schema_id' => 'required|exists:schemas,id',
         ]);
 
-        $validate['schema_id'] = $request->schema_id;
         UnitKompetensi::create($validate);
 
         return redirect()->back()->with('success', 'Unit Kompetensi berhasil ditambahkan');
@@ -71,7 +66,10 @@ class UnitKompetensiController extends Controller
      */
     public function update(Request $request, UnitKompetensi $unitKompetensi)
     {
-        //
+        // Skema unit tidak dipindahkan lewat formulir edit.
+        $unitKompetensi->update($request->validate($this->aturan()));
+
+        return redirect()->back()->with('success', 'Unit Kompetensi berhasil diubah');
     }
 
     /**
@@ -80,8 +78,18 @@ class UnitKompetensiController extends Controller
     public function destroy(UnitKompetensi $unitKompetensi)
     {
         $unitKompetensi->delete();
-        return redirect()->back()->with('success', 'Unit Kompetensi berhasil di hapus');
+
+        // 303 supaya fetch() mengikuti pengalihan dengan GET, bukan DELETE.
+        return redirect()->back(303)->with('success', 'Unit Kompetensi berhasil di hapus');
     }
 
-    
+    /** @return array<string, string> */
+    private function aturan(): array
+    {
+        return [
+            'kode' => 'required|string|max:255',
+            'judul' => 'required|string|max:255',
+            'jenis_standar' => 'required|string|max:255',
+        ];
+    }
 }

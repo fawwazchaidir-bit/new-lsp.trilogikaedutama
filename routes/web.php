@@ -161,11 +161,8 @@ Route::middleware(['auth', 'role:admin'])->group(function () {
     Route::get('/admin/schema/{schemaId}/unit-kompetensi', [UnitKompetensiController::class, 'index'])->name('unit-kompetensi.index');
     Route::resource('/admin/unit-kompetensi', UnitKompetensiController::class)->except('index');
 
+    // Elemen dan KUK dikelola oleh komponen Livewire ElemenKukManager di halaman ini.
     Route::get('/admin/unit-kompetensi/{unitId}/elemen', [App\Http\Controllers\ElemenKompetensiController::class, 'index'])->name('elemen-kompetensi.index');
-    Route::resource('/admin/elemen-kompetensi', App\Http\Controllers\ElemenKompetensiController::class)->except(['index', 'create', 'show']);
-
-    Route::get('/admin/elemen-kompetensi/{elemenId}/kuk', [App\Http\Controllers\KriteriaUnjukKerjaController::class, 'index'])->name('kuk.index');
-    Route::resource('/admin/kuk', App\Http\Controllers\KriteriaUnjukKerjaController::class)->except(['index', 'create', 'show']);
 
     // Admin FR.IA.01 (Checklist Observasi)
     Route::get('/admin/asesmen/{asesmen}/fr-ia-01', [\App\Http\Controllers\Admin\FrIa01Controller::class, 'create'])->name('admin.fr-ia-01.create');
@@ -175,7 +172,6 @@ Route::middleware(['auth', 'role:admin'])->group(function () {
     Route::get('/admin/asesmen/{asesmen}/fr-ia-03', [\App\Http\Controllers\Admin\FrIa03Controller::class, 'create'])->name('admin.fr-ia-03.create');
     Route::post('/admin/asesmen/{asesmen}/fr-ia-03', [\App\Http\Controllers\Admin\FrIa03Controller::class, 'store'])->name('admin.fr-ia-03.store');
 
-    Route::get('/admin/get-user', [UserController::class, 'getUsers'])->name('getUsers');
     Route::resource('/admin/user', UserController::class);
 
     Route::patch('/admin/pesan-program/update-status/{pesanProgram}', [PesanProgramController::class, 'updateStatus'])->name('pesan-program.update-status');

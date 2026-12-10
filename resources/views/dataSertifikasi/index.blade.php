@@ -50,16 +50,20 @@
                         @foreach ($datas as $data)
                             <tr>
                                 <td class="text-bold-500">{{ $loop->iteration }}</td>
-                                <td class="text-bold-500">{{ $data->nama }}</td>
+                                <td class="text-bold-500">
+                                    {{ $data->nama ?? $data->name }}
+                                    @if (! $data->nama)
+                                        <span class="badge bg-warning text-dark">Belum isi APL-01</span>
+                                    @endif
+                                </td>
                                 <td class="text-bold-500">{{ $data->nomor_schema }}</td>
                                 <td class="text-bold-500">{{ $data->judul_schema }}</td>
                                 <td>
                                     <div class="btn-group" role="group" aria-label="Basic example">
-                                        <a href="#" id="btnDiterima" data-id="{{ $data->data_id }}" data-status="diterima"
-                                            class="btn {{ $data->status == 'diterima' ? 'btn-success' : 'btn-secondary' }}">Diterima</a>
-                                        <a href="#" id="btnTidakDiterima" data-id="{{ $data->data_id }}"
-                                            data-status="tidak diterima"
-                                            class="btn {{ $data->status == 'tidak diterima' ? 'btn-success' : 'btn-secondary' }}">Tidak
+                                        <a href="#" data-id="{{ $data->data_id }}" data-status="diterima"
+                                            class="btn btn-status {{ $data->status == 'diterima' ? 'btn-success' : 'btn-secondary' }}">Diterima</a>
+                                        <a href="#" data-id="{{ $data->data_id }}" data-status="tidak diterima"
+                                            class="btn btn-status {{ $data->status == 'tidak diterima' ? 'btn-success' : 'btn-secondary' }}">Tidak
                                             Diterima</a>
                                     </div>
                                     <form action="{{ route('get.user.documents') }}" method="POST" style="display:inline;">
@@ -174,7 +178,9 @@
 
     <script>
         $(document).ready(function () {
-            $('#btnDiterima, #btnTidakDiterima').on('click', function () {
+            // Delegasi ke document: berlaku untuk semua baris, juga setelah tabel digambar ulang.
+            $(document).on('click', '.btn-status', function (event) {
+                event.preventDefault();
                 var id = $(this).data('id');
                 var status = $(this).data('status');
 
