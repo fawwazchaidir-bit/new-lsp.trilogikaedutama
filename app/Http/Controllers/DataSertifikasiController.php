@@ -119,6 +119,7 @@ class DataSertifikasiController extends Controller
         $schema = Schema::with('unitKompetensis')->findOrFail($dataSertif->schema_id);
         $dataKerja = DataPekerjaan::where('user_id', $dataSertif->user_id)->first();
 
+        // Alias di bawah menimpa kode wilayah dengan namanya. Jangan refresh() model ini: aliasnya hilang.
         $user = UserData::select(
             'user_data.*',
             'provinces.name as provinsi',
@@ -138,8 +139,6 @@ class DataSertifikasiController extends Controller
         if (!$user) {
             abort(404, 'Data pengguna tidak ditemukan');
         }
-
-        $user->refresh();
 
         // Embed signature as base64 so DomPDF tidak perlu fetch remote URL
         $signatureData = Signatures::dataUri($user->signature_path);
