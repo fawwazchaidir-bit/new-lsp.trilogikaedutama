@@ -105,8 +105,9 @@
 <div class="me-1 mb-1 d-inline-block">
     <!-- Button trigger for large size modal -->
         <!--large size Modal -->
-    <form action="#" method="post" id="">
+    <form action="#" method="post" id="form-edit-unit">
         @csrf
+        @method('PATCH')
         <div class="modal fade text-left" id="modal-edit" tabindex="-1" role="dialog"
             aria-labelledby="myModalLabel17" aria-hidden="true">
             <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable modal-lg"
@@ -124,11 +125,11 @@
                         <input type="text" class="form-control" value="{{ $schema->judul }}" disabled>
                         <input type="text" name="schema_id" id="" value="{{ $schema->id }}" hidden>
                         <label for="">Kode</label>
-                        <input type="text" name="kode" class="form-control" id="kode">
+                        <input type="text" name="kode" class="form-control" id="edit_kode">
                         <label for="">Judul</label>
-                        <input type="text" name="judul" class="form-control" id="judul">
+                        <input type="text" name="judul" class="form-control" id="edit_judul">
                         <label for="">Jenis</label>
-                        <select name="jenis_standar" id="jenis_standar" class="form-control ">
+                        <select name="jenis_standar" id="edit_jenis_standar" class="form-control ">
                             <option value="Standar Khusus">Standar Khusus</option>
                             <option value="Standar Internasional">Standar Internasional</option>
                             <option value="SKKNI">SKKNI</option>
@@ -192,9 +193,9 @@ $.ajax({
     success:function(response){
 
         //fill data to form
-        $('#judul').val(response.data.judul);
-        $('#kode').val(response.data.kode);
-        $('#jenis_standar option').each(function() {
+        $('#edit_judul').val(response.data.judul);
+        $('#edit_kode').val(response.data.kode);
+        $('#edit_jenis_standar option').each(function() {
                 // Jika nilai opsi cocok dengan nilai yang diterima dari respons JSON
                 if ($(this).val() == response.data.jenis_standar) {
                     // Atur opsi tersebut sebagai yang dipilih
@@ -205,7 +206,7 @@ $.ajax({
                 }
             });
 
-        //open modal
+        $('#form-edit-unit').attr('action', `/admin/unit-kompetensi/${id}`);
         $('#modal-edit').modal('show');
     }
 });
@@ -235,21 +236,16 @@ $.ajax({
                     },
                 })
                 .then(response => {
-                    if (response.ok) {
-                        // Handle respons dari server jika diperlukan
-                        console.log(response);
-
-                    } else {
-                        // Handle kesalahan jika diperlukan
+                    if (!response.ok) {
                         console.error('Terjadi kesalahan:', response.statusText);
                     }
+                    // Muat ulang SETELAH permintaan selesai, supaya penghapusan tidak terputus.
+                    location.reload();
                 })
                 .catch(error => {
-                    // Handle kesalahan jika diperlukan
                     console.error(error);
                 });
         }
-        location.reload();
     }
 </script>
 @endsection
