@@ -5,11 +5,16 @@ Jangan pernah menjalankan `php artisan test` di server.
 Pakai PHP 8 dengan path lengkap bila `php` bawaan server bukan versi 8 (contoh cPanel:
 `/opt/cpanel/ea-php82/root/usr/bin/php`). Cek dulu dengan `php -v`.
 
+Kondisi server production dan cara rilis yang sudah terbukti jalan ada di bagian
+[Server production](#server-production) dan [Rilis dengan tukar folder](#rilis-dengan-tukar-folder)
+di akhir dokumen. Catatan tiap deploy ada di [`docs/deploy-log/`](deploy-log/).
+
 ## Setiap deploy
 
 1. **Backup database** dan folder `storage/app`.
 2. Ambil kode terbaru.
-3. `composer install --no-dev --optimize-autoloader`
+3. `composer install --no-dev --optimize-autoloader --no-scripts`, lalu `php artisan package:discover`
+   (di server production `proc_open` dimatikan, sehingga skrip Composer gagal).
 4. **Salin proteksi folder unggahan** (folder `storage/` tidak ikut Git):
 
    ```bash
@@ -64,3 +69,172 @@ Lihat `.env.example`. Di production:
   tidak dikirim dan pendaftaran ditandai "Gagal" (bisa dikirim ulang).
 - `SEED_*_PASSWORD` hanya diisi saat `db:seed`, lalu dikosongkan lagi.
 - `SESSION_SECURE_COOKIE=true`
+
+## Server production
+
+Diperiksa saat deploy 2026-12-11. `<user-cpanel>` adalah nama user cPanel (lihat `whoami` di Terminal).
+
+| Hal | Nilai |
+|---|---|
+| Folder aplikasi = document root subdomain | `~/public_html/lsp.trilogikaedutama.id` |
+| PHP CLI | 8.2 (`php` dan `/usr/local/bin/php`) |
+| Composer | `~/bin/composer` (2.x) |
+| Git ke repo ini | alias SSH `github-lsp`, kunci `~/.ssh/key_lsp_baru`, terdaftar sebagai **deploy key read-only** di repo |
+| Cron LSP | `schedule:run` tiap menit (lihat di bawah) |
+
+Hal yang perlu diketahui:
+
+- Folder LSP berada **di dalam** `~/public_html`, yang merupakan aplikasi web utama.
+  `~/public_html/lms.trilogikaedutama.id` adalah LMS. Folder `~/rilis-*`, `~/backup-deploy` dan
+  `~/deploy-lama-*` milik LMS/web utama: jangan disentuh saat deploy LSP.
+- Cron yang menjalankan `cd ~/public_html && ...` milik web utama, bukan LSP.
+- `proc_open` dimatikan: pakai `composer install ... --no-scripts`, lalu `php artisan package:discover`.
+- Tidak ada `rsync`. Shell (CageFS) tidak mendukung *process substitution* `<( ... )`: pakai file sementara.
+- `uapi DomainInfo domains_data` yang dipotong dengan `paste` menyesatkan (urutan kunci). Untuk memastikan
+  document root, pakai `uapi DomainInfo single_domain_data domain=lsp.trilogikaedutama.id`.
+- Blok `Host github-lsp` di `~/.ssh/config` harus berada **di atas** `Host *`, karena `Host *` memakai
+  kunci lain yang tidak punya akses ke repo ini. Uji dengan `ssh -T git@github-lsp`.
+- Riwayat Git di server sebelum 2026-12-11 berasal dari repo lama dan tidak cocok dengan repo ini.
+  Sejak 2026-12-11 folder aplikasi adalah clone repo ini, jadi deploy berikutnya cukup `git pull`
+  atau tetap memakai tukar folder di bawah.
+
+Cron yang terpasang untuk LSP:
+
+```cron
+* * * * * cd /home/<user-cpanel>/public_html/lsp.trilogikaedutama.id && /usr/local/bin/php artisan schedule:run >> /dev/null 2>&1
+```
+
+Cek dengan `php artisan schedule:list`: `payments:sync-pending` harus terjadwal tiap 10 menit.
+
+## Rilis dengan tukar folder
+
+Cara ini dipakai pada deploy 2026-12-11. Kode baru disiapkan di folder terpisah selagi situs jalan,
+lalu folder ditukar dalam masa maintenance 2-5 menit. Rollback cukup menukar folder kembali.
+
+### 1. Backup (situs jalan)
+
+```bash
+cd ~/public_html/lsp.trilogikaedutama.id && mkdir -p ~/backup-lsp && chmod 700 ~/backup-lsp
+TGL=$(date +%Y%m%d-%H%M) && echo $TGL > ~/backup-lsp/tag.txt
+
+# File login MySQL sementara dari .env (tidak ditampilkan di layar). Hapus di akhir.
+DB=$(php -r 'require "vendor/autoload.php"; $d=Dotenv\Dotenv::createArrayBacked(getcwd())->load(); file_put_contents(getenv("HOME")."/.my-lsp.cnf","[client]\nhost=".($d["DB_HOST"]??"localhost")."\nport=".($d["DB_PORT"]??3306)."\nuser=".$d["DB_USERNAME"]."\npassword=\"".$d["DB_PASSWORD"]."\"\n"); echo $d["DB_DATABASE"];') && chmod 600 ~/.my-lsp.cnf
+
+mysqldump --defaults-extra-file=$HOME/.my-lsp.cnf --single-transaction --routines --no-tablespaces "$DB" | gzip > ~/backup-lsp/db-lsp-pra-deploy-$TGL.sql.gz
+zcat ~/backup-lsp/db-lsp-pra-deploy-$TGL.sql.gz | tail -1     # wajib: "-- Dump completed on ..."
+
+tar -czf ~/backup-lsp/storage-env-lsp-pra-deploy-$TGL.tar.gz storage/app .env public/image
+crontab -l > ~/backup-lsp/crontab-$TGL.txt
+```
+
+Jangan memakai `umask 077` di shell yang sama dengan langkah clone: file hasil clone menjadi tidak
+terbaca oleh web server. Bila sempat dipakai, jalankan `umask 022` dulu.
+
+### 2. Siapkan folder baru (situs jalan)
+
+```bash
+git clone --branch main git@github-lsp:fawwazchaidir-bit/new-lsp.trilogikaedutama.git ~/lsp-baru
+cp -p ~/public_html/lsp.trilogikaedutama.id/.env ~/lsp-baru/.env      # perlu sebelum artisan
+cd ~/lsp-baru && composer install --no-dev --optimize-autoloader --no-interaction --no-scripts
+php artisan package:discover
+php artisan migrate:status | grep -v " Ran"   # hanya membaca: daftar migrasi yang akan jalan
+```
+
+Jangan menjalankan `migrate` di `~/lsp-baru`: `.env`-nya masih menunjuk database live.
+
+Bandingkan isi folder lama dan baru supaya tidak ada file server yang tertinggal (unggahan di
+`public/`, `.well-known` milik AutoSSL, dan sebagainya):
+
+```bash
+OLD=~/public_html/lsp.trilogikaedutama.id; NEW=~/lsp-baru
+ls -A $OLD | sort > /tmp/root-lama.txt; ls -A $NEW | sort > /tmp/root-baru.txt; diff /tmp/root-lama.txt /tmp/root-baru.txt
+(cd $OLD/public && find . -path ./storage -prune -o \( -type f -o -type l \) -print | sort) > /tmp/pub-lama.txt
+(cd $NEW/public && find . \( -type f -o -type l \) -print | sort) > /tmp/pub-baru.txt
+comm -23 /tmp/pub-lama.txt /tmp/pub-baru.txt | grep -v '/error_log$'
+```
+
+Salin yang hanya ada di folder lama, lalu siapkan symlink dan `.env`:
+
+```bash
+cp -a ~/public_html/lsp.trilogikaedutama.id/.well-known ~/lsp-baru/
+ln -s "$HOME/public_html/lsp.trilogikaedutama.id/storage/app/public" ~/lsp-baru/public/storage
+# Tambahkan atau ubah variabel .env baru di ~/lsp-baru/.env (lihat bagian ".env yang wajib ada").
+```
+
+Symlink sengaja memakai path final: setelah folder ditukar, symlink menunjuk `storage` milik folder baru.
+
+### 3. Uji migrasi di database salinan (situs jalan)
+
+Wajib bila ada migrasi baru. Database salinan dibuat dari backup langkah 1, lalu dihapus lagi.
+
+```bash
+cd ~/lsp-baru; TDB=<user-cpanel>_lspuji
+UDB=$(grep -E '^DB_USERNAME=' .env | cut -d= -f2- | tr -d "\"'")
+uapi Mysql create_database name=$TDB
+uapi Mysql set_privileges_on_database user=$UDB database=$TDB privileges="ALL PRIVILEGES"
+
+DB_DATABASE=$TDB php artisan migrate:status    # pengaman: harus "Migration table not found"
+zcat ~/backup-lsp/db-lsp-pra-deploy-$(cat ~/backup-lsp/tag.txt).sql.gz | mysql --defaults-extra-file=$HOME/.my-lsp.cnf $TDB
+DB_DATABASE=$TDB php artisan migrate --force
+```
+
+Bandingkan `SHOW CREATE TABLE` dan jumlah baris tabel yang disentuh migrasi antara database live dan
+salinan. Perubahan tipe kolom yang tidak direncanakan (mis. `text` menjadi `varchar(255)`) adalah alasan
+untuk berhenti. Setelah selesai: `uapi Mysql delete_database name=$TDB`.
+
+Override `DB_DATABASE=...` hanya berlaku bila config belum di-cache (`bootstrap/cache/config.php` tidak
+ada). Pengaman di atas memastikan perintah tidak menyentuh database live.
+
+### 4. Tukar folder (maintenance)
+
+```bash
+OLD=~/public_html/lsp.trilogikaedutama.id; NEW=~/lsp-baru; TGL=$(cat ~/backup-lsp/tag.txt)
+cd $OLD && php artisan down --retry=60 \
+  && cp -a $OLD/storage/. $NEW/storage/ \
+  && cp $NEW/deploy/storage-htaccess $NEW/storage/app/public/.htaccess \
+  && cd ~ && mv $OLD ~/lsp-lama-$TGL && mv $NEW $OLD
+
+cd ~/public_html/lsp.trilogikaedutama.id && php artisan migrate --force
+php artisan config:cache && php artisan route:cache && php artisan view:clear && php artisan up
+```
+
+`storage/` disalin, bukan dipindah: folder lama tetap utuh untuk rollback. File `storage/framework/down`
+ikut tersalin, jadi folder baru juga dalam maintenance sampai `php artisan up`.
+
+### 5. Periksa
+
+```bash
+for u in / /login /.env /vendor/autoload.php /storage/ /composer.json; do
+  echo "$(curl -s -o /dev/null -w '%{http_code}' https://lsp.trilogikaedutama.id$u) $u"; done
+# harapan: / dan /login 200; sisanya 403 atau 404
+
+cd ~/public_html/lsp.trilogikaedutama.id
+php -r 'file_put_contents("storage/app/public/uji-gambar.png", base64_decode("iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNkYPhfDwAChwGA60e6kgAAAABJRU5ErkJggg=="));'
+echo '<?php echo "BAHAYA";' > storage/app/public/uji-403.php
+echo "gambar $(curl -s -o /dev/null -w '%{http_code}' https://lsp.trilogikaedutama.id/storage/uji-gambar.png)"   # harapan 200
+echo "php    $(curl -s -o /dev/null -w '%{http_code}' https://lsp.trilogikaedutama.id/storage/uji-403.php)"     # harapan 403
+rm -f storage/app/public/uji-gambar.png storage/app/public/uji-403.php
+
+grep "^\[$(date +%F)" storage/logs/laravel.log | grep -c "\.ERROR"   # jumlah error hari ini
+```
+
+Uji gambar memakai file buatan sendiri: `storage/app/public` bisa saja tidak berisi gambar (sejak
+2026-12-11 tanda tangan disimpan di disk private), sehingga meminta "gambar pertama yang ada" bisa
+berujung ke `/storage/` dan menjawab 403 yang menyesatkan.
+
+Lalu periksa di browser: login admin dan peserta, tanda tangan tampil di profil, PDF APL-01 terbuka,
+halaman pembayaran terbuka (tanpa transaksi).
+
+Terakhir hapus `~/.my-lsp.cnf` dan database salinan. Simpan `~/lsp-lama-<TGL>` dan `~/backup-lsp/`
+sekitar seminggu, lalu hapus.
+
+### Rollback
+
+```bash
+OLD=~/public_html/lsp.trilogikaedutama.id; TGL=$(cat ~/backup-lsp/tag.txt)
+mv $OLD ~/lsp-gagal-$TGL && mv ~/lsp-lama-$TGL $OLD && cd $OLD && php artisan up
+```
+
+Database perlu dipulihkan dari `~/backup-lsp/db-lsp-pra-deploy-<TGL>.sql.gz` hanya bila migrasi rilis itu
+tidak cocok dengan kode lama. Untuk migrasi 2026-12-09 (kolom `user_data` boleh kosong, kolom
+sinkronisasi pembayaran) kode lama tetap jalan tanpa pemulihan database.
