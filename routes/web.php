@@ -83,7 +83,7 @@ Route::middleware('auth')->group(function () {
 
     Route::get('/admin/my-profile', [\App\Http\Controllers\AdminProfileController::class, 'edit'])->name('admin.profile.edit');
     Route::put('/admin/my-profile', [\App\Http\Controllers\AdminProfileController::class, 'update'])->name('admin.profile.update');
-    Route::post('/admin/my-profile/signature', [\App\Http\Controllers\AdminProfileController::class, 'updateSignature'])->middleware('role:admin|asesor')->name('admin.profile.signature');
+    Route::post('/admin/my-profile/signature', [\App\Http\Controllers\AdminProfileController::class, 'updateSignature'])->middleware('role:super-admin|admin|asesor')->name('admin.profile.signature');
 
     Route::get('/apl-01', [GuestController::class, 'index'])->name('apl-01.index');
     Route::get('/form-app', [GuestController::class, 'formApp'])->name('form.app');
@@ -119,7 +119,23 @@ Route::middleware('auth')->group(function () {
 Route::redirect('/apl', '/apl-01');
 Route::redirect('/from-app', '/form-app');
 
-Route::middleware(['auth', 'role:admin'])->group(function () {
+// Review APL-02 dan FR.IA: asesor dan admin.
+Route::middleware(['auth', 'role:super-admin|admin|asesor'])->group(function () {
+    Route::get('/admin/apl-02', [Apl02ReviewController::class, 'index'])->name('admin.apl02.index');
+    Route::get('/admin/apl-02/{asesmen}', [Apl02ReviewController::class, 'show'])->name('admin.apl02.show');
+    Route::patch('/admin/apl-02/{asesmen}', [Apl02ReviewController::class, 'review'])->name('admin.apl02.review');
+    Route::get('/admin/apl-02/{asesmen}/pdf', [Apl02ReviewController::class, 'pdf'])->name('admin.apl02.pdf');
+
+    // FR.IA.01 (Checklist Observasi)
+    Route::get('/admin/asesmen/{asesmen}/fr-ia-01', [\App\Http\Controllers\Admin\FrIa01Controller::class, 'create'])->name('admin.fr-ia-01.create');
+    Route::post('/admin/asesmen/{asesmen}/fr-ia-01', [\App\Http\Controllers\Admin\FrIa01Controller::class, 'store'])->name('admin.fr-ia-01.store');
+
+    // FR.IA.03 (Pertanyaan Mendukung Observasi)
+    Route::get('/admin/asesmen/{asesmen}/fr-ia-03', [\App\Http\Controllers\Admin\FrIa03Controller::class, 'create'])->name('admin.fr-ia-03.create');
+    Route::post('/admin/asesmen/{asesmen}/fr-ia-03', [\App\Http\Controllers\Admin\FrIa03Controller::class, 'store'])->name('admin.fr-ia-03.store');
+});
+
+Route::middleware(['auth', 'role:super-admin|admin'])->group(function () {
     Route::resource('/admin/card', CardController::class);
     Route::resource('/admin/program', ProgramController::class);
     Route::resource('/admin/article', ArticleController::class);
@@ -147,12 +163,6 @@ Route::middleware(['auth', 'role:admin'])->group(function () {
     Route::get('/admin/apl-manual/create', [DataSertifikasiController::class, 'createManual'])->name('apl.manual.create');
     Route::post('/admin/apl-manual/store', [DataSertifikasiController::class, 'storeManual'])->name('apl.manual.store');
 
-    // Admin APL-02 Review
-    Route::get('/admin/apl-02', [Apl02ReviewController::class, 'index'])->name('admin.apl02.index');
-    Route::get('/admin/apl-02/{asesmen}', [Apl02ReviewController::class, 'show'])->name('admin.apl02.show');
-    Route::patch('/admin/apl-02/{asesmen}', [Apl02ReviewController::class, 'review'])->name('admin.apl02.review');
-    Route::get('/admin/apl-02/{asesmen}/pdf', [Apl02ReviewController::class, 'pdf'])->name('admin.apl02.pdf');
-
     Route::resource('/admin/data-sertifikasi', DataSertifikasiController::class);
     Route::patch('/admin/update_status_sertifikasi', [DataSertifikasiController::class, 'updateStatus'])->name('update_status_sertifikasi');
     Route::post('/admin/data-sertifikasi/{dataSertifikasi}/kirim-ulang', [DataSertifikasiController::class, 'kirimUlang'])->name('sertifikasi.kirim-ulang');
@@ -165,15 +175,9 @@ Route::middleware(['auth', 'role:admin'])->group(function () {
     // Elemen dan KUK dikelola oleh komponen Livewire ElemenKukManager di halaman ini.
     Route::get('/admin/unit-kompetensi/{unitId}/elemen', [App\Http\Controllers\ElemenKompetensiController::class, 'index'])->name('elemen-kompetensi.index');
 
-    // Admin FR.IA.01 (Checklist Observasi)
-    Route::get('/admin/asesmen/{asesmen}/fr-ia-01', [\App\Http\Controllers\Admin\FrIa01Controller::class, 'create'])->name('admin.fr-ia-01.create');
-    Route::post('/admin/asesmen/{asesmen}/fr-ia-01', [\App\Http\Controllers\Admin\FrIa01Controller::class, 'store'])->name('admin.fr-ia-01.store');
 
-    // Admin FR.IA.03 (Pertanyaan Mendukung Observasi)
-    Route::get('/admin/asesmen/{asesmen}/fr-ia-03', [\App\Http\Controllers\Admin\FrIa03Controller::class, 'create'])->name('admin.fr-ia-03.create');
-    Route::post('/admin/asesmen/{asesmen}/fr-ia-03', [\App\Http\Controllers\Admin\FrIa03Controller::class, 'store'])->name('admin.fr-ia-03.store');
-
-    Route::resource('/admin/user', UserController::class);
+    // Hak per akun diperiksa UserPolicy (membuat, mengubah role, dan menghapus: super-admin).
+    Route::resource('/admin/user', UserController::class)->except(['create', 'show']);
 
     Route::patch('/admin/pesan-program/update-status/{pesanProgram}', [PesanProgramController::class, 'updateStatus'])->name('pesan-program.update-status');
 

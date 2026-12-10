@@ -13,6 +13,17 @@ class User extends Authenticatable
 {
     use HasApiTokens, HasFactory, Notifiable, HasRoles;
 
+    /*
+     * Verifikasi email sengaja belum diaktifkan (keputusan pemilik): model ini tidak
+     * mengimplementasikan MustVerifyEmail, jadi middleware "verified" selalu meloloskan.
+     */
+
+    /** Semua peran aplikasi. */
+    public const ROLES = ['super-admin', 'admin', 'asesor', 'guest'];
+
+    /** Peran pengelola; selain ini adalah akun peserta. */
+    public const STAFF_ROLES = ['super-admin', 'admin', 'asesor'];
+
     /**
      * The attributes that are mass assignable.
      *
@@ -53,11 +64,11 @@ class User extends Authenticatable
         return $this->hasOne(UserData::class);
     }
 
-    public function buktiPersyaatan(){
+    public function buktiPersyaratan(){
         return $this->hasOne(BuktiPersyaratan::class);
     }
     public function schemas(){
-        return $this->belongsToMany(Schema::class,'data_sertifikasi');
+        return $this->belongsToMany(Schema::class,'data_sertifikasis');
     }
     public function dataPekerjaan(){
         return $this->hasOne(DataPekerjaan::class);

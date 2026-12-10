@@ -23,9 +23,19 @@
                     <h4 class="card-title">Daftar User</h4>
                 </div>
                 <div class="card-body">
-                    <!-- <a href="#" class="btn btn-sm btn-success mb-4" data-bs-toggle="modal" data-bs-target="#large">
-                                <i class="bi bi-plus-circle me-1"></i> Tambah
-                                Data</a> -->
+                    @can('create', App\Models\User::class)
+                        <a href="#" class="btn btn-sm btn-success mb-4" data-bs-toggle="modal" data-bs-target="#modal-tambah">
+                            <i class="bi bi-plus-circle me-1"></i> Tambah Akun</a>
+                    @endcan
+                    @if ($errors->any())
+                        <div class="alert alert-danger">
+                            <ul class="mb-0">
+                                @foreach ($errors->all() as $error)
+                                    <li>{{ $error }}</li>
+                                @endforeach
+                            </ul>
+                        </div>
+                    @endif
                     <table id="tbl_list" class="table table-striped" cellspacing="0" width="100%">
                         <thead>
                             <tr>
@@ -88,6 +98,41 @@
             </form> -->
     </div>
 
+    @can('create', App\Models\User::class)
+        <form action="{{ route('user.store') }}" method="post">
+            @csrf
+            <div class="modal fade text-left" id="modal-tambah" tabindex="-1" role="dialog" aria-hidden="true">
+                <div class="modal-dialog modal-dialog-centered modal-lg" role="document">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <h4 class="modal-title">Tambah Akun</h4>
+                            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                        </div>
+                        <div class="modal-body">
+                            <label for="tambah_nama">Nama</label>
+                            <input type="text" name="name" class="form-control" id="tambah_nama" value="{{ old('name') }}" required>
+                            <label for="tambah_email">Email</label>
+                            <input type="email" name="email" class="form-control" id="tambah_email" value="{{ old('email') }}" required>
+                            <label for="tambah_password">Password awal (minimal 8 karakter)</label>
+                            <input type="password" name="password" class="form-control" id="tambah_password" required
+                                autocomplete="new-password">
+                            <label for="tambah_role">Role</label>
+                            <select name="role" id="tambah_role" class="form-control">
+                                @foreach ($roles as $role)
+                                    <option value="{{ $role }}">{{ ucfirst($role) }}</option>
+                                @endforeach
+                            </select>
+                        </div>
+                        <div class="modal-footer">
+                            <button type="button" class="btn btn-light-secondary" data-bs-dismiss="modal">Tutup</button>
+                            <button type="submit" class="btn btn-primary ms-1">Simpan</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </form>
+    @endcan
+
     <div class="me-1 mb-1 d-inline-block">
         <!-- Button trigger for large size modal -->
         <!--large size Modal -->
@@ -99,22 +144,23 @@
                 <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable modal-lg" role="document">
                     <div class="modal-content">
                         <div class="modal-header">
-                            <h4 class="modal-title" id="myModalLabel17">Edit Role User</h4>
+                            <h4 class="modal-title" id="myModalLabel17">Edit Akun</h4>
                             <button type="button" class="close" data-bs-dismiss="modal" aria-label="Close">
                                 <i data-feather="x"></i>
                             </button>
                         </div>
                         <div class="modal-body">
                             <label for="">Nama</label>
-                            <input type="text" name="nama" class="form-control" id="nama" readonly>
+                            <input type="text" name="name" class="form-control" id="nama" required>
                             <label for="">Email</label>
-                            <input type="text" name="email" class="form-control" id="email" readonly>
+                            <input type="email" name="email" class="form-control" id="email" required>
                             <label for="">Role</label>
                             <select name="role" id="role" class="form-control">
                                 @foreach($roles as $role)
-                                    <option value="{{ $role->name }}">{{ ucfirst($role->name) }}</option>
+                                    <option value="{{ $role }}">{{ ucfirst($role) }}</option>
                                 @endforeach
                             </select>
+                            <small class="text-muted">Hanya super-admin yang bisa mengubah role akun lain.</small>
                         </div>
                         <div class="modal-footer">
                             <button type="button" class="btn btn-light-secondary" data-bs-dismiss="modal">
@@ -218,6 +264,8 @@
                     $('#formEdit').attr('action', `/admin/user/${response.data.id}`);
                     $('#nama').val(response.data.name);
                     $('#email').val(response.data.email);
+                    // Role hanya terkirim bila boleh diubah (isian yang disabled tidak ikut dikirim).
+                    $('#role').prop('disabled', !response.data.can_change_role);
                     $('#role option').each(function () {
                         // Jika nilai opsi cocok dengan nilai yang diterima dari respons JSON
                         if ($(this).val() == response.data.role) {
@@ -259,21 +307,16 @@
                     },
                 })
                     .then(response => {
-                        if (response.ok) {
-                            // Handle respons dari server jika diperlukan
-                            console.log(response);
-
-                        } else {
-                            // Handle kesalahan jika diperlukan
+                        if (!response.ok) {
                             console.error('Terjadi kesalahan:', response.statusText);
                         }
+                        // Muat ulang SETELAH permintaan selesai, supaya penghapusan tidak terputus.
+                        location.reload();
                     })
                     .catch(error => {
-                        // Handle kesalahan jika diperlukan
                         console.error(error);
                     });
             }
-            location.reload();
         }
     </script>
 @endsection

@@ -70,7 +70,22 @@
 
 
                 @endrole
-                @role('admin')
+                                @role('asesor')
+                <li class="sidebar-title">Menu</li>
+                <li class="sidebar-item {{ request()->routeIs('dashboard') ? 'active' : '' }}">
+                    <a href="{{ route('dashboard') }}" class='sidebar-link'>
+                        <i class="bi bi-grid-fill"></i>
+                        <span>Dashboard</span>
+                    </a>
+                </li>
+                <li class="sidebar-item {{ request()->routeIs('admin.apl02.*', 'admin.fr-ia-*') ? 'active' : '' }}">
+                    <a href="{{ route('admin.apl02.index') }}" class='sidebar-link'>
+                        <i class="bi bi-card-checklist"></i>
+                        <span>Review APL 02</span>
+                    </a>
+                </li>
+                @endrole
+                @hasanyrole('super-admin|admin')
                 <li class="sidebar-title">Menu</li>
                 <li class="sidebar-item {{ request()->routeIs('dashboard') ? 'active' : '' }} ">
                     <a href="{{ route('dashboard') }}" class='sidebar-link'>
@@ -162,7 +177,7 @@
                         <span>Manajemen User</span>
                     </a>
                 </li>
-                @endrole
+                @endhasanyrole
                 <li class="sidebar-item {{ request()->routeIs('admin.profile.*') ? 'active' : '' }} ">
                     <a href="{{ route('admin.profile.edit') }}" class='sidebar-link'>
                         <i class="bi bi-person-badge-fill"></i>

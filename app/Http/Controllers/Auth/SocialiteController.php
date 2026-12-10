@@ -39,13 +39,14 @@ class SocialiteController extends Controller
                     'name'=> $socialUser->getName(),
                     'email'=> $socialUser->getEmail(),
                 ]);
+                // Hanya akun baru yang menjadi peserta; role akun lama tidak ditambah.
+                $user->assignRole('guest');
             }
 
             $user->socialAccounts()->create([
                 'provider_id'=> $socialUser->getId(),
                 'provider_name'=> $provider,
             ]);
-            $user->assignRole('guest');
 
             return $user;
         }
