@@ -31,6 +31,14 @@ php artisan signatures:move-to-private
 Bila perintah menyebut file **bukan gambar**, itu tanda insiden: file dipindahkan ke
 `storage/app/private/karantina-signatures`. Jangan dihapus; laporkan ke pemilik proyek.
 
+## Urutan deploy integrasi APL
+
+Web utama **lebih dulu** (atau bersamaan), baru LSP. Bila LSP lebih dulu, kirimannya ditolak aturan
+lama web utama. Isi `APL_API_KEY` yang sama di kedua `.env` (kunci baru, berbeda dari kunci LMS).
+Kiriman yang gagal bisa diulang lewat tombol "Kirim ulang" di halaman Data Sertifikasi.
+
+Kode skema yang dikirim adalah **nomor skema LSP**. Pastikan nomor skema di web utama sama.
+
 ## Periksa setelah deploy
 
 - Gambar di situs tetap tampil.
@@ -52,6 +60,7 @@ Status pembayaran dicocokkan dengan Midtrans tiap 10 menit lewat scheduler Larav
 Lihat `.env.example`. Di production:
 
 - `MIDTRANS_SERVER_KEY` wajib; bila kosong aplikasi menolak jalan.
-- `PESERTA_API_KEY` harus sama dengan di web utama; bila kosong data peserta tidak dikirim.
+- `WEB_UTAMA_API_URL` dan `APL_API_KEY` harus sama dengan di web utama; bila kosong data peserta
+  tidak dikirim dan pendaftaran ditandai "Gagal" (bisa dikirim ulang).
 - `SEED_*_PASSWORD` hanya diisi saat `db:seed`, lalu dikosongkan lagi.
 - `SESSION_SECURE_COOKIE=true`
