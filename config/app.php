@@ -20,27 +20,6 @@ return [
     
     /*
     |--------------------------------------------------------------------------
-    | Redesign API URL
-    |--------------------------------------------------------------------------
-    |
-    | The URL of the redesign branch API for sending peserta data
-    |
-    */
-    'redesign_api_url' => env('REDESIGN_API_URL', 'http://localhost'),
-
-    /*
-    |--------------------------------------------------------------------------
-    | Peserta API Key
-    |--------------------------------------------------------------------------
-    |
-    | API Key untuk authenticate ke redesign peserta endpoint. Sengaja tanpa
-    | nilai bawaan: bila kosong, pengiriman data ke web utama tidak dijalankan.
-    |
-    */
-    'peserta_api_key' => env('PESERTA_API_KEY'),
-
-    /*
-    |--------------------------------------------------------------------------
     | Application Environment
     |--------------------------------------------------------------------------
     |

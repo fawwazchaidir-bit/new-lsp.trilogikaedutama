@@ -30,8 +30,9 @@
         <env name="SESSION_DRIVER" value="array"/>
         <env name="TELESCOPE_ENABLED" value="false"/>
         <!-- Test tidak boleh memakai kredensial nyata dari .env. Nilai di bawah ini rekaan. -->
+        <env name="APL_API_KEY" value="" force="true"/>
         <env name="PESERTA_API_KEY" value="" force="true"/>
-        <env name="REDESIGN_API_URL" value="http://web-utama.test" force="true"/>
+        <env name="WEB_UTAMA_API_URL" value="http://web-utama.test" force="true"/>
         <env name="MIDTRANS_SERVER_KEY" value="SB-Mid-server-CONTOH" force="true"/>
         <env name="MIDTRANS_CLIENT_KEY" value="SB-Mid-client-CONTOH" force="true"/>
         <env name="MIDTRANS_IS_PRODUCTION" value="false" force="true"/>

@@ -19,6 +19,13 @@ return [
         'redirect' => env('GITHUB_CLIENT_REDIRECT'),
     ],
 
+    // Kirim data APL ke web utama. Tanpa nilai bawaan: bila kosong, tidak ada yang dikirim.
+    // Nama lama REDESIGN_API_URL / PESERTA_API_KEY masih dibaca sampai .env server diperbarui.
+    'web_utama' => [
+        'url' => env('WEB_UTAMA_API_URL', env('REDESIGN_API_URL')),
+        'api_key' => env('APL_API_KEY', env('PESERTA_API_KEY')),
+    ],
+
     'google' => [
         'client_id' => env('GOOGLE_CLIENT_ID'),
         'client_secret' => env('GOOGLE_CLIENT_SECRET'),

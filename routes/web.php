@@ -155,6 +155,7 @@ Route::middleware(['auth', 'role:admin'])->group(function () {
 
     Route::resource('/admin/data-sertifikasi', DataSertifikasiController::class);
     Route::patch('/admin/update_status_sertifikasi', [DataSertifikasiController::class, 'updateStatus'])->name('update_status_sertifikasi');
+    Route::post('/admin/data-sertifikasi/{dataSertifikasi}/kirim-ulang', [DataSertifikasiController::class, 'kirimUlang'])->name('sertifikasi.kirim-ulang');
     Route::get('/admin/downloadPdf/{id}', [DataSertifikasiController::class, 'downloadPdf'])->name('sertifikasi.pdf');
 
     // Daftar unit per skema. Sengaja di bawah /admin/schema supaya tidak menutup unit-kompetensi/create dan /{id}.

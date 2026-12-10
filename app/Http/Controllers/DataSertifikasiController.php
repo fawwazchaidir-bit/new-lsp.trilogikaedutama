@@ -10,13 +10,14 @@ use App\Models\Province;
 use App\Models\Schema;
 use App\Models\User;
 use App\Models\UserData;
-use App\Services\RedesignPesertaService;
+use App\Services\WebUtamaPesertaService;
 use App\Support\Signatures;
 use Barryvdh\DomPDF\Facade\Pdf;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Storage;
+use Illuminate\Validation\Rule;
 
 class DataSertifikasiController extends Controller
 {
@@ -35,6 +36,10 @@ class DataSertifikasiController extends Controller
             'data_sertifikasis.status as status',
             'user_data.nama as nama',
             'data_sertifikasis.id as data_id',
+            'data_sertifikasis.kirim_status',
+            'data_sertifikasis.kirim_kode_http',
+            'data_sertifikasis.kirim_pesan',
+            'data_sertifikasis.kirim_at',
         )
             ->join('data_sertifikasis', 'users.id', '=', 'data_sertifikasis.user_id')
             ->join('schemas', 'data_sertifikasis.schema_id', '=', 'schemas.id')
@@ -93,22 +98,41 @@ class DataSertifikasiController extends Controller
         //
     }
 
-    public function updateStatus(Request $request)
+    public function updateStatus(Request $request, WebUtamaPesertaService $webUtama)
     {
-        if (request()->ajax()) {
-            $data = DataSertifikasi::find($request->id);
-            $oldStatus = $data->status;
-            $data->status = $request->status;
-            $data->save();
+        $validated = $request->validate([
+            'id' => 'required|integer',
+            'status' => ['required', Rule::in(DataSertifikasi::STATUSES)],
+        ]);
 
-            // Send peserta data to redesign when status changes to "diterima"
-            if ($request->status === 'diterima' && $oldStatus !== 'diterima') {
-                $pesertaService = new RedesignPesertaService();
-                $pesertaService->sendPesertaToRedesign($data);
-            }
+        $data = DataSertifikasi::findOrFail($validated['id']);
+        $oldStatus = $data->status;
+        $data->update(['status' => $validated['status']]);
 
-            return response()->json(['success' => true]);
+        // Kirim ke web utama saat status berubah menjadi "diterima".
+        $terkirim = null;
+        if ($data->status === 'diterima' && $oldStatus !== 'diterima') {
+            $terkirim = $webUtama->kirim($data);
         }
+
+        if ($request->ajax() || $request->wantsJson()) {
+            return response()->json(['success' => true, 'terkirim' => $terkirim]);
+        }
+
+        return redirect()->route('data-sertifikasi.index')->with('success', 'Status pendaftaran diperbarui');
+    }
+
+    public function kirimUlang(DataSertifikasi $dataSertifikasi, WebUtamaPesertaService $webUtama)
+    {
+        $kembali = redirect()->route('data-sertifikasi.index');
+
+        if ($dataSertifikasi->status !== 'diterima') {
+            return $kembali->with('error', 'Hanya pendaftaran yang diterima yang dikirim ke web utama.');
+        }
+
+        return $webUtama->kirim($dataSertifikasi)
+            ? $kembali->with('success', 'Data peserta terkirim ke web utama.')
+            : $kembali->with('error', 'Belum terkirim: '.$dataSertifikasi->kirim_pesan);
     }
 
     public function downloadPdf($id)
