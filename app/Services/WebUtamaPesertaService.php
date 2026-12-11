@@ -12,8 +12,8 @@ use Illuminate\Support\Facades\Validator;
 /**
  * Kirim data APL-01 peserta yang diterima ke web utama: POST /api/peserta/from-apl.
  *
- * NONAKTIF secara bawaan (config services.web_utama.enabled) atas keputusan pemilik
- * 11 Desember 2026. Perilaku di bawah hanya berlaku bila integrasi dinyalakan lagi.
+ * Mati secara bawaan (config services.web_utama.enabled); dinyalakan lewat WEB_UTAMA_INTEGRASI
+ * sesuai docs/DEPLOY.md. Perilaku di bawah berlaku bila menyala.
  *
  * LSP adalah sumber kebenaran data APL dan kode skema. Bentuk kirimannya adalah kontrak
  * bersama (lihat tests/Fixtures/apl-peserta-CONTOH.json, file yang sama ada di web utama).

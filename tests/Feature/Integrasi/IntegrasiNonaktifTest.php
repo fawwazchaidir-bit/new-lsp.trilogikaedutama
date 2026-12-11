@@ -8,8 +8,8 @@ use App\Services\WebUtamaPesertaService;
 use Illuminate\Support\Facades\Http;
 
 /**
- * Paket 12: LSP tidak mengirim data ke web utama. Semua nama kunci, lama maupun baru, sengaja
- * diisi nilai rekaan supaya terbukti sakelarlah yang menentukan, bukan kosong-tidaknya kunci.
+ * Paket 12: selama sakelar mati, LSP tidak mengirim data ke web utama. Semua nama kunci, lama maupun
+ * baru, sengaja diisi nilai rekaan supaya terbukti sakelarlah yang menentukan, bukan isi kunci.
  * Seluruh data di file ini rekaan (CONTOH).
  */
 const ENV_INTEGRASI = ['WEB_UTAMA_INTEGRASI', 'WEB_UTAMA_API_URL', 'APL_API_KEY', 'REDESIGN_API_URL', 'PESERTA_API_KEY'];

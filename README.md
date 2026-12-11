@@ -9,7 +9,7 @@
 
 ## Konfigurasi
 
-LSP **tidak mengirim data peserta ke web utama**; integrasinya nonaktif atas keputusan pemilik (11 Desember 2026). Bila pemilik memutuskan lain, set `WEB_UTAMA_INTEGRASI=true` beserta `WEB_UTAMA_API_URL` dan `APL_API_KEY` di `.env`, lalu jalankan `php artisan config:cache` (rinciannya di [docs/DEPLOY.md](docs/DEPLOY.md)).
+Peserta yang diterima dikirim ke web utama (untuk sertifikat di sana) hanya bila `WEB_UTAMA_INTEGRASI=true`; bawaannya mati. Jangan dinyalakan sebelum syarat di [docs/DEPLOY.md](docs/DEPLOY.md) terpenuhi: web utama saat ini masih menimpa data peserta yang sudah ada.
 
 ## About Laravel
 

@@ -19,9 +19,9 @@ return [
         'redirect' => env('GITHUB_CLIENT_REDIRECT'),
     ],
 
-    // Kirim data APL ke web utama: NONAKTIF atas keputusan pemilik 11 Desember 2026 (LSP sistem
-    // tersendiri). Kodenya dibiarkan supaya bisa dinyalakan lagi bila pemilik memutuskan lain.
-    // Selama 'enabled' false tidak ada yang dikirim, sekalipun alamat dan kunci terisi.
+    // Kirim data APL ke web utama (dipakai untuk menerbitkan sertifikat di sana). Mati secara bawaan:
+    // dinyalakan hanya sesudah syarat di docs/DEPLOY.md terpenuhi. Selama 'enabled'
+    // false tidak ada yang dikirim, sekalipun alamat dan kunci terisi.
     'web_utama' => [
         // Hanya "true", "1", "on", "yes" yang menyalakan; nilai lain berarti mati.
         'enabled' => filter_var(env('WEB_UTAMA_INTEGRASI', false), FILTER_VALIDATE_BOOLEAN),

@@ -36,24 +36,51 @@ php artisan signatures:move-to-private
 Bila perintah menyebut file **bukan gambar**, itu tanda insiden: file dipindahkan ke
 `storage/app/private/karantina-signatures`. Jangan dihapus; laporkan ke pemilik proyek.
 
-## Integrasi ke web utama (nonaktif)
+## Integrasi ke web utama
 
-Keputusan pemilik 11 Desember 2026: LSP **tidak** mengirim data peserta ke web utama. Di `.env` LSP:
+Sertifikat peserta LSP diterbitkan di web utama, jadi peserta yang diterima dikirim ke sana
+(keputusan pemilik 11 Desember 2026). Kirimannya dijaga sakelar `WEB_UTAMA_INTEGRASI` yang mati
+secara bawaan.
 
-- `WEB_UTAMA_INTEGRASI` tidak diisi atau `false`;
-- `WEB_UTAMA_API_URL` dan `APL_API_KEY` dibiarkan kosong;
-- `PESERTA_API_KEY` dan `REDESIGN_API_URL` (nama lama) juga **dikosongkan**. Kode ini tidak
-  membacanya lagi, tetapi kode Fase 1 dan Fase 2 masih membacanya, termasuk bila rollback.
-  Kosongkan di `.env` folder yang sedang live **sebelum** disalin saat tukar folder, supaya folder
-  lama (yang dipakai lagi bila rollback) ikut bersih.
+> **Jangan dinyalakan dulu.** Web utama (versi 11 Desember 2026) masih menimpa data peserta yang
+> sudah ada, termasuk nama pada sertifikat yang sudah terbit. Ini terjadi lewat "Kirim ulang" maupun
+> otomatis saat pendaftaran disetujui lagi, dan juga bila email sama tetapi NIK berbeda. Nyalakan
+> setelah web utama memuat perlindungannya.
 
-Setelah mengubah `.env`, jalankan `php artisan config:cache`.
+`PESERTA_API_KEY` dan `REDESIGN_API_URL` (nama lama) tetap **kosong**. Kode ini tidak membacanya,
+tetapi kode Fase 1 dan Fase 2 masih membacanya, termasuk bila rollback. Kosongkan di `.env` folder
+yang sedang live **sebelum** disalin saat tukar folder.
 
-Bila pemilik memutuskan menyalakannya lagi: set `WEB_UTAMA_INTEGRASI=true`, isi `WEB_UTAMA_API_URL`,
-dan isi `APL_API_KEY` yang sama di kedua `.env` (kunci baru, berbeda dari kunci LMS). Web utama harus
-di-deploy lebih dulu, dan nomor skema di web utama harus sama dengan nomor skema LSP. Kiriman yang
-gagal bisa diulang lewat tombol "Kirim ulang" di halaman Data Sertifikasi.
+Urutan menyalakan:
 
+1. Deploy web utama versi yang memuat perlindungan itu. Isi `APL_API_KEY` dengan **kunci baru**
+   (bukan kunci lama dan bukan kunci LMS), jalankan `php artisan migrate --force`, pastikan
+   `php artisan migrate:status | grep add_kode_skema` berstatus Ran, lalu `config:cache`.
+   Dokumen deploy web utama belum memuat integrasi ini. Folder web utama memuat folder LSP dan LMS,
+   jadi jangan ditukar atau dihapus seperti rilis LSP.
+2. Deploy LSP dari `main` yang memuat sakelar ini, mengikuti "Rilis dengan tukar folder" (termasuk
+   uji migrasi di database salinan). Bila server masih Fase 1, sesudah migrasi jalankan
+   `php artisan users:make-super-admin <email>`.
+3. Di `.env` LSP isi `WEB_UTAMA_API_URL=https://trilogikaedutama.id` dan `APL_API_KEY=` (kunci yang
+   sama), tanpa tanda kutip. **Biarkan `WEB_UTAMA_INTEGRASI=false`.**
+4. Uji sambungan dari folder LSP. Perintah ini hanya membaca, dengan email rekaan:
+
+   ```bash
+   curl -s -w '\n%{http_code}\n' -H 'Accept: application/json' \
+     -H "X-API-Key: $(grep '^APL_API_KEY=' .env | cut -d= -f2-)" \
+     "$(grep '^WEB_UTAMA_API_URL=' .env | cut -d= -f2-)/api/peserta/check-email?email=uji.tidak.ada@example.com"
+   ```
+
+   Benar **hanya** bila isinya memuat "Peserta tidak ditemukan" dan kodenya `404`. Kode lain
+   (`000`, `401`, `403`, `429`, `500`, `503`, `3xx`) atau `404` tanpa kalimat itu: jangan lanjut.
+5. Set `WEB_UTAMA_INTEGRASI=true`, lalu `php artisan config:cache`. Kolom "Web Utama" muncul di
+   Data Sertifikasi.
+6. Pendaftaran yang diterima selama integrasi mati: klik "Kirim ulang".
+
+Label **"Belum dikirim" tidak berarti belum pernah dikirim**: kiriman Januari 2026 tidak tercatat di
+kolom itu. Jangan klik "Kirim ulang" untuk peserta tersebut.
+
+Untuk mematikan lagi: `WEB_UTAMA_INTEGRASI=false`, lalu `config:cache`.
 ## Periksa setelah deploy
 
 - Gambar di situs tetap tampil.
@@ -75,8 +102,8 @@ Status pembayaran dicocokkan dengan Midtrans tiap 10 menit lewat scheduler Larav
 Lihat `.env.example`. Di production:
 
 - `MIDTRANS_SERVER_KEY` wajib; bila kosong aplikasi menolak jalan.
-- Integrasi ke web utama nonaktif: biarkan `WEB_UTAMA_API_URL` dan `APL_API_KEY` kosong (lihat
-  bagian "Integrasi ke web utama").
+- `WEB_UTAMA_INTEGRASI`, `WEB_UTAMA_API_URL`, `APL_API_KEY`: baru diisi saat integrasi dinyalakan
+  (lihat bagian "Integrasi ke web utama").
 - `SEED_*_PASSWORD` hanya diisi saat `db:seed`, lalu dikosongkan lagi.
 - `SESSION_SECURE_COOKIE=true`
 
