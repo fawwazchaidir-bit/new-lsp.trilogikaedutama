@@ -7,6 +7,10 @@
 <a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
 </p>
 
+## Konfigurasi
+
+Peserta yang diterima dikirim ke web utama (untuk sertifikat di sana) hanya bila `WEB_UTAMA_INTEGRASI=true`; bawaannya mati. Jangan dinyalakan sebelum syarat di [docs/DEPLOY.md](docs/DEPLOY.md) terpenuhi.
+
 ## About Laravel
 
 Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:

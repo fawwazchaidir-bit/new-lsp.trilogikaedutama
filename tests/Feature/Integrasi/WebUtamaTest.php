@@ -13,7 +13,9 @@ use Illuminate\Support\Facades\Log;
 // Seluruh data di file ini rekaan (CONTOH).
 
 beforeEach(function () {
+    // Integrasi nonaktif secara bawaan; dinyalakan di sini untuk menjaga perilakunya bila dipakai lagi.
     config([
+        'services.web_utama.enabled' => true,
         'services.web_utama.url' => 'http://web-utama.test/',
         'services.web_utama.api_key' => 'kunci-apl-contoh',
     ]);
@@ -121,6 +123,16 @@ it('tidak mengirim data yang akan ditolak, dan tidak mengubah jenis kelamin diam
     'alamat kepanjangan' => [['alamat' => str_repeat('a', 256)], 'alamat'],
     'alamat kosong' => [['alamat' => null], 'alamat'],
 ]);
+
+it('menjelaskan penolakan karena bentrok dengan peserta yang sudah ada di web utama', function (string $isian) {
+    Http::fake(['web-utama.test/*' => Http::response(['errors' => [$isian => ['CONTOH']]], 422)]);
+    $pendaftaran = pendaftaranContoh();
+
+    ubahStatus($this, $pendaftaran, 'diterima')->assertJson(['terkirim' => false]);
+
+    expect($pendaftaran->fresh()->kirim_pesan)
+        ->toBe("Berbeda dengan peserta di web utama (isian: {$isian}). Samakan datanya, lalu Kirim ulang.");
+})->with(['nik', 'nama']);
 
 it('tidak mengubah updated_at pendaftaran saat mencatat hasil kirim', function () {
     Http::fake(['web-utama.test/*' => Http::response(['peserta_id' => 1], 200)]);

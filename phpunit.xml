@@ -33,6 +33,7 @@
         <env name="APL_API_KEY" value="" force="true"/>
         <env name="PESERTA_API_KEY" value="" force="true"/>
         <env name="WEB_UTAMA_API_URL" value="http://web-utama.test" force="true"/>
+        <env name="WEB_UTAMA_INTEGRASI" value="false" force="true"/>
         <env name="MIDTRANS_SERVER_KEY" value="SB-Mid-server-CONTOH" force="true"/>
         <env name="MIDTRANS_CLIENT_KEY" value="SB-Mid-client-CONTOH" force="true"/>
         <env name="MIDTRANS_IS_PRODUCTION" value="false" force="true"/>
