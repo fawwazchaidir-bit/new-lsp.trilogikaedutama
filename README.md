@@ -7,6 +7,10 @@
 <a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
 </p>
 
+## Konfigurasi
+
+LSP **tidak mengirim data peserta ke web utama**; integrasinya nonaktif atas keputusan pemilik (11 Desember 2026). Bila pemilik memutuskan lain, set `WEB_UTAMA_INTEGRASI=true` beserta `WEB_UTAMA_API_URL` dan `APL_API_KEY` di `.env`, lalu jalankan `php artisan config:cache` (rinciannya di [docs/DEPLOY.md](docs/DEPLOY.md)).
+
 ## About Laravel
 
 Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:

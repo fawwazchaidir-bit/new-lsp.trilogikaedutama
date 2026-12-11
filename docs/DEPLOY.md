@@ -36,13 +36,23 @@ php artisan signatures:move-to-private
 Bila perintah menyebut file **bukan gambar**, itu tanda insiden: file dipindahkan ke
 `storage/app/private/karantina-signatures`. Jangan dihapus; laporkan ke pemilik proyek.
 
-## Urutan deploy integrasi APL
+## Integrasi ke web utama (nonaktif)
 
-Web utama **lebih dulu** (atau bersamaan), baru LSP. Bila LSP lebih dulu, kirimannya ditolak aturan
-lama web utama. Isi `APL_API_KEY` yang sama di kedua `.env` (kunci baru, berbeda dari kunci LMS).
-Kiriman yang gagal bisa diulang lewat tombol "Kirim ulang" di halaman Data Sertifikasi.
+Keputusan pemilik 11 Desember 2026: LSP **tidak** mengirim data peserta ke web utama. Di `.env` LSP:
 
-Kode skema yang dikirim adalah **nomor skema LSP**. Pastikan nomor skema di web utama sama.
+- `WEB_UTAMA_INTEGRASI` tidak diisi atau `false`;
+- `WEB_UTAMA_API_URL` dan `APL_API_KEY` dibiarkan kosong;
+- `PESERTA_API_KEY` dan `REDESIGN_API_URL` (nama lama) juga **dikosongkan**. Kode ini tidak
+  membacanya lagi, tetapi kode Fase 1 dan Fase 2 masih membacanya, termasuk bila rollback.
+  Kosongkan di `.env` folder yang sedang live **sebelum** disalin saat tukar folder, supaya folder
+  lama (yang dipakai lagi bila rollback) ikut bersih.
+
+Setelah mengubah `.env`, jalankan `php artisan config:cache`.
+
+Bila pemilik memutuskan menyalakannya lagi: set `WEB_UTAMA_INTEGRASI=true`, isi `WEB_UTAMA_API_URL`,
+dan isi `APL_API_KEY` yang sama di kedua `.env` (kunci baru, berbeda dari kunci LMS). Web utama harus
+di-deploy lebih dulu, dan nomor skema di web utama harus sama dengan nomor skema LSP. Kiriman yang
+gagal bisa diulang lewat tombol "Kirim ulang" di halaman Data Sertifikasi.
 
 ## Periksa setelah deploy
 
@@ -65,8 +75,8 @@ Status pembayaran dicocokkan dengan Midtrans tiap 10 menit lewat scheduler Larav
 Lihat `.env.example`. Di production:
 
 - `MIDTRANS_SERVER_KEY` wajib; bila kosong aplikasi menolak jalan.
-- `WEB_UTAMA_API_URL` dan `APL_API_KEY` harus sama dengan di web utama; bila kosong data peserta
-  tidak dikirim dan pendaftaran ditandai "Gagal" (bisa dikirim ulang).
+- Integrasi ke web utama nonaktif: biarkan `WEB_UTAMA_API_URL` dan `APL_API_KEY` kosong (lihat
+  bagian "Integrasi ke web utama").
 - `SEED_*_PASSWORD` hanya diisi saat `db:seed`, lalu dikosongkan lagi.
 - `SESSION_SECURE_COOKIE=true`
 

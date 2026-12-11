@@ -19,11 +19,14 @@ return [
         'redirect' => env('GITHUB_CLIENT_REDIRECT'),
     ],
 
-    // Kirim data APL ke web utama. Tanpa nilai bawaan: bila kosong, tidak ada yang dikirim.
-    // Nama lama REDESIGN_API_URL / PESERTA_API_KEY masih dibaca sampai .env server diperbarui.
+    // Kirim data APL ke web utama: NONAKTIF atas keputusan pemilik 11 Desember 2026 (LSP sistem
+    // tersendiri). Kodenya dibiarkan supaya bisa dinyalakan lagi bila pemilik memutuskan lain.
+    // Selama 'enabled' false tidak ada yang dikirim, sekalipun alamat dan kunci terisi.
     'web_utama' => [
-        'url' => env('WEB_UTAMA_API_URL', env('REDESIGN_API_URL')),
-        'api_key' => env('APL_API_KEY', env('PESERTA_API_KEY')),
+        // Hanya "true", "1", "on", "yes" yang menyalakan; nilai lain berarti mati.
+        'enabled' => filter_var(env('WEB_UTAMA_INTEGRASI', false), FILTER_VALIDATE_BOOLEAN),
+        'url' => env('WEB_UTAMA_API_URL'),
+        'api_key' => env('APL_API_KEY'),
     ],
 
     'google' => [

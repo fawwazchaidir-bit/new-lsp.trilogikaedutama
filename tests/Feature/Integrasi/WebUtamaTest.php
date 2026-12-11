@@ -13,7 +13,9 @@ use Illuminate\Support\Facades\Log;
 // Seluruh data di file ini rekaan (CONTOH).
 
 beforeEach(function () {
+    // Integrasi nonaktif secara bawaan; dinyalakan di sini untuk menjaga perilakunya bila dipakai lagi.
     config([
+        'services.web_utama.enabled' => true,
         'services.web_utama.url' => 'http://web-utama.test/',
         'services.web_utama.api_key' => 'kunci-apl-contoh',
     ]);

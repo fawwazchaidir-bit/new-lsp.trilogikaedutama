@@ -12,6 +12,9 @@ use Illuminate\Support\Facades\Validator;
 /**
  * Kirim data APL-01 peserta yang diterima ke web utama: POST /api/peserta/from-apl.
  *
+ * NONAKTIF secara bawaan (config services.web_utama.enabled) atas keputusan pemilik
+ * 11 Desember 2026. Perilaku di bawah hanya berlaku bila integrasi dinyalakan lagi.
+ *
  * LSP adalah sumber kebenaran data APL dan kode skema. Bentuk kirimannya adalah kontrak
  * bersama (lihat tests/Fixtures/apl-peserta-CONTOH.json, file yang sama ada di web utama).
  * Hasil tiap kiriman dicatat di pendaftaran supaya admin bisa melihat dan mengirim ulang.
@@ -44,6 +47,12 @@ class WebUtamaPesertaService
 
     public function kirim(DataSertifikasi $pendaftaran): bool
     {
+        // Dijaga di sini juga supaya pemanggil lain tidak bisa mengirim. Sengaja tanpa catat():
+        // kolom kirim_* tidak diisi karena memang tidak ada percobaan kirim.
+        if (! config('services.web_utama.enabled')) {
+            return false;
+        }
+
         $userData = UserData::where('user_id', $pendaftaran->user_id)->first();
 
         if (! $userData) {

@@ -13,6 +13,9 @@
     $message =
         'Halo,%20saya%20ingin%20mengonfirmasi%20pembayaran%20untuk%20program%20' . urlencode($program->title) . '.';
 
+    // Halaman bayar di domain LSP sendiri. Di variabel karena @json memecah isinya pada koma.
+    $tautanBayar = route('pay.program', $pesanProgram->uuid);
+
 @endphp
 @section('content')
     <h1>Detail Order</h1>
@@ -111,7 +114,7 @@
                 <div class="d-flex justify-content-start">
                     <div class="me-5">
                         <span data-bs-toggle="tooltip" data-bs-placement="top"
-                            title="ex: trilogikaedutama.id/pay-program/<order_id>">{{ $pesanProgram->order_id }}</span>
+                            title="{{ $tautanBayar }}">{{ $pesanProgram->order_id }}</span>
                     </div>
                     <div>
                         <a href="javascript:void(0)" id="btnCopy" class="badge bg-primary">
@@ -181,7 +184,7 @@
         });
 
         document.getElementById('btnLink').addEventListener('click', function() {
-            navigator.clipboard.writeText('https://trilogikaedutama.id/pay-program/{{ $pesanProgram->order_id }}');
+            navigator.clipboard.writeText(@json($tautanBayar));
             this.classList.remove('bg-primary');
             this.classList.add('bg-success');
             this.innerHTML = '<i class="bi bi-check"></i> copied';

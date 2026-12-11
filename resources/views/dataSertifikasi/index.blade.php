@@ -44,7 +44,9 @@
                             <th>Nomor Skema</th>
                             <th>Judul</th>
                             <th>Aksi</th>
-                            <th>Web Utama</th>
+                            @if (config('services.web_utama.enabled'))
+                                <th>Web Utama</th>
+                            @endif
                         </tr>
                     </thead>
                     <tbody>
@@ -92,25 +94,27 @@
                                     <a href="" class="btn icon btn-danger" onclick="deletePost('{{ $data->id }}')"><i
                                             class="bi bi-trash"></i></a>
                                 </td>
-                                <td>
-                                    @if ($data->kirim_status === 'berhasil')
-                                        <span class="badge bg-success">Terkirim</span>
-                                    @elseif ($data->kirim_status === 'gagal')
-                                        <span class="badge bg-danger">Gagal{{ $data->kirim_kode_http ? ' (' . $data->kirim_kode_http . ')' : '' }}</span>
-                                        <small class="d-block text-muted">{{ $data->kirim_pesan }}</small>
-                                    @else
-                                        <span class="badge bg-secondary">Belum dikirim</span>
-                                    @endif
-                                    @if ($data->kirim_at)
-                                        <small class="d-block text-muted">{{ \Carbon\Carbon::parse($data->kirim_at)->format('d-m-Y H:i') }}</small>
-                                    @endif
-                                    @if ($data->status === 'diterima')
-                                        <form action="{{ route('sertifikasi.kirim-ulang', $data->data_id) }}" method="POST" class="mt-1">
-                                            @csrf
-                                            <button type="submit" class="btn btn-sm btn-outline-primary">Kirim ulang</button>
-                                        </form>
-                                    @endif
-                                </td>
+                                @if (config('services.web_utama.enabled'))
+                                    <td>
+                                        @if ($data->kirim_status === 'berhasil')
+                                            <span class="badge bg-success">Terkirim</span>
+                                        @elseif ($data->kirim_status === 'gagal')
+                                            <span class="badge bg-danger">Gagal{{ $data->kirim_kode_http ? ' (' . $data->kirim_kode_http . ')' : '' }}</span>
+                                            <small class="d-block text-muted">{{ $data->kirim_pesan }}</small>
+                                        @else
+                                            <span class="badge bg-secondary">Belum dikirim</span>
+                                        @endif
+                                        @if ($data->kirim_at)
+                                            <small class="d-block text-muted">{{ \Carbon\Carbon::parse($data->kirim_at)->format('d-m-Y H:i') }}</small>
+                                        @endif
+                                        @if ($data->status === 'diterima')
+                                            <form action="{{ route('sertifikasi.kirim-ulang', $data->data_id) }}" method="POST" class="mt-1">
+                                                @csrf
+                                                <button type="submit" class="btn btn-sm btn-outline-primary">Kirim ulang</button>
+                                            </form>
+                                        @endif
+                                    </td>
+                                @endif
                             </tr>
                         @endforeach
 

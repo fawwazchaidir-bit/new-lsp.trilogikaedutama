@@ -109,9 +109,9 @@ class DataSertifikasiController extends Controller
         $oldStatus = $data->status;
         $data->update(['status' => $validated['status']]);
 
-        // Kirim ke web utama saat status berubah menjadi "diterima".
+        // Kirim ke web utama saat status berubah menjadi "diterima", hanya bila integrasinya dinyalakan.
         $terkirim = null;
-        if ($data->status === 'diterima' && $oldStatus !== 'diterima') {
+        if (config('services.web_utama.enabled') && $data->status === 'diterima' && $oldStatus !== 'diterima') {
             $terkirim = $webUtama->kirim($data);
         }
 
@@ -124,6 +124,8 @@ class DataSertifikasiController extends Controller
 
     public function kirimUlang(DataSertifikasi $dataSertifikasi, WebUtamaPesertaService $webUtama)
     {
+        abort_unless(config('services.web_utama.enabled'), 404);
+
         $kembali = redirect()->route('data-sertifikasi.index');
 
         if ($dataSertifikasi->status !== 'diterima') {
