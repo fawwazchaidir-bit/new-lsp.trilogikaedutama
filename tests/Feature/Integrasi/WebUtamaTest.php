@@ -124,6 +124,16 @@ it('tidak mengirim data yang akan ditolak, dan tidak mengubah jenis kelamin diam
     'alamat kosong' => [['alamat' => null], 'alamat'],
 ]);
 
+it('menjelaskan penolakan karena bentrok dengan peserta yang sudah ada di web utama', function (string $isian) {
+    Http::fake(['web-utama.test/*' => Http::response(['errors' => [$isian => ['CONTOH']]], 422)]);
+    $pendaftaran = pendaftaranContoh();
+
+    ubahStatus($this, $pendaftaran, 'diterima')->assertJson(['terkirim' => false]);
+
+    expect($pendaftaran->fresh()->kirim_pesan)
+        ->toBe("Berbeda dengan peserta di web utama (isian: {$isian}). Samakan datanya, lalu Kirim ulang.");
+})->with(['nik', 'nama']);
+
 it('tidak mengubah updated_at pendaftaran saat mencatat hasil kirim', function () {
     Http::fake(['web-utama.test/*' => Http::response(['peserta_id' => 1], 200)]);
     $pendaftaran = pendaftaranContoh('diterima');

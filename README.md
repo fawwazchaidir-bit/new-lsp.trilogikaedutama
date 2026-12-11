@@ -9,7 +9,7 @@
 
 ## Konfigurasi
 
-Peserta yang diterima dikirim ke web utama (untuk sertifikat di sana) hanya bila `WEB_UTAMA_INTEGRASI=true`; bawaannya mati. Jangan dinyalakan sebelum syarat di [docs/DEPLOY.md](docs/DEPLOY.md) terpenuhi: web utama saat ini masih menimpa data peserta yang sudah ada.
+Peserta yang diterima dikirim ke web utama (untuk sertifikat di sana) hanya bila `WEB_UTAMA_INTEGRASI=true`; bawaannya mati. Jangan dinyalakan sebelum syarat di [docs/DEPLOY.md](docs/DEPLOY.md) terpenuhi.
 
 ## About Laravel
 

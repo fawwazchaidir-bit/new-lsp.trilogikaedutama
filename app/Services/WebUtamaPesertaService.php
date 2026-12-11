@@ -15,8 +15,9 @@ use Illuminate\Support\Facades\Validator;
  * Mati secara bawaan (config services.web_utama.enabled); dinyalakan lewat WEB_UTAMA_INTEGRASI
  * sesuai docs/DEPLOY.md. Perilaku di bawah berlaku bila menyala.
  *
- * LSP adalah sumber kebenaran data APL dan kode skema. Bentuk kirimannya adalah kontrak
- * bersama (lihat tests/Fixtures/apl-peserta-CONTOH.json, file yang sama ada di web utama).
+ * Web utama pemilik data peserta yang sudah ada di sana: kiriman hanya melengkapi isian kosong,
+ * dan ditolak bila tampaknya milik orang lain. Bentuk kirimannya adalah kontrak bersama (lihat
+ * tests/Fixtures/apl-peserta-CONTOH.json, file yang sama ada di web utama).
  * Hasil tiap kiriman dicatat di pendaftaran supaya admin bisa melihat dan mengirim ulang.
  * Isi data peserta dan isi respons tidak pernah ditulis ke log.
  */
@@ -87,6 +88,8 @@ class WebUtamaPesertaService
             $isian = array_keys((array) $response->json('errors'));
             $pesan = match (true) {
                 $response->status() === 401 => 'API key ditolak web utama.',
+                // Web utama menolak karena bentrok dengan peserta yang sudah ada di sana.
+                $response->status() === 422 && array_intersect($isian, ['nik', 'nama']) !== [] => 'Berbeda dengan peserta di web utama (isian: '.implode(', ', $isian).'). Samakan datanya, lalu Kirim ulang.',
                 $isian !== [] => 'Ditolak web utama pada isian: '.implode(', ', $isian).'.',
                 default => 'Web utama menjawab dengan kesalahan.',
             };

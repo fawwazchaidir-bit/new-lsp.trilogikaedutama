@@ -42,10 +42,17 @@ Sertifikat peserta LSP diterbitkan di web utama, jadi peserta yang diterima diki
 (keputusan pemilik 11 Desember 2026). Kirimannya dijaga sakelar `WEB_UTAMA_INTEGRASI` yang mati
 secara bawaan.
 
-> **Jangan dinyalakan dulu.** Web utama (versi 11 Desember 2026) masih menimpa data peserta yang
-> sudah ada, termasuk nama pada sertifikat yang sudah terbit. Ini terjadi lewat "Kirim ulang" maupun
-> otomatis saat pendaftaran disetujui lagi, dan juga bila email sama tetapi NIK berbeda. Nyalakan
-> setelah web utama memuat perlindungannya.
+> **Syarat:** web utama sudah memuat aturan "hanya mengisi yang kosong" (branch
+> `perbaikan/apl-hanya-isi-kosong` di repo web utama). Versi sebelumnya menimpa data peserta yang
+> sudah ada, termasuk nama pada sertifikat yang sudah terbit.
+
+Yang terjadi pada tiap kiriman (otomatis saat disetujui, maupun "Kirim ulang"):
+
+- Peserta baru dibuat lengkap.
+- Peserta yang sudah ada tidak diganti; hanya kolom kosong yang diisi. Koreksi data sesudah
+  kiriman pertama dilakukan di web utama.
+- Kiriman ditolak ("Gagal") bila NIK-nya berbeda, atau namanya berbeda padahal NIK dan email
+  tidak sama-sama cocok. Samakan datanya, lalu "Kirim ulang".
 
 `PESERTA_API_KEY` dan `REDESIGN_API_URL` (nama lama) tetap **kosong**. Kode ini tidak membacanya,
 tetapi kode Fase 1 dan Fase 2 masih membacanya, termasuk bila rollback. Kosongkan di `.env` folder
@@ -53,7 +60,7 @@ yang sedang live **sebelum** disalin saat tukar folder.
 
 Urutan menyalakan:
 
-1. Deploy web utama versi yang memuat perlindungan itu. Isi `APL_API_KEY` dengan **kunci baru**
+1. Deploy web utama yang memenuhi syarat di atas. Isi `APL_API_KEY` dengan **kunci baru**
    (bukan kunci lama dan bukan kunci LMS), jalankan `php artisan migrate --force`, pastikan
    `php artisan migrate:status | grep add_kode_skema` berstatus Ran, lalu `config:cache`.
    Dokumen deploy web utama belum memuat integrasi ini. Folder web utama memuat folder LSP dan LMS,
@@ -78,7 +85,8 @@ Urutan menyalakan:
 6. Pendaftaran yang diterima selama integrasi mati: klik "Kirim ulang".
 
 Label **"Belum dikirim" tidak berarti belum pernah dikirim**: kiriman Januari 2026 tidak tercatat di
-kolom itu. Jangan klik "Kirim ulang" untuk peserta tersebut.
+kolom itu. Mengirim ulang mereka tidak mengganti data. Jenis kelamin mereka yang terlanjur tercatat
+keliru di web utama dibetulkan di sana.
 
 Untuk mematikan lagi: `WEB_UTAMA_INTEGRASI=false`, lalu `config:cache`.
 ## Periksa setelah deploy
