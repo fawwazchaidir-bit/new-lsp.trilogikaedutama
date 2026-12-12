@@ -132,8 +132,11 @@ class Apl02ReviewController extends Controller
             ->with('success', 'Review APL-02 berhasil disimpan.');
     }
 
-    public function pdf(Asesmen $asesmen)
+    public function pdf(Request $request, Asesmen $asesmen)
     {
+        // Nama dan tanda tangan asesor tampil kecuali diminta tidak: ?blok_admin=0
+        $tampilkanAdmin = $request->boolean('blok_admin', true);
+
         $asesmen->load([
             'user.userData',
             'asesor.userData',
@@ -142,9 +145,9 @@ class Apl02ReviewController extends Controller
         ]);
 
         $signatureData = Signatures::dataUri($asesmen->user?->userData?->signature_path);
-        $asesorSignatureData = Signatures::dataUri($asesmen->asesor?->userData?->signature_path);
+        $asesorSignatureData = $tampilkanAdmin ? Signatures::dataUri($asesmen->asesor?->userData?->signature_path) : null;
 
-        $pdf = \Barryvdh\DomPDF\Facade\Pdf::loadView('asesmen.admin.pdf', compact('asesmen', 'signatureData', 'asesorSignatureData'));
+        $pdf = \Barryvdh\DomPDF\Facade\Pdf::loadView('asesmen.admin.pdf', compact('asesmen', 'signatureData', 'asesorSignatureData', 'tampilkanAdmin'));
         $namaFile = 'APL-02 ' . ($asesmen->user->nama ?? $asesmen->user->name ?? 'User') . '.pdf';
 
         // dompdf 3 menolak "/" dan "\" (juga karakter kontrol) pada nama file.

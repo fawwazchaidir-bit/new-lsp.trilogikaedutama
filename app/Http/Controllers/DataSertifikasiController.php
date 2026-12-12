@@ -47,7 +47,10 @@ class DataSertifikasiController extends Controller
             ->orderBy('data_sertifikasis.created_at', 'desc')
             ->get();
 
-        return view('dataSertifikasi.index', compact('datas'));
+        // PDF APL-01 mencetak tanda tangan admin penyetuju; ingatkan admin yang belum menyimpannya.
+        $belumAdaTandaTangan = Signatures::disk(auth()->user()->userData?->signature_path) === null;
+
+        return view('dataSertifikasi.index', compact('datas', 'belumAdaTandaTangan'));
     }
 
     /**
@@ -107,7 +110,12 @@ class DataSertifikasiController extends Controller
 
         $data = DataSertifikasi::findOrFail($validated['id']);
         $oldStatus = $data->status;
-        $data->update(['status' => $validated['status']]);
+        $persetujuan = match (true) {
+            $validated['status'] !== 'diterima' => DataSertifikasi::TANPA_PERSETUJUAN,
+            $oldStatus !== 'diterima' => ['diterima_oleh' => auth()->id(), 'diterima_at' => now()],
+            default => [], // disimpan "diterima" lagi: penyetuju pertama dipertahankan
+        };
+        $data->update(['status' => $validated['status']] + $persetujuan);
 
         // Kirim ke web utama saat status berubah menjadi "diterima", hanya bila integrasinya dinyalakan.
         $terkirim = null;
@@ -137,8 +145,11 @@ class DataSertifikasiController extends Controller
             : $kembali->with('error', 'Belum terkirim: '.$dataSertifikasi->kirim_pesan);
     }
 
-    public function downloadPdf($id)
+    public function downloadPdf(Request $request, $id)
     {
+        // Blok Admin (nama, tanda tangan, tanggal) tampil kecuali diminta tidak: ?blok_admin=0
+        $tampilkanAdmin = $request->boolean('blok_admin', true);
+
         $dataSertif = DataSertifikasi::findOrFail($id);
         $schema = Schema::with('unitKompetensis')->findOrFail($dataSertif->schema_id);
         $dataKerja = DataPekerjaan::where('user_id', $dataSertif->user_id)->first();
@@ -179,15 +190,21 @@ class DataSertifikasiController extends Controller
             ];
         }
 
-        // Get admin user with role admin
-        $adminUser = User::role('admin')->first() ?? User::role('super-admin')->first();
-        $adminName = $adminUser->name ?? 'Admin LSP';
-
         // Get timestamps for signing dates
         $createdAt = $user->created_at ? $user->created_at->isoFormat('DD MMMM YYYY') : date('d F Y');
-        $updatedAt = $dataSertif->updated_at ? $dataSertif->updated_at->isoFormat('DD MMMM YYYY') : date('d F Y');
 
-        $pdf = Pdf::loadView('dataSertifikasi.pdf', compact(['schema', 'user', 'dataSertif', 'dataKerja', 'buktiDocs', 'adminName', 'signatureData', 'createdAt', 'updatedAt']))
+        // Nama dan tanda tangan admin yang MENYETUJUI, bukan yang sedang mengunduh.
+        $namaAdmin = $ttdAdmin = $tanggalAdmin = null;
+        if ($tampilkanAdmin) {
+            // Hanya pendaftaran yang berstatus diterima punya penyetuju (kode lama bisa meninggalkan sisanya).
+            $penyetuju = $dataSertif->status === 'diterima' ? $dataSertif->penyetuju : null;
+            $namaAdmin = ($penyetuju?->userData?->nama ?: $penyetuju?->name) ?: '-';
+            $ttdAdmin = Signatures::dataUri($penyetuju?->userData?->signature_path);
+            $waktu = $dataSertif->diterima_at ?? $dataSertif->updated_at;
+            $tanggalAdmin = $waktu ? $waktu->isoFormat('DD MMMM YYYY') : '-';
+        }
+
+        $pdf = Pdf::loadView('dataSertifikasi.pdf', compact(['schema', 'user', 'dataSertif', 'dataKerja', 'buktiDocs', 'signatureData', 'createdAt', 'tampilkanAdmin', 'namaAdmin', 'ttdAdmin', 'tanggalAdmin']))
             ->setPaper('a4', 'portrait');
 
         // dompdf 3 menolak "/" dan "\" (juga karakter kontrol) pada nama file.

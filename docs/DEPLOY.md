@@ -198,7 +198,7 @@ ls -A $OLD | sort > /tmp/root-lama.txt; ls -A $NEW | sort > /tmp/root-baru.txt; 
 comm -23 /tmp/pub-lama.txt /tmp/pub-baru.txt | grep -v '/error_log$'
 ```
 
-Salin yang hanya ada di folder lama, lalu siapkan symlink dan `.env`:
+Salin yang hanya ada di folder lama, lalu siapkan symlink dan `.env`. **Kecuali** `front/assets/images/ttd-ariska.png`: sengaja dihapus (Paket 13) dan tidak boleh disalin; sesudah rilis, alamatnya harus menjawab 404.
 
 ```bash
 cp -a ~/public_html/lsp.trilogikaedutama.id/.well-known ~/lsp-baru/

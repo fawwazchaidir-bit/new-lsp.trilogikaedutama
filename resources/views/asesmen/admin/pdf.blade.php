@@ -205,17 +205,19 @@
             <th colspan="3" class="bg-light-orange text-left" style="text-align: left; padding: 8px;">Ditinjau oleh Asesor:</th>
         </tr>
         <tr>
-            <td style="width: 33%">
-                Nama Asesor/Admin:<br>
-                <span class="font-bold">
-                    @if($asesmen->asesor)
-                        {{ $asesmen->asesor->userData->nama ?? $asesmen->asesor->nama ?? $asesmen->asesor->name ?? 'N/A' }}
-                    @else
-                        Ariska Hanum Pramesti, S.Si.
-                    @endif
-                </span>
-            </td>
-            <td style="width: 33%">
+            @if ($tampilkanAdmin)
+                <td style="width: 33%">
+                    Nama Asesor/Admin:<br>
+                    <span class="font-bold">
+                        @if($asesmen->asesor)
+                            {{ $asesmen->asesor->userData->nama ?? $asesmen->asesor->nama ?? $asesmen->asesor->name ?? 'N/A' }}
+                        @else
+                            -
+                        @endif
+                    </span>
+                </td>
+            @endif
+            <td @if ($tampilkanAdmin) style="width: 33%" @else colspan="3" @endif>
                 Rekomendasi:<br>
                 @if($asesmen->hasil_asesmen === 'kompeten')
                 Asesmen dapat dilanjutkan / <del>tidak dapat dilanjutkan</del>
@@ -224,21 +226,24 @@
                 @else
                 Asesmen dapat dilanjutkan / tidak dapat dilanjutkan
                 @endif
+                @if (! $tampilkanAdmin)
+                    <br>Tanggal:
+                    {{ $asesmen->tgl_asesor_setuju ? \Carbon\Carbon::parse($asesmen->tgl_asesor_setuju)->format('d F Y') : '-' }}
+                @endif
             </td>
-            <td style="width: 34%">
-                Tanda Tangan dan Tanggal:<br>
-                <div class="signature-box">
-                    @if($asesmen->tgl_asesor_setuju)
-                        @if($asesmen->asesor && !empty($asesorSignatureData))
+            @if ($tampilkanAdmin)
+                <td style="width: 34%">
+                    Tanda Tangan dan Tanggal:<br>
+                    <div class="signature-box">
+                        {{-- Hanya tanda tangan asesor yang benar-benar me-review; bila tidak ada, dikosongkan. --}}
+                        @if($asesmen->tgl_asesor_setuju && $asesmen->asesor && ! empty($asesorSignatureData))
                             <img src="{{ $asesorSignatureData }}" style="max-height: 50px; max-width: 150px;">
-                        @else
-                            <img src="{{ public_path('front/assets/images/ttd-ariska.png') }}" style="max-height: 50px; max-width: 150px;">
                         @endif
-                    @endif
-                </div>
-                Tanggal:
-                {{ $asesmen->tgl_asesor_setuju ? \Carbon\Carbon::parse($asesmen->tgl_asesor_setuju)->format('d F Y') : '-' }}
-            </td>
+                    </div>
+                    Tanggal:
+                    {{ $asesmen->tgl_asesor_setuju ? \Carbon\Carbon::parse($asesmen->tgl_asesor_setuju)->format('d F Y') : '-' }}
+                </td>
+            @endif
         </tr>
     </table>
 

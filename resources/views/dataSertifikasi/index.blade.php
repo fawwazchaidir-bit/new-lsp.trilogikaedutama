@@ -26,6 +26,14 @@
         </div>
     @endif
 
+    @if ($belumAdaTandaTangan)
+        <div class="alert alert-warning">
+            Anda belum menyimpan tanda tangan. Pendaftaran yang Anda setujui akan dicetak dengan kotak tanda
+            tangan kosong di PDF APL-01.
+            <a href="{{ route('admin.profile.edit') }}" class="alert-link">Simpan tanda tangan di menu Profil</a>.
+        </div>
+    @endif
+
     <div class="card">
         <div class="card-header">
             <h4 class="card-title">Daftar Data Sertifikasi</h4>
@@ -87,10 +95,21 @@
                                             class="bi bi-eye"></i></a>
                                     @endif --}}
                                     {{-- <a href="#" class="btn icon btn-primary"><i class="bi bi-eye"></i></a> --}}
-                                    <a href="{{ route('sertifikasi.pdf', $data->data_id) }}"
-                                        class="btn icon btn-info {{ $data->status == 'diterima' ? '' : 'disabled' }}"
-                                        target="_blank">
-                                        <i class="bi bi-file-earmark-pdf"></i></a>
+                                    <div class="btn-group">
+                                        {{-- strategy fixed: menu tidak terpotong oleh .table-responsive --}}
+                                        <button type="button" class="btn icon btn-info dropdown-toggle"
+                                            data-bs-toggle="dropdown" data-bs-popper-config='{"strategy":"fixed"}'
+                                            aria-expanded="false" title="Unduh PDF APL-01"
+                                            @disabled($data->status != 'diterima')>
+                                            <i class="bi bi-file-earmark-pdf"></i>
+                                        </button>
+                                        <ul class="dropdown-menu">
+                                            <li><a class="dropdown-item" target="_blank"
+                                                    href="{{ route('sertifikasi.pdf', $data->data_id) }}">Dengan blok admin</a></li>
+                                            <li><a class="dropdown-item" target="_blank"
+                                                    href="{{ route('sertifikasi.pdf', [$data->data_id, 'blok_admin' => 0]) }}">Tanpa blok admin</a></li>
+                                        </ul>
+                                    </div>
                                     <a href="" class="btn icon btn-danger" onclick="deletePost('{{ $data->id }}')"><i
                                             class="bi bi-trash"></i></a>
                                 </td>
