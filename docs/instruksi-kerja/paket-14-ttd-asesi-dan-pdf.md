@@ -4,24 +4,27 @@ Tanggal: 13 Desember 2026. Dasar kode: `main` `b068f4aa`.
 
 > Rahasia internal. Bagikan hanya ke developer yang mengerjakannya.
 
-Paket 14 memperbaiki masalah lama yang ditemukan saat Paket 13 dikerjakan. Ukuran: kecil, satu branch, tanpa migrasi.
+Paket 14 memperbaiki masalah lama yang ditemukan saat Paket 13 dikerjakan. Ukuran: sedang, satu branch, satu migrasi kecil.
 
 ## Ringkasan
 
 | No | Masalah | Tingkat |
 | --- | --- | --- |
 | A | PDF APL-02 memuat tanda tangan asesi walaupun APL-02 belum dikirim | Tinggi |
-| B | Bila admin atau asesor menyimpan formulir APL-02 peserta, tanggal persetujuan asesi ikut terisi | Tinggi |
+| B | Bila admin atau asesor menyimpan formulir APL-02 peserta, peserta langsung tercatat setuju | Tinggi |
 | C | Kolom "Tidak Ada" di PDF APL-01 tampil `?`, dan tidak ditandai untuk dokumen yang tercatat tetapi filenya belum diunggah | Sedang |
 | D | Tanggal tanda tangan di PDF berbahasa Inggris (mis. "13 December 2026") | Rendah |
 
 A dan B menyangkut keabsahan dokumen: PDF bisa menyatakan peserta setuju, padahal peserta belum menyetujui apa pun.
 
-### Yang perlu diputuskan pemilik
+### Keputusan pemilik (13 Desember 2026)
 
-**Bolehkah admin atau asesor mengisi APL-02 atas nama peserta?** Pemilik belum menjawab. Instruksi ini memakai **ASUMSI: tidak boleh**, staf hanya bisa melihat. Alasannya, APL-02 adalah asesmen mandiri peserta, dan tidak ada tautan di menu admin yang membuka formulir ini (staf hanya bisa masuk dengan mengetik alamatnya).
+1. Admin dan asesor **boleh** mengisi APL-02 untuk peserta.
+2. Persetujuan peserta punya **dua cara**, dipilih staf per peserta:
+   - **Konfirmasi peserta**: isian staf menjadi draf. Peserta login, memeriksa, lalu mengirim. Baru setelah itu peserta tercatat setuju.
+   - **Persetujuan di kertas**: staf menyatakan peserta sudah menandatangani berkas fisik. Review bisa langsung berjalan, dan nama staf yang menyatakannya dicatat.
 
-Konfirmasikan asumsi ini ke pemilik sebelum mengerjakan bagian B. Bagian A, C, dan D tidak bergantung pada jawabannya.
+Prinsip yang tidak boleh dilanggar: `tgl_asesi_setuju` hanya diisi oleh peserta yang bersangkutan, dan gambar tanda tangan peserta hanya tercetak bila ia sendiri yang mengirim.
 
 ## A. Tanda tangan asesi hanya bila APL-02 sudah dikirim
 
@@ -30,27 +33,70 @@ File: `resources/views/asesmen/admin/pdf.blade.php`, tabel "Signatures" (baris 1
 Sekarang gambar tanda tangan tampil bila `$signatureData` tidak kosong (baris 195). Isinya diambil dari tanda tangan APL-01, jadi selalu ada walaupun APL-02 belum disentuh. Tanggalnya tampil `-`, tetapi tanda tangannya tercetak.
 
 - Tampilkan gambar hanya bila `$asesmen->tgl_asesi_setuju` terisi **dan** `$signatureData` tidak kosong. Polanya sama dengan blok asesor di tabel berikutnya.
-- Nama asesi tetap tampil. Kotak tanda tangan dibiarkan kosong, tanpa teks pengganti.
+- Persetujuan di kertas (bagian B): **jangan** cetak gambar tanda tangan. Tulis "Ditandatangani pada berkas fisik" di kotaknya, dan pakai tanggal tanda tangan di kertas.
+- Belum ada persetujuan: kotak kosong dan tanggal `-`.
+- Nama asesi selalu tampil.
 
 PDF APL-01 tidak perlu diubah: tanda tangan pemohon di sana sudah dibatasi status `diterima`.
 
-## B. Hanya peserta yang bisa menyetujui APL-02
+## B. Staf boleh mengisi, peserta tetap yang menyetujui
 
-File: `app/Livewire/Asesmen/AsesmenForm.php`.
+Sekarang `AsesmenForm::simpan()` (baris 48) bisa dipakai staf dan selalu mengisi `tgl_asesi_setuju` dengan `now()` (baris 92), siapa pun yang menyimpan.
 
-`asesmenYangBolehDiakses()` (baris 125) mengizinkan `super-admin`, `admin`, dan `asesor` membuka asesmen siapa pun. `simpan()` (baris 48) memakai pemeriksaan yang sama, lalu selalu mengisi `tgl_asesi_setuju` dengan `now()` (baris 92), siapa pun yang menyimpan.
+### B1. Migrasi dan model
 
-1. Di awal `simpan()`, setelah `asesmenYangBolehDiakses()`, tolak bila `$asesmen->user_id` bukan pengguna yang login: `abort_unless(..., 403, 'APL-02 hanya bisa diisi oleh peserta yang bersangkutan.')`. Pemeriksaan di server ini wajib; menyembunyikan tombol saja tidak cukup.
-2. Staf tetap bisa **membuka** formulir. `tests/Feature/Security/PeranTest.php` baris 54 mengujinya dan harus tetap lulus.
-3. Kirim ke view penanda bahwa pengguna hanya melihat, dihitung di `render()` dari pemilik asesmen. Jangan dijadikan properti publik yang bisa diubah dari browser.
-4. Di `resources/views/livewire/asesmen/asesmen-form.blade.php`:
-   - nonaktifkan pilihan K/BK dan isian bukti (baris 109, 115, 121) bila terkunci **atau** hanya melihat;
-   - sembunyikan tombol "Simpan & Kirim APL-02" (baris 137) bagi staf;
-   - tampilkan keterangan singkat: "Anda melihat APL-02 milik peserta. Hanya peserta yang bisa mengisi dan mengirimnya."
+Tabel `asesmens`, hanya menambah kolom nullable:
 
-Data lama: tidak ada catatan siapa yang dulu menyimpan, jadi tanggal persetujuan yang sudah ada **tidak bisa** dipastikan berasal dari peserta. Jangan mengubahnya lewat migrasi atau query. Bila ada asesmen yang diragukan, pemilik yang memutuskan.
+| Kolom | Isi |
+| --- | --- |
+| `kertas_tanggal` (date) | Tanggal peserta menandatangani berkas fisik. Terisi = persetujuan di kertas |
+| `kertas_dicatat_oleh` (FK `users`, `nullOnDelete`) | Staf yang menyatakannya |
+| `kertas_dicatat_at` (timestamp) | Kapan dinyatakan |
 
-Bila pemilik menjawab staf **boleh** mengisi, jangan lanjutkan langkah di atas. Kembalikan ke pemilik untuk menentukan alurnya, karena `Apl02ReviewController::review` (baris 113) menolak review selama `tgl_asesi_setuju` kosong.
+Di model `Asesmen`: cast kolom tanggal, relasi `pencatatKertas()`, method `sudahDisetujuiAsesi()` (benar bila `tgl_asesi_setuju` **atau** `kertas_tanggal` terisi), dan query scope dengan aturan yang sama. Semua tempat di B4 memakai keduanya; jangan menulis ulang syaratnya di banyak tempat.
+
+Jangan mengubah data lama. Tidak ada catatan siapa yang dulu menyimpan, jadi `tgl_asesi_setuju` yang sudah ada dibiarkan.
+
+### B2. Tiga tindakan simpan di `app/Livewire/Asesmen/AsesmenForm.php`
+
+Buat tiga method terpisah yang memakai bersama validasi, pemeriksaan KUK, transaksi, dan kunci baris yang sekarang ada di `simpan()`. Peran ditentukan **di server** dengan membandingkan `user_id` asesmen dan pengguna yang login, bukan dari nilai kiriman browser.
+
+| Method | Yang boleh | Akibat |
+| --- | --- | --- |
+| `simpan` | Hanya peserta pemilik | Seperti sekarang: `tgl_asesi_setuju = now()`. Ketiga kolom `kertas_*` dikosongkan, karena persetujuan langsung menggantikannya |
+| `simpanDraf` | Hanya staf (`super-admin`, `admin`, `asesor`) yang bukan pemilik | Jawaban tersimpan. Bila ada jawaban atau bukti yang **berubah**, semua persetujuan sebelumnya dikosongkan. Bila tidak ada yang berubah, persetujuan dibiarkan |
+| `simpanKertas` | Sama dengan `simpanDraf` | Jawaban tersimpan, ketiga kolom `kertas_*` diisi, `tgl_asesi_setuju` dikosongkan |
+
+- Peran yang salah memanggil method: `abort(403)`.
+- `simpanKertas` mewajibkan tanggal tanda tangan (tanggal sah, tidak setelah hari ini) dan centang pernyataan "Peserta sudah menandatangani APL-02 pada berkas fisik".
+- `simpanKertas` ditolak dengan pesan jelas bila peserta sudah mengirim sendiri dan staf tidak mengubah jawaban apa pun. Persetujuan langsung dari peserta lebih kuat dan tidak boleh hilang tanpa alasan.
+- Asesmen yang sudah di-review asesor tetap terkunci untuk semua tindakan.
+- Untuk mengetahui ada perubahan, pakai hasil `updateOrCreate` (`wasRecentlyCreated` atau `wasChanged()`), bukan membandingkan kiriman browser.
+
+### B3. Tampilan formulir `resources/views/livewire/asesmen/asesmen-form.blade.php`
+
+- Staf: keterangan "Anda mengisi APL-02 milik {nama peserta}", tombol **Simpan draf untuk peserta**, dan bagian **Persetujuan di kertas** (tanggal, pernyataan, tombol simpan). Tombol "Simpan & Kirim APL-02" (baris 137) tidak tampil.
+- Peserta yang jawabannya sudah terisi tetapi belum ada persetujuan: keterangan "Formulir ini sudah diisikan petugas. Periksa setiap jawaban, ubah bila perlu, lalu kirim." Tombolnya tetap "Simpan & Kirim APL-02".
+- Bila persetujuan di kertas sudah dicatat, peserta melihat keterangan dan tanggalnya, dan masih bisa mengirim sendiri selama belum di-review.
+
+### B4. Semua tempat yang membaca persetujuan
+
+| File | Baris | Perubahan |
+| --- | --- | --- |
+| `app/Http/Controllers/Apl02ReviewController.php` | 46–54 | Filter "Sudah Submit" dan "Belum Submit" memakai scope. Syarat "atau" harus dikelompokkan, supaya tidak merusak filter pencarian dan hasil |
+| `app/Http/Controllers/Apl02ReviewController.php` | 113 | Review diizinkan bila `sudahDisetujuiAsesi()` |
+| `resources/views/asesmen/admin/index.blade.php` | 92–97 | Tiga keadaan: "Sudah Submit", "Persetujuan di kertas" beserta tanggalnya, "Belum Submit" |
+| `resources/views/asesmen/admin/show.blade.php` | 34, 124–130 | Sama, ditambah nama staf yang menyatakan. Baris 126 memanggil `->format()` pada `tgl_asesi_setuju`, yang kosong untuk persetujuan di kertas, jadi akan error 500 bila tidak disesuaikan |
+| `resources/views/asesmen/admin/pdf.blade.php` | 188–199 | Lihat bagian A |
+
+### B5. Jalan masuk untuk staf
+
+Data `asesmens` sekarang hanya dibuat saat **peserta** membuka menu APL-02 (`DashboardController::apl02Peserta`, baris 47). Untuk peserta yang belum pernah login, staf tidak punya formulir untuk diisi. Tautan staf ke formulir juga belum ada.
+
+1. Halaman detail review (`asesmen/admin/show.blade.php`): tombol **Isi APL-02** ke `route('asesmen.apl02', ...)`, hanya bila belum di-review.
+2. Halaman daftar review (`asesmen/admin/index.blade.php`): bagian "Peserta diterima yang belum punya APL-02", berisi pendaftaran berstatus `diterima` yang belum punya asesmen untuk skema yang sama, dengan tombol **Isi APL-02**.
+3. Tombol itu mengirim `POST` ke rute baru di grup `role:super-admin|admin|asesor` (`routes/web.php` baris 122–136), berdasarkan ID pendaftaran. Server memeriksa statusnya masih `diterima`, memakai `firstOrCreate` dengan kunci dan nilai bawaan yang sama seperti `DashboardController`, lalu membuka formulirnya.
+4. Asesor tidak punya akses ke menu Data Sertifikasi dan itu tidak berubah. Di daftar ini cukup tampilkan nama peserta dan skema, tanpa NIK atau data diri lain.
 
 ## C. Kolom "Tidak Ada" di PDF APL-01
 
@@ -100,7 +146,7 @@ Dokumen yang filenya ada tetapi belum diperiksa admin (`pending`) tetap tanpa ta
 
 1. Ambil `main` terbaru, buat branch `perbaikan/paket-14-ttd-asesi`.
 2. Siapkan `.env` uji dari `.env.example` dengan `APP_ENV=testing`; jangan memakai `.env` server.
-3. Jalankan `php artisan test` sebelum mengubah apa pun (saat ini 195 test lulus).
+3. Kerjakan berurutan: B1, B2, B4 dan A, B3, B5, lalu C dan D. Jalankan `php artisan test` sebelum mengubah apa pun (saat ini 195 test lulus).
 4. Tanpa force push, setiap perubahan perilaku disertai feature test, tanpa rahasia atau data peserta asli di diff, test, atau deskripsi PR.
 
 ## Test wajib
@@ -109,30 +155,38 @@ Pakai pola `htmlPdf()` di `tests/Feature/Apl/PdfBlokAdminTest.php` untuk memerik
 
 | No | Skenario | Hasil yang diharapkan |
 | --- | --- | --- |
-| 1 | PDF APL-02, peserta punya tanda tangan, `tgl_asesi_setuju` kosong | Gambar tanda tangan asesi tidak ada, tanggal `-`, nama asesi tetap tampil |
+| 1 | PDF APL-02, peserta punya tanda tangan, belum ada persetujuan | Gambar tanda tangan asesi tidak ada, tanggal `-`, nama asesi tetap tampil |
 | 2 | PDF APL-02 setelah peserta mengirim | Gambar tanda tangan dan tanggal asesi tampil |
-| 3 | `admin`, `asesor`, dan `super-admin` memanggil `simpan` pada asesmen peserta | 403; `tgl_asesi_setuju`, status, dan detail KUK tidak berubah |
-| 4 | Ketiga peran itu membuka formulir APL-02 peserta | 200; tanpa tombol "Simpan & Kirim APL-02"; pilihan dan isian nonaktif |
-| 5 | Peserta menyimpan APL-02 miliknya | Tetap berhasil dan mengisi `tgl_asesi_setuju` |
-| 6 | PDF APL-01, dokumen tanpa baris | Kotak "Tidak Ada" tercentang; HTML tidak memuat `✓` |
-| 7 | PDF APL-01, baris ada tetapi `path` kosong | Status `pending`: hanya "Tidak Ada" tercentang. Status `memenuhi_syarat` atau `tidak_memenuhi_syarat`: kolom keputusan itu yang tercentang, bukan "Tidak Ada" |
-| 8 | PDF APL-01, file ada dengan status `pending`, `memenuhi_syarat`, dan `tidak_memenuhi_syarat` | Kotak "Tidak Ada" tidak tercentang; kolom lain sesuai status |
-| 9 | Tanggal bulan Desember, Maret, dan Januari di PDF APL-01 dan APL-02, dengan dan tanpa blok admin | "Desember", "Maret", "Januari"; tidak ada nama bulan Inggris |
-| 10 | Tanggal kosong | `-`, bukan tanggal hari ini |
+| 3 | PDF APL-02 dengan persetujuan di kertas | Tanpa gambar tanda tangan asesi; memuat "Ditandatangani pada berkas fisik" dan tanggal kertas |
+| 4 | Staf memanggil `simpan`; peserta memanggil `simpanDraf` atau `simpanKertas`; peserta lain memanggil ketiganya | 403, tidak ada data yang berubah |
+| 5 | Staf (`admin`, `asesor`, `super-admin`) menyimpan draf | Jawaban tersimpan, `tgl_asesi_setuju` tetap kosong, review ditolak |
+| 6 | Peserta membuka draf dari staf lalu mengirim | Keterangan tampil, `tgl_asesi_setuju` terisi, review diizinkan |
+| 7 | Staf menyimpan draf setelah peserta setuju | Ada jawaban berubah: persetujuan dikosongkan. Tidak ada yang berubah: persetujuan tetap |
+| 8 | Persetujuan di kertas | Tanpa tanggal, tanpa pernyataan, atau tanggal besok: ditolak. Lengkap: kolom `kertas_*` terisi dengan staf yang login, `tgl_asesi_setuju` kosong, review diizinkan, halaman daftar dan detail 200 |
+| 9 | Persetujuan di kertas setelah peserta mengirim sendiri, tanpa perubahan jawaban | Ditolak, `tgl_asesi_setuju` tetap |
+| 10 | Peserta mengirim setelah persetujuan di kertas | `tgl_asesi_setuju` terisi, kolom `kertas_*` kosong |
+| 11 | Ketiga tindakan simpan setelah asesor me-review | Ditolak, data tidak berubah |
+| 12 | Filter "Sudah Submit" dan "Belum Submit", digabung dengan pencarian nama | Persetujuan di kertas masuk "Sudah Submit"; peserta yang tidak cocok dengan pencarian tidak muncul |
+| 13 | Staf membuka APL-02 untuk peserta diterima yang belum punya asesmen | Satu asesmen dibuat; diulang tidak menambah baris. Pendaftaran yang belum diterima ditolak. Peserta yang memanggil rute ini mendapat 403 |
+| 14 | PDF APL-01, dokumen tanpa baris | Kotak "Tidak Ada" tercentang; HTML tidak memuat `✓` |
+| 15 | PDF APL-01, baris ada tetapi `path` kosong | Status `pending`: hanya "Tidak Ada" tercentang. Status `memenuhi_syarat` atau `tidak_memenuhi_syarat`: kolom keputusan itu yang tercentang, bukan "Tidak Ada" |
+| 16 | PDF APL-01, file ada dengan status `pending`, `memenuhi_syarat`, dan `tidak_memenuhi_syarat` | Kotak "Tidak Ada" tidak tercentang; kolom lain sesuai status |
+| 17 | Tanggal bulan Desember, Maret, dan Januari di PDF APL-01 dan APL-02, dengan dan tanpa blok admin | "Desember", "Maret", "Januari"; tidak ada nama bulan Inggris |
+| 18 | Tanggal kosong | `-`, bukan tanggal hari ini |
 
 Test lama yang perlu disesuaikan: `tests/Feature/Apl/PdfBlokAdminTest.php` baris 120, 121, 140, 144, dan 211 mengharapkan nama bulan Inggris (`February`, `March`, `January`). Ganti nama bulannya saja, jangan melemahkan pemeriksaannya.
 
 Kriteria selesai:
 
-- [ ] 10 test di atas lulus, seluruh suite lulus, CI GitHub di PR hijau.
-- [ ] Uji manual dengan data CONTOH: buka PDF APL-01 dan APL-02 hasil unduhan, pastikan kotak centang tercetak (bukan `?`) dan tanggal berbahasa Indonesia. Test HTML tidak bisa membuktikan bentuk huruf di PDF.
+- [ ] 18 test di atas lulus, seluruh suite lulus, CI GitHub di PR hijau.
+- [ ] Uji manual dengan data CONTOH: jalankan kedua cara persetujuan dari awal sampai review, lalu buka PDF APL-01 dan APL-02 hasil unduhan, pastikan kotak centang tercetak (bukan `?`) dan tanggal berbahasa Indonesia. Test HTML tidak bisa membuktikan bentuk huruf di PDF.
 
 ## Di luar lingkup
 
-Jangan dikerjakan di paket ini, cukup dicatat: peserta bisa mengirim APL-02 walaupun sebagian KUK belum dijawab, karena KUK kosong dilewati tanpa peringatan (`AsesmenForm::simpan` baris 80–87).
+Jangan dikerjakan di paket ini, cukup dicatat: peserta bisa mengirim APL-02 walaupun sebagian KUK belum dijawab, karena KUK kosong dilewati tanpa peringatan (`AsesmenForm::simpan` baris 80–87). Hal yang sama berlaku untuk isian staf.
 
 ## Serah terima dan deploy
 
-- Push branch setelah pemilik setuju, tulis draf PR di `.pr-drafts/paket-14.md` (folder utama LSP, tidak ikut Git), termasuk jawaban pemilik soal bagian B. **Jangan membuka PR dan jangan merge**: dilakukan dari sesi audit.
-- Deploy bersama atau sesudah Paket 13. Tidak ada migrasi dan tidak ada perubahan `.env`.
+- Push branch setelah pemilik setuju, tulis draf PR di `.pr-drafts/paket-14.md` (folder utama LSP, tidak ikut Git). **Jangan membuka PR dan jangan merge**: dilakukan dari sesi audit.
+- Deploy bersama atau sesudah Paket 13. Uji migrasi B1 dulu di salinan database MySQL. Tidak ada perubahan `.env`.
 - Setelah deploy: unduh satu PDF APL-02 yang belum dikirim peserta; kotak tanda tangan asesi harus kosong.
