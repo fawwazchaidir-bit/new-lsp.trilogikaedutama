@@ -417,78 +417,33 @@
                 </td>
             </tr>
             
-            <tr>
-                <td rowspan="3" width="60%" style="vertical-align: baseline"><b>Catatan :</b></td>
-                <td colspan="2"><b>Admin</b></td>
-            </tr>
-            <tr>
-                <td>Nama</td>
-                {{-- <td><b>{{ $adminName ?? '-' }}</b></td> --}}
-                <td style="font-size: 9pt;"><b>Ariska Hanum Pramesti, S.Si.</b></td>
-            </tr>
-            <tr>
-                <td>Tanda Tangan/ Tanggal</td>
-                <td height="60px" style="text-align: center">
-                    <img src="{{ public_path('front/assets/images/ttd-ariska.png') }}" style="height:50px;">
-                <br>
-                    <a style="font-size: 10px; ">{{ $updatedAt ?? '-' }}</a>
-                </td>
-            </tr>
+            @if ($tampilkanAdmin)
+                <tr>
+                    <td rowspan="3" width="60%" style="vertical-align: baseline"><b>Catatan :</b></td>
+                    <td colspan="2"><b>Admin</b></td>
+                </tr>
+                <tr>
+                    <td>Nama</td>
+                    <td style="font-size: 9pt;"><b>{{ $namaAdmin }}</b></td>
+                </tr>
+                <tr>
+                    <td>Tanda Tangan/ Tanggal</td>
+                    <td height="60px" style="text-align: center">
+                        @if (! empty($ttdAdmin))
+                            <img src="{{ $ttdAdmin }}" style="height:50px;">
+                        @endif
+                        <br>
+                        <a style="font-size: 10px;">{{ $tanggalAdmin }}</a>
+                    </td>
+                </tr>
+            @else
+                <tr>
+                    <td colspan="3" height="80px" style="vertical-align: baseline"><b>Catatan :</b></td>
+                </tr>
+            @endif
             
         </table>
     </div>
-    {{-- <div class="page-break"></div>
-    <div class="flex-container">
-        <div class="bg-image"></div>
-        </table>
-        <table class="table-border">
-            <tr>
-                <td rowspan="3" width="50%" style="vertical-align: baseline"><b>Rekomendasi (diisi oleh LSP):</b>
-                    Berdasarkan ketentuan persyaratan dasar, maka pemohon:
-                    @if ($dataSertif->status == 'diterima')
-                        <b>Diterima / <del>Tidak diterima</del></b>
-                    @else
-                        <b><del>Diterima</del> / Tidak Diterima</b>
-                    @endif
-                    sebagai peserta sertifikasi
-                </td>
-                <td colspan="2"><b>Pemohon / Kandidat</b></td>
-            </tr>
-            <tr>
-                <td width="20%">Nama</td>
-                <td width="30%" style="font-size: 12px;"><b>{{ $user->nama ?? '-' }}</b></td>
-
-            </tr>
-            <tr>
-                <td>Tanda Tangan</td>
-                <td height="60px">
-                    @if ($dataSertif->status == 'diterima' && !empty($signatureData))
-                        <img src="{{ $signatureData }}" style="height:50px;">
-                    @endif
-                    <br>
-                    <a style="font-size: 10px;" >{{ $createdAt ?? '-' }}</a>
-                </td>
-            </tr>
-            
-            <tr>
-                <td rowspan="3" width="60%" style="vertical-align: baseline"><b>Catatan :</b></td>
-                <td colspan="2"><b>Admin</b></td>
-            </tr>
-            <tr>
-                <td>Nama</td>
-               
-                <td style="font-size: 12px;"><b>Ariska Hanum Pramesti, S.Si.</b></td>
-            </tr>
-            <tr>
-                <td>Tanda Tangan</td>
-                <td height="60px">
-                <br>
-                    <a style="font-size: 10px; ">{{ $updatedAt ?? '-' }}</a>
-                </td>
-            </tr>
-            
-        </table>
-    </div> --}}
 </body>
 
 </html>

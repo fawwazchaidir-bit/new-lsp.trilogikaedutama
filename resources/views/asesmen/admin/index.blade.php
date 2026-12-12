@@ -109,9 +109,20 @@
                                     <a href="{{ route('admin.apl02.show', $asesmen) }}" class="btn btn-sm btn-primary">
                                         Review
                                     </a>
-                                    <a href="{{ route('admin.apl02.pdf', $asesmen) }}" class="btn btn-sm btn-info ms-1" target="_blank">
-                                        <i class="bi bi-file-earmark-pdf"></i>
-                                    </a>
+                                    <div class="btn-group ms-1">
+                                        {{-- strategy fixed: menu tidak terpotong oleh .table-responsive --}}
+                                        <button type="button" class="btn btn-sm btn-info dropdown-toggle"
+                                            data-bs-toggle="dropdown" data-bs-popper-config='{"strategy":"fixed"}'
+                                            aria-expanded="false" title="Unduh PDF APL-02">
+                                            <i class="bi bi-file-earmark-pdf"></i>
+                                        </button>
+                                        <ul class="dropdown-menu">
+                                            <li><a class="dropdown-item" target="_blank"
+                                                    href="{{ route('admin.apl02.pdf', $asesmen) }}">Dengan blok admin</a></li>
+                                            <li><a class="dropdown-item" target="_blank"
+                                                    href="{{ route('admin.apl02.pdf', [$asesmen, 'blok_admin' => 0]) }}">Tanpa blok admin</a></li>
+                                        </ul>
+                                    </div>
 
                                 </td>
                             </tr>

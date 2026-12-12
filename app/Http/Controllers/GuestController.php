@@ -126,7 +126,7 @@ class GuestController extends Controller
 
             DataPekerjaan::updateOrCreate(['user_id' => $userId], $request->pekerjaan());
 
-            DataSertifikasi::where('user_id', $userId)->update(['status' => 'daftar']);
+            DataSertifikasi::where('user_id', $userId)->update(['status' => 'daftar'] + DataSertifikasi::TANPA_PERSETUJUAN);
 
             if ($request->filled('schema_id')) {
                 DataSertifikasi::updateOrCreate(
@@ -134,7 +134,7 @@ class GuestController extends Controller
                     [
                         'status' => 'daftar',
                         'tujuan' => $request->input('tujuan_assessment') ?? 'Sertifikasi',
-                    ]
+                    ] + DataSertifikasi::TANPA_PERSETUJUAN
                 );
             }
         });
@@ -253,7 +253,7 @@ class GuestController extends Controller
             // Pendaftaran yang "tidak diterima" diajukan ulang di baris yang sama.
             DataSertifikasi::updateOrCreate(
                 ['user_id' => auth()->id(), 'schema_id' => $schema->id],
-                ['tujuan' => $validated['tujuan'], 'status' => 'daftar']
+                ['tujuan' => $validated['tujuan'], 'status' => 'daftar'] + DataSertifikasi::TANPA_PERSETUJUAN
             );
 
             return true;
