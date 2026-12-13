@@ -43,6 +43,10 @@ class AsesmenForm extends Component
     #[Locked]
     public $isLockedByAsesor = false;
 
+    /** Sidik isi dan persetujuan yang tampil di halaman ini; lihat sidikDari(). */
+    #[Locked]
+    public $sidik = '';
+
     public function mount($asesmen_id)
     {
         $asesmen = $this->asesmenYangBolehDiakses((int) $asesmen_id);
@@ -51,6 +55,7 @@ class AsesmenForm extends Component
         $this->schema_id = $asesmen->schema_id;
         $this->isLockedByAsesor = ! is_null($asesmen->tgl_asesor_setuju);
         $this->kertasTanggal = $asesmen->kertas_tanggal?->format('Y-m-d') ?? '';
+        $this->sidik = $this->sidikDari($asesmen);
 
         // Load existing selections
         foreach ($asesmen->detailKuks as $detail) {
@@ -68,15 +73,6 @@ class AsesmenForm extends Component
         $this->periksaIsian($asesmen);
 
         $berhasil = $this->simpanTerkunci(function (Asesmen $asesmen) {
-            // Jawaban yang disimpan petugas sesudah halaman ini dibuka tidak tampil di layar peserta,
-            // jadi belum ia periksa dan tidak boleh ikut disetujui.
-            $belumDilihat = $asesmen->detailKuks()->whereNotNull('status_kompeten')
-                ->whereNotIn('kriteria_unjuk_kerja_id', array_keys(array_filter($this->pilihanKuk)))
-                ->exists();
-            if ($belumDilihat) {
-                return 'Ada jawaban dari petugas yang belum tampil di halaman ini. Muat ulang halaman, periksa, lalu kirim.';
-            }
-
             $this->simpanJawaban($asesmen);
             // Rekomendasi diisi asesor saat review, bukan oleh peserta.
             $asesmen->update(['status' => 'berjalan', 'tgl_asesi_setuju' => now()] + Asesmen::TANPA_KERTAS);
@@ -208,6 +204,30 @@ class AsesmenForm extends Component
     }
 
     /**
+     * Jawaban, bukti, dan persetujuan sebagaimana tersimpan. Disimpan saat halaman dibuka; bila sudah
+     * berbeda saat menyimpan, halaman itu usang: peserta tidak boleh menyetujui yang belum ia lihat, dan
+     * petugas tidak boleh menimpa jawaban atau persetujuan yang baru.
+     */
+    private function sidikDari(Asesmen $asesmen): string
+    {
+        $jawaban = $asesmen->detailKuks
+            ->sortBy('kriteria_unjuk_kerja_id')
+            ->map(fn (AsesmenDetailKuk $detail) => [
+                (int) $detail->kriteria_unjuk_kerja_id,
+                (string) $detail->status_kompeten,
+                (string) $detail->bukti_pendukung,
+            ])
+            ->values()
+            ->all();
+        $persetujuan = array_map(
+            fn (string $kolom) => (string) $asesmen->getRawOriginal($kolom),
+            ['tgl_asesi_setuju', 'kertas_tanggal', 'kertas_dicatat_oleh', 'kertas_dicatat_at']
+        );
+
+        return hash('sha256', json_encode([$jawaban, $persetujuan]));
+    }
+
+    /**
      * Jalankan penyimpanan dengan baris asesmen terkunci. $kerja boleh mengembalikan pesan penolakan.
      *
      * @param  Closure(Asesmen): ?string  $kerja
@@ -224,7 +244,18 @@ class AsesmenForm extends Component
                 return 'APL-02 sudah ditinjau asesor dan tidak dapat diubah lagi.';
             }
 
-            return $kerja($asesmen);
+            if (! hash_equals($this->sidik, $this->sidikDari($asesmen->load('detailKuks')))) {
+                return 'Isian atau persetujuan APL-02 ini sudah berubah sejak halaman dibuka. Salin dulu isian yang belum tersimpan, muat ulang halaman, periksa, lalu simpan lagi.';
+            }
+
+            $penolakan = $kerja($asesmen);
+            if ($penolakan === null) {
+                // Halaman ini kini menampilkan yang baru tersimpan, jadi boleh menyimpan lagi. refresh() wajib:
+                // format tanggal MySQL (kertas_tanggal) berbeda dari nilai yang masih menempel di model.
+                $this->sidik = $this->sidikDari($asesmen->refresh()->load('detailKuks'));
+            }
+
+            return $penolakan;
         });
 
         if ($penolakan !== null) {

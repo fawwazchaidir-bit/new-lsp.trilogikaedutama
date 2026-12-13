@@ -383,3 +383,124 @@ it('13. staf membuka APL-02 untuk peserta diterima yang belum punya asesmen', fu
     $this->get('/admin/apl-02/'.Asesmen::sole()->id)->assertOk()->assertSee(route('asesmen.apl02', Asesmen::sole()->id), false);
     $this->actingAs($user)->post("/admin/apl-02/isi/{$diterima->id}")->assertForbidden();
 });
+
+// Halaman usang: isi formulir atau persetujuannya berubah sesudah halaman dibuka.
+
+it('halaman petugas yang usang tidak bisa menimpa kiriman peserta', function (string $tindakan) {
+    [$user, $asesmen, $kuk] = asesiSiap();
+    $staf = petugas('admin', 'Admin CONTOH');
+    isiJawaban(formApl02($staf, $asesmen), $kuk)->call('simpanDraf');
+    // Halaman petugas kedua dibuka lalu dibiarkan; sementara itu peserta mengubah dan mengirim.
+    $tabStaf = formApl02($staf, $asesmen);
+    isiJawaban(formApl02($user, $asesmen), $kuk, 'BK')->call('simpan')->assertHasNoErrors();
+    $sebelum = keadaan($asesmen);
+
+    $this->actingAs($staf);
+    $tabStaf->set('kertasTanggal', now()->toDateString())->set('kertasPernyataan', true)
+        ->call($tindakan)
+        ->assertHasErrors('simpan')->assertDispatched('toast-error')->assertNotDispatched('toast-success')
+        // Ditolak lagi selama halaman belum dimuat ulang.
+        ->call($tindakan)->assertHasErrors('simpan');
+
+    expect(keadaan($asesmen))->toBe($sebelum)
+        ->and($sebelum['setuju'])->not->toBeNull()
+        ->and($sebelum['jawaban'])->toBe(['BK', 'BK']);
+})->with(['simpanDraf', 'simpanKertas']);
+
+it('bukti yang berubah tanpa perubahan K/BK juga membuat halaman usang', function (string $tindakan) {
+    $this->travelTo('2026-03-07 09:00:00'); // waktu persetujuan sama, jadi hanya bukti yang berbeda
+    [$user, $asesmen, $kuk] = asesiSiap();
+    isiJawaban(formApl02($user, $asesmen), $kuk)->call('simpan');
+    $staf = petugas('admin', 'Admin CONTOH');
+    $tabStaf = formApl02($staf, $asesmen);
+    formApl02($user, $asesmen)->set("buktiKuk.{$kuk[0]}", 'Bukti peserta CONTOH')->call('simpan')->assertHasNoErrors();
+
+    $this->actingAs($staf);
+    $tabStaf->set('kertasTanggal', '2026-03-07')->set('kertasPernyataan', true)
+        ->call($tindakan)->assertHasErrors('simpan');
+
+    expect(AsesmenDetailKuk::where('kriteria_unjuk_kerja_id', $kuk[0])->value('bukti_pendukung'))->toBe('Bukti peserta CONTOH')
+        ->and(keadaan($asesmen)['setuju'])->toBe('2026-03-07 09:00:00');
+})->with(['simpanDraf', 'simpanKertas']);
+
+it('persetujuan kertas yang dicatat petugas lain juga membuat halaman usang', function () {
+    [, $asesmen, $kuk] = asesiSiap();
+    $satu = petugas('admin', 'Admin Satu CONTOH');
+    $dua = petugas('asesor', 'Asesor Dua CONTOH');
+    isiJawaban(formApl02($satu, $asesmen), $kuk)->call('simpanDraf');
+    $tabSatu = formApl02($satu, $asesmen);
+    formApl02($dua, $asesmen)->set('kertasTanggal', now()->toDateString())->set('kertasPernyataan', true)
+        ->call('simpanKertas')->assertHasNoErrors();
+    $sebelum = keadaan($asesmen);
+
+    $this->actingAs($satu);
+    $tabSatu->set("pilihanKuk.{$kuk[0]}", 'BK')->call('simpanDraf')->assertHasErrors('simpan');
+
+    expect(keadaan($asesmen))->toBe($sebelum)->and($sebelum['oleh'])->toBe($dua->id);
+});
+
+it('pilihan K/BK yang berubah saja sudah membuat halaman usang', function () {
+    [, $asesmen, $kuk] = asesiSiap();
+    $satu = petugas('admin', 'Admin Satu CONTOH');
+    isiJawaban(formApl02($satu, $asesmen), $kuk)->call('simpanDraf');
+    $tabSatu = formApl02($satu, $asesmen);
+    // Tanpa persetujuan dan tanpa bukti: hanya pilihan yang berbeda.
+    formApl02(petugas('asesor', 'Asesor Dua CONTOH'), $asesmen)
+        ->set("pilihanKuk.{$kuk[0]}", 'BK')->call('simpanDraf')->assertHasNoErrors();
+
+    $this->actingAs($satu);
+    $tabSatu->call('simpanDraf')->assertHasErrors('simpan');
+
+    expect(keadaan($asesmen)['jawaban'])->toBe(['BK', 'K']);
+});
+
+it('kiriman peserta tanpa perubahan jawaban juga membuat halaman petugas usang', function () {
+    [$user, $asesmen, $kuk] = asesiSiap();
+    $staf = petugas('admin', 'Admin CONTOH');
+    isiJawaban(formApl02($staf, $asesmen), $kuk)->call('simpanDraf');
+    $tabStaf = formApl02($staf, $asesmen);
+    // Peserta menyetujui apa adanya: satu-satunya yang berubah adalah persetujuannya.
+    formApl02($user, $asesmen)->call('simpan')->assertHasNoErrors();
+    $sebelum = keadaan($asesmen);
+
+    $this->actingAs($staf);
+    $tabStaf->set("pilihanKuk.{$kuk[0]}", 'BK')->call('simpanDraf')->assertHasErrors('simpan');
+
+    expect(keadaan($asesmen))->toBe($sebelum)->and($sebelum['setuju'])->not->toBeNull();
+});
+
+it('peserta tidak bisa mengirim dari halaman lama bila petugas mengubah jawaban atau bukti', function (string $isian, string $nilai) {
+    [$user, $asesmen, $kuk] = asesiSiap();
+    $staf = petugas('admin', 'Admin CONTOH');
+    isiJawaban(formApl02($staf, $asesmen), $kuk)->call('simpanDraf');
+    $tabPeserta = formApl02($user, $asesmen);
+    formApl02($staf, $asesmen)->set("{$isian}.{$kuk[0]}", $nilai)->call('simpanDraf')->assertHasNoErrors();
+
+    $this->actingAs($user);
+    $tabPeserta->call('simpan')->assertHasErrors('simpan');
+
+    expect(keadaan($asesmen)['setuju'])->toBeNull();
+})->with([
+    'pilihan diubah' => ['pilihanKuk', 'BK'],
+    'bukti diubah' => ['buktiKuk', 'Bukti petugas CONTOH'],
+]);
+
+it('menyimpan berturut-turut dari halaman yang sama tetap bisa', function () {
+    [$user, $asesmen, $kuk] = asesiSiap();
+
+    isiJawaban(formApl02(petugas('admin', 'Admin CONTOH'), $asesmen), $kuk)
+        ->call('simpanDraf')->assertHasNoErrors()
+        ->set("pilihanKuk.{$kuk[0]}", 'BK')->call('simpanDraf')->assertHasNoErrors()
+        ->set('kertasTanggal', now()->toDateString())->set('kertasPernyataan', true)
+        ->call('simpanKertas')->assertHasNoErrors()
+        ->set('kertasPernyataan', true)->call('simpanKertas')->assertHasNoErrors()
+        ->set("buktiKuk.{$kuk[1]}", 'Bukti CONTOH')->call('simpanDraf')->assertHasNoErrors()
+        ->call('simpanDraf')->assertHasNoErrors();
+
+    formApl02($user, $asesmen)
+        ->call('simpan')->assertHasNoErrors()
+        ->set("pilihanKuk.{$kuk[1]}", 'BK')->call('simpan')->assertHasNoErrors()->assertDispatched('toast-success');
+
+    expect(keadaan($asesmen)['jawaban'])->toBe(['BK', 'BK'])
+        ->and(keadaan($asesmen)['setuju'])->not->toBeNull();
+});

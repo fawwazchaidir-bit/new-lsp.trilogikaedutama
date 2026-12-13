@@ -37,7 +37,7 @@ it('menolak perubahan asesmen_id dan status kunci dari browser', function (strin
     $asesmen = asesmenUntuk($user, skemaBerKuk());
 
     Livewire::actingAs($user)->test(AsesmenForm::class, ['asesmen_id' => $asesmen->id])->set($properti, 999);
-})->with(['asesmen_id', 'schema_id', 'isLockedByAsesor'])->throws(CannotUpdateLockedPropertyException::class);
+})->with(['asesmen_id', 'schema_id', 'isLockedByAsesor', 'sidik'])->throws(CannotUpdateLockedPropertyException::class);
 
 it('tidak menyimpan APL-02 yang dikunci asesor setelah halaman terbuka', function () {
     $user = peserta();
