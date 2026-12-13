@@ -4,7 +4,7 @@ Tanggal: 13 Desember 2026. Dasar kode: `main` `354c8698`.
 
 > Rahasia internal. Bagikan hanya ke developer yang mengerjakannya.
 
-Permintaan pemilik: berkas yang diunggah peserta harus **langsung tersimpan**, lalu peserta cukup menekan satu tombol **kirim** di akhir. Ukuran: sedang, satu branch, tanpa migrasi.
+Permintaan pemilik: berkas yang diunggah peserta harus **langsung tersimpan**, lalu peserta cukup menekan satu tombol **kirim** di akhir. Batas ukuran tiap berkas naik dari 1 MB menjadi **2 MB** (keputusan pemilik 13 Desember 2026). Ukuran: sedang, satu branch, tanpa migrasi.
 
 ## Masalah sekarang
 
@@ -87,12 +87,38 @@ Semua berbahasa Indonesia dan menyebut label dokumen. Jangan menampilkan "file.2
 
 | Keadaan | Pesan |
 | --- | --- |
-| Lebih dari 1 MB | "Copy KTP belum tersimpan: ukuran berkas 1,5 MB, maksimal 1 MB." |
+| Lebih dari 2 MB | "Copy KTP belum tersimpan: ukuran berkas 2,7 MB, maksimal 2 MB." |
 | Format salah, termasuk HEIC dari iPhone | "Copy KTP belum tersimpan: gunakan PDF, JPG, atau PNG." |
 | Batas server terlampaui (413 atau `UPLOAD_ERR_INI_SIZE`) | Sama dengan pesan ukuran |
 | Sesi berakhir (401 atau 419) | "Sesi Anda berakhir. Muat ulang halaman, lalu masuk lagi. Dokumen yang sudah tersimpan tidak hilang." |
 | Terlalu sering (429) | "Terlalu banyak unggahan. Tunggu satu menit, lalu coba lagi." |
 | Jaringan putus atau 500 | "Copy KTP belum tersimpan karena gangguan. Coba lagi." |
+
+## E. Batas ukuran 2 MB
+
+Batas ditulis di **satu tempat**: konstanta di `app/Models/BuktiPersyaratan.php`. `ATURAN_FILE` (baris 21, menjadi `max:2048`), `KETERANGAN_FILE` (baris 23), pemeriksaan di browser, dan pesan bagian D semuanya mengambil dari sana.
+
+Teks yang masih menulis "1MB" langsung dan harus ikut mengambil dari konstanta:
+
+| File | Baris |
+| --- | --- |
+| `resources/views/dataSertifikasi/create-manual.blade.php` (input manual admin) | 348, 358, 368, 378, 388 |
+| `resources/views/guest/apl_01/index.blade.php` | 452 |
+
+`guest/berkas.blade.php` dan `guest/berkas_edit.blade.php` juga menulis "1 MB", tetapi keduanya tidak dipakai lagi dan dibersihkan di Paket 10. Batas gambar di modul lain (mis. FB Ads) tidak berubah.
+
+### Batas kiriman di server
+
+Pengaturan bawaan PHP adalah `upload_max_filesize` 2 MB dan `post_max_size` 8 MB. Sudah dicoba: lima berkas 1,9 MB dalam **satu** kiriman ditolak dengan error 413 oleh middleware `ValidatePostSize`, sebelum controller dijalankan.
+
+- Unggahan otomatis (bagian A) tidak terkena, karena mengirim satu berkas per permintaan.
+- **Input manual admin** (`apl.manual.store`) dan formulir tanpa JavaScript masih mengirim lima berkas sekaligus, jadi terkena. Di input manual, seluruh isian admin ikut hilang.
+
+Yang dikerjakan:
+
+1. Nilai yang dibutuhkan di server: `upload_max_filesize` minimal 3 MB dan `post_max_size` minimal 12 MB. Batas berkas server sengaja lebih besar dari 2 MB, supaya penolakan ditangani aplikasi dengan pesan yang jelas. Tulis di `docs/DEPLOY.md`.
+2. Di halaman input manual admin, jumlahkan ukuran berkas yang dipilih sebelum dikirim. Bila satu berkas melebihi 2 MB, tampilkan pesan dan jangan kirim, supaya isian lain tidak hilang.
+3. Tangani 413 untuk kedua formulir dengan halaman atau pesan berbahasa Indonesia, bukan halaman error bawaan.
 
 ## Persiapan dan aturan kerja
 
@@ -106,7 +132,7 @@ Semua berbahasa Indonesia dan menyebut label dokumen. Jangan menampilkan "file.2
 | No | Skenario | Hasil yang diharapkan |
 | --- | --- | --- |
 | 1 | Unggah satu dokumen sah ke rute baru | 200, satu baris `pending`, berkas ada di disk `private` dengan nama acak; balasan tanpa `path` |
-| 2 | Berkas 1025 KB, dan berkas bukan PDF/JPG/PNG yang dinamai `.pdf` | 422, pesan menyebut label dokumen; dokumen lama tetap ada |
+| 2 | Berkas 2049 KB, dan berkas bukan PDF/JPG/PNG yang dinamai `.pdf` | 422, pesan menyebut label dokumen; dokumen lama tetap ada |
 | 3 | `{jenis}` di luar daftar, termasuk percobaan `..` | 404, tidak ada berkas atau baris |
 | 4 | Belum login | Ditolak, tidak ada berkas |
 | 5 | Mengirim `user_id` peserta lain | Tersimpan atas nama yang login; data peserta lain tidak berubah |
@@ -117,12 +143,15 @@ Semua berbahasa Indonesia dan menyebut label dokumen. Jangan menampilkan "file.2
 | 10 | Kirim akhir dengan lima dokumen | Pesan berhasil; halaman APL-01 menampilkan (5/5) |
 | 11 | Formulir tanpa JavaScript: empat berkas benar dan satu terlalu besar | Empat tersimpan, satu dilaporkan dengan nama dokumennya |
 | 12 | Halaman untuk peserta baru dan peserta yang sudah punya dokumen | Keduanya 200 dengan view yang sama, status tiap dokumen benar |
+| 13 | Berkas tepat 2048 KB dan berkas 1,5 MB | Tersimpan, lewat unggahan otomatis maupun input manual admin |
+| 14 | Halaman bukti persyaratan, ringkasan APL-01, dan input manual admin | Menampilkan "2 MB"; tidak ada lagi "1 MB" atau "1MB" |
+| 15 | Kiriman melebihi batas server (`PostTooLargeException`) | 413 dengan pesan berbahasa Indonesia |
 
 Test lama yang disesuaikan: `tests/Feature/Apl/Apl01Test.php` baris 150–168. Baris 163 mengharapkan dua baris karena jenis tanpa berkas dibuatkan baris kosong; sekarang menjadi satu. Pemeriksaan nama acak dan penghapusan berkas lama tetap dipertahankan.
 
 Kriteria selesai:
 
-- [ ] 12 test di atas lulus, seluruh suite lulus, CI GitHub di PR hijau.
+- [ ] 15 test di atas lulus, seluruh suite lulus, CI GitHub di PR hijau.
 - [ ] Uji di browser dengan berkas CONTOH, di layar ponsel dan komputer: pilih lima berkas berturut-turut tanpa menunggu, satu di antaranya terlalu besar. Empat harus tersimpan, satu gagal dengan alasan. Muat ulang halaman; status harus sama.
 - [ ] Uji jaringan diputus saat mengunggah: tampil gagal, bukan "Tersimpan", dan "Coba lagi" berhasil.
 - [ ] Uji dengan JavaScript dimatikan.
@@ -131,11 +160,11 @@ Kriteria selesai:
 
 Cukup dicatat, jangan dikerjakan:
 
-- Batas 1 MB tidak diubah. Foto dari kamera ponsel umumnya lebih besar, jadi ini kemungkinan penyebab penolakan paling sering. Menaikkan batas adalah keputusan pemilik dan bergantung pada `upload_max_filesize` serta `post_max_size` di server.
+- Foto dari kamera ponsel sering masih lebih besar dari 2 MB. Mengecilkan gambar otomatis di browser tidak diminta di paket ini.
 - Peserta masih bisa mengganti dokumen setelah pendaftarannya diterima.
 
 ## Serah terima dan deploy
 
 - Push branch setelah pemilik setuju, tulis draf PR di `.pr-drafts/paket-15.md` (folder utama LSP, tidak ikut Git). **Jangan membuka PR dan jangan merge**: dilakukan dari sesi audit.
-- Tidak ada migrasi dan tidak ada perubahan `.env`. Sebelum deploy, catat nilai `upload_max_filesize` dan `post_max_size` di server; keduanya harus lebih besar dari 1 MB.
-- Setelah deploy: dengan akun uji, unggah satu berkas, muat ulang halaman, dan pastikan masih tersimpan.
+- Tidak ada migrasi dan tidak ada perubahan `.env`. **Sebelum** deploy, admin server menaikkan `upload_max_filesize` dan `post_max_size` sesuai bagian E (di cPanel: MultiPHP INI Editor) untuk `lsp.trilogikaedutama.id` saja, lalu memeriksa nilainya lewat web, bukan lewat terminal, karena keduanya bisa berbeda. Periksa lagi setelah tukar folder: pengaturan yang tersimpan di dalam folder aplikasi bisa tertinggal di folder lama. Jangan meninggalkan halaman `phpinfo` di server.
+- Setelah deploy: dengan akun uji, unggah satu berkas sekitar 1,9 MB, muat ulang halaman, dan pastikan masih tersimpan. Coba juga input manual admin dengan lima berkas CONTOH sekitar 1,9 MB.
