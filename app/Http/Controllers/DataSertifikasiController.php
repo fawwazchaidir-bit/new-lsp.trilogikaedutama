@@ -12,6 +12,7 @@ use App\Models\User;
 use App\Models\UserData;
 use App\Services\WebUtamaPesertaService;
 use App\Support\Signatures;
+use App\Support\TanggalIndonesia;
 use Barryvdh\DomPDF\Facade\Pdf;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
@@ -184,14 +185,17 @@ class DataSertifikasiController extends Controller
         $buktiDocs = [];
         foreach (BuktiPersyaratan::JENIS as $type => $label) {
             $doc = $documents->firstWhere('type', $type);
+            // Baris tanpa file dibuat saat peserta menyimpan formulir tanpa mengunggah. Keputusan admin
+            // tetap menang, misalnya untuk berkas fisik yang diserahkan langsung.
+            $diputuskan = in_array($doc?->status, ['memenuhi_syarat', 'tidak_memenuhi_syarat'], true);
             $buktiDocs[] = [
                 'label' => $label,
-                'status' => $doc ? $doc->status : 'tidak_ada',
+                'status' => ! $doc || (blank($doc->path) && ! $diputuskan) ? 'tidak_ada' : $doc->status,
             ];
         }
 
         // Get timestamps for signing dates
-        $createdAt = $user->created_at ? $user->created_at->isoFormat('DD MMMM YYYY') : date('d F Y');
+        $createdAt = TanggalIndonesia::panjang($user->created_at);
 
         // Nama dan tanda tangan admin yang MENYETUJUI, bukan yang sedang mengunduh.
         $namaAdmin = $ttdAdmin = $tanggalAdmin = null;
@@ -201,7 +205,7 @@ class DataSertifikasiController extends Controller
             $namaAdmin = ($penyetuju?->userData?->nama ?: $penyetuju?->name) ?: '-';
             $ttdAdmin = Signatures::dataUri($penyetuju?->userData?->signature_path);
             $waktu = $dataSertif->diterima_at ?? $dataSertif->updated_at;
-            $tanggalAdmin = $waktu ? $waktu->isoFormat('DD MMMM YYYY') : '-';
+            $tanggalAdmin = TanggalIndonesia::panjang($waktu);
         }
 
         $pdf = Pdf::loadView('dataSertifikasi.pdf', compact(['schema', 'user', 'dataSertif', 'dataKerja', 'buktiDocs', 'signatureData', 'createdAt', 'tampilkanAdmin', 'namaAdmin', 'ttdAdmin', 'tanggalAdmin']))

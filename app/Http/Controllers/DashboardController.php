@@ -44,15 +44,7 @@ class DashboardController extends Controller
         }
 
         // Cek atau buat Asesmen baru untuk peserta user ini
-        $asesmen = Asesmen::firstOrCreate(
-            [
-                'user_id' => auth()->id(),
-                'schema_id' => $diterima->first()->schema_id,
-            ],
-            [
-                'status' => 'pra-asesmen',
-            ]
-        );
+        $asesmen = Asesmen::untukPendaftaran(auth()->id(), $diterima->first()->schema_id);
 
         // Redirect ke form Livewire yang baru saja kita buat menggunakan Asesmen_id
         return redirect()->route('asesmen.apl02', ['asesmen_id' => $asesmen->id]);

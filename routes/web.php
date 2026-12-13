@@ -124,6 +124,7 @@ Route::middleware(['auth', 'role:super-admin|admin|asesor'])->group(function () 
     Route::get('/admin/apl-02', [Apl02ReviewController::class, 'index'])->name('admin.apl02.index');
     Route::get('/admin/apl-02/{asesmen}', [Apl02ReviewController::class, 'show'])->name('admin.apl02.show');
     Route::patch('/admin/apl-02/{asesmen}', [Apl02ReviewController::class, 'review'])->name('admin.apl02.review');
+    Route::post('/admin/apl-02/isi/{dataSertifikasi}', [Apl02ReviewController::class, 'isi'])->name('admin.apl02.isi');
     Route::get('/admin/apl-02/{asesmen}/pdf', [Apl02ReviewController::class, 'pdf'])->name('admin.apl02.pdf');
 
     // FR.IA.01 (Checklist Observasi)

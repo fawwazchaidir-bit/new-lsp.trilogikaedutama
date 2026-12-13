@@ -18,34 +18,6 @@ beforeEach(function () {
     Storage::fake('private');
 });
 
-/** PNG berukuran tertentu, supaya tanda tangan tiap orang bisa dibedakan. */
-function pngCONTOH(int $sisi): string
-{
-    $gambar = imagecreatetruecolor($sisi, $sisi);
-    ob_start();
-    imagepng($gambar);
-
-    return ob_get_clean();
-}
-
-function dataUriPng(int $sisi): string
-{
-    return 'data:image/png;base64,'.base64_encode(pngCONTOH($sisi));
-}
-
-/** Admin atau asesor dengan nama profil dan (opsional) tanda tangan tersimpan. */
-function petugas(string $peran, string $nama, ?int $sisiTtd = null): User
-{
-    $user = peserta($peran);
-    UserData::create([
-        'user_id' => $user->id,
-        'nama' => $nama,
-        'signature_path' => $sisiTtd ? Signatures::store(pngCONTOH($sisiTtd)) : null,
-    ]);
-
-    return $user;
-}
-
 function pendaftaranApl01(): DataSertifikasi
 {
     $user = peserta();
@@ -59,33 +31,6 @@ function setujui($test, User $admin, DataSertifikasi $pendaftaran, string $statu
     return $test->actingAs($admin)
         ->patchJson('/admin/update_status_sertifikasi', ['id' => $pendaftaran->id, 'status' => $status])
         ->assertOk();
-}
-
-/** Unduh PDF lalu kembalikan HTML yang dirender dari data yang dikirim controller. */
-function htmlPdf($test, string $template, string $url): string
-{
-    $data = [];
-    View::composer($template, function ($view) use (&$data) {
-        $data = $view->getData();
-    });
-
-    $test->get($url)->assertOk();
-
-    return view($template, $data)->render();
-}
-
-function apl01($test, User $pengunduh, DataSertifikasi $pendaftaran, string $query = ''): string
-{
-    $test->actingAs($pengunduh);
-
-    return htmlPdf($test, 'dataSertifikasi.pdf', "/admin/downloadPdf/{$pendaftaran->id}{$query}");
-}
-
-function apl02($test, User $pengunduh, Asesmen $asesmen, string $query = ''): string
-{
-    $test->actingAs($pengunduh);
-
-    return htmlPdf($test, 'asesmen.admin.pdf', "/admin/apl-02/{$asesmen->id}/pdf{$query}");
 }
 
 /** Asesmen yang sudah ditinjau. Pesertanya sengaja tanpa tanda tangan. */
@@ -117,8 +62,8 @@ it('1. APL-01 memuat nama dan tanda tangan admin yang menyetujui, bukan yang men
         ->toContain('<b>Admin</b>', 'Admin Penyetuju CONTOH', dataUriPng(5))
         ->not->toContain('Admin Pengunduh CONTOH')
         ->not->toContain(dataUriPng(7));
-    expect(substr_count($html, '03 February 2026'))->toBe(1)
-        ->and(strpos($html, '03 February 2026'))->toBeGreaterThan(strpos($html, '<b>Admin</b>'));
+    expect(substr_count($html, '03 Februari 2026'))->toBe(1)
+        ->and(strpos($html, '03 Februari 2026'))->toBeGreaterThan(strpos($html, '<b>Admin</b>'));
 });
 
 it('2. blok_admin=0 menghilangkan blok Admin di APL-01, baris Catatan tetap ada', function () {
@@ -137,11 +82,11 @@ it('3. blok_admin=0 di APL-02 menghilangkan nama dan tanda tangan asesor, rekome
     $asesor = petugas('asesor', 'Asesor CONTOH', 9);
     $asesmen = asesmenDitinjau($asesor);
 
-    expect(apl02($this, $asesor, $asesmen))->toContain('Asesor CONTOH', dataUriPng(9), 'Rekomendasi:', '05 March 2026');
+    expect(apl02($this, $asesor, $asesmen))->toContain('Asesor CONTOH', dataUriPng(9), 'Rekomendasi:', '05 Maret 2026');
 
     $tanpa = apl02($this, $asesor, $asesmen, '?blok_admin=0');
     expect($tanpa)
-        ->toContain('Asesmen dapat dilanjutkan', '05 March 2026')
+        ->toContain('Asesmen dapat dilanjutkan', '05 Maret 2026')
         ->not->toContain('Asesor CONTOH')
         ->not->toContain(dataUriPng(9))
         ->not->toContain('Nama Asesor/Admin')
@@ -208,7 +153,7 @@ it('8. persetujuan lama tanpa penyetuju menampilkan "-" tanpa tanda tangan', fun
     $html = apl01($this, $admin, $pendaftaran);
 
     expect(preg_match('/<td>Nama<\/td>\s*<td style="font-size: 9pt;"><b>-<\/b><\/td>/', $html))->toBe(1)
-        ->and($html)->toContain('04 January 2026')
+        ->and($html)->toContain('04 Januari 2026')
         ->not->toContain('Admin CONTOH')
         ->not->toContain(dataUriPng(5));
 });

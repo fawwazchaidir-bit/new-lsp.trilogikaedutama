@@ -14,35 +14,6 @@ use Livewire\Livewire;
 
 // Seluruh data di file ini rekaan (CONTOH).
 
-/** Skema dengan satu unit, satu elemen, dua KUK. */
-function skemaBerKuk(string $judul = 'Skema CONTOH'): Schema
-{
-    $skema = skema($judul);
-    $elemen = $skema->unitKompetensis()
-        ->create(['kode' => 'U-1', 'judul' => 'Unit CONTOH', 'jenis_standar' => 'SKKNI'])
-        ->elemenKompetensis()
-        ->create(['judul' => 'Elemen CONTOH']);
-    $elemen->kriteriaUnjukKerjas()->create(['pernyataan' => 'KUK satu']);
-    $elemen->kriteriaUnjukKerjas()->create(['pernyataan' => 'KUK dua']);
-
-    return $skema;
-}
-
-/** @return array<int, int> */
-function kukDari(Schema $skema): array
-{
-    return KriteriaUnjukKerja::whereHas('elemenKompetensi.unitKompetensi', fn ($q) => $q->where('schema_id', $skema->id))
-        ->pluck('id')
-        ->all();
-}
-
-function asesmenUntuk(User $user, Schema $skema, string $status = 'diterima'): Asesmen
-{
-    DataSertifikasi::create(['user_id' => $user->id, 'schema_id' => $skema->id, 'tujuan' => 'Sertifikasi', 'status' => $status]);
-
-    return Asesmen::create(['user_id' => $user->id, 'schema_id' => $skema->id]);
-}
-
 it('menyimpan APL-02 milik sendiri', function () {
     $user = peserta();
     $skema = skemaBerKuk();

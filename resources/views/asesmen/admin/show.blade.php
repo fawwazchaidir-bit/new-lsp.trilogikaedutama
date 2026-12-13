@@ -31,7 +31,7 @@
         $pesertaNama = $asesmen->user->userData->nama ?? $asesmen->user->name ?? '-';
         $judulSkema = $asesmen->schema->judul ?? $asesmen->schema->nama_skema ?? '-';
         $kodeSkema = $asesmen->schema->nomor ?? $asesmen->schema->kode_skema ?? null;
-        $isSubmitted = !is_null($asesmen->tgl_asesi_setuju);
+        $isSubmitted = $asesmen->sudahDisetujuiAsesi();
     @endphp
 
     <div class="d-flex justify-content-between align-items-center mb-3">
@@ -46,6 +46,11 @@
             <a href="{{ route('admin.fr-ia-03.create', $asesmen->id) }}" class="btn btn-info text-white me-2">
                 <i class="bi bi-patch-question"></i> Isi FR.IA.03
             </a>
+            @if (! $asesmen->tgl_asesor_setuju)
+                <a href="{{ route('asesmen.apl02', $asesmen->id) }}" class="btn btn-outline-primary me-2">
+                    <i class="bi bi-pencil-square"></i> Isi APL-02
+                </a>
+            @endif
             <a href="{{ route('admin.apl02.index') }}" class="btn btn-secondary">Kembali</a>
         </div>
     </div>
@@ -121,9 +126,15 @@
             <div class="row">
                 <div class="col-md-4 mb-2">
                     <small class="text-muted d-block">Submit Asesi</small>
-                    @if($isSubmitted)
+                    @if($asesmen->tgl_asesi_setuju)
                         <span class="badge bg-success">Sudah Submit</span>
                         <div><small>{{ $asesmen->tgl_asesi_setuju->format('d M Y H:i') }}</small></div>
+                    @elseif($asesmen->kertas_tanggal)
+                        <span class="badge bg-info">Persetujuan di kertas</span>
+                        <div><small>{{ $asesmen->kertas_tanggal->format('d M Y') }}</small></div>
+                        <div><small class="text-muted">Dinyatakan oleh
+                            {{ $asesmen->pencatatKertas?->userData?->nama ?: ($asesmen->pencatatKertas?->name ?? '-') }}
+                            pada {{ $asesmen->kertas_dicatat_at?->format('d M Y H:i') ?? '-' }}</small></div>
                     @else
                         <span class="badge bg-warning">Belum Submit</span>
                     @endif
