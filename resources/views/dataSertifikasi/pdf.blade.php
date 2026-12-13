@@ -136,8 +136,7 @@
     </style>
 </head>
 @php
-    use Carbon\Carbon;
-    $tanggal_lahir = Carbon::parse($user->tanggal_lahir)->locale('id')->isoFormat('DD MMMM YYYY');
+    $tanggal_lahir = \App\Support\TanggalIndonesia::panjang($user->tanggal_lahir);
 @endphp
 
 <body>
@@ -307,7 +306,7 @@
     </table>
     <div class="footer-red">
         <hr style="height:4px;border-width:0;background-color:rgb(29, 228, 145); ">
-        <div style="font-size: 0.7em;">Trilogika Edutama {{ Carbon::now()->isoFormat('YYYY') }}</div>
+        <div style="font-size: 0.7em;">Trilogika Edutama {{ now()->year }}</div>
     </div>
 
 
@@ -380,9 +379,8 @@
                             disabled>
                     </td>
                     <td style="text-align: center">
-                        @if ($doc['status'] === 'tidak_ada')
-                            ✓
-                        @endif
+                        {{-- Font bawaan dompdf tidak punya karakter centang; pakai kotak seperti kolom lain. --}}
+                        <input type="checkbox" {{ $doc['status'] === 'tidak_ada' ? 'checked' : '' }} disabled>
                     </td>
                 </tr>
             @endforeach

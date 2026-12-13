@@ -3,9 +3,15 @@
 // Fungsi bantu yang dipakai lebih dari satu file test (dimuat otomatis oleh Pest).
 // Seluruh data di sini rekaan (CONTOH).
 
+use App\Models\Asesmen;
+use App\Models\DataSertifikasi;
+use App\Models\KriteriaUnjukKerja;
 use App\Models\Program;
 use App\Models\Schema;
 use App\Models\User;
+use App\Models\UserData;
+use App\Support\Signatures;
+use Illuminate\Support\Facades\View;
 use Spatie\Permission\Models\Role;
 
 function peserta(string $peran = 'guest'): User
@@ -73,4 +79,92 @@ function formulirDaftar(Program $program, array $ubah = []): array
         'id_program' => $program->id,
         'harga' => 'FULL',
     ], $ubah);
+}
+
+// APL-02
+
+/** Skema dengan satu unit, satu elemen, dua KUK. */
+function skemaBerKuk(string $judul = 'Skema CONTOH'): Schema
+{
+    $skema = skema($judul);
+    $elemen = $skema->unitKompetensis()
+        ->create(['kode' => 'U-1', 'judul' => 'Unit CONTOH', 'jenis_standar' => 'SKKNI'])
+        ->elemenKompetensis()
+        ->create(['judul' => 'Elemen CONTOH']);
+    $elemen->kriteriaUnjukKerjas()->create(['pernyataan' => 'KUK satu']);
+    $elemen->kriteriaUnjukKerjas()->create(['pernyataan' => 'KUK dua']);
+
+    return $skema;
+}
+
+/** @return array<int, int> */
+function kukDari(Schema $skema): array
+{
+    return KriteriaUnjukKerja::whereHas('elemenKompetensi.unitKompetensi', fn ($q) => $q->where('schema_id', $skema->id))
+        ->pluck('id')
+        ->all();
+}
+
+function asesmenUntuk(User $user, Schema $skema, string $status = 'diterima'): Asesmen
+{
+    DataSertifikasi::create(['user_id' => $user->id, 'schema_id' => $skema->id, 'tujuan' => 'Sertifikasi', 'status' => $status]);
+
+    return Asesmen::create(['user_id' => $user->id, 'schema_id' => $skema->id]);
+}
+
+// Tanda tangan dan PDF
+
+/** PNG berukuran tertentu, supaya tanda tangan tiap orang bisa dibedakan. */
+function pngCONTOH(int $sisi): string
+{
+    $gambar = imagecreatetruecolor($sisi, $sisi);
+    ob_start();
+    imagepng($gambar);
+
+    return ob_get_clean();
+}
+
+function dataUriPng(int $sisi): string
+{
+    return 'data:image/png;base64,'.base64_encode(pngCONTOH($sisi));
+}
+
+/** Admin atau asesor dengan nama profil dan (opsional) tanda tangan tersimpan. */
+function petugas(string $peran, string $nama, ?int $sisiTtd = null): User
+{
+    $user = peserta($peran);
+    UserData::create([
+        'user_id' => $user->id,
+        'nama' => $nama,
+        'signature_path' => $sisiTtd ? Signatures::store(pngCONTOH($sisiTtd)) : null,
+    ]);
+
+    return $user;
+}
+
+/** Unduh PDF lalu kembalikan HTML yang dirender dari data yang dikirim controller. */
+function htmlPdf($test, string $template, string $url): string
+{
+    $data = [];
+    View::composer($template, function ($view) use (&$data) {
+        $data = $view->getData();
+    });
+
+    $test->get($url)->assertOk();
+
+    return view($template, $data)->render();
+}
+
+function apl01($test, User $pengunduh, DataSertifikasi $pendaftaran, string $query = ''): string
+{
+    $test->actingAs($pengunduh);
+
+    return htmlPdf($test, 'dataSertifikasi.pdf', "/admin/downloadPdf/{$pendaftaran->id}{$query}");
+}
+
+function apl02($test, User $pengunduh, Asesmen $asesmen, string $query = ''): string
+{
+    $test->actingAs($pengunduh);
+
+    return htmlPdf($test, 'asesmen.admin.pdf', "/admin/apl-02/{$asesmen->id}/pdf{$query}");
 }

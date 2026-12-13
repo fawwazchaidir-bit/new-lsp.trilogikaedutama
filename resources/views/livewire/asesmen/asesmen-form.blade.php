@@ -58,6 +58,42 @@
                 </div>
             @endif
 
+            @if ($sebagaiStaf)
+                <div class="alert alert-info shadow-sm">
+                    <i class="bi bi-person-badge me-1"></i> Anda mengisi APL-02 milik
+                    <strong>{{ $asesmen->user->userData?->nama ?: $asesmen->user->name }}</strong>.
+                    Simpan sebagai draf supaya peserta memeriksa dan mengirimnya, atau catat persetujuan di kertas.
+                    @if ($asesmen->tgl_asesi_setuju && ! $isLocked)
+                        <div class="mt-1">Peserta sudah mengirim sendiri pada
+                            {{ $asesmen->tgl_asesi_setuju->format('d M Y H:i') }}. Bila jawaban diubah, persetujuannya
+                            dikosongkan.</div>
+                    @endif
+                    @if ($asesmen->kertas_tanggal && ! $isLocked)
+                        <div class="mt-1">Persetujuan di kertas tertanggal
+                            {{ \App\Support\TanggalIndonesia::panjang($asesmen->kertas_tanggal) }} sudah dicatat oleh
+                            {{ $asesmen->pencatatKertas?->userData?->nama ?: ($asesmen->pencatatKertas?->name ?? '-') }}.
+                            Bila jawaban diubah, persetujuan itu dikosongkan.</div>
+                    @endif
+                </div>
+            @else
+                @if ($diisikanPetugas && ! $isLocked)
+                    <div class="alert alert-info shadow-sm">
+                        <i class="bi bi-info-circle me-1"></i> Formulir ini sudah diisikan petugas. Periksa setiap
+                        jawaban, ubah bila perlu, lalu kirim.
+                    </div>
+                @endif
+                @if ($asesmen->kertas_tanggal)
+                    <div class="alert alert-info shadow-sm">
+                        <i class="bi bi-file-earmark-text me-1"></i> Persetujuan Anda pada berkas fisik tertanggal
+                        <strong>{{ \App\Support\TanggalIndonesia::panjang($asesmen->kertas_tanggal) }}</strong> sudah
+                        dicatat.
+                        @unless ($isLocked)
+                            Anda masih bisa mengirim sendiri selama belum ditinjau asesor.
+                        @endunless
+                    </div>
+                @endif
+            @endif
+
             @if ($errors->any())
                 <div class="alert alert-danger shadow-sm">
                     <ul class="mb-0">
@@ -68,7 +104,7 @@
                 </div>
             @endif
 
-            <form wire:submit.prevent="simpan">
+            <form wire:submit.prevent="{{ $sebagaiStaf ? 'simpanDraf' : 'simpan' }}">
                 @foreach($units as $index => $unit)
                     <div class="card mb-4 shadow-sm">
                         <div class="card-header bg-secondary text-white">
@@ -133,6 +169,10 @@
                 <div class="text-end mb-4">
                     @if($isLocked)
                         <a href="#" class="btn btn-secondary px-4"><i class="bi bi-arrow-left"></i> Kembali</a>
+                    @elseif($sebagaiStaf)
+                        <button type="submit" class="btn btn-primary px-4 fw-bold" wire:loading.attr="disabled">
+                            <i class="bi bi-save me-1"></i> Simpan draf untuk peserta
+                        </button>
                     @else
                         <button type="submit" class="btn btn-primary px-4 fw-bold" wire:loading.attr="disabled">
                             <span wire:loading.remove wire:target="simpan">
@@ -145,6 +185,44 @@
                         </button>
                     @endif
                 </div>
+
+                @if ($sebagaiStaf && ! $isLocked)
+                    <div class="card shadow-sm mb-4">
+                        <div class="card-header">
+                            <h5 class="card-title m-0">Persetujuan di kertas</h5>
+                        </div>
+                        <div class="card-body">
+                            <p class="text-muted">Gunakan bila peserta sudah menandatangani APL-02 pada berkas fisik.
+                                Nama Anda dicatat sebagai yang menyatakannya, dan PDF tidak mencetak gambar tanda tangan
+                                peserta.</p>
+                            <div class="mb-3">
+                                <label class="form-label" for="kertasTanggal">Tanggal peserta menandatangani</label>
+                                <input type="date" id="kertasTanggal" class="form-control w-auto"
+                                    max="{{ now()->toDateString() }}" wire:model="kertasTanggal"
+                                    wire:keydown.enter.prevent="simpanKertas">
+                                @error('kertasTanggal')
+                                    <div class="text-danger small mt-1">{{ $message }}</div>
+                                @enderror
+                            </div>
+                            <div class="form-check mb-3">
+                                <input type="checkbox" id="kertasPernyataan" class="form-check-input"
+                                    wire:model="kertasPernyataan">
+                                <label class="form-check-label" for="kertasPernyataan">Peserta sudah menandatangani
+                                    APL-02 pada berkas fisik</label>
+                                @error('kertasPernyataan')
+                                    <div class="text-danger small mt-1">{{ $message }}</div>
+                                @enderror
+                            </div>
+                            @error('simpan')
+                                <div class="alert alert-danger py-2">{{ $message }}</div>
+                            @enderror
+                            <button type="button" class="btn btn-outline-primary" wire:click="simpanKertas"
+                                wire:loading.attr="disabled">
+                                <i class="bi bi-file-earmark-check me-1"></i> Simpan dan catat persetujuan di kertas
+                            </button>
+                        </div>
+                    </div>
+                @endif
             </form>
         </div>
     </div>

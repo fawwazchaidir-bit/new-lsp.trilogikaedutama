@@ -15,6 +15,39 @@
         </div>
     @endif
 
+    @if ($belumPunyaApl02->isNotEmpty())
+        <div class="card">
+            <div class="card-header">
+                <h4 class="card-title mb-0">Peserta diterima yang belum punya APL-02</h4>
+            </div>
+            <div class="card-body table-responsive">
+                <table class="table table-sm mb-0">
+                    <thead>
+                        <tr>
+                            <th>Peserta</th>
+                            <th>Skema</th>
+                            <th>Aksi</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach ($belumPunyaApl02 as $pendaftaran)
+                            <tr>
+                                <td>{{ $pendaftaran->user->userData?->nama ?: $pendaftaran->user->name }}</td>
+                                <td>{{ $pendaftaran->schema->judul }}</td>
+                                <td>
+                                    <form method="POST" action="{{ route('admin.apl02.isi', $pendaftaran->id) }}">
+                                        @csrf
+                                        <button type="submit" class="btn btn-sm btn-outline-primary">Isi APL-02</button>
+                                    </form>
+                                </td>
+                            </tr>
+                        @endforeach
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    @endif
+
     <div class="card">
         <div class="card-header">
             <h4 class="card-title mb-3">Review APL-02</h4>
@@ -92,6 +125,9 @@
                                     @if($asesmen->tgl_asesi_setuju)
                                         <span class="badge bg-success">Sudah Submit</span>
                                         <div><small class="text-muted">{{ $asesmen->tgl_asesi_setuju->format('d M Y H:i') }}</small></div>
+                                    @elseif($asesmen->kertas_tanggal)
+                                        <span class="badge bg-info">Persetujuan di kertas</span>
+                                        <div><small class="text-muted">{{ $asesmen->kertas_tanggal->format('d M Y') }}</small></div>
                                     @else
                                         <span class="badge bg-warning">Belum Submit</span>
                                     @endif

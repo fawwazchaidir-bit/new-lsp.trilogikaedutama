@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Asesmen;
+use App\Models\DataSertifikasi;
 use App\Support\Signatures;
 use Illuminate\Http\Request;
 
@@ -45,19 +46,39 @@ class Apl02ReviewController extends Controller
                 $query->where('hasil_asesmen', $hasil);
             })
             ->when(in_array($submission, ['submitted', 'pending'], true), function ($query) use ($submission) {
-                if ($submission === 'submitted') {
-                    $query->whereNotNull('tgl_asesi_setuju');
-                    return;
-                }
-
-                $query->whereNull('tgl_asesi_setuju');
+                // "Sudah Submit" mencakup persetujuan di kertas (lihat Asesmen::sudahDisetujuiAsesi).
+                $submission === 'submitted' ? $query->disetujuiAsesi() : $query->belumDisetujuiAsesi();
             })
             ->latest('updated_at')
             ->paginate(20);
 
         $asesmens->appends($request->query());
 
-        return view('asesmen.admin.index', compact('asesmens', 'search', 'hasil', 'submission'));
+        // Pendaftaran diterima yang belum punya APL-02, supaya staf bisa mengisikannya.
+        $belumPunyaApl02 = DataSertifikasi::with(['user.userData', 'schema'])
+            ->where('status', 'diterima')
+            ->whereHas('user')
+            ->whereHas('schema')
+            ->whereNotExists(fn ($query) => $query->selectRaw('1')->from('asesmens')
+                ->whereColumn('asesmens.user_id', 'data_sertifikasis.user_id')
+                ->whereColumn('asesmens.schema_id', 'data_sertifikasis.schema_id'))
+            ->latest('id')
+            ->get();
+
+        return view('asesmen.admin.index', compact('asesmens', 'search', 'hasil', 'submission', 'belumPunyaApl02'));
+    }
+
+    /** Buka formulir APL-02 milik peserta untuk diisikan staf. */
+    public function isi(DataSertifikasi $dataSertifikasi)
+    {
+        if ($dataSertifikasi->status !== 'diterima') {
+            return redirect()->route('admin.apl02.index')
+                ->with('error', 'APL-02 hanya untuk pendaftaran yang sudah diterima.');
+        }
+
+        $asesmen = Asesmen::untukPendaftaran($dataSertifikasi->user_id, $dataSertifikasi->schema_id);
+
+        return redirect()->route('asesmen.apl02', ['asesmen_id' => $asesmen->id]);
     }
 
     public function show(Asesmen $asesmen)
@@ -65,6 +86,7 @@ class Apl02ReviewController extends Controller
         $asesmen->load([
             'user.userData',
             'asesor',
+            'pencatatKertas.userData',
             'schema.unitKompetensis.elemenKompetensis.kriteriaUnjukKerjas',
             'detailKuks',
         ]);
@@ -110,7 +132,7 @@ class Apl02ReviewController extends Controller
             'catatan_asesor' => ['nullable', 'string', 'max:5000'],
         ]);
 
-        if (is_null($asesmen->tgl_asesi_setuju)) {
+        if (! $asesmen->sudahDisetujuiAsesi()) {
             return redirect()
                 ->route('admin.apl02.show', $asesmen)
                 ->with('error', 'Asesi belum mengirim APL-02, review belum bisa diproses.');

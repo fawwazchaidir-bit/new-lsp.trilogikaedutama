@@ -187,13 +187,18 @@
             </td>
             <td style="width: 33%">
                 Tanggal:<br>
-                {{ $asesmen->tgl_asesi_setuju ? \Carbon\Carbon::parse($asesmen->tgl_asesi_setuju)->format('d F Y') : '-' }}
+                {{ \App\Support\TanggalIndonesia::panjang($asesmen->tgl_asesi_setuju ?? $asesmen->kertas_tanggal) }}
             </td>
             <td style="width: 34%">
                 Tanda Tangan Asesi:<br>
                 <div class="signature-box">
-                    @if(!empty($signatureData))
-                        <img src="{{ $signatureData }}" style="max-height: 60px; max-width: 150px;">
+                    {{-- Gambar tanda tangan hanya bila peserta sendiri yang mengirim APL-02 ini. --}}
+                    @if ($asesmen->tgl_asesi_setuju)
+                        @if (! empty($signatureData))
+                            <img src="{{ $signatureData }}" style="max-height: 60px; max-width: 150px;">
+                        @endif
+                    @elseif ($asesmen->kertas_tanggal)
+                        Ditandatangani pada berkas fisik
                     @endif
                 </div>
             </td>
@@ -228,7 +233,7 @@
                 @endif
                 @if (! $tampilkanAdmin)
                     <br>Tanggal:
-                    {{ $asesmen->tgl_asesor_setuju ? \Carbon\Carbon::parse($asesmen->tgl_asesor_setuju)->format('d F Y') : '-' }}
+                    {{ \App\Support\TanggalIndonesia::panjang($asesmen->tgl_asesor_setuju) }}
                 @endif
             </td>
             @if ($tampilkanAdmin)
@@ -241,7 +246,7 @@
                         @endif
                     </div>
                     Tanggal:
-                    {{ $asesmen->tgl_asesor_setuju ? \Carbon\Carbon::parse($asesmen->tgl_asesor_setuju)->format('d F Y') : '-' }}
+                    {{ \App\Support\TanggalIndonesia::panjang($asesmen->tgl_asesor_setuju) }}
                 </td>
             @endif
         </tr>
