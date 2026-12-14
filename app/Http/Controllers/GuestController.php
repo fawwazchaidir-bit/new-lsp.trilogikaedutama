@@ -16,10 +16,15 @@ use App\Models\Village;
 use App\Support\SignatureImage;
 use App\Support\Signatures;
 use Illuminate\Http\Request;
+use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\Facades\Validator;
 use Illuminate\Validation\Rule;
 use Illuminate\Validation\ValidationException;
+use RuntimeException;
+use Throwable;
 
 class GuestController extends Controller
 {
@@ -34,11 +39,7 @@ class GuestController extends Controller
 
         // Check bukti persyaratan status: dihitung per jenis, bukan per baris.
         $buktiPerlu = array_keys(BuktiPersyaratan::JENIS);
-        $buktiSelesai = BuktiPersyaratan::where('user_id', $userId)
-            ->whereIn('type', $buktiPerlu)
-            ->whereNotNull('path')
-            ->distinct()
-            ->count('type');
+        $buktiSelesai = count($buktiPerlu) - count(BuktiPersyaratan::kurangUntuk($userId));
         $buktiStatus = ($buktiSelesai >= count($buktiPerlu)) ? 'selesai' : 'proses';
 
         // Check sertifikasi status (satu pendaftaran per skema)
@@ -144,76 +145,148 @@ class GuestController extends Controller
 
     public function buktiPersyaratan()
     {
-        // Dikunci per jenis agar view tidak bergantung pada urutan/jumlah baris.
-        $datas = BuktiPersyaratan::where('user_id', auth()->id())->orderBy('id')->get()->keyBy('type');
+        $datas = BuktiPersyaratan::terbaruUntuk(auth()->id());
 
-        $inputs = collect(BuktiPersyaratan::JENIS)->map(fn (string $label, string $type) => (object) [
-            'type' => $type,
-            'name' => $type,
-            'label' => $label,
-            'description' => BuktiPersyaratan::KETERANGAN_FILE,
-        ])->values();
+        return view('guest.bukti_persyaratan', compact('datas'));
+    }
 
-        if ($datas->count() > 0) {
-            return view('guest.bukti_persyaratan_edit', compact(['datas', 'inputs']));
+    /** Unggahan otomatis: satu berkas untuk satu jenis dokumen. */
+    public function buktiPersyaratanUnggah(Request $request, string $jenis)
+    {
+        $berkas = $request->file('file');
+        $validator = Validator::make(
+            ['file' => $berkas],
+            // 'required' menggantikan 'nullable'; batas dan format tetap dari model.
+            ['file' => ['required', ...array_slice(BuktiPersyaratan::ATURAN_FILE, 1)]],
+            BuktiPersyaratan::pesanBerkas('file', $jenis, $berkas)
+        );
+
+        if ($validator->fails()) {
+            return response()->json(['message' => $validator->errors()->first('file')], 422);
         }
 
-        return view('guest.bukti_persyaratan', compact('inputs'));
+        $bukti = $this->simpanSatuBukti(auth()->id(), $jenis, $berkas);
+
+        if ($bukti === null) {
+            return response()->json(['message' => BuktiPersyaratan::pesanGangguan($jenis)], 500);
+        }
+
+        return response()->json([
+            'jenis' => $jenis,
+            'status' => $bukti->status,
+            'lihat' => route('bukti.persyaratan.lihat', $bukti->id),
+        ]);
     }
 
     public function buktiPersyaratanStore(Request $request)
     {
-        $this->simpanBuktiPersyaratan($request);
-
-        return redirect('dashboard')->with('success', 'Data Anda berhasil di simpan');
+        return $this->kirimBuktiPersyaratan($request);
     }
 
     public function buktiPersyaratanUpdate(Request $request)
     {
-        $this->simpanBuktiPersyaratan($request);
-
-        return redirect('dashboard')->with('success', 'Data Anda berhasil di update');
+        return $this->kirimBuktiPersyaratan($request);
     }
 
     /**
-     * - 'type' wajib ada di daftar (tidak pernah jadi nama folder dari input bebas).
-     * - Satu record per (user, type); file disimpan dengan nama acak di disk private.
-     * - Jenis tanpa file tetap dibuatkan record (path null) bila belum ada.
+     * Pengiriman akhir. Tanpa JavaScript, berkas ikut terkirim di sini: tiap berkas diproses
+     * sendiri, jadi satu berkas yang ditolak tidak membatalkan yang lain. Kelengkapan dihitung
+     * dari database.
      */
-    private function simpanBuktiPersyaratan(Request $request): void
+    private function kirimBuktiPersyaratan(Request $request)
     {
+        // 'type' wajib ada di daftar, sehingga tidak pernah jadi nama folder dari input bebas.
         $request->validate([
             'type' => 'required|array',
             'type.*' => ['required', 'string', 'distinct', Rule::in(array_keys(BuktiPersyaratan::JENIS))],
             'file' => 'nullable|array',
-            'file.*' => BuktiPersyaratan::ATURAN_FILE,
         ]);
 
         $userId = auth()->id();
+        $masalah = [];
 
-        foreach ($request->input('type') as $i => $type) {
-            $record = BuktiPersyaratan::where(['user_id' => $userId, 'type' => $type])->latest('id')->first()
-                ?? new BuktiPersyaratan(['user_id' => $userId, 'type' => $type]);
-            $file = $request->file('file')[$i] ?? null;
+        foreach ($request->input('type') as $i => $jenis) {
+            $berkas = $request->file('file')[$i] ?? null;
 
-            if ($file === null) {
-                if (! $record->exists) {
-                    $record->fill(['path' => null, 'status' => 'pending'])->save();
-                }
-
+            if ($berkas === null) {
                 continue;
             }
 
-            $pathLama = $record->path;
-            $record->fill([
-                'path' => $file->store('bukti_persyaratan/'.$type, 'private'),
-                'status' => 'pending',
-            ])->save();
+            $validator = Validator::make(
+                ['file' => $berkas],
+                ['file' => BuktiPersyaratan::ATURAN_FILE],
+                BuktiPersyaratan::pesanBerkas('file', $jenis, $berkas)
+            );
 
-            if ($pathLama) {
-                Storage::disk('private')->delete($pathLama);
+            if ($validator->fails()) {
+                $masalah[] = $validator->errors()->first('file');
+            } elseif ($this->simpanSatuBukti($userId, $jenis, $berkas) === null) {
+                $masalah[] = BuktiPersyaratan::pesanGangguan($jenis);
             }
         }
+
+        $kurang = BuktiPersyaratan::kurangUntuk($userId);
+
+        if ($kurang !== []) {
+            $masalah[] = 'Belum lengkap: '.implode(', ', $kurang);
+        }
+
+        if ($masalah !== []) {
+            return redirect()->route('bukti.persyaratan')->withErrors(['bukti' => $masalah]);
+        }
+
+        return redirect()->route('apl-01.index')
+            ->with('success', 'Bukti persyaratan lengkap dan terkirim. Tunggu pemeriksaan admin.');
+    }
+
+    /**
+     * Simpan satu berkas yang sudah lolos validasi: satu record per (user, jenis), nama acak di
+     * disk private. Berkas lama baru dihapus setelah berkas baru tercatat. null = gagal, dan
+     * data serta berkas lama tidak berubah.
+     */
+    private function simpanSatuBukti(int $userId, string $jenis, UploadedFile $berkas): ?BuktiPersyaratan
+    {
+        $disk = Storage::disk('private');
+        $path = null;
+
+        try {
+            $path = $berkas->store('bukti_persyaratan/'.$jenis, 'private');
+
+            // Disk 'private' tidak melempar exception: penulisan yang gagal mengembalikan false.
+            if (! $path || ! $disk->exists($path)) {
+                throw new RuntimeException('Berkas tidak tertulis ke disk.');
+            }
+
+            [$bukti, $pathLama] = DB::transaction(function () use ($userId, $jenis, $path) {
+                // Kunci baris user supaya dua unggahan bersamaan tidak membuat baris ganda.
+                User::whereKey($userId)->lockForUpdate()->first();
+
+                $bukti = BuktiPersyaratan::where(['user_id' => $userId, 'type' => $jenis])->latest('id')->first()
+                    ?? new BuktiPersyaratan(['user_id' => $userId, 'type' => $jenis]);
+                $pathLama = $bukti->path;
+                $bukti->fill(['path' => $path, 'status' => 'pending'])->save();
+
+                return [$bukti, $pathLama];
+            });
+        } catch (Throwable $e) {
+            if ($path) {
+                $disk->delete($path);
+            }
+            // Pesan exception tidak dicatat: bisa memuat nama berkas.
+            Log::error('Bukti persyaratan gagal disimpan', [
+                'user_id' => $userId,
+                'jenis' => $jenis,
+                'sebab' => $e::class,
+            ]);
+
+            return null;
+        }
+
+        if ($pathLama) {
+            $disk->delete($pathLama);
+        }
+
+        return $bukti;
     }
 
     public function allSertifikasi()

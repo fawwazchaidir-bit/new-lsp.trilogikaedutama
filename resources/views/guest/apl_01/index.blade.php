@@ -333,6 +333,10 @@
         <p class="text-muted mb-0">Kelola semua data dan dokumen aplikasi Anda dengan mudah</p>
     </div>
 
+    @if (session('success'))
+        <div class="alert alert-success" role="status">{{ session('success') }}</div>
+    @endif
+
     <!-- Info Banner -->
     <div class="info-banner">
         <i class="bi bi-info-circle me-2"></i>
@@ -449,7 +453,7 @@
             <div class="step-content">
                 <h5>Upload Bukti Persyaratan</h5>
                 <p>Upload dokumen yang diperlukan seperti ijazah, surat pengalaman kerja, KTP, pas foto, dan CV. Pastikan
-                    dokumen dalam format PDF/JPG/PNG dan ukuran maksimal 1MB.</p>
+                    dokumen dalam format PDF/JPG/PNG dan ukuran maksimal {{ \App\Models\BuktiPersyaratan::MAKS_LABEL }}.</p>
             </div>
         </div>
 
