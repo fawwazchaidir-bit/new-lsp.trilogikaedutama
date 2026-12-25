@@ -6,6 +6,7 @@ use App\Models\FbMessage;
 use App\Models\Partner;
 use App\Models\Portofolio;
 use App\Models\Program;
+use Symfony\Component\Finder\Finder;
 
 /**
  * Paket 10 (kebersihan kode): halaman publik dan menu admin yang masih aktif harus tetap terbuka sesudah
@@ -81,3 +82,19 @@ it('menu admin yang masih aktif tetap terbuka', function (string $url) {
     'fb ads' => '/admin/fbAds',
     'fb message' => '/admin/fbMessage',
 ]);
+
+it('G. tidak ada dd(), ddd(), atau dump() di kode aplikasi, termasuk yang dikomentari', function () {
+    $ditemukan = [];
+    foreach (['app', 'routes', 'config', 'database', 'resources/views'] as $folder) {
+        foreach (Finder::create()->files()->in(base_path($folder))->name('*.php') as $berkas) {
+            foreach (file($berkas->getRealPath()) as $nomor => $baris) {
+                // (?<![\w$>:]) mengecualikan add(, $this->dump(, dan Foo::dd(.
+                if (preg_match('/(?<![\w$>:])(dd|ddd|dump)\(/', $baris)) {
+                    $ditemukan[] = str_replace(base_path().DIRECTORY_SEPARATOR, '', $berkas->getRealPath()).':'.($nomor + 1);
+                }
+            }
+        }
+    }
+
+    expect($ditemukan)->toBe([]);
+});

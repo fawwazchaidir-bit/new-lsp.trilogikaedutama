@@ -115,7 +115,6 @@ class ArticleController extends Controller
         //
         $tags = $article->tags->pluck('name')->toArray();
         $tags = implode(',', $tags);
-        // dd($tags);
         return view('article.edit_article', compact(['article', 'tags']));
     }
 
@@ -132,7 +131,6 @@ class ArticleController extends Controller
                 $tag = Tag::firstOrCreate(['name' => $tag]);
                 $tagId[]=$tag->id;
         }
-        // dd($tagId);
         $article->tags()->sync($tagId);
         }
 

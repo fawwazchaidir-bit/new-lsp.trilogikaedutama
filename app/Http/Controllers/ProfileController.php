@@ -17,7 +17,6 @@ class ProfileController extends Controller
      */
     public function edit(Request $request): View
     {
-        // dd(SocialAccount::where("user_id", $request->user()->id)->first());
         return view('profile.edit', [
             'user' => $request->user(),
             'socialAccount' => SocialAccount::where("user_id", $request->user()->id)->first(),

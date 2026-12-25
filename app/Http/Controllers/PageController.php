@@ -179,7 +179,6 @@ class PageController extends Controller
     public function gallery()
     {
         $gallery = Portofolio::orderBy('created_at', 'desc')->paginate(12);
-        // dd($images);
         return view('guest.gallery', compact('gallery'));
     }
 

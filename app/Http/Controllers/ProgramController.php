@@ -66,7 +66,6 @@ class ProgramController extends Controller
     {
         
         $date = str_replace([' ', '-', ':'], '', date('Y-m-d H:i:s', time()));
-        // dd($date);
         $validatedData = $request->validate([
             'title' => 'required',
             'harga' => 'required',
@@ -80,7 +79,6 @@ class ProgramController extends Controller
 
         // $newFileName = $date . '_' . $request->file('image')->getClientOriginalName();
         // $request->file('image')->storeAs('public/images', $newFileName);
-        // dd($request->all());
 
         if ($request->hasFile('image')) {
             $file = $request->file('image');
@@ -117,7 +115,6 @@ class ProgramController extends Controller
     {
         //
         // $image = Storage::disk('public')->exists('images/' . $program->image);
-        // dd($image);
     }
 
     /**

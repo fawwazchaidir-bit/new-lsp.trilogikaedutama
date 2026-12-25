@@ -96,7 +96,6 @@ class FbMessageController extends Controller
 
     public function updateStatus($id){
         $fbMessage = FbMessage::find($id);
-        // dd($data);
         if ($fbMessage->status == "check") {
             $fbMessage->update([
                 "status" => "uncheck"
