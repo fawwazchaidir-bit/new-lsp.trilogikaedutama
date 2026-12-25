@@ -12,7 +12,6 @@ class PesanProgram extends Model
     use HasFactory, SoftDeletes;
 
     protected $guarded = ['id'];
-    protected $date = ['deleted_at'];
 
     public static function boot(){
         parent::boot();
@@ -24,30 +23,5 @@ class PesanProgram extends Model
     public function program()
     {
         return $this->belongsTo(Program::class, 'id_program');
-    }
-
-    public function tags()
-    {
-        return $this->belongsToMany(Tag::class, 'pesan_program_tag', 'pesan_program_id', 'tag_id');
-    }
-
-    /**
-     * Delete the PesanProgram record and its associated tags.
-     *
-     * @return bool|null
-     * @throws \Exception
-     */
-    public function deletePesanProgram()
-    {
-        try {
-            // Menghapus relasi many-to-many dengan tabel 'tags'
-            $this->tags()->detach();
-
-            // Menghapus PesanProgram itu sendiri
-            return $this->delete();
-        } catch (\Exception $e) {
-            // Tangani error jika diperlukan
-            return false;
-        }
     }
 }
