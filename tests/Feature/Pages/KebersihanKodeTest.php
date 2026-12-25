@@ -19,6 +19,13 @@ function kbPesanFb(): FbMessage
     return FbMessage::create(['fbads_id' => $iklan->id, 'name' => 'Nama Pesan CONTOH', 'no_tlp' => '080000000000', 'instansi' => 'Instansi CONTOH']);
 }
 
+it('A. alamat detail pesan FB tidak ada di daftar rute, tetapi hapus, ubah status, dan daftar tetap ada', function () {
+    $rute = collect(app('router')->getRoutes()->getRoutes())->filter(fn ($r) => str_starts_with($r->uri(), 'admin/fbMessage'));
+
+    expect($rute->map(fn ($r) => $r->getActionMethod())->all())->not->toContain('show')
+        ->and($rute->map(fn ($r) => $r->getActionMethod())->all())->toContain('index', 'destroy', 'updateStatus');
+});
+
 it('A. alamat detail pesan FB tidak menampilkan data', function () {
     $pesan = kbPesanFb();
 
@@ -26,13 +33,6 @@ it('A. alamat detail pesan FB tidak menampilkan data', function () {
 
     expect($respons->getStatusCode())->toBeIn([404, 405]);
     $respons->assertDontSee('Nama Pesan CONTOH')->assertDontSee('Iklan CONTOH');
-});
-
-it('A. alamat detail pesan FB tidak ada di daftar rute, tetapi hapus, ubah status, dan daftar tetap ada', function () {
-    $rute = collect(app('router')->getRoutes()->getRoutes())->filter(fn ($r) => str_starts_with($r->uri(), 'admin/fbMessage'));
-
-    expect($rute->map(fn ($r) => $r->getActionMethod())->all())->not->toContain('show')
-        ->and($rute->map(fn ($r) => $r->getActionMethod())->all())->toContain('index', 'destroy', 'updateStatus');
 });
 
 it('A. menghapus pesan FB tetap berhasil', function () {
@@ -49,6 +49,18 @@ it('mengubah status pesan FB tetap berhasil', function () {
     $this->actingAs(peserta('admin'))->post("/admin/fbMessage/update-status/{$pesan->id}")->assertOk()->assertJson(['success' => true]);
 
     expect($pesan->fresh()->status)->toBe('check');
+});
+
+it('halaman iklan FB dan pengiriman formulirnya tetap berfungsi', function () {
+    $iklan = FbAds::create(['title' => 'Iklan CONTOH', 'price' => 1000, 'image' => 'contoh.jpg', 'pixels' => 'px-contoh', 'link' => 'iklan-contoh']);
+
+    $this->get('/meta/iklan-contoh')->assertOk()->assertSee('Iklan CONTOH');
+    $this->get('/meta/tidak-ada')->assertNotFound();
+
+    $this->postJson('/meta/sukses', ['phone' => '+6280000000000', 'fbads_id' => $iklan->id, 'name' => 'Nama CONTOH', 'institution' => 'Instansi CONTOH'])
+        ->assertOk()->assertJson(['success' => true]);
+
+    expect(FbMessage::where('fbads_id', $iklan->id)->value('name'))->toBe('Nama CONTOH');
 });
 
 it('halaman publik yang masih aktif tetap terbuka', function () {
