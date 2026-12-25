@@ -94,6 +94,11 @@ Route::middleware('auth')->group(function () {
     Route::get('/bukti-persyaratan', [GuestController::class, 'buktiPersyaratan'])->name('bukti.persyaratan');
     Route::post('/bukti-persyaratan', [GuestController::class, 'buktiPersyaratanStore'])->name('bukti.persyaratan.store');
     Route::patch('/bukti-persyaratan', [GuestController::class, 'buktiPersyaratanUpdate'])->name('bukti.persyaratan.update');
+    // Unggahan otomatis satu berkas. Awalan 'bukti' memisahkan hitungan throttle dari rute lain.
+    Route::post('/bukti-persyaratan/{jenis}', [GuestController::class, 'buktiPersyaratanUnggah'])
+        ->whereIn('jenis', array_keys(\App\Models\BuktiPersyaratan::JENIS))
+        ->middleware('throttle:30,1,bukti')
+        ->name('bukti.persyaratan.unggah');
     Route::get('/bukti-persyaratan/{id}/lihat', [BuktiPersyaratanController::class, 'lihat'])->name('bukti.persyaratan.lihat');
 
     // APL-02 Asesmen

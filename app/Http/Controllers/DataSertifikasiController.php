@@ -222,7 +222,23 @@ class DataSertifikasiController extends Controller
     {
         $provinces = Province::pluck('name', 'id');
         $schemas = Schema::where('status', 'active')->get();
-        return view('dataSertifikasi.create-manual', compact('provinces', 'schemas'));
+        // Batas total berkas yang boleh dipilih: di bawah post_max_size, menyisakan ruang untuk isian lain.
+        $batasKiriman = max(0, $this->byteIni((string) ini_get('post_max_size')) - 256 * 1024);
+
+        return view('dataSertifikasi.create-manual', compact('provinces', 'schemas', 'batasKiriman'));
+    }
+
+    /** "8M" => 8388608; 0 = tanpa batas. */
+    private function byteIni(string $nilai): int
+    {
+        $angka = (int) $nilai;
+
+        return match (strtoupper(substr(trim($nilai), -1))) {
+            'G' => $angka * 1073741824,
+            'M' => $angka * 1048576,
+            'K' => $angka * 1024,
+            default => $angka,
+        };
     }
 
     /**
@@ -230,6 +246,11 @@ class DataSertifikasiController extends Controller
      */
     public function storeManual(Request $request)
     {
+        $pesanBerkas = [];
+        foreach (array_keys(BuktiPersyaratan::JENIS) as $type) {
+            $pesanBerkas += BuktiPersyaratan::pesanBerkas($type, $type, $request->file($type));
+        }
+
         // Validate all data
         $request->validate([
             // User credentials
@@ -266,7 +287,7 @@ class DataSertifikasiController extends Controller
             // Certification
             'schema_id' => 'required|exists:schemas,id',
             'tujuan' => 'required|string|max:255',
-        ] + array_fill_keys(array_keys(BuktiPersyaratan::JENIS), BuktiPersyaratan::ATURAN_FILE));
+        ] + array_fill_keys(array_keys(BuktiPersyaratan::JENIS), BuktiPersyaratan::ATURAN_FILE), $pesanBerkas);
 
         // Semua atau tidak sama sekali: kegagalan di tengah tidak boleh meninggalkan akun setengah jadi.
         $tersimpan = [];

@@ -8,45 +8,14 @@ use App\Models\KriteriaUnjukKerja;
 use App\Models\UnitKompetensi;
 use App\Models\User;
 use App\Models\UserData;
-use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Storage;
 use Livewire\Livewire;
-use Spatie\Permission\Models\Role;
 
 // Seluruh data di file ini rekaan (CONTOH).
 
 beforeEach(function () {
     Storage::fake('private');
 });
-
-function isianManual(array $ubah = []): array
-{
-    Role::findOrCreate('guest');
-
-    return array_merge([
-        'name' => 'Akun CONTOH',
-        'email' => 'manual@example.com',
-        'password' => 'sandi-contoh-1',
-        'nama' => 'Peserta CONTOH',
-        'alamat' => 'Alamat CONTOH',
-        'telepon' => '080000000000',
-        'nik' => '0000000000000001',
-        'provinsi' => '11',
-        'kabupaten' => '1101',
-        'kecamatan' => '1101010',
-        'kalurahan' => '1101010001',
-        'kode_pos' => '00000',
-        'pendidikan' => 'S1',
-        'nama_sekolah' => 'CONTOH',
-        'jenis_kelamin' => 'L',
-        'tempat_lahir' => 'Kota CONTOH',
-        'tanggal_lahir' => '2000-01-01',
-        'warga_negara' => 'WNI',
-        'schema_id' => skema()->id,
-        'tujuan' => 'Sertifikasi',
-        'ktp' => UploadedFile::fake()->create('ktp.pdf', 10, 'application/pdf'),
-    ], $ubah);
-}
 
 function pendaftarTanpaDataDiri(): User
 {

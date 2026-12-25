@@ -37,7 +37,7 @@
     <section class="section">
         <div class="card">
             <div class="card-body">
-                <form action="{{ route('apl.manual.store') }}" method="POST" enctype="multipart/form-data">
+                <form id="form-apl-manual" action="{{ route('apl.manual.store') }}" method="POST" enctype="multipart/form-data">
                     @csrf
 
                     <!-- User Account Section -->
@@ -345,9 +345,10 @@
                     <div class="row">
                         <div class="col-md-6">
                             <div class="form-group">
-                                <label for="ijazah" class="form-label">Ijazah (PDF/JPG/PNG, max 1MB)</label>
+                                <label for="ijazah" class="form-label">Ijazah (PDF/JPG/PNG, max {{ \App\Models\BuktiPersyaratan::MAKS_LABEL }})</label>
                                 <input type="file" class="form-control @error('ijazah') is-invalid @enderror" 
-                                       id="ijazah" name="ijazah" accept=".pdf,.jpg,.png">
+                                       id="ijazah" name="ijazah" accept=".pdf,.jpg,.jpeg,.png"
+                                       data-label="{{ \App\Models\BuktiPersyaratan::JENIS['ijazah'] }}">
                                 @error('ijazah')
                                     <div class="invalid-feedback">{{ $message }}</div>
                                 @enderror
@@ -355,9 +356,10 @@
                         </div>
                         <div class="col-md-6">
                             <div class="form-group">
-                                <label for="sk_kerja" class="form-label">Surat Pengalaman Kerja (PDF/JPG/PNG, max 1MB)</label>
+                                <label for="sk_kerja" class="form-label">Surat Pengalaman Kerja (PDF/JPG/PNG, max {{ \App\Models\BuktiPersyaratan::MAKS_LABEL }})</label>
                                 <input type="file" class="form-control @error('sk_kerja') is-invalid @enderror" 
-                                       id="sk_kerja" name="sk_kerja" accept=".pdf,.jpg,.png">
+                                       id="sk_kerja" name="sk_kerja" accept=".pdf,.jpg,.jpeg,.png"
+                                       data-label="{{ \App\Models\BuktiPersyaratan::JENIS['sk_kerja'] }}">
                                 @error('sk_kerja')
                                     <div class="invalid-feedback">{{ $message }}</div>
                                 @enderror
@@ -365,9 +367,10 @@
                         </div>
                         <div class="col-md-4">
                             <div class="form-group">
-                                <label for="ktp" class="form-label">KTP (PDF/JPG/PNG, max 1MB)</label>
+                                <label for="ktp" class="form-label">KTP (PDF/JPG/PNG, max {{ \App\Models\BuktiPersyaratan::MAKS_LABEL }})</label>
                                 <input type="file" class="form-control @error('ktp') is-invalid @enderror" 
-                                       id="ktp" name="ktp" accept=".pdf,.jpg,.png">
+                                       id="ktp" name="ktp" accept=".pdf,.jpg,.jpeg,.png"
+                                       data-label="{{ \App\Models\BuktiPersyaratan::JENIS['ktp'] }}">
                                 @error('ktp')
                                     <div class="invalid-feedback">{{ $message }}</div>
                                 @enderror
@@ -375,9 +378,10 @@
                         </div>
                         <div class="col-md-4">
                             <div class="form-group">
-                                <label for="foto" class="form-label">Pas Foto 3x4 (PDF/JPG/PNG, max 1MB)</label>
+                                <label for="foto" class="form-label">Pas Foto 3x4 (PDF/JPG/PNG, max {{ \App\Models\BuktiPersyaratan::MAKS_LABEL }})</label>
                                 <input type="file" class="form-control @error('foto') is-invalid @enderror" 
-                                       id="foto" name="foto" accept=".pdf,.jpg,.png">
+                                       id="foto" name="foto" accept=".pdf,.jpg,.jpeg,.png"
+                                       data-label="{{ \App\Models\BuktiPersyaratan::JENIS['foto'] }}">
                                 @error('foto')
                                     <div class="invalid-feedback">{{ $message }}</div>
                                 @enderror
@@ -385,9 +389,10 @@
                         </div>
                         <div class="col-md-4">
                             <div class="form-group">
-                                <label for="cv" class="form-label">Curriculum Vitae (PDF/JPG/PNG, max 1MB)</label>
+                                <label for="cv" class="form-label">Curriculum Vitae (PDF/JPG/PNG, max {{ \App\Models\BuktiPersyaratan::MAKS_LABEL }})</label>
                                 <input type="file" class="form-control @error('cv') is-invalid @enderror" 
-                                       id="cv" name="cv" accept=".pdf,.jpg,.png">
+                                       id="cv" name="cv" accept=".pdf,.jpg,.jpeg,.png"
+                                       data-label="{{ \App\Models\BuktiPersyaratan::JENIS['cv'] }}">
                                 @error('cv')
                                     <div class="invalid-feedback">{{ $message }}</div>
                                 @enderror
@@ -434,6 +439,8 @@
                             </div>
                         </div>
                     </div>
+
+                    <div id="pesan-berkas" class="alert alert-danger mt-3 mb-0" role="alert" hidden></div>
 
                     <!-- Submit Buttons -->
                     <div class="row mt-4">
@@ -527,6 +534,48 @@
             }
         });
     });
+
+    // Berkas yang terlalu besar ditahan di sini, supaya isian lain tidak hilang.
+    (function () {
+        var form = document.getElementById('form-apl-manual');
+        var kotak = document.getElementById('pesan-berkas');
+        var maksByte = {{ \App\Models\BuktiPersyaratan::MAKS_KB }} * 1024;
+        var maksLabel = @json(\App\Models\BuktiPersyaratan::MAKS_LABEL);
+        var batasKiriman = {{ (int) $batasKiriman }};
+
+        function ukuran(byte) {
+            return (Math.ceil(byte / 1048576 * 10) / 10).toFixed(1).replace('.', ',') + ' MB';
+        }
+
+        form.addEventListener('submit', function (e) {
+            var pesan = [];
+            var total = 0;
+
+            Array.prototype.forEach.call(form.querySelectorAll('input[type="file"]'), function (input) {
+                var berkas = input.files && input.files[0];
+                if (!berkas) {
+                    return;
+                }
+                total += berkas.size;
+                if (berkas.size > maksByte) {
+                    pesan.push(input.getAttribute('data-label') + ' belum tersimpan: ukuran berkas '
+                        + ukuran(berkas.size) + ', maksimal ' + maksLabel + '.');
+                }
+            });
+
+            if (!pesan.length && batasKiriman && total > batasKiriman) {
+                pesan.push('Total ukuran berkas ' + ukuran(total)
+                    + ' melebihi batas kiriman server. Perkecil berkas, lalu simpan lagi.');
+            }
+
+            kotak.textContent = pesan.join(' ');
+            kotak.hidden = !pesan.length;
+            if (pesan.length) {
+                e.preventDefault();
+                kotak.scrollIntoView({ block: 'center' });
+            }
+        });
+    })();
 </script>
 @endpush
 

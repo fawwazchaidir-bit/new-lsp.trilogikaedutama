@@ -155,12 +155,18 @@ it('menyimpan satu dokumen per jenis dengan nama acak', function () {
         'file' => [0 => UploadedFile::fake()->create($nama, 10, 'application/pdf')],
     ];
 
-    $this->post('/bukti-persyaratan', $kirim('ktp-asli-dari-klien.pdf'))->assertSessionHasNoErrors();
+    // Berkasnya tersimpan; satu-satunya keluhan adalah dokumen lain yang belum ada.
+    $belumLengkap = ['bukti' => ['Belum lengkap: Copy Ijazah Terakhir, Surat Rekomendasi/ Pengalaman Kerja, Pas Foto 3x4 Background Merah, CV (Curriculum Vitae)']];
+
+    $this->post('/bukti-persyaratan', $kirim('ktp-asli-dari-klien.pdf'));
+    expect(session('errors')->getMessages())->toBe($belumLengkap);
     $lama = BuktiPersyaratan::where('type', 'ktp')->sole()->path;
-    $this->patch('/bukti-persyaratan', $kirim('ktp-baru.pdf'))->assertSessionHasNoErrors();
+    $this->patch('/bukti-persyaratan', $kirim('ktp-baru.pdf'));
+    expect(session('errors')->getMessages())->toBe($belumLengkap);
 
     $ktp = BuktiPersyaratan::where('type', 'ktp')->sole();
-    expect(BuktiPersyaratan::count())->toBe(2)
+    // Jenis tanpa berkas (cv) tidak lagi dibuatkan baris kosong.
+    expect(BuktiPersyaratan::count())->toBe(1)
         ->and($lama)->not->toContain('ktp-asli-dari-klien')
         ->and($ktp->path)->not->toBe($lama);
     Storage::disk('private')->assertMissing($lama);
