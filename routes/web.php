@@ -37,17 +37,6 @@ use Illuminate\Support\Facades\Route;
 */
 
 Route::get('/', [PageController::class, 'home'])->name('page.home');
-// Route::get('/contact', [PageController::class, 'contact'])->name('page.contact');
-// Route::get('/list_portofolio', [PageController::class, 'list_portofolio'])->name('page.list.portofolio');
-// Route::get('/privacy-policy', [PageController::class, 'privacy_policy'])->name('page.privacy_policy');
-// Route::get('/delivery-policy', [PageController::class, 'delivery_policy'])->name('page.delivery_policy');
-// Route::get('/refund-policy', [PageController::class, 'refund_policy'])->name('page.refund_policy');
-
-// Route::get('/programs', [PageController::class, 'programs'])->name('page.programs');
-// Route::get('/category-program/{category}',[PageController::class,'categoryProgram'])->name('page.category.program');
-// Route::get('/articles', [PageController::class, 'articles'])->name('page.articles');
-// Route::get('/visi-misi', [PageController::class, 'visiMisi'])->name('page.visi-misi');
-// Route::get('/history', [PageController::class, 'history'])->name('page.history');
 
 // route meta
 Route::get('/meta/{link}', [PageController::class, 'meta'])->name('page.meta');
@@ -66,9 +55,6 @@ Route::get('/pay-program/{uuid}', [PageController::class, 'payProgram'])->name('
 Route::post('/pay-success/{pesanProgram}', [PageController::class, 'paySuccess'])->middleware('throttle:20,1')->name('pay.success');
 Route::get('/payment-method', [PageController::class, 'paymentMethod'])->name('payment.method');
 Route::get('/gallery', [PageController::class, 'gallery'])->name('page.gallery');
-// Route::patch('/pay-dp/{pesanProgram}', [PageController::class, 'payDP'])->name('down.payment.program');
-
-// Route::get('/pesan-program/{slug}', [PageController::class, 'pesanProgram'])->name('pesan.program');
 
 // socialite auth
 Route::get('auth/{provider}', [SocialiteController::class, 'redirectToProvider'])->whereIn('provider', ['google', 'github']);
@@ -193,6 +179,5 @@ Route::middleware(['auth', 'role:super-admin|admin'])->group(function () {
 Route::get('/program/{slug}', [PageController::class, 'programSlug'])->name('program.slug');
 Route::get('/article/{slug}', [PageController::class, 'articleSlug'])->name('article.slug');
 Route::get('/portofolio/{slug}', [PageController::class, 'portofolioSlug'])->name('portofolio.slug');
-// Route::get('/data/create', 'DataController@create')->name('data.create');
 
 require __DIR__ . '/auth.php';

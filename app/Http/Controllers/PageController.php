@@ -17,11 +17,6 @@ use App\Models\Notification;
 
 class PageController extends Controller
 {
-    //
-
-    public function __construct()
-    {
-    }
     public function home()
     {
         // $cards = Card::all();
@@ -32,22 +27,6 @@ class PageController extends Controller
         return view('home');
     }
 
-    public function contact()
-    {
-        return view('contact_us');
-    }
-
-    public function list_portofolio()
-    {
-        $portofolios = Portofolio::orderBy('created_at', 'desc')->paginate(12);
-        return view('list_portofolio', compact('portofolios'));
-    }
-    public function show_portofolio($id)
-    {
-        $portofolio = Portofolio::find($id);
-        return view('show_portofolio', compact('portofolio'));
-    }
-
     public function portofolioSlug($slug)
     {
         $portofolio = Portofolio::where('slug', $slug)->first();
@@ -56,29 +35,11 @@ class PageController extends Controller
         }
         return view('show_portofolio', compact('portofolio'));
     }
-    public function programs()
-    {
-        $programs = Program::orderByDesc('created_at')->paginate(6);
-        // $ads = Program::inRandomOrder()->first();
-        return view('guest.category_program', compact(['programs']));
-    }
-    public function categoryProgram($category)
-    {
-        $programs = Program::where('category', $category)->orderBy('created_at', 'desc')->paginate(6);
-        return view('guest.category_program', compact('programs'));
-        // dd($programs);
-    }
     public function programSlug($slug)
     {
         $program = Program::where('slug', $slug)->firstOrFail();
 
         return view('guest.show_program', compact('program'));
-    }
-
-    public function articles()
-    {
-        $articles = Article::orderBy('created_at', 'desc')->paginate(6);
-        return view('guest.article-list', compact('articles'));
     }
 
     public function articleSlug($slug)
@@ -97,11 +58,6 @@ class PageController extends Controller
 
         return view('guest.article-show', compact(['article', 'related']));
     }
-    public function visiMisi()
-    {
-        return view('visi_misi');
-    }
-
     public function mendaftarProgram($link)
     {
         $program = Program::where('link', $link)->firstOrFail();
@@ -111,11 +67,6 @@ class PageController extends Controller
         } else {
             return abort(404);
         }
-    }
-
-    public function pesanProgram($slug)
-    {
-        return 404;
     }
 
     public function pesanProgramStore(Request $request, MidtransPaymentService $payments)
@@ -233,56 +184,6 @@ class PageController extends Controller
     }
 
 
-
-    public function history()
-    {
-        return view('history');
-    }
-
-    public function edit($id)
-    {
-        $data = PesanProgram::find($id);
-
-        return response()->json([
-            'data' => $data
-        ]);
-    }
-
-    public function update(Request $request, $id)
-    {
-        $data = PesanProgram::find($id);
-
-        $data->nama = $request->input('nama');
-        $data->email = $request->input('email');
-        $data->tempat_lahir = $request->input('tempat_lahir');
-        $data->tgl_lahir = $request->input('tgl_lahir');
-        $data->no_hp = $request->input('no_hp');
-        $data->alamat = $request->input('alamat');
-        $data->pendidikan = $request->input('pendidikan');
-        $data->nama_sekolah = $request->input('nama_sekolah');
-        $data->program = $request->input('program');
-        $data->harga = $request->input('harga');
-        $data->status = $request->input('status');
-
-        $data->save();
-
-        return redirect()->route('pesan-program.index')->with('success', 'Data berhasil diperbarui!');
-    }
-
-    public function privacy_policy()
-    {
-        return view('guest.privacy-policy');
-    }
-
-    public function delivery_policy()
-    {
-        return view('delivery-policy');
-    }
-
-    public function refund_policy()
-    {
-        return view('refund-policy');
-    }
 
     // controller metas
     public function meta($link)
