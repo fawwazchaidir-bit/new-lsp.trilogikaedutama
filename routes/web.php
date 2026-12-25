@@ -151,7 +151,7 @@ Route::middleware(['auth', 'role:super-admin|admin'])->group(function () {
     Route::resource('/admin/pesan-program', PesanProgramController::class);
 
     Route::resource('/admin/fbAds', FbAdsController::class)->except('show');
-    Route::resource('/admin/fbMessage', FbMessageController::class);
+    Route::resource('/admin/fbMessage', FbMessageController::class)->except('show');
     Route::post('/admin/fbMessage/update-status/{id}', [FbMessageController::class, 'updateStatus'])->name('fbMessage.update.status');
 
     // SCHEMA

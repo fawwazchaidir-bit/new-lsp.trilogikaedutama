@@ -68,14 +68,6 @@ class FbMessageController extends Controller
         //
     }
 
-    /**
-     * Display the specified resource.
-     */
-    public function show(FbMessage $fbMessage)
-    {
-        $data = FbMessage::with("fbads")->get();
-        dd($data);
-    }
 
     /**
      * Show the form for editing the specified resource.
