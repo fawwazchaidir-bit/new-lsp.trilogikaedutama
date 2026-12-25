@@ -39,7 +39,7 @@ Isi yang wajib, semuanya dicek ke kode:
 | Contoh payload | Rujuk ke `tests/Fixtures/apl-peserta-CONTOH.json` di kedua repo, jangan menyalin data baru |
 | Aturan penerimaan web utama: peserta baru dibuat; peserta lama hanya kolom kosong yang diisi; NIK berbeda ditolak; nama berbeda ditolak kecuali NIK dan email sama-sama cocok; `status` dan `program_id` tidak pernah diterima dari LSP | Web utama `PesertaController::storeFromApl` dan method bantunya |
 | Kode jawaban: 200/201, 401 (kunci salah atau kosong), 422 (beserta contoh pesan), 500; dan cara LSP mencatat serta menampilkannya ke admin | Kedua controller |
-| Batasan yang diketahui: satu baris peserta di web utama hanya menyimpan satu `kode_skema`; jangan "Kirim ulang" peserta kiriman Januari 2026 | Catatan tinjauan PR #57 web utama dan `docs/DEPLOY.md` LSP |
+| Batasan yang diketahui: satu baris peserta di web utama hanya menyimpan satu `kode_skema`; kiriman Januari 2026 tidak tercatat di kolom status kiriman, dan mengirim ulang mereka tidak mengganti data (aturan isi-kosong) | Catatan tinjauan PR #57 web utama dan `docs/DEPLOY.md` LSP |
 | Rotasi kunci: buat dengan `php -r "echo bin2hex(random_bytes(32)), PHP_EOL;"`, pasang di kedua `.env`, `config:cache` di keduanya | `docs/DEPLOY.md` LSP |
 | Test kontrak di kedua repo dan aturan bahwa perubahan kontrak harus mengubah keduanya dalam waktu bersamaan | LSP `tests/Feature/Integrasi/`, web utama `tests/Feature/Api/KontrakAplLspTest.php` |
 
