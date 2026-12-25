@@ -55,7 +55,6 @@ class PortofolioController extends Controller
     {
         //
         $date = str_replace([' ', '-', ':'], '', date('Y-m-d', time()));
-// dd($request->all());
         $validatedData = $request->validate([
             'title' => 'required',
             'content' => 'required',
@@ -93,7 +92,6 @@ class PortofolioController extends Controller
     public function edit(Portofolio $portofolio)
     {
         //
-        // dd($portofolio);
         return view('portofolio.edit_portofolio', compact('portofolio'));
     }
 

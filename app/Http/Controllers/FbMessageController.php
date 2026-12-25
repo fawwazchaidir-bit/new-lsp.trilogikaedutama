@@ -69,15 +69,6 @@ class FbMessageController extends Controller
     }
 
     /**
-     * Display the specified resource.
-     */
-    public function show(FbMessage $fbMessage)
-    {
-        $data = FbMessage::with("fbads")->get();
-        dd($data);
-    }
-
-    /**
      * Show the form for editing the specified resource.
      */
     public function edit(FbMessage $fbMessage)
@@ -104,7 +95,6 @@ class FbMessageController extends Controller
 
     public function updateStatus($id){
         $fbMessage = FbMessage::find($id);
-        // dd($data);
         if ($fbMessage->status == "check") {
             $fbMessage->update([
                 "status" => "uncheck"

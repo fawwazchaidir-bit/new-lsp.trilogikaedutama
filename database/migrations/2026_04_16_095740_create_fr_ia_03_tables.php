@@ -4,6 +4,7 @@ use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
 
+// Tabel fr_ia_03_tables tidak dipakai kode mana pun. Migrasi dipertahankan karena sudah dijalankan dan tercatat di server.
 return new class extends Migration
 {
     /**

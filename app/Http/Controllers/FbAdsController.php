@@ -112,7 +112,6 @@ class FbAdsController extends Controller
             'pixels' => 'required|string|max:16', // Validasi pixels dengan panjang 16 karakter
         ]);
         
-        // dd(file_exists(public_path() . '/image/fbadds/' . $fbAd->image));
         // Jika ada gambar baru yang diupload
         if ($request->hasFile('image')) {
             // Menghapus gambar lama jika ada

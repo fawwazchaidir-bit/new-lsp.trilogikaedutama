@@ -36,7 +36,6 @@ class CardController extends Controller
             'content' => 'required',
             'icon' => 'required',
         ]);
-        // dd($validatedData);
         $card = new Card();
         $card->fill($validatedData);
         $card->save();
@@ -71,7 +70,6 @@ class CardController extends Controller
     public function update(Request $request, card $card)
     {
         //
-        // dd($card);
         $validatedData = $request->validate([
             'title' => 'required',
             'content' => 'required',
