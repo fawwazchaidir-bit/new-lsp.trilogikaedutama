@@ -32,6 +32,7 @@
         $judulSkema = $asesmen->schema->judul ?? $asesmen->schema->nama_skema ?? '-';
         $kodeSkema = $asesmen->schema->nomor ?? $asesmen->schema->kode_skema ?? null;
         $isSubmitted = $asesmen->sudahDisetujuiAsesi();
+        $bisaReview = $isSubmitted && $masihDiterima;
     @endphp
 
     <div class="d-flex justify-content-between align-items-center mb-3">
@@ -47,9 +48,16 @@
                 <i class="bi bi-patch-question"></i> Isi FR.IA.03
             </a>
             @if (! $asesmen->tgl_asesor_setuju)
-                <a href="{{ route('asesmen.apl02', $asesmen->id) }}" class="btn btn-outline-primary me-2">
-                    <i class="bi bi-pencil-square"></i> Isi APL-02
-                </a>
+                @if ($masihDiterima)
+                    <a href="{{ route('asesmen.apl02', $asesmen->id) }}" class="btn btn-outline-primary me-2">
+                        <i class="bi bi-pencil-square"></i> Isi APL-02
+                    </a>
+                @else
+                    <button type="button" class="btn btn-outline-secondary me-2" disabled
+                        title="Pendaftaran peserta tidak lagi berstatus diterima">
+                        <i class="bi bi-pencil-square"></i> Isi APL-02
+                    </button>
+                @endif
             @endif
             <a href="{{ route('admin.apl02.index') }}" class="btn btn-secondary">Kembali</a>
         </div>
@@ -241,15 +249,23 @@
             <h5 class="mb-0">Keputusan Asesor/Admin</h5>
         </div>
         <div class="card-body">
-            @if(!$isSubmitted)
+            @if (! $masihDiterima)
+                <div class="alert alert-danger mb-3">
+                    Pendaftaran peserta ini tidak lagi berstatus diterima. Review tidak dapat disimpan dan APL-02 tidak
+                    dapat diisi atau diubah. Jawaban dan PDF tetap bisa dilihat.
+                </div>
+            @elseif(!$isSubmitted)
                 <div class="alert alert-warning mb-3">
                     Asesi belum men-submit APL-02. Anda belum dapat menyimpan keputusan final.
                 </div>
             @endif
 
-            <form method="POST" action="{{ route('admin.apl02.review', $asesmen) }}">
+            {{-- Dimatikan saat dikirim: klik ganda membawa sidik lama dan akan tampak gagal padahal review sudah tersimpan. --}}
+            <form method="POST" action="{{ route('admin.apl02.review', $asesmen) }}" id="form-review"
+                onsubmit="const t = this.querySelector('button[type=submit]'); setTimeout(() => t.disabled = true, 0)">
                 @csrf
                 @method('PATCH')
+                <input type="hidden" name="sidik" value="{{ $sidikReview }}">
 
                 <div class="mb-3">
                     <label class="form-label d-block">Hasil Asesmen</label>
@@ -262,7 +278,7 @@
                             id="hasil_kompeten"
                             value="kompeten"
                             {{ old('hasil_asesmen', $asesmen->hasil_asesmen) === 'kompeten' ? 'checked' : '' }}
-                            {{ !$isSubmitted ? 'disabled' : '' }}
+                            {{ !$bisaReview ? 'disabled' : '' }}
                         >
                         <label class="form-check-label" for="hasil_kompeten">Kompeten (Lulus)</label>
                     </div>
@@ -275,7 +291,7 @@
                             id="hasil_belum_kompeten"
                             value="belum_kompeten"
                             {{ old('hasil_asesmen', $asesmen->hasil_asesmen) === 'belum_kompeten' ? 'checked' : '' }}
-                            {{ !$isSubmitted ? 'disabled' : '' }}
+                            {{ !$bisaReview ? 'disabled' : '' }}
                         >
                         <label class="form-check-label" for="hasil_belum_kompeten">Belum Kompeten</label>
                     </div>
@@ -289,11 +305,11 @@
                         class="form-control"
                         rows="4"
                         placeholder="Tambahkan catatan evaluasi (opsional)"
-                        {{ !$isSubmitted ? 'disabled' : '' }}
+                        {{ !$bisaReview ? 'disabled' : '' }}
                     >{{ old('catatan_asesor', $asesmen->catatan_asesor) }}</textarea>
                 </div>
 
-                <button type="submit" class="btn btn-primary" {{ !$isSubmitted ? 'disabled' : '' }}>
+                <button type="submit" class="btn btn-primary" {{ !$bisaReview ? 'disabled' : '' }}>
                     Simpan Keputusan
                 </button>
             </form>

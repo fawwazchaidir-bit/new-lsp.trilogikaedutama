@@ -40,6 +40,47 @@ class Asesmen extends Model
         return $this->tgl_asesi_setuju !== null || $this->kertas_tanggal !== null;
     }
 
+    /** Pendaftaran peserta untuk skema ini masih berstatus diterima. Syarat mengisi, menyetujui, dan me-review. */
+    public function pendaftaranMasihDiterima(): bool
+    {
+        return DataSertifikasi::where(['user_id' => $this->user_id, 'schema_id' => $this->schema_id, 'status' => 'diterima'])->exists();
+    }
+
+    /**
+     * Jawaban (KUK, K/BK, bukti) dan persetujuan sebagaimana tersimpan. Dipakai halaman isian untuk
+     * mengenali halaman usang: bila berbeda saat menyimpan, ada yang berubah sejak halaman dibuka.
+     * Memakai detailKuks yang sudah dimuat; muat ulang dulu bila baris baru saja dikunci.
+     */
+    public function sidikIsian(): string
+    {
+        $jawaban = $this->detailKuks
+            ->sortBy('kriteria_unjuk_kerja_id')
+            ->map(fn (AsesmenDetailKuk $detail) => [
+                (int) $detail->kriteria_unjuk_kerja_id,
+                (string) $detail->status_kompeten,
+                (string) $detail->bukti_pendukung,
+            ])
+            ->values()
+            ->all();
+        $persetujuan = array_map(
+            fn (string $kolom) => (string) $this->getRawOriginal($kolom),
+            ['tgl_asesi_setuju', 'kertas_tanggal', 'kertas_dicatat_oleh', 'kertas_dicatat_at']
+        );
+
+        return hash('sha256', json_encode([$jawaban, $persetujuan]));
+    }
+
+    /** Sidik isian ditambah review asesor: halaman review usang bila salah satunya berubah. */
+    public function sidikReview(): string
+    {
+        $review = array_map(
+            fn (string $kolom) => (string) $this->getRawOriginal($kolom),
+            ['hasil_asesmen', 'catatan_asesor', 'asesor_id', 'tgl_asesor_setuju']
+        );
+
+        return hash('sha256', $this->sidikIsian().json_encode($review));
+    }
+
     public function scopeDisetujuiAsesi(Builder $query): Builder
     {
         // Dikelompokkan supaya "atau" tidak melonggarkan filter lain.

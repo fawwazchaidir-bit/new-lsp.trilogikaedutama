@@ -6,6 +6,7 @@ use App\Models\Asesmen;
 use App\Models\DataSertifikasi;
 use App\Support\Signatures;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 
 class Apl02ReviewController extends Controller
 {
@@ -122,7 +123,11 @@ class Apl02ReviewController extends Controller
             'belum_diisi' => max($totalKuk - $totalFilled, 0),
         ];
 
-        return view('asesmen.admin.show', compact('asesmen', 'statusByKukId', 'buktiByKukId', 'summary'));
+        // Sidik dikirim kembali oleh formulir review: tanpanya halaman usang tidak bisa dikenali.
+        $sidikReview = $asesmen->sidikReview();
+        $masihDiterima = $asesmen->pendaftaranMasihDiterima();
+
+        return view('asesmen.admin.show', compact('asesmen', 'statusByKukId', 'buktiByKukId', 'summary', 'sidikReview', 'masihDiterima'));
     }
 
     public function review(Request $request, Asesmen $asesmen)
@@ -130,24 +135,49 @@ class Apl02ReviewController extends Controller
         $validated = $request->validate([
             'hasil_asesmen' => ['required', 'in:kompeten,belum_kompeten'],
             'catatan_asesor' => ['nullable', 'string', 'max:5000'],
+            'sidik' => ['required', 'string', 'size:64'],
+        ], [
+            // Formulir review yang dibuka sebelum rilis tidak membawa sidik; pesannya harus bisa ditindaklanjuti.
+            'sidik.*' => 'Halaman review sudah usang. Muat ulang halaman, periksa kembali, lalu simpan review lagi.',
         ]);
 
-        if (! $asesmen->sudahDisetujuiAsesi()) {
+        // Baris dikunci supaya dua asesor tidak saling menimpa, dan semua syarat diperiksa ulang di dalam kunci.
+        $penolakan = DB::transaction(function () use ($asesmen, $validated) {
+            $terkunci = Asesmen::whereKey($asesmen->id)->lockForUpdate()->firstOrFail()->load('detailKuks');
+
+            if (! $terkunci->pendaftaranMasihDiterima()) {
+                return 'Pendaftaran peserta ini tidak lagi berstatus diterima. Review tidak dapat disimpan.';
+            }
+
+            if (! $terkunci->sudahDisetujuiAsesi()) {
+                return 'Asesi belum mengirim APL-02, review belum bisa diproses.';
+            }
+
+            if (! hash_equals($validated['sidik'], $terkunci->sidikReview())) {
+                return 'Isian, persetujuan, atau review APL-02 ini sudah berubah sejak halaman dibuka. Muat ulang halaman, periksa kembali, lalu simpan review lagi.';
+            }
+
+            $terkunci->update([
+                'status' => 'selesai',
+                'hasil_asesmen' => $validated['hasil_asesmen'],
+                'catatan_asesor' => $validated['catatan_asesor'] ?? null,
+                'asesor_id' => auth()->id(),
+                'tgl_asesor_setuju' => now(),
+                'rekomendasi_asesi' => $validated['hasil_asesmen'] === 'kompeten'
+                    ? 'dilanjutkan'
+                    : 'tidak_dilanjutkan',
+            ]);
+
+            return null;
+        });
+
+        if ($penolakan !== null) {
+            // Isian asesor dikembalikan supaya catatan yang panjang tidak hilang.
             return redirect()
                 ->route('admin.apl02.show', $asesmen)
-                ->with('error', 'Asesi belum mengirim APL-02, review belum bisa diproses.');
+                ->withInput($request->only('hasil_asesmen', 'catatan_asesor'))
+                ->with('error', $penolakan);
         }
-
-        $asesmen->update([
-            'status' => 'selesai',
-            'hasil_asesmen' => $validated['hasil_asesmen'],
-            'catatan_asesor' => $validated['catatan_asesor'] ?? null,
-            'asesor_id' => auth()->id(),
-            'tgl_asesor_setuju' => now(),
-            'rekomendasi_asesi' => $validated['hasil_asesmen'] === 'kompeten'
-                ? 'dilanjutkan'
-                : 'tidak_dilanjutkan',
-        ]);
 
         return redirect()
             ->route('admin.apl02.show', $asesmen)

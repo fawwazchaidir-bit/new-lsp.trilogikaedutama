@@ -58,11 +58,21 @@
                 </div>
             @endif
 
+            @unless ($pendaftaranDiterima)
+                <div class="alert alert-danger shadow-sm">
+                    <i class="bi bi-exclamation-triangle-fill me-1"></i>
+                    Pendaftaran peserta ini tidak lagi berstatus diterima. APL-02 tidak dapat diisi atau diubah;
+                    Anda hanya dapat melihatnya.
+                </div>
+            @endunless
+
             @if ($sebagaiStaf)
                 <div class="alert alert-info shadow-sm">
                     <i class="bi bi-person-badge me-1"></i> Anda mengisi APL-02 milik
                     <strong>{{ $asesmen->user->userData?->nama ?: $asesmen->user->name }}</strong>.
-                    Simpan sebagai draf supaya peserta memeriksa dan mengirimnya, atau catat persetujuan di kertas.
+                    @if ($pendaftaranDiterima)
+                        Simpan sebagai draf supaya peserta memeriksa dan mengirimnya, atau catat persetujuan di kertas.
+                    @endif
                     @if ($asesmen->tgl_asesi_setuju && ! $isLocked)
                         <div class="mt-1">Peserta sudah mengirim sendiri pada
                             {{ $asesmen->tgl_asesi_setuju->format('d M Y H:i') }}. Bila jawaban diubah, persetujuannya
@@ -142,19 +152,19 @@
                                                     <input class="form-check-input border-success"
                                                         style="width: 1.5em; height: 1.5em; cursor: pointer;" type="radio"
                                                         wire:model.live="pilihanKuk.{{ $kuk->id }}" name="kuk_{{ $kuk->id }}"
-                                                        value="K" @disabled($isLocked)>
+                                                        value="K" @disabled($isLocked || ! $pendaftaranDiterima)>
                                                 </td>
                                                 <td class="text-center align-middle">
                                                     <input class="form-check-input border-danger"
                                                         style="width: 1.5em; height: 1.5em; cursor: pointer;" type="radio"
                                                         wire:model.live="pilihanKuk.{{ $kuk->id }}" name="kuk_{{ $kuk->id }}"
-                                                        value="BK" @disabled($isLocked)>
+                                                        value="BK" @disabled($isLocked || ! $pendaftaranDiterima)>
                                                 </td>
                                                 <td class="align-middle px-3">
                                                     <textarea class="form-control"
                                                         placeholder="Deskripsikan dokumen/bukti kompetensi Anda.." maxlength="255"
                                                         rows="2" wire:model.defer="buktiKuk.{{ $kuk->id }}"
-                                                        @disabled($isLocked)></textarea>
+                                                        @disabled($isLocked || ! $pendaftaranDiterima)></textarea>
                                                 </td>
                                             </tr>
                                         @endforeach
@@ -170,11 +180,14 @@
                     @if($isLocked)
                         <a href="#" class="btn btn-secondary px-4"><i class="bi bi-arrow-left"></i> Kembali</a>
                     @elseif($sebagaiStaf)
-                        <button type="submit" class="btn btn-primary px-4 fw-bold" wire:loading.attr="disabled">
+                        {{-- Tanpa wire:loading.attr saat mati: Livewire mencabut atribut disabled sesudah permintaan selesai. --}}
+                        <button type="submit" class="btn btn-primary px-4 fw-bold" @disabled(! $pendaftaranDiterima)
+                            @if ($pendaftaranDiterima) wire:loading.attr="disabled" @endif>
                             <i class="bi bi-save me-1"></i> Simpan draf untuk peserta
                         </button>
                     @else
-                        <button type="submit" class="btn btn-primary px-4 fw-bold" wire:loading.attr="disabled">
+                        <button type="submit" class="btn btn-primary px-4 fw-bold" @disabled(! $pendaftaranDiterima)
+                            @if ($pendaftaranDiterima) wire:loading.attr="disabled" @endif>
                             <span wire:loading.remove wire:target="simpan">
                                 <i class="bi bi-save me-1"></i> Simpan & Kirim APL-02
                             </span>
@@ -199,14 +212,14 @@
                                 <label class="form-label" for="kertasTanggal">Tanggal peserta menandatangani</label>
                                 <input type="date" id="kertasTanggal" class="form-control w-auto"
                                     max="{{ now()->toDateString() }}" wire:model="kertasTanggal"
-                                    wire:keydown.enter.prevent="simpanKertas">
+                                    wire:keydown.enter.prevent="simpanKertas" @disabled(! $pendaftaranDiterima)>
                                 @error('kertasTanggal')
                                     <div class="text-danger small mt-1">{{ $message }}</div>
                                 @enderror
                             </div>
                             <div class="form-check mb-3">
                                 <input type="checkbox" id="kertasPernyataan" class="form-check-input"
-                                    wire:model="kertasPernyataan">
+                                    wire:model="kertasPernyataan" @disabled(! $pendaftaranDiterima)>
                                 <label class="form-check-label" for="kertasPernyataan">Peserta sudah menandatangani
                                     APL-02 pada berkas fisik</label>
                                 @error('kertasPernyataan')
@@ -217,7 +230,8 @@
                                 <div class="alert alert-danger py-2">{{ $message }}</div>
                             @enderror
                             <button type="button" class="btn btn-outline-primary" wire:click="simpanKertas"
-                                wire:loading.attr="disabled">
+                                @disabled(! $pendaftaranDiterima)
+                                @if ($pendaftaranDiterima) wire:loading.attr="disabled" @endif>
                                 <i class="bi bi-file-earmark-check me-1"></i> Simpan dan catat persetujuan di kertas
                             </button>
                         </div>
