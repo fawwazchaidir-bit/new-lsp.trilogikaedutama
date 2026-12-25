@@ -1,6 +1,6 @@
 # Instruksi Kerja Paket 17: Error 500 karena Rute Tanpa View
 
-Tanggal: 25 Desember 2026. Dasar kode: `main` `06523574` (Paket 10 dan instruksi 16b sudah di-merge).
+Tanggal: 25 Desember 2026. Dasar kode: `main` `06523574` (Paket 10 dan instruksi 16b sudah di-merge). Bagian D ditambahkan pada hari yang sama dari temuan developer.
 
 > Rahasia internal. Bagikan hanya ke developer yang mengerjakannya.
 
@@ -40,6 +40,15 @@ Tambahkan satu test yang menelusuri **semua rute GET tanpa parameter** dan memas
 - Lewati rute yang memakai parameter (`{...}`), rute `_ignition`/`sanctum`/`livewire`, dan rute yang memang memanggil layanan luar (misalnya pengalihan Socialite). Setiap rute yang dilewati **wajib** tercantum di daftar pengecualian di dalam test beserta alasannya dalam satu baris komentar.
 - Hasil yang diterima: status apa pun di bawah 500 (200, 302, 403, 404, 405 boleh).
 
+## D. Test Paket 10 gagal bila `APP_DEBUG=true`
+
+Temuan developer saat Paket 11: mengikuti README (`cp .env.example .env` lalu `php artisan test`) menghasilkan 1 test gagal, karena `.env.example` memuat `APP_DEBUG=true`. CI tidak terpengaruh.
+
+- Test: `tests/Feature/Pages/KebersihanKodeTest.php` baris 29–36, "A. alamat detail pesan FB tidak menampilkan data". Dengan debug menyala, jawaban 405 berupa halaman galat debug yang ikut mencetak potongan kode test itu, sehingga `assertDontSee('Nama Pesan CONTOH')` gagal. Responsnya tetap 405; ini bukan kebocoran data.
+- Perbaikan: tambahkan `config(['app.debug' => false]);` di awal test itu. Jangan mengubah pemeriksaan status maupun `assertDontSee`.
+- Hapus catatan sementara tentang test ini di README LSP (ditambahkan di Paket 11).
+- Test penjaga bagian C juga harus lulus dengan `APP_DEBUG=true` maupun `false`.
+
 ## Di luar paket ini
 
 - View yatim `articles.blade.php` dan `dashboard.blade.php` (ditemukan saat Paket 10). Tidak menyebabkan error; akan diputuskan terpisah.
@@ -66,6 +75,7 @@ Tambahkan di `tests/Feature/Pages/RuteTanpaViewTest.php`.
 | 5 | Super-admin membuka daftar, detail, dan ubah pesanan CONTOH; ubah status; hapus; ekspor | Tetap berjalan seperti sebelumnya |
 | 6 | Peserta `POST /pesan-program/store` | Tetap berjalan (test Paket pembayaran yang ada tetap lulus) |
 | 7 | Penelusuran semua rute GET tanpa parameter, sebagai tamu dan sebagai super-admin (bagian C) | Tidak ada status 500; daftar pengecualian beralasan |
+| 8 | `php artisan test` dengan `.env` hasil `cp .env.example .env` (`APP_DEBUG=true`) (bagian D) | Lulus semua, termasuk test Paket 10 bagian A |
 
 ## Pemeriksaan wajib
 
