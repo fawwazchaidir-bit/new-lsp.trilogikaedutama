@@ -21,7 +21,7 @@ Melihat APL-02 dan mengunduh PDF **tetap boleh** walaupun pendaftaran tidak lagi
 
 ## Kondisi kode sekarang
 
-- `app/Livewire/Asesmen/AsesmenForm.php` baris 294–310, `asesmenYangBolehDiakses()`: syarat pendaftaran `diterima` hanya berlaku untuk peserta (baris 305–309). Staf langsung lolos di baris 299–301. Akibatnya `simpanDraf()` (baris 87) dan `simpanKertas()` (baris 110) tetap jalan untuk pendaftaran yang sudah ditolak atau dibatalkan.
+- `app/Livewire/Asesmen/AsesmenForm.php` baris 294–310, `asesmenYangBolehDiakses()`: syarat pendaftaran `diterima` hanya berlaku untuk peserta (baris 305–309). Staf langsung lolos di baris 299–301. Akibatnya `simpanDraf()` (baris 87) dan `simpanKertas()` (baris 110) tetap jalan untuk pendaftaran yang berstatus `tidak diterima` atau kembali ke `daftar`.
 - `app/Http/Controllers/Apl02ReviewController.php` baris 72–82, `isi()`: sudah memeriksa `diterima`. Ini satu-satunya jalur staf yang sudah benar.
 - `Apl02ReviewController::review()` baris 128–155:
   - tidak memeriksa status pendaftaran;
