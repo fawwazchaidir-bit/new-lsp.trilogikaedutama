@@ -47,7 +47,7 @@ function isiJawaban($komponen, array $kuk, string $nilai = 'K')
 /** Kirim review asesor; kembalikan apakah hasilnya tersimpan. */
 function cobaReview($test, User $asesor, Asesmen $asesmen): bool
 {
-    $test->actingAs($asesor)->patch("/admin/apl-02/{$asesmen->id}", ['hasil_asesmen' => 'kompeten']);
+    $test->actingAs($asesor)->patch("/admin/apl-02/{$asesmen->id}", ['hasil_asesmen' => 'kompeten', 'sidik' => $asesmen->fresh()->sidikReview()]);
 
     return $asesmen->fresh()->hasil_asesmen === 'kompeten';
 }

@@ -4,7 +4,6 @@ namespace App\Livewire\Asesmen;
 
 use App\Models\Asesmen;
 use App\Models\AsesmenDetailKuk;
-use App\Models\DataSertifikasi;
 use Closure;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\ValidationException;
@@ -43,7 +42,7 @@ class AsesmenForm extends Component
     #[Locked]
     public $isLockedByAsesor = false;
 
-    /** Sidik isi dan persetujuan yang tampil di halaman ini; lihat sidikDari(). */
+    /** Sidik isi dan persetujuan yang tampil di halaman ini; lihat Asesmen::sidikIsian(). */
     #[Locked]
     public $sidik = '';
 
@@ -55,7 +54,7 @@ class AsesmenForm extends Component
         $this->schema_id = $asesmen->schema_id;
         $this->isLockedByAsesor = ! is_null($asesmen->tgl_asesor_setuju);
         $this->kertasTanggal = $asesmen->kertas_tanggal?->format('Y-m-d') ?? '';
-        $this->sidik = $this->sidikDari($asesmen);
+        $this->sidik = $asesmen->sidikIsian();
 
         // Load existing selections
         foreach ($asesmen->detailKuks as $detail) {
@@ -152,6 +151,7 @@ class AsesmenForm extends Component
             'units' => $asesmen->schema->unitKompetensis,
             'sebagaiStaf' => ! $milikSendiri,
             'diisikanPetugas' => $milikSendiri && ! $asesmen->sudahDisetujuiAsesi() && $asesmen->detailKuks->isNotEmpty(),
+            'pendaftaranDiterima' => $asesmen->pendaftaranMasihDiterima(),
         ])->extends('layouts.admin.main')->section('content');
     }
 
@@ -204,30 +204,6 @@ class AsesmenForm extends Component
     }
 
     /**
-     * Jawaban, bukti, dan persetujuan sebagaimana tersimpan. Disimpan saat halaman dibuka; bila sudah
-     * berbeda saat menyimpan, halaman itu usang: peserta tidak boleh menyetujui yang belum ia lihat, dan
-     * petugas tidak boleh menimpa jawaban atau persetujuan yang baru.
-     */
-    private function sidikDari(Asesmen $asesmen): string
-    {
-        $jawaban = $asesmen->detailKuks
-            ->sortBy('kriteria_unjuk_kerja_id')
-            ->map(fn (AsesmenDetailKuk $detail) => [
-                (int) $detail->kriteria_unjuk_kerja_id,
-                (string) $detail->status_kompeten,
-                (string) $detail->bukti_pendukung,
-            ])
-            ->values()
-            ->all();
-        $persetujuan = array_map(
-            fn (string $kolom) => (string) $asesmen->getRawOriginal($kolom),
-            ['tgl_asesi_setuju', 'kertas_tanggal', 'kertas_dicatat_oleh', 'kertas_dicatat_at']
-        );
-
-        return hash('sha256', json_encode([$jawaban, $persetujuan]));
-    }
-
-    /**
      * Jalankan penyimpanan dengan baris asesmen terkunci. $kerja boleh mengembalikan pesan penolakan.
      *
      * @param  Closure(Asesmen): ?string  $kerja
@@ -244,7 +220,11 @@ class AsesmenForm extends Component
                 return 'APL-02 sudah ditinjau asesor dan tidak dapat diubah lagi.';
             }
 
-            if (! hash_equals($this->sidik, $this->sidikDari($asesmen->load('detailKuks')))) {
+            if (! $asesmen->pendaftaranMasihDiterima()) {
+                return 'Pendaftaran peserta ini tidak lagi berstatus diterima. APL-02 tidak dapat diisi atau diubah.';
+            }
+
+            if (! hash_equals($this->sidik, $asesmen->load('detailKuks')->sidikIsian())) {
                 return 'Isian atau persetujuan APL-02 ini sudah berubah sejak halaman dibuka. Salin dulu isian yang belum tersimpan, muat ulang halaman, periksa, lalu simpan lagi.';
             }
 
@@ -252,7 +232,7 @@ class AsesmenForm extends Component
             if ($penolakan === null) {
                 // Halaman ini kini menampilkan yang baru tersimpan, jadi boleh menyimpan lagi. refresh() wajib:
                 // format tanggal MySQL (kertas_tanggal) berbeda dari nilai yang masih menempel di model.
-                $this->sidik = $this->sidikDari($asesmen->refresh()->load('detailKuks'));
+                $this->sidik = $asesmen->refresh()->load('detailKuks')->sidikIsian();
             }
 
             return $penolakan;
@@ -303,7 +283,7 @@ class AsesmenForm extends Component
         abort_unless((int) $asesmen->user_id === (int) auth()->id(), 403, 'Anda tidak memiliki akses ke formulir APL-02 ini.');
 
         abort_unless(
-            DataSertifikasi::where(['user_id' => $asesmen->user_id, 'schema_id' => $asesmen->schema_id, 'status' => 'diterima'])->exists(),
+            $asesmen->pendaftaranMasihDiterima(),
             403,
             'APL-02 baru bisa diisi setelah pendaftaran Anda diterima.'
         );

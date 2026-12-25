@@ -47,7 +47,7 @@ it('membolehkan asesor, admin, dan super-admin me-review APL-02 dan mengisi FR.I
     $this->get("/admin/apl-02/{$asesmen->id}")->assertOk();
     $this->get("/admin/asesmen/{$asesmen->id}/fr-ia-01")->assertOk();
     $this->get("/admin/asesmen/{$asesmen->id}/fr-ia-03")->assertOk();
-    $this->patch("/admin/apl-02/{$asesmen->id}", ['hasil_asesmen' => 'kompeten', 'catatan_asesor' => 'CONTOH'])
+    $this->patch("/admin/apl-02/{$asesmen->id}", ['hasil_asesmen' => 'kompeten', 'catatan_asesor' => 'CONTOH', 'sidik' => $asesmen->fresh()->sidikReview()])
         ->assertSessionHas('success');
     expect($asesmen->fresh()->hasil_asesmen)->toBe('kompeten');
 
