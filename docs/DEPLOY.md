@@ -85,24 +85,28 @@ Untuk mematikan lagi: `WEB_UTAMA_INTEGRASI=false`, lalu `config:cache`.
 
 ## Batas unggahan (bukti persyaratan 2 MB per berkas)
 
-Atur **sebelum** men-deploy rilis yang memuat Paket 15, hanya untuk `lsp.trilogikaedutama.id`
-(cPanel: MultiPHP INI Editor):
+Terukur lewat web di server 2026-12-27: `10M` dan `10M`, **sudah cukup**. Periksa lagi bila hosting atau
+versi PHP berubah.
 
 | Pengaturan | Minimal |
 |---|---|
 | `upload_max_filesize` | `3M` |
-| `post_max_size` | `12M` |
+| `post_max_size` | `10M` |
 
 `upload_max_filesize` sengaja di atas 2 MB, supaya berkas yang terlalu besar ditolak aplikasi dengan
-pesan yang menyebut dokumennya. `post_max_size` menampung lima berkas sekaligus (input manual admin
-dan formulir tanpa JavaScript).
+pesan yang menyebut dokumennya. Peserta mengirim satu berkas per permintaan. Lima berkas sekaligus hanya
+dikirim input manual admin dan formulir tanpa JavaScript; bila kelimanya hampir 2 MB, totalnya bisa
+melewati 10M. Halaman input manual admin memperingatkan hal itu sebelum formulir dikirim. Dengan `12M`
+kelimanya selalu muat.
+
+Menu MultiPHP INI Editor tidak ada di akun hosting ini, dan `.user.ini` tidak berpengaruh saat dicoba.
 
 - Periksa nilainya **lewat web**, bukan lewat terminal: keduanya bisa berbeda. Pakai file sementara
   bernama acak di folder `public/` berisi
   `<?php echo ini_get('upload_max_filesize'), ' ', ini_get('post_max_size');`, buka sekali, lalu hapus.
   Jangan meninggalkan halaman `phpinfo` di server.
-- Periksa **lagi setelah tukar folder**. MultiPHP INI Editor menulis ke `.user.ini`, `php.ini`, atau
-  `.htaccess` di folder aplikasi, sehingga bisa tertinggal di folder lama. Bandingkan file-file itu
+- Periksa **lagi setelah tukar folder**. Setelan PHP yang disimpan di `.user.ini`, `php.ini`, atau
+  `.htaccess` di folder aplikasi bisa tertinggal di folder lama. Bandingkan file-file itu
   (langkah 2 "Siapkan folder baru").
 - Sesudah deploy, dengan akun uji: unggah satu berkas CONTOH sekitar 1,9 MB, muat ulang halaman, dan
   pastikan masih tersimpan. Coba juga input manual admin dengan lima berkas CONTOH sekitar 1,9 MB.
