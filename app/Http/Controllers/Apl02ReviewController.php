@@ -7,6 +7,8 @@ use App\Models\DataSertifikasi;
 use App\Support\Signatures;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Validator;
+use Illuminate\Validation\ValidationException;
 
 class Apl02ReviewController extends Controller
 {
@@ -126,13 +128,15 @@ class Apl02ReviewController extends Controller
         // Sidik dikirim kembali oleh formulir review: tanpanya halaman usang tidak bisa dikenali.
         $sidikReview = $asesmen->sidikReview();
         $masihDiterima = $asesmen->pendaftaranMasihDiterima();
+        // Staf yang juga peserta skema ini tidak menilai asesmennya sendiri; halaman dan PDF tetap bisa dibuka.
+        $asesmenSendiri = $asesmen->milik(auth()->user());
 
-        return view('asesmen.admin.show', compact('asesmen', 'statusByKukId', 'buktiByKukId', 'summary', 'sidikReview', 'masihDiterima'));
+        return view('asesmen.admin.show', compact('asesmen', 'statusByKukId', 'buktiByKukId', 'summary', 'sidikReview', 'masihDiterima', 'asesmenSendiri'));
     }
 
     public function review(Request $request, Asesmen $asesmen)
     {
-        $validated = $request->validate([
+        $validator = Validator::make($request->all(), [
             'hasil_asesmen' => ['required', 'in:kompeten,belum_kompeten'],
             'catatan_asesor' => ['nullable', 'string', 'max:5000'],
             'sidik' => ['required', 'string', 'size:64'],
@@ -141,9 +145,28 @@ class Apl02ReviewController extends Controller
             'sidik.*' => 'Halaman review sudah usang. Muat ulang halaman, periksa kembali, lalu simpan review lagi.',
         ]);
 
+        if ($validator->fails()) {
+            if ($request->expectsJson()) {
+                throw new ValidationException($validator);
+            }
+
+            // Hanya catatan yang kembali ke formulir; hasil harus dipilih ulang sesudah penolakan (K3).
+            return redirect()
+                ->route('admin.apl02.show', $asesmen)
+                ->withErrors($validator)
+                ->withInput($request->only('catatan_asesor'));
+        }
+
+        $validated = $validator->validated();
+
         // Baris dikunci supaya dua asesor tidak saling menimpa, dan semua syarat diperiksa ulang di dalam kunci.
         $penolakan = DB::transaction(function () use ($asesmen, $validated) {
             $terkunci = Asesmen::whereKey($asesmen->id)->lockForUpdate()->firstOrFail()->load('detailKuks');
+
+            // Pertama dan tanpa syarat lain: tidak ada yang menilai asesmennya sendiri (K4).
+            if ($terkunci->milik(auth()->user())) {
+                return 'Anda tidak dapat me-review APL-02 milik Anda sendiri.';
+            }
 
             if (! $terkunci->pendaftaranMasihDiterima()) {
                 return 'Pendaftaran peserta ini tidak lagi berstatus diterima. Review tidak dapat disimpan.';
@@ -172,10 +195,10 @@ class Apl02ReviewController extends Controller
         });
 
         if ($penolakan !== null) {
-            // Isian asesor dikembalikan supaya catatan yang panjang tidak hilang.
+            // Catatan dikembalikan supaya yang panjang tidak hilang; hasil tidak, supaya dipilih ulang (K3).
             return redirect()
                 ->route('admin.apl02.show', $asesmen)
-                ->withInput($request->only('hasil_asesmen', 'catatan_asesor'))
+                ->withInput($request->only('catatan_asesor'))
                 ->with('error', $penolakan);
         }
 

@@ -32,7 +32,7 @@
         $judulSkema = $asesmen->schema->judul ?? $asesmen->schema->nama_skema ?? '-';
         $kodeSkema = $asesmen->schema->nomor ?? $asesmen->schema->kode_skema ?? null;
         $isSubmitted = $asesmen->sudahDisetujuiAsesi();
-        $bisaReview = $isSubmitted && $masihDiterima;
+        $bisaReview = $isSubmitted && $masihDiterima && ! $asesmenSendiri;
     @endphp
 
     <div class="d-flex justify-content-between align-items-center mb-3">
@@ -41,12 +41,24 @@
             <small class="text-muted">Evaluasi detail jawaban asesmen mandiri peserta</small>
         </div>
         <div>
-            <a href="{{ route('admin.fr-ia-01.create', $asesmen->id) }}" class="btn btn-primary me-2">
-                <i class="bi bi-file-earmark-check"></i> Isi FR.IA.01
-            </a>
-            <a href="{{ route('admin.fr-ia-03.create', $asesmen->id) }}" class="btn btn-info text-white me-2">
-                <i class="bi bi-patch-question"></i> Isi FR.IA.03
-            </a>
+            {{-- FR.IA: mati untuk asesmen milik sendiri; hanya lihat bila pendaftaran tidak lagi diterima. --}}
+            @if ($asesmenSendiri)
+                <button type="button" class="btn btn-primary me-2" disabled
+                    title="Anda tidak dapat mengisi FR.IA.01 untuk APL-02 milik Anda sendiri">
+                    <i class="bi bi-file-earmark-check"></i> Isi FR.IA.01
+                </button>
+                <button type="button" class="btn btn-info text-white me-2" disabled
+                    title="Anda tidak dapat mengisi FR.IA.03 untuk APL-02 milik Anda sendiri">
+                    <i class="bi bi-patch-question"></i> Isi FR.IA.03
+                </button>
+            @else
+                <a href="{{ route('admin.fr-ia-01.create', $asesmen->id) }}" class="btn btn-primary me-2">
+                    <i class="bi bi-file-earmark-check"></i> {{ $masihDiterima ? 'Isi' : 'Lihat' }} FR.IA.01{{ $masihDiterima ? '' : ' (hanya lihat)' }}
+                </a>
+                <a href="{{ route('admin.fr-ia-03.create', $asesmen->id) }}" class="btn btn-info text-white me-2">
+                    <i class="bi bi-patch-question"></i> {{ $masihDiterima ? 'Isi' : 'Lihat' }} FR.IA.03{{ $masihDiterima ? '' : ' (hanya lihat)' }}
+                </a>
+            @endif
             @if (! $asesmen->tgl_asesor_setuju)
                 @if ($masihDiterima)
                     <a href="{{ route('asesmen.apl02', $asesmen->id) }}" class="btn btn-outline-primary me-2">
@@ -62,6 +74,14 @@
             <a href="{{ route('admin.apl02.index') }}" class="btn btn-secondary">Kembali</a>
         </div>
     </div>
+
+    {{-- Di atas halaman, dekat tombol FR.IA yang mati (K4). --}}
+    @if ($asesmenSendiri)
+        <div class="alert alert-warning mb-3">
+            Ini APL-02 milik Anda sendiri. Anda tidak dapat me-review APL-02 milik Anda sendiri dan tidak dapat
+            mengisi FR.IA.01 atau FR.IA.03 untuk asesmen ini. Jawaban dan PDF tetap bisa dilihat.
+        </div>
+    @endif
 
     <div class="row g-3 mb-3">
         <div class="col-md-8">
