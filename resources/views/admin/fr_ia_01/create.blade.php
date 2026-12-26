@@ -37,6 +37,16 @@
             </div>
         @endif
 
+        @if (session('error'))
+            <div class="alert alert-danger">{{ session('error') }}</div>
+        @endif
+
+        @if (! $masihDiterima)
+            <div class="alert alert-warning">
+                Pendaftaran peserta ini tidak lagi berstatus diterima. FR.IA tidak dapat disimpan; halaman ini hanya untuk dilihat.
+            </div>
+        @endif
+
         <form action="{{ route('admin.fr-ia-01.store', $asesmen->id) }}" method="POST">
             @csrf
 
@@ -133,7 +143,7 @@
                     
                     <div class="text-end">
                         <a href="{{ route('admin.apl02.show', $asesmen->id) }}" class="btn btn-secondary px-4 me-2"><i class="bi bi-arrow-left"></i> Kembali</a>
-                        <button type="submit" class="btn btn-primary px-4 fw-bold">
+                        <button type="submit" class="btn btn-primary px-4 fw-bold" @disabled(! $masihDiterima)>
                             <i class="bi bi-save me-1"></i> Simpan Laporan Asesmen
                         </button>
                     </div>

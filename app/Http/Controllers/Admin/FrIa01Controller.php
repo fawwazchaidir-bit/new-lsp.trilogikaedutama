@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\Admin;
 
+use App\Http\Controllers\Admin\Concerns\MembatasFrIa;
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
@@ -13,16 +14,24 @@ use App\Models\KriteriaUnjukKerja;
 
 class FrIa01Controller extends Controller
 {
+    use MembatasFrIa;
+
     /**
      * Show form to fill FR.IA.01
      */
     public function create($asesmenId)
     {
         $asesmen = Asesmen::with(['user', 'schema.unitKompetensis.elemenKompetensis.kriteriaUnjukKerjas'])->findOrFail($asesmenId);
-        
-        $units = $asesmen->schema ? $asesmen->schema->unitKompetensis : collect();
 
-        return view('admin.fr_ia_01.create', compact('asesmen', 'units'));
+        if ($tolak = $this->tolakBilaMilikSendiri($asesmen, 'FR.IA.01')) {
+            return $tolak;
+        }
+
+        $units = $asesmen->schema ? $asesmen->schema->unitKompetensis : collect();
+        // Halaman tetap bisa dibuka untuk melihat; menyimpan hanya bila pendaftaran masih diterima.
+        $masihDiterima = $asesmen->pendaftaranMasihDiterima();
+
+        return view('admin.fr_ia_01.create', compact('asesmen', 'units', 'masihDiterima'));
     }
 
     /**
@@ -31,6 +40,10 @@ class FrIa01Controller extends Controller
     public function store(Request $request, $asesmenId)
     {
         $asesmen = Asesmen::findOrFail($asesmenId);
+
+        if ($tolak = $this->tolakBilaMilikSendiri($asesmen, 'FR.IA.01')) {
+            return $tolak;
+        }
 
         $validated = $request->validate([
             'tuk_name' => 'required|string|max:255',
@@ -55,7 +68,14 @@ class FrIa01Controller extends Controller
             ]);
         }
 
-        DB::transaction(function () use ($asesmen, $validated, $kukSkema) {
+        // Baris asesmen dikunci dan syaratnya diperiksa ulang di dalam kunci, seperti review APL-02 (K5).
+        $penolakan = DB::transaction(function () use ($asesmen, $validated, $kukSkema) {
+            $terkunci = Asesmen::whereKey($asesmen->id)->lockForUpdate()->firstOrFail();
+
+            if ($pesan = $this->penolakanBilaTidakDiterima($terkunci)) {
+                return $pesan;
+            }
+
             $frIa01 = FrIa01::where('asesmen_id', $asesmen->id)->latest('id')->first()
                 ?? new FrIa01(['asesmen_id' => $asesmen->id]);
 
@@ -80,7 +100,16 @@ class FrIa01Controller extends Controller
                     ]
                 );
             }
+
+            return null;
         });
+
+        if ($penolakan !== null) {
+            return redirect()
+                ->route('admin.fr-ia-01.create', $asesmen)
+                ->withInput($request->except('_token'))
+                ->with('error', $penolakan);
+        }
 
         return redirect()->back()->with('success', 'Form FR.IA.01 berhasil disimpan.');
     }

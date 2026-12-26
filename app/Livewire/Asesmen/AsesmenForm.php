@@ -252,7 +252,7 @@ class AsesmenForm extends Component
 
     private function milikSendiri(Asesmen $asesmen): bool
     {
-        return (int) $asesmen->user_id === (int) auth()->id();
+        return $asesmen->milik(auth()->user());
     }
 
     private function asesmenUntukStaf(): Asesmen
@@ -280,7 +280,7 @@ class AsesmenForm extends Component
             return $asesmen;
         }
 
-        abort_unless((int) $asesmen->user_id === (int) auth()->id(), 403, 'Anda tidak memiliki akses ke formulir APL-02 ini.');
+        abort_unless($asesmen->milik(auth()->user()), 403, 'Anda tidak memiliki akses ke formulir APL-02 ini.');
 
         abort_unless(
             $asesmen->pendaftaranMasihDiterima(),

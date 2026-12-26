@@ -40,6 +40,12 @@ class Asesmen extends Model
         return $this->tgl_asesi_setuju !== null || $this->kertas_tanggal !== null;
     }
 
+    /** Asesmen ini milik pengguna itu sendiri (ia pesertanya). Staf tidak menilai asesmennya sendiri. */
+    public function milik(User|int $user): bool
+    {
+        return (int) $this->user_id === (int) ($user instanceof User ? $user->id : $user);
+    }
+
     /** Pendaftaran peserta untuk skema ini masih berstatus diterima. Syarat mengisi, menyetujui, dan me-review. */
     public function pendaftaranMasihDiterima(): bool
     {
