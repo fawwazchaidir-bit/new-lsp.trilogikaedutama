@@ -44,9 +44,6 @@ Route::get('/meta/{link}', [PageController::class, 'meta'])->name('page.meta');
 
 Route::post('/meta/sukses', [PageController::class, 'metaStore'])->middleware('throttle:20,1')->name('meta.store');
 
-Route::get('/metamassage', function () {
-    return view('layouts/meta/fb_massage');
-})->name('metamassage');
 // end
 
 Route::get('/daftar/{link}', [PageController::class, 'mendaftarProgram'])->name('mendaftar.program');
@@ -134,7 +131,8 @@ Route::middleware(['auth', 'role:super-admin|admin'])->group(function () {
 
     Route::resource('/admin/portofolio', PortofolioController::class);
     Route::post('/admin/pesan-program/export', [PesanProgramController::class, 'export'])->name('pesan.program.export');
-    Route::resource('/admin/pesan-program', PesanProgramController::class);
+    // Pesanan dibuat peserta lewat pesan.program.store (publik); tidak ada formulir tambah di admin.
+    Route::resource('/admin/pesan-program', PesanProgramController::class)->except(['create', 'store']);
 
     Route::resource('/admin/fbAds', FbAdsController::class)->except('show');
     Route::resource('/admin/fbMessage', FbMessageController::class)->except('show');
