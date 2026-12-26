@@ -38,21 +38,14 @@ Bila perintah menyebut file **bukan gambar**, itu tanda insiden: file dipindahka
 
 ## Integrasi ke web utama
 
-Sertifikat peserta LSP diterbitkan di web utama, jadi peserta yang diterima dikirim ke sana
-(keputusan pemilik 11 Desember 2026). Kirimannya dijaga sakelar `WEB_UTAMA_INTEGRASI` yang mati
-secara bawaan.
+Peserta yang diterima dikirim ke web utama supaya sertifikatnya diterbitkan di sana. Kirimannya dijaga
+sakelar `WEB_UTAMA_INTEGRASI` yang mati secara bawaan. Cara kerjanya (field, aturan penerimaan, kode
+jawaban, pesan di kolom "Web Utama", batasan, dan rotasi kunci) ada di
+[KONTRAK-APL-WEB-UTAMA.md](KONTRAK-APL-WEB-UTAMA.md); bagian ini hanya langkah menyalakannya.
 
-> **Syarat:** web utama sudah memuat aturan "hanya mengisi yang kosong" (branch
-> `perbaikan/apl-hanya-isi-kosong` di repo web utama). Versi sebelumnya menimpa data peserta yang
-> sudah ada, termasuk nama pada sertifikat yang sudah terbit.
-
-Yang terjadi pada tiap kiriman (otomatis saat disetujui, maupun "Kirim ulang"):
-
-- Peserta baru dibuat lengkap.
-- Peserta yang sudah ada tidak diganti; hanya kolom kosong yang diisi. Koreksi data sesudah
-  kiriman pertama dilakukan di web utama.
-- Kiriman ditolak ("Gagal") bila NIK-nya berbeda, atau namanya berbeda padahal NIK dan email
-  tidak sama-sama cocok. Samakan datanya, lalu "Kirim ulang".
+> **Syarat:** web utama di server sudah memuat aturan "hanya mengisi yang kosong"
+> (`PesertaController::storeFromApl`, ada di `main` web utama). Versi sebelumnya menimpa data peserta
+> yang sudah ada, termasuk nama pada sertifikat yang sudah terbit.
 
 `PESERTA_API_KEY` dan `REDESIGN_API_URL` (nama lama) tetap **kosong**. Kode ini tidak membacanya,
 tetapi kode Fase 1 dan Fase 2 masih membacanya, termasuk bila rollback. Kosongkan di `.env` folder
@@ -63,8 +56,9 @@ Urutan menyalakan:
 1. Deploy web utama yang memenuhi syarat di atas. Isi `APL_API_KEY` dengan **kunci baru**
    (bukan kunci lama dan bukan kunci LMS), jalankan `php artisan migrate --force`, pastikan
    `php artisan migrate:status | grep add_kode_skema` berstatus Ran, lalu `config:cache`.
-   Dokumen deploy web utama belum memuat integrasi ini. Folder web utama memuat folder LSP dan LMS,
-   jadi jangan ditukar atau dihapus seperti rilis LSP.
+   Variabel `APL_API_KEY` web utama dijelaskan di README web utama (tabel konfigurasi) dan di dokumen
+   kontrak; nilainya tidak ada di repo. Deploy web utama mengikuti README-nya. Folder web utama memuat folder LSP dan LMS, jadi jangan ditukar atau
+   dihapus seperti rilis LSP.
 2. Deploy LSP dari `main` yang memuat sakelar ini, mengikuti "Rilis dengan tukar folder" (termasuk
    uji migrasi di database salinan). Bila server masih Fase 1, sesudah migrasi jalankan
    `php artisan users:make-super-admin <email>`.
@@ -84,9 +78,8 @@ Urutan menyalakan:
    Data Sertifikasi.
 6. Pendaftaran yang diterima selama integrasi mati: klik "Kirim ulang".
 
-Label **"Belum dikirim" tidak berarti belum pernah dikirim**: kiriman Januari 2026 tidak tercatat di
-kolom itu. Mengirim ulang mereka tidak mengganti data. Jenis kelamin mereka yang terlanjur tercatat
-keliru di web utama dibetulkan di sana.
+Label **"Belum dikirim" tidak berarti belum pernah dikirim** (kiriman Januari 2026 tidak tercatat di
+kolom itu); keterangannya ada di bagian "Batasan yang diketahui" dokumen kontrak.
 
 Untuk mematikan lagi: `WEB_UTAMA_INTEGRASI=false`, lalu `config:cache`.
 
