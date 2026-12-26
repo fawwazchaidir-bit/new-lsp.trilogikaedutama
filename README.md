@@ -54,8 +54,6 @@ Kosongkan `SEED_*_PASSWORD` lagi setelah seeding. `php artisan serve` berjalan t
 
 `php artisan test` memakai SQLite di memori dan memaksa pengaturan ujinya sendiri (`phpunit.xml`): database, kunci Midtrans, dan kunci web utama di `.env` tidak disentuh.
 
-Catatan: satu test (`KebersihanKodeTest`, "A. alamat detail pesan FB tidak menampilkan data") gagal bila `.env` memuat `APP_DEBUG=true` (bawaan `.env.example`). Penyebabnya halaman galat mode debug ikut mencetak kode test itu sendiri, bukan data yang bocor. CI tidak terpengaruh karena `.env`-nya hanya berisi `APP_ENV=testing`. Sampai test itu diperbaiki, set `APP_DEBUG=false` di `.env` sebelum menjalankan `php artisan test`.
-
 ## Konfigurasi penting
 
 Daftar lengkap ada di `.env.example`. Yang perlu diperhatikan di **production** (nilainya tidak ditulis di repo):
