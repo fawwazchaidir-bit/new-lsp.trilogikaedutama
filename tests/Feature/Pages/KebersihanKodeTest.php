@@ -27,6 +27,8 @@ it('A. alamat detail pesan FB tidak ada di daftar rute, tetapi hapus, ubah statu
 });
 
 it('A. alamat detail pesan FB tidak menampilkan data', function () {
+    // Dengan debug menyala (bawaan .env.example), halaman galat ikut mencetak kode test ini sendiri.
+    config(['app.debug' => false]);
     $pesan = kbPesanFb();
 
     $respons = $this->actingAs(peserta('admin'))->get("/admin/fbMessage/{$pesan->id}");
