@@ -100,5 +100,5 @@ LSP berjalan di folder `public_html/lsp.trilogikaedutama.id` di dalam akun hosti
 
 1. Satu paket = satu branch (`perbaikan/paket-N-...`) = satu Pull Request.
 2. PR dibuka dan di-merge hanya lewat sesi audit, bukan oleh pembuat perubahannya. Tanpa force push.
-3. `php artisan test` harus lulus sebelum dan sesudah perubahan, dan test lama tidak dihapus atau dilemahkan. CI (`.github/workflows/tests.yml`) menjalankan seluruh test dan memeriksa gaya kode (Pint) untuk file PHP baru.
+3. `php artisan test` harus lulus sebelum dan sesudah perubahan, dan test lama tidak dihapus atau dilemahkan. CI (`.github/workflows/tests.yml`) menjalankan seluruh test dan memeriksa gaya kode (Pint) untuk file PHP baru. CI hanya berjalan untuk Pull Request (sekali per push; run lama di PR yang sama dibatalkan otomatis) dan untuk push ke `main`, jadi cabang yang di-push tanpa PR belum diuji CI, dan PR yang berkonflik dengan `main` tidak diuji sampai konfliknya diselesaikan.
 4. Jangan memasukkan password, kunci, nilai `.env`, nama user cPanel, atau data peserta asli ke kode, test, dokumen, maupun commit. Pakai data CONTOH.
